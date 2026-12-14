@@ -127,11 +127,12 @@ function openNet(code,pre){
   var p=(async function(){
     try{
       if(typeof claude==="undefined"){
-        if(!window.supabase)return null;
-        var sb=window.__sb||(window.__sb=window.supabase.createClient("https://mzzglpuptusvonmksshb.supabase.co","sb_publishable_NiufuTY4owv9o13ccd2UrQ_egl2UBpi"));
+        if(!window.supabase){window.__sbErr="libreria Supabase non caricata";return null}
+        var sb=window.__sb||(window.__sb=window.supabase.createClient("https://mzzglpuptusvonmksshb.supabase.co","eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im16emdscHVwdHVzdm9ubWtzc2hiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyODA4MDEsImV4cCI6MjExMjg1NjgwMX0._FOWspwO0BVPMTHyOkz7bNmMZtUmKlRUxVw0ZRCgoP0"));
         var ch=sb.channel("gdp-"+name,{config:{broadcast:{self:false,ack:false}}}),hs2={};
         ch.on("broadcast",{event:"m"},function(p){var m=p.payload||{};(hs2[m.t]||[]).forEach(function(f){f(m.d,m)})});
-        var ok=await Promise.race([new Promise(function(res){ch.subscribe(function(st){if(st==="SUBSCRIBED")res(true);if(st==="CHANNEL_ERROR"||st==="TIMED_OUT"||st==="CLOSED")res(false)})}),T(7000)]);
+        var ok=await Promise.race([new Promise(function(res){ch.subscribe(function(st,er){if(st!=="SUBSCRIBED")window.__sbErr=st+(er&&er.message?": "+er.message:"");if(st==="SUBSCRIBED")res(true);if(st==="CHANNEL_ERROR"||st==="TIMED_OUT"||st==="CLOSED")res(false)})}),T(7000)]);
+        if(!ok&&!window.__sbErr)window.__sbErr="timeout connessione";
         if(!ok){try{sb.removeChannel(ch)}catch(e){}return null}
         return {kind:"room",emit:function(t,d){return ch.send({type:"broadcast",event:"m",payload:{t:t,d:d}}).catch(function(){})},on:function(t,f){(hs2[t]=hs2[t]||[]).push(f)},close:function(){try{sb.removeChannel(ch)}catch(e){}}};
       }
@@ -353,7 +354,7 @@ function vGame(){
     '<div class="mid" style="margin:8px 0 12px"><button class="btn o sm" style="width:auto;padding:0 16px;margin:0" data-a="copy">Copia codice</button></div>'+
     '<div style="margin-bottom:10px"><span class="chip ac">'+n+'/'+G.cfg.max+' giocatori</span> <span class="chip">'+G.cfg.imp+' impostor'+(G.cfg.imp>1?'i':'e')+'</span> <span class="chip">'+G.cfg.rounds+' round</span> <span class="chip">'+G.cfg.turns+(G.cfg.turns>1?' turni':' turno')+'</span> <span class="chip">'+G.cfg.timer+' min</span></div>'+
     pls+
-    (net&&net.kind==="local"?'<p class="hint mid" style="margin-top:6px">Modalità locale: gli altri giocatori devono aprire la pagina in un’altra scheda di questo browser.</p>':'')+
+    (net&&net.kind==="local"?'<p class="hint mid" style="margin-top:6px">Modalità locale: gli altri giocatori devono aprire la pagina in un’altra scheda di questo browser.'+(window.__sbErr?' <br>Motivo: '+esc(window.__sbErr):'')+'</p>':'')+
     (host?'<button class="btn o sm" data-a="addbot">+ Giocatore di prova</button><p class="hint mid">Per provare da solo: aggiunge un giocatore automatico.</p><div class="grow"></div><button class="btn" data-a="start"'+(n<3?' disabled':'')+'>'+(n<3?'Servono almeno 3 giocatori':'Avvia partita')+'</button>':'<div class="grow"></div><p class="sub">In attesa che l’host avvii la partita…</p>');
   case "role":
     var rd=Object.keys(G.ready).filter(function(k){return G.players.some(function(p){return p.id===k})}).length;
@@ -735,7 +736,7 @@ function vNGame(){
     '<div class="mid" style="margin:8px 0 12px"><button class="btn o sm" style="width:auto;padding:0 16px;margin:0" data-a="ncopy">Copia codice</button></div>'+
     '<div style="margin-bottom:10px"><span class="chip ac">'+n+'/'+N.cfg.max+' giocatori</span> <span class="chip">'+N.cfg.rounds+' round</span> <span class="chip">'+(N.cfg.mode==="s"?'categorie a sorpresa':N.cfg.cats.length+' categorie')+'</span> <span class="chip">'+(N.cfg.time?N.cfg.time+' s':'senza limite')+'</span></div>'+
     (N.cfg.mode==="s"?'':'<p class="hint" style="margin:0 0 10px">'+N.cfg.cats.map(esc).join(' · ')+'</p>')+pls+(N.cfg.mode==="s"?nWriter():'')+
-    (net&&net.kind==="local"?'<p class="hint mid" style="margin-top:6px">Modalità locale: gli altri giocatori devono aprire la pagina in un’altra scheda di questo browser.</p>':'')+
+    (net&&net.kind==="local"?'<p class="hint mid" style="margin-top:6px">Modalità locale: gli altri giocatori devono aprire la pagina in un’altra scheda di questo browser.'+(window.__sbErr?' <br>Motivo: '+esc(window.__sbErr):'')+'</p>':'')+
     (host?'<button class="btn o sm" data-a="naddbot">+ Giocatore di prova</button><p class="hint mid">Per provare da solo: aggiunge un giocatore automatico.</p><div class="grow"></div><button class="btn" data-a="nstart"'+(nStartInfo().ok?'':' disabled')+'>'+nStartInfo().t+'</button>':'<div class="grow"></div><p class="sub">In attesa che l’host avvii la partita…</p>');
   case "play":
     var counting=Date.now()<N.startsAt+skew;U.ncount=counting;
@@ -1142,7 +1143,7 @@ function vTGame(){
     return hdr('Lobby')+'<p class="sub" style="margin-bottom:0">Codice stanza</p><p class="code">'+esc(T.code)+'</p>'+
     '<div class="mid" style="margin:8px 0 12px"><button class="btn o sm" style="width:auto;padding:0 16px;margin:0" data-a="tcopy">Copia codice</button></div>'+
     '<div style="margin-bottom:10px"><span class="chip ac">'+n+'/'+T.cfg.max+' giocatori</span> <span class="chip">'+T.cfg.rounds+' round</span> <span class="chip">'+T.cfg.dur+' s</span> <span class="chip">'+T.cfg.tabu+' tabù</span> <span class="chip">salto: '+(T.cfg.skip===-1?'no':(T.cfg.skip===0?'libero':T.cfg.skip))+'</span></div>'+prs+
-    (net&&net.kind==="local"?'<p class="hint mid" style="margin-top:6px">Modalità locale: gli altri giocatori devono aprire la pagina in un’altra scheda di questo browser.</p>':'')+
+    (net&&net.kind==="local"?'<p class="hint mid" style="margin-top:6px">Modalità locale: gli altri giocatori devono aprire la pagina in un’altra scheda di questo browser.'+(window.__sbErr?' <br>Motivo: '+esc(window.__sbErr):'')+'</p>':'')+
     (host?'<button class="btn o sm" data-a="tshuffle">Mescola coppie</button><button class="btn o sm" data-a="taddbot">+ Giocatore di prova</button><p class="hint mid">Per provare da solo: aggiungi giocatori automatici fino ad avere coppie complete.</p><div class="grow"></div><button class="btn" data-a="tstart"'+(ok?'':' disabled')+'>'+(ok?'Avvia partita':(n<4?'Servono almeno 4 giocatori':'Servono coppie complete'))+'</button>':'<div class="grow"></div><p class="sub">In attesa che l’host avvii la partita…</p>');
   case "ready":
     var d=T.order[T.ti],isD=d===ME.id;
