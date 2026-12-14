@@ -108,6 +108,14 @@ h2{font-size:20px;font-weight:700;margin:0 0 6px;text-align:center}
 .kmc{position:relative;width:42px;margin-right:-20px}
 .kmc:last-child{margin-right:0}
 .kmc.j b{position:absolute;left:2px;bottom:2px;font-size:9px;background:#6c3fb5;color:#fff;border-radius:3px;padding:0 2px}
+.btab{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.bdk{display:flex;align-items:center;gap:16px}.bpl{width:56px;text-align:center;font-size:11px;color:var(--mu);font-weight:700}.bpl small{display:block;margin-top:4px}
+.bbr{width:70px;text-align:center;font-size:11px;color:var(--mu);font-weight:700}.bbr small{display:block;margin-top:4px}
+.btr{display:flex;gap:8px;justify-content:center;align-items:flex-end;min-height:120px}
+.bt{width:76px;text-align:center;font-size:11px;color:var(--mu)}.bt small{display:block;margin-top:3px}
+.bhand{display:flex;justify-content:center;gap:8px;padding-top:18px}
+.bh{background:none;border:0;padding:0;width:clamp(80px,27vw,112px);transition:transform .1s}
+.bh.sel{transform:translateY(-16px);outline:2px solid var(--ac);border-radius:6px}
 .kctl{display:flex;gap:8px}.kctl .btn{flex:1;margin:4px 0}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#e9edf0;color:#101417;padding:10px 18px;border-radius:20px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.show{opacity:1}
@@ -431,7 +439,7 @@ function vGame(){
 }
 
 function render(){
-  var app=$("#app");app.className=U.screen==="hub"?"":(U.screen.indexOf("ncc")===0?"ncc":(U.screen.indexOf("tab")===0?"tab":((U.screen.indexOf("car")===0||U.screen.indexOf("s40")===0)?"car":"imp")));
+  var app=$("#app");app.className=U.screen==="hub"?"":(U.screen.indexOf("ncc")===0?"ncc":(U.screen.indexOf("tab")===0?"tab":((U.screen.indexOf("car")===0||U.screen.indexOf("s40")===0||U.screen.indexOf("bri")===0)?"car":"imp")));
   var h="";
   switch(U.screen){
     case "hub":h=vHub();break;case "imp":h=vImp();break;case "new":h=vNew();break;
@@ -439,13 +447,14 @@ function render(){
     case "ncc":h=vNHome();break;case "ncc-new":h=vNNew();break;case "ncc-join":h=vNJoin();break;case "ncc-rules":h=vNRules();break;case "ncc-game":h=vNGame();break;
     case "tab":h=vTHome();break;case "tab-new":h=vTNew();break;case "tab-join":h=vTJoin();break;case "tab-rules":h=vTRules();break;case "tab-game":h=vTGame();break;
     case "car":h=vCarList();break;case "s40":h=vKHome();break;case "s40-new":h=vKNew();break;case "s40-join":h=vKJoin();break;case "s40-rules":h=vKRules();break;case "s40-game":h=vKGame();break;
+    case "bri":h=vBHome();break;case "bri-new":h=vBNew();break;case "bri-join":h=vBJoin();break;case "bri-rules":h=vBRules();break;case "bri-game":h=vBGame();break;
   }
   var ae=document.activeElement,fk=(ae&&ae.classList&&ae.classList.contains("crin"))?ae.dataset.ri:null,fp=fk!==null?ae.selectionStart:0;
   app.innerHTML=h;tick();nValidate();
   if(fk!==null){var ne=document.querySelector('.crin[data-ri="'+fk+'"]');if(ne){ne.focus();try{ne.setSelectionRange(fp,fp)}catch(er){}}}
 }
 function tick(){
-  tickN();tickT();tickK();
+  tickN();tickT();tickK();tickB();
   if(!G||G.phase!=="discuss")return;
   var left=Math.max(0,Math.round((G.endsAt+skew-Date.now())/1000));
   var e=$("#tm");if(e)e.textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");
@@ -1653,7 +1662,7 @@ function vKGame(){
 function vCarList(){
   return topbar(back("go","hub"),"")+'<h1>Carte</h1><p class="sub">Scegli un gioco</p>'+
   '<button class="gm gold" data-a="go" data-v="s40"><i class="ti ti-stairs-up"></i><div><b>Scala 40</b><span>2–4 giocatori, doppio mazzo</span></div></button>'+
-  '<div class="gm" style="opacity:.55"><i class="ti ti-crown"></i><div><b>Briscola</b><span>In arrivo</span></div></div>'+
+  '<button class="gm gold" data-a="go" data-v="bri"><i class="ti ti-crown"></i><div><b>Briscola</b><span>2–4 giocatori, carte napoletane</span></div></button>'+
   '<div class="gm" style="opacity:.55"><i class="ti ti-broom"></i><div><b>Scopa</b><span>In arrivo</span></div></div>'+
   '<p class="hint mid" style="margin-top:10px">Altri giochi di carte arriveranno qui.</p>'+
   '<p class="hint mid" style="margin-top:10px">Mazzo vettoriale di Byron Knoll, pubblico dominio.</p>';
@@ -1705,6 +1714,247 @@ document.addEventListener("click",function(e){
     case "kskip":ksend("skip");break;
     case "knext":ksend("next");break;
     case "krematch":ksend("rematch");break;
+  }
+});
+
+/* ===== BRISCOLA ===== */
+var BSU="DCBS",BSN={D:"denari",C:"coppe",B:"bastoni",S:"spade"},BORD=[1,3,10,9,8,7,6,5,4,2],BPT={1:11,3:10,10:4,9:3,8:2};
+function bSuit(c){return c.charAt(0)}
+function bRank(c){return parseInt(c.slice(1),10)}
+function bPts(c){return BPT[bRank(c)]||0}
+function bStr(c){return 10-BORD.indexOf(bRank(c))}
+function bDeck(){var a=[],s,r;for(s=0;s<4;s++)for(r=1;r<=10;r++)a.push(BSU.charAt(s)+r);return a}
+function bBeats(a,b,bs){var sa=bSuit(a),sb=bSuit(b);if(sa===sb)return bStr(a)>bStr(b);return sa===bs}
+function bBest(tr,bs){var best=tr[0];tr.forEach(function(t,i){if(i&&bBeats(t.c,best.c,bs))best=t});return best}
+function bCardName(c){var r=bRank(c),n={1:"Asso",8:"Fante",9:"Cavallo",10:"Re"}[r]||String(r);return n+" di "+BSN[bSuit(c)]}
+var bcfg={max:2};
+try{var bsv=JSON.parse(ls("gdp_bcfg")||"null");if(bsv&&bsv.max)bcfg.max=bsv.max}catch(e){}
+var B=null,BH=null,bhb=null;
+function bsave(){ls("gdp_bcfg",JSON.stringify(bcfg))}
+function isHostB(){return !!B&&B.hostId===ME.id}
+function bmyHand(){return isHostB()?((BH&&BH.hands[ME.id])||[]):(U.bh||[])}
+function bbroadcast(){if(!net||!B)return;B.t=Date.now();net.emit("state",B);if(BH&&B.phase!=="lobby")net.emit("hands",{v:B.v,h:BH.hands})}
+function bcounts(){B.counts={};if(BH)B.players.forEach(function(p){B.counts[p.id]=(BH.hands[p.id]||[]).length});B.stockN=BH?BH.stock.length:0;B.btop=BH&&BH.stock.length?BH.stock[0]:null}
+function bbump(){B.v++;bcounts();bbroadcast();render()}
+function bname(id){var p=B&&B.players.filter(function(x){return x.id===id})[0];return p?p.name:"?"}
+function bbot(id){var p=B&&B.players.filter(function(x){return x.id===id})[0];return !!(p&&p.bot)}
+function bcur(){return B&&B.players[B.turn]?B.players[B.turn].id:null}
+function bIdx(id){for(var i=0;i<B.players.length;i++)if(B.players[i].id===id)return i;return -1}
+function bateam(a,b){return B.players.length===4&&(bIdx(a)%2)===(bIdx(b)%2)}
+function bindB(){
+  net.on("state",function(d){
+    if(isHostB()||!d||d.game!=="b"||(U.code&&d.code!==U.code))return;
+    skew=Date.now()-d.t;
+    if(!B||B.code!==d.code||B.v<d.v){B=d;if(B.players.some(function(p){return p.id===ME.id}))clearInterval(helloTimer);U.bsel=null;render()}
+  });
+  net.on("hands",function(d){
+    if(isHostB()||!d||!d.h)return;
+    var mine=d.h[ME.id]||[],js=JSON.stringify(mine);
+    if(js!==U.bhs||d.v!==U.bhv){var ch=js!==U.bhs;U.bhs=js;U.bhv=d.v;U.bh=mine;if(ch)render()}
+  });
+  net.on("hello",function(d){if(isHostB()&&d)breduce({type:"hello",id:d.id,name:d.name})});
+  net.on("act",function(d){if(isHostB()&&d)breduce(d)});
+}
+function bReset(scr){U.screen=scr;U.bh=[];U.bhs="";U.bsel=null}
+async function createB(){
+  if(!ME.name){U.err="Scrivi il tuo nome";render();return}
+  var code=newCode();U.code=code;U.err="";B=null;skew=0;bReset("bri-game");render();
+  net=await openNet(code,"bri-");bindB();
+  BH={hands:{},pile:{},stock:[],botAt:0,resolveAt:0};
+  B={game:"b",v:1,t:Date.now(),code:code,cfg:{max:bcfg.max},hostId:ME.id,players:[{id:ME.id,name:ME.name}],phase:"lobby",round:0,turn:0,trick:[],hold:false,bs:"",brc:"",counts:{},stockN:0,btop:null,wins:{},last:null,res:null,msg:""};
+  clearInterval(bhb);bhb=setInterval(function(){if(isHostB())bbroadcast()},2000);render();
+}
+async function joinB(){
+  var code=(U.code||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+  if(!ME.name){U.err="Scrivi il tuo nome";render();return}
+  if(code.length!==4){U.err="Il codice ha 4 caratteri";render();return}
+  U.code=code;U.err="";B=null;skew=0;bReset("bri-game");render();
+  net=await openNet(code,"bri-");bindB();
+  var tries=0,hi=function(){net.emit("hello",{id:ME.id,name:ME.name})};
+  hi();
+  helloTimer=setInterval(function(){tries++;if(tries>8){clearInterval(helloTimer);if(!B)bLeaveLocal("Stanza non trovata. Controlla il codice."+(window.__sbDiag?" ["+window.__sbDiag()+"]":""));return}hi()},1500);
+}
+function bLeaveLocal(msg){
+  clearInterval(helloTimer);clearInterval(bhb);
+  if(net){try{net.close()}catch(e){}}
+  net=null;B=null;BH=null;U.screen=msg?"bri-join":"bri";U.err=msg||"";render();
+}
+function bStartHand(){
+  var n=B.players.length,deck=shuffle(bDeck());
+  if(n===3)deck=deck.filter(function(c){return c!=="C2"});
+  BH.hands={};BH.pile={};
+  B.players.forEach(function(p){BH.hands[p.id]=deck.splice(0,3);BH.pile[p.id]=[]});
+  var br=deck.pop();BH.stock=[br].concat(deck);
+  B.bs=bSuit(br);B.brc=br;B.round++;B.trick=[];B.hold=false;B.last=null;B.res=null;
+  B.turn=(B.round-1)%n;B.phase="play";B.msg="Si parte: tocca a "+bname(bcur());BH.botAt=Date.now()+1500;
+  bbump();
+}
+function bPlay(id,c){
+  if(B.phase!=="play"||B.hold||bcur()!==id)return;
+  var h=BH.hands[id],i=h.indexOf(c);if(i<0)return;
+  h.splice(i,1);B.trick.push({id:id,c:c});
+  var n=B.players.length;
+  if(B.trick.length===n){B.hold=true;BH.resolveAt=Date.now()+2000;B.msg="";}
+  else{B.turn=(B.turn+1)%n;BH.botAt=Date.now()+1300}
+  bbump();
+}
+function bResolve(){
+  var n=B.players.length,best=bBest(B.trick,B.bs),pts=0;
+  B.trick.forEach(function(t){pts+=bPts(t.c);BH.pile[best.id].push(t.c)});
+  var wi=bIdx(best.id);
+  B.last={w:best.id,pts:pts,cards:B.trick.slice()};
+  B.trick=[];B.hold=false;
+  for(var k=0;k<n;k++){var p=B.players[(wi+k)%n];if(BH.stock.length)BH.hands[p.id].push(BH.stock.pop())}
+  B.msg=bname(best.id)+" prende la mano ("+pts+" punti)";
+  var empty=B.players.every(function(p){return !BH.hands[p.id].length});
+  if(empty){bFinish();return}
+  B.turn=wi;BH.botAt=Date.now()+1300;bbump();
+}
+function bFinish(){
+  var n=B.players.length,g=[];
+  if(n===4)g=[[B.players[0],B.players[2]],[B.players[1],B.players[3]]];else g=B.players.map(function(p){return [p]});
+  var rows=g.map(function(m){var pt=0;m.forEach(function(p){(BH.pile[p.id]||[]).forEach(function(c){pt+=bPts(c)})});return {ids:m.map(function(p){return p.id}),names:m.map(function(p){return p.name}),pts:pt}});
+  var top=Math.max.apply(null,rows.map(function(r){return r.pts})),ws=rows.filter(function(r){return r.pts===top});
+  if(ws.length===1)ws[0].ids.forEach(function(id){B.wins[id]=(B.wins[id]||0)+1});
+  B.res={rows:rows,top:top,tie:ws.length>1};
+  B.phase="over";B.hold=false;B.trick=[];B.msg="";bbump();
+}
+function breduce(a){
+  if(!B||!isHostB())return;
+  var host=a.id===ME.id;
+  switch(a.type){
+    case "hello":
+      var ex=B.players.filter(function(p){return p.id===a.id})[0],nm=String(a.name||"Giocatore").slice(0,12);
+      if(ex)ex.name=nm;else if(B.phase==="lobby"&&B.players.length<B.cfg.max)B.players.push({id:a.id,name:nm});
+      B.v++;bbroadcast();render();break;
+    case "leave":if(B.phase==="lobby"){B.players=B.players.filter(function(p){return p.id!==a.id});bbump()}break;
+    case "addbot":if(host&&B.phase==="lobby"&&B.players.length<B.cfg.max){var bn=B.players.filter(function(p){return p.bot}).length+1;B.players.push({id:"b"+rid(),name:"Bot "+bn,bot:1});bbump()}break;
+    case "rmbot":if(host&&B.phase==="lobby"){B.players=B.players.filter(function(p){return p.id!==a.bid});bbump()}break;
+    case "start":if(host&&B.phase==="lobby"&&B.players.length>=2){B.wins={};B.round=0;bStartHand()}break;
+    case "play":bPlay(a.id,a.c);break;
+    case "skip":
+      if(host&&B.phase==="play"&&!B.hold){var cid=bcur(),h=BH.hands[cid];if(h&&h.length)bPlay(cid,h[0])}break;
+    case "rematch":if(host&&B.phase==="over")bStartHand();break;
+  }
+}
+function bsend(type,extra){
+  var a=Object.assign({type:type,id:ME.id},extra||{});
+  if(isHostB())breduce(a);else if(net)net.emit("act",a);
+}
+function bBotPick(id){
+  var h=BH.hands[id],tr=B.trick,bs=B.bs;
+  var cost=function(c){return bPts(c)*10+bStr(c)+(bSuit(c)===bs?200:0)};
+  var cheap=h.slice().sort(function(x,y){return cost(x)-cost(y)})[0];
+  if(!tr.length)return cheap;
+  var best=bBest(tr,bs),tp=tr.reduce(function(a,t){return a+bPts(t.c)},0);
+  if(bateam(id,best.id)){
+    var strong=bSuit(best.c)===bs||bStr(best.c)>=8;
+    if(strong){var g=h.filter(function(c){return bSuit(c)!==bs}).sort(function(x,y){return bPts(y)-bPts(x)})[0];if(g&&bPts(g)>0)return g}
+    return cheap;
+  }
+  var win=h.filter(function(c){return bBeats(c,best.c,bs)}).sort(function(x,y){return cost(x)-cost(y)});
+  if(win.length&&(tp>=4||bSuit(win[0])!==bs))return win[0];
+  return cheap;
+}
+function tickB(){
+  if(!B||!isHostB()||B.phase!=="play")return;
+  var now=Date.now();
+  if(B.hold){if(now>=BH.resolveAt)bResolve();return}
+  var id=bcur();if(!bbot(id)||now<BH.botAt)return;
+  BH.botAt=now+1600;bPlay(id,bBotPick(id));
+}
+function bcard(id,cls){return '<img class="kc '+(cls||'')+'" src="napoletane/'+id+'.webp" alt="" draggable="false">'}
+function vBHome(){
+  return topbar(back("go","car"),"")+'<div class="mid" style="margin-top:6px"><i class="ti ti-crown" style="font-size:44px;color:var(--ac)"></i></div><h1>Briscola</h1><p class="sub">Carte napoletane, 2–4 giocatori</p>'+
+  '<p class="hint" style="margin-top:8px">Il tuo nome</p><input class="inp" id="nm" maxlength="12" placeholder="Come ti chiami?" value="'+esc(ME.name)+'">'+
+  '<div class="err">'+esc(U.err)+'</div>'+
+  '<button class="btn" data-a="br_new">+ Nuova partita</button>'+
+  '<button class="btn o" data-a="go" data-v="bri-join">Entra con un codice</button>'+
+  '<button class="btn o" data-a="go" data-v="bri-rules">Regole</button>';
+}
+function vBNew(){
+  return topbar(back("go","bri"),"")+'<h2>Nuova partita</h2>'+
+  '<div class="row"><p class="lbl">Numero di giocatori</p><p class="hint">Con 4 si gioca a coppie: i compagni sono seduti di fronte</p><div class="st"><button data-a="br_stp" data-v="-1" aria-label="Meno">&#8722;</button><span class="big">'+bcfg.max+'</span><button data-a="br_stp" data-v="1" aria-label="Più">+</button></div></div>'+
+  '<button class="btn" data-a="br_create">Crea stanza</button>';
+}
+function vBJoin(){
+  return topbar(back("go","bri"),"")+'<h2>Entra con un codice</h2><p class="sub">Chiedi il codice a chi ha creato la stanza</p>'+
+  '<input class="inp cd" id="cd" maxlength="4" placeholder="K7QM" value="'+esc(U.code)+'" autocomplete="off">'+
+  '<div class="err">'+esc(U.err)+'</div><button class="btn" data-a="br_join">Entra</button>';
+}
+function vBRules(){
+  return topbar(back("go","bri"),"")+'<h2>Regole</h2><div class="card">'+
+  '<p class="t">Mazzo napoletano da 40 carte. Ognuno riceve 3 carte e una carta scoperta sotto il mazzo indica il seme di briscola. In 3 si toglie il 2 di coppe.</p>'+
+  '<p class="t">A turno si gioca una carta. Prende la mano la briscola più alta; se non ce ne sono, la carta più alta del seme di chi ha giocato per primo. Chi prende la mano comincia la successiva e tutti pescano, partendo da lui.</p>'+
+  '<p class="t">Ordine delle carte: Asso, Tre, Re, Cavallo, Fante, 7, 6, 5, 4, 2.</p>'+
+  '<p class="t">Punti: Asso 11, Tre 10, Re 4, Cavallo 3, Fante 2, le altre 0. In tutto sono 120: vince chi ne fa più di 60. In 4 si gioca a coppie.</p>'+
+  '<p class="t" style="margin:0">Tocca una carta per sceglierla e toccala di nuovo (o premi «Gioca») per giocarla.</p></div>';
+}
+function vBGame(){
+  if(!B)return topbar('<button class="ic" data-a="br_leave"><span style="font-size:24px">&#8592;</span></button>',"")+'<div class="mid" style="margin-top:80px"><h2>Connessione alla stanza…</h2><p class="sub">Codice '+esc(U.code)+'</p></div>';
+  var me=B.players.filter(function(p){return p.id===ME.id})[0];
+  if(B.phase==="closed")return '<div class="mid" style="margin-top:80px"><h2>Stanza chiusa</h2><p class="sub">L’host ha chiuso la partita.</p><button class="btn" data-a="br_leave">Torna alla home</button></div>';
+  if(!me)return '<div class="mid" style="margin-top:80px"><h2>Non puoi entrare</h2><p class="sub">La stanza è piena o la partita è già iniziata.</p><button class="btn" data-a="br_leave">Torna alla home</button></div>';
+  var host=isHostB(),n=B.players.length;
+  var hdr=function(r){return topbar('<button class="ic" data-a="br_leave" aria-label="Esci"><span style="font-size:22px">&#8592;</span></button>',r||"")};
+  if(B.phase==="lobby"){
+    var pls=B.players.map(function(p){return '<div class="pl'+(p.id===ME.id?' on':'')+'"><span>'+esc(p.name)+(p.id===ME.id?' (tu)':'')+'</span><span>'+(p.id===B.hostId?'<small>host</small>':'')+(p.bot&&host?'<button data-a="br_rmbot" data-v="'+p.id+'" class="ic" style="font-size:16px;padding:0 0 0 8px" aria-label="Rimuovi">&#10005;</button>':(p.bot?'<small>prova</small>':''))+'</span></div>'}).join("");
+    return hdr('Lobby')+'<p class="sub" style="margin-bottom:0">Codice stanza</p><p class="code">'+esc(B.code)+'</p>'+
+    '<div class="mid" style="margin:8px 0 12px"><button class="btn o sm" style="width:auto;padding:0 16px;margin:0" data-a="br_copy">Copia codice</button></div>'+
+    '<div style="margin-bottom:10px"><span class="chip ac">'+n+'/'+B.cfg.max+' giocatori</span>'+(B.cfg.max===4?' <span class="chip">a coppie</span>':'')+'</div>'+pls+
+    (net&&net.kind==="local"?'<p class="hint mid" style="margin-top:6px">Modalità locale: gli altri giocatori devono aprire la pagina in un’altra scheda di questo browser.'+(window.__sbErr?' <br>Motivo: '+esc(window.__sbErr):'')+'</p>':'')+
+    (host?'<button class="btn o sm" data-a="br_addbot">+ Giocatore di prova</button><p class="hint mid">Per provare da solo: aggiunge un giocatore automatico.</p><div class="grow"></div><button class="btn" data-a="br_start"'+(n<2?' disabled':'')+'>'+(n<2?'Servono almeno 2 giocatori':'Avvia partita')+'</button>':'<div class="grow"></div><p class="sub">In attesa che l’host avvii la partita…</p>');
+  }
+  if(B.phase==="over"){
+    var rs=B.res,rows=rs.rows.slice().sort(function(a,b){return b.pts-a.pts}).map(function(r){return '<div class="pl'+(r.pts===rs.top&&!rs.tie?' on':'')+'"><span>'+esc(r.names.join(" e "))+(r.ids.indexOf(ME.id)>=0?' (tu)':'')+'</span><span><b style="color:var(--ac)">'+r.pts+'</b> <small>punti</small></span></div>'}).join("");
+    var wn=B.players.map(function(p){return '<span class="chip">'+esc(p.name)+' · '+(B.wins[p.id]||0)+'</span>'}).join(" ");
+    var wr=rs.rows.filter(function(r){return r.pts===rs.top})[0];
+    return hdr('Mano '+B.round+' · Risultato')+'<h2>'+(rs.tie?'Pareggio':esc(wr.names.join(" e "))+(wr.names.length>1?' hanno vinto':' ha vinto'))+'</h2><p class="sub">Su 120 punti totali</p>'+rows+
+      '<p class="hint" style="margin:12px 0 4px">Vittorie</p><div>'+wn+'</div><div class="grow"></div>'+
+      (host?'<button class="btn" data-a="br_rematch">Nuova mano</button>':'<p class="sub">In attesa dell’host…</p>')+'<button class="btn o" data-a="br_leave">Torna alla home</button>';
+  }
+  var cur=bcur(),mine=cur===ME.id&&!B.hold,hand=bmyHand(),sel=U.bsel;
+  if(sel&&hand.indexOf(sel)<0){sel=null;U.bsel=null}
+  var opp=B.players.filter(function(p){return p.id!==ME.id}).map(function(p){return '<span class="chip'+(p.id===cur&&!B.hold?' ac':'')+'">'+esc(p.name)+(bateam(p.id,ME.id)?' (compagno)':'')+' · '+(B.counts[p.id]||0)+'</span>'}).join(" ");
+  var win=B.hold?bBest(B.trick,B.bs).id:null,tr='';
+  B.trick.forEach(function(t){tr+='<div class="bt">'+bcard(t.c,win===t.id?'pick':'')+'<small>'+esc(bname(t.id))+'</small></div>'});
+  var info=B.hold?esc(bname(win))+' prende la mano':(mine?'Tocca a te: scegli una carta':'Tocca a '+esc(bname(cur)));
+  var pile='<div class="bdk"><div class="bpl">'+(B.stockN>1?kback()+'<small>Mazzo '+B.stockN+'</small>':'<div style="height:1px"></div>')+'</div>'+
+    (B.btop?'<div class="bbr">'+bcard(B.btop)+'<small>Briscola: '+BSN[B.bs]+'</small></div>':'<div class="bbr"><small>Briscola: '+BSN[B.bs]+'</small></div>')+'</div>';
+  var h='';
+  hand.forEach(function(c){h+='<button class="bh'+(sel===c?' sel':'')+'" data-a="br_sel" data-v="'+c+'">'+bcard(c)+'</button>'});
+  return '<div class="kgm">'+hdr('Mano '+B.round)+'<div style="line-height:1.9">'+opp+'</div>'+
+    '<div class="btab">'+pile+'<div class="btr">'+(tr||'<p class="hint mid" style="margin:0">Nessuna carta in tavola</p>')+'</div></div>'+
+    '<p class="sub" style="margin:0;color:var(--ac);font-weight:700;text-align:center;font-size:13px">'+info+'</p>'+
+    (B.msg?'<p class="hint mid" style="margin:0">'+esc(B.msg)+'</p>':'')+
+    '<div class="bhand">'+h+'</div>'+
+    '<button class="btn" style="margin:0" data-a="br_play"'+(mine&&sel?'':' disabled')+'>Gioca'+(sel?' '+esc(bCardName(sel)):'')+'</button>'+
+    (host&&!mine&&!B.hold&&!bbot(cur)?'<button class="btn o sm" style="margin:0" data-a="br_skip">Gioca per '+esc(bname(cur))+'</button>':'')+'</div>';
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-a]");if(!b||b.disabled)return;
+  var a=b.dataset.a,v=b.dataset.v;
+  if(a.indexOf("br_")!==0)return;
+  switch(a){
+    case "br_new":if(!ME.name){U.err="Scrivi il tuo nome";render();break}U.err="";U.screen="bri-new";render();break;
+    case "br_stp":bcfg.max=Math.min(4,Math.max(2,bcfg.max+(+v)));bsave();render();break;
+    case "br_create":createB();break;
+    case "br_join":joinB();break;
+    case "br_leave":
+      if(B&&isHostB()){B.phase="closed";B.v++;bbroadcast()}
+      else if(net&&B)net.emit("act",{type:"leave",id:ME.id});
+      bLeaveLocal();break;
+    case "br_copy":try{navigator.clipboard.writeText(B.code).then(function(){toast("Codice copiato")},function(){toast(B.code)})}catch(er){toast(B.code)}break;
+    case "br_addbot":bsend("addbot");break;
+    case "br_rmbot":bsend("rmbot",{bid:v});break;
+    case "br_start":bsend("start");break;
+    case "br_sel":
+      if(!B||B.phase!=="play")break;
+      if(bcur()!==ME.id||B.hold){toast("Non è il tuo turno");break}
+      if(U.bsel===v){var c=v;U.bsel=null;bsend("play",{c:c});render()}else{U.bsel=v;render()}break;
+    case "br_play":if(U.bsel){var c2=U.bsel;U.bsel=null;bsend("play",{c:c2});render()}break;
+    case "br_skip":bsend("skip");break;
+    case "br_rematch":bsend("rematch");break;
   }
 });
 
