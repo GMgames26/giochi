@@ -440,7 +440,23 @@ function vGame(){
   return '';
 }
 
+var PRE={n:0,f:0,keep:[]};
+function preDeck(k){
+  if(PRE[k])return;PRE[k]=1;
+  var urls=[],i,s,r;
+  if(k==="n"){for(s=0;s<4;s++)for(r=1;r<=10;r++)urls.push("napoletane/"+BSU.charAt(s)+r+".webp")}
+  else{var seen={};newDeck().forEach(function(id){var f=cFile(id);if(!seen[f]){seen[f]=1;urls.push("carte/"+f+".webp")}})}
+  var j=0,next=function(){
+    if(j>=urls.length)return;
+    var im=new Image();PRE.keep.push(im);
+    im.onload=im.onerror=function(){setTimeout(next,30)};
+    im.src=urls[j++];
+    if(im.decode)im.decode().catch(function(){});
+  };
+  next();next();
+}
 function render(){
+  if(U.screen==="car"){preDeck("n");preDeck("f")}else if(U.screen.indexOf("bri")===0)preDeck("n");else if(U.screen.indexOf("s40")===0)preDeck("f");
   var app=$("#app");app.className=U.screen==="hub"?"":(U.screen.indexOf("ncc")===0?"ncc":(U.screen.indexOf("tab")===0?"tab":((U.screen.indexOf("car")===0||U.screen.indexOf("s40")===0||U.screen.indexOf("bri")===0)?"car":"imp")));
   var h="";
   switch(U.screen){
@@ -1872,7 +1888,7 @@ function vBHome(){
   '<div class="err">'+esc(U.err)+'</div>'+
   '<button class="btn" data-a="br_new">+ Nuova partita</button>'+
   '<button class="btn o" data-a="go" data-v="bri-join">Entra con un codice</button>'+
-  '<button class="btn o" data-a="go" data-v="bri-rules">Regole</button><p class="hint mid" style="margin-top:12px">Versione Briscola 4</p>';
+  '<button class="btn o" data-a="go" data-v="bri-rules">Regole</button><p class="hint mid" style="margin-top:12px">Versione Briscola 5</p>';
 }
 function vBNew(){
   return topbar(back("go","bri"),"")+'<h2>Nuova partita</h2>'+
