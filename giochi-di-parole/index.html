@@ -131,11 +131,11 @@ function openNet(code,pre){
         var sb=window.__sb||(window.__sb=window.supabase.createClient("https://mzzglpuptusvonmksshb.supabase.co","eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im16emdscHVwdHVzdm9ubWtzc2hiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyODA4MDEsImV4cCI6MjExMjg1NjgwMX0._FOWspwO0BVPMTHyOkz7bNmMZtUmKlRUxVw0ZRCgoP0"));
         var ch=sb.channel("gdp-"+name,{config:{broadcast:{self:false,ack:false}}}),hs2={};
         window.__rx=0;window.__tx=0;window.__st="in connessione";window.__sbDiag=function(){return "online, canale "+name+", stato "+window.__st+", inviati "+window.__tx+", ricevuti "+window.__rx};
-        ch.on("broadcast",{event:"m"},function(p){window.__rx++;var m=p.payload||{};(hs2[m.t]||[]).forEach(function(f){f(m.d,m)})});
+        ch.on("broadcast",{event:"m"},function(p){window.__rx++;var m=p.payload||{};(hs2[m.t]||[]).forEach(function(f){f({data:m.d})})});
         var ok=await Promise.race([new Promise(function(res){ch.subscribe(function(st,er){window.__st=st;if(st!=="SUBSCRIBED")window.__sbErr=st+(er&&er.message?": "+er.message:"");if(st==="SUBSCRIBED")res(true);if(st==="CHANNEL_ERROR"||st==="TIMED_OUT"||st==="CLOSED")res(false)})}),T(7000)]);
         if(!ok&&!window.__sbErr)window.__sbErr="timeout connessione";
         if(!ok){try{sb.removeChannel(ch)}catch(e){}return null}
-        return {kind:"room",emit:function(t,d){window.__tx++;return ch.send({type:"broadcast",event:"m",payload:{t:t,d:d}}).catch(function(){})},on:function(t,f){(hs2[t]=hs2[t]||[]).push(f)},close:function(){try{sb.removeChannel(ch)}catch(e){}}};
+        return {emit:function(t,d){window.__tx++;return Promise.resolve(ch.send({type:"broadcast",event:"m",payload:{t:t,d:d}})).catch(function(){})},on:function(t,f){(hs2[t]=hs2[t]||[]).push(f)},leave:function(){try{sb.removeChannel(ch)}catch(e){}}};
       }
       var room=await Promise.race([claude.use("room"),T(3500)]);
       if(!room)return null;
