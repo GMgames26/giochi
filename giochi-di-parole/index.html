@@ -87,6 +87,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 </style>
 <div id="app"></div>
 <div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 var CATS=[
 ["Cibo","Pizza,Lasagna,Gelato,Tiramisù,Sushi,Hamburger,Risotto,Cornetto,Spaghetti,Pane,Formaggio,Cioccolato,Frittata,Panino"],
@@ -125,7 +126,15 @@ function openNet(code,pre){
   var T=function(ms){return new Promise(function(r){setTimeout(function(){r(null)},ms)})};
   var p=(async function(){
     try{
-      if(typeof claude==="undefined")return null;
+      if(typeof claude==="undefined"){
+        if(!window.supabase)return null;
+        var sb=window.__sb||(window.__sb=window.supabase.createClient("https://mzzglpuptusvonmksshb.supabase.co","sb_publishable_NiufuTY4owv9o13ccd2UrQ_egl2UBpi"));
+        var ch=sb.channel("gdp-"+name,{config:{broadcast:{self:false,ack:false}}}),hs2={};
+        ch.on("broadcast",{event:"m"},function(p){var m=p.payload||{};(hs2[m.t]||[]).forEach(function(f){f(m.d,m)})});
+        var ok=await Promise.race([new Promise(function(res){ch.subscribe(function(st){if(st==="SUBSCRIBED")res(true);if(st==="CHANNEL_ERROR"||st==="TIMED_OUT"||st==="CLOSED")res(false)})}),T(7000)]);
+        if(!ok){try{sb.removeChannel(ch)}catch(e){}return null}
+        return {kind:"room",emit:function(t,d){return ch.send({type:"broadcast",event:"m",payload:{t:t,d:d}}).catch(function(){})},on:function(t,f){(hs2[t]=hs2[t]||[]).push(f)},close:function(){try{sb.removeChannel(ch)}catch(e){}}};
+      }
       var room=await Promise.race([claude.use("room"),T(3500)]);
       if(!room)return null;
       var r=await Promise.race([room.join(name),T(6000)]);
