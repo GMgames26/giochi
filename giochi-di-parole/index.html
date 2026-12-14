@@ -89,14 +89,23 @@ h2{font-size:20px;font-weight:700;margin:0 0 6px;text-align:center}
 .kbd{display:flex;justify-content:center;gap:18px;margin:10px 0 4px}
 .kpile{width:72px;background:none;border:0;padding:0;color:var(--mu);font:inherit;font-size:11px;font-weight:700;text-align:center}
 .kpile small{display:block;margin-top:4px}
-.khand{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:8px 0}
+.khand{position:relative;height:104px;margin:0;--cw:58px}
+.khand .kh{position:absolute;bottom:0;width:var(--cw);left:calc(min(var(--cw),(100% - var(--cw))/var(--nm))*var(--i));z-index:var(--i)}
+.kgm{flex:1;display:flex;flex-direction:column;min-height:0;gap:6px}
+#app.car:has(.kgm){height:100dvh;min-height:0;overflow:hidden;padding-top:10px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+.kgm .kbd{margin:0;gap:14px;align-items:center}.kgm .kpile{width:54px}
+.kgm .kctl .btn{margin:0;min-height:40px}
+.kgm .kctl{gap:6px}
+.ksort{display:flex;gap:5px;align-items:center;font-size:11px;color:var(--mu)}
+.ksort button{flex:1;background:var(--sf);border:1px solid var(--bd);border-radius:8px;color:var(--tx);font:inherit;font-size:12px;padding:6px 2px}
+.ksort button.on{border-color:var(--ac);color:var(--ac)}
 .kh{background:none;border:0;padding:0;transition:transform .1s}
-.kh.sel{transform:translateY(-8px);outline:2px solid var(--ac);border-radius:6px}
+.kh.sel{transform:translateY(-16px);outline:2px solid var(--ac);border-radius:6px}
 .kh.nw{outline:2px dashed var(--mu);border-radius:6px}
-.ktab{display:flex;flex-wrap:wrap;gap:6px;max-height:210px;overflow:auto}
+.ktab{display:flex;flex-wrap:wrap;gap:8px 6px;flex:1;min-height:0;overflow:auto;align-content:flex-start;-webkit-overflow-scrolling:touch}
 .km{display:flex;padding:4px;border:1.5px solid var(--bd);border-radius:8px;background:var(--sf);cursor:pointer}
 .km.st{border-style:dashed;border-color:var(--ac)}
-.kmc{position:relative;width:26px;margin-right:-10px}
+.kmc{position:relative;width:42px;margin-right:-20px}
 .kmc:last-child{margin-right:0}
 .kmc.j b{position:absolute;left:2px;bottom:2px;font-size:9px;background:#6c3fb5;color:#fff;border-radius:3px;padding:0 2px}
 .kctl{display:flex;gap:8px}.kctl .btn{flex:1;margin:4px 0}
@@ -1575,6 +1584,12 @@ function vKRules(){
 function kMeldHtml(m,idx,stage){
   return '<div class="km'+(stage?' st':'')+'" data-a="kmeld" data-v="'+idx+'">'+m.cs.map(function(e){return '<span class="kmc'+(cJ(e[0])?' j':'')+'">'+kcard(e[0])+(cJ(e[0])?'<b>'+(e[1]===14?"A":(e[1]===1?"A":(e[1]===11?"J":(e[1]===12?"Q":(e[1]===13?"K":e[1])))))+'</b>':'')+'</span>'}).join("")+'</div>';
 }
+function kOrd(h,m){
+  var SO="SHCD",a=h.slice(),r=function(c){return cRank(c)},sx=function(c){return SO.indexOf(cSuit(c))};
+  return a.sort(function(x,y){
+    var jx=cJ(x),jy=cJ(y);if(jx||jy)return jx&&jy?0:(jx?1:-1);
+    if(m==="s")return (sx(x)-sx(y))||(r(x)-r(y));
+    return (r(x)-r(y))||(sx(x)-sx(y))})}
 function vKGame(){
   if(!K)return topbar('<button class="ic" data-a="kleave"><span style="font-size:24px">&#8592;</span></button>',"")+'<div class="mid" style="margin-top:80px"><h2>Connessione alla stanza…</h2><p class="sub">Codice '+esc(U.code)+'</p></div>';
   var me=K.players.filter(function(p){return p.id===ME.id})[0];
@@ -1600,8 +1615,9 @@ function vKGame(){
     var board='<div class="kbd"><button class="kpile" data-a="kdraw" data-v="stock"'+(canDraw?'':' disabled')+'>'+kback(canDraw?'pick':'')+'<small>Mazzo '+K.stockN+'</small></button>'+
       '<button class="kpile" data-a="kdraw" data-v="disc"'+(canDraw&&K.dtop?'':' disabled')+'>'+(K.dtop?kcard(K.dtop,canDraw?'pick':''):'<div class="kb" style="opacity:.2"></div>')+'<small>Scarto '+K.discN+'</small></button></div>';
     var info=mine?(K.step==="draw"?'Tocca a te: pesca dal mazzo o prendi lo scarto':'Tocca a te: cala, attacca e scarta'):'Tocca a '+esc(kname(cur));
-    var h='';
-    shand.forEach(function(c){h+='<button class="kh'+(sel.indexOf(c)>=0?' sel':'')+(c===K.drawn&&mine?' nw':'')+'" data-a="ksel" data-v="'+c+'">'+kcard(c)+'</button>'});
+    var h='',sm=U.ksort||"n",oh=kOrd(shand,sm);
+    oh.forEach(function(c,i){h+='<button class="kh'+(sel.indexOf(c)>=0?' sel':'')+(c===K.drawn&&mine?' nw':'')+'" style="--i:'+i+'" data-a="ksel" data-v="'+c+'">'+kcard(c)+'</button>'});
+    var srt='<div class="ksort"><span>Ordina</span>'+[["n","Numero"],["s","Seme"],["m","Misto"]].map(function(o){return '<button data-a="ksort" data-v="'+o[0]+'"'+(sm===o[0]?' class="on"':'')+'>'+o[1]+'</button>'}).join("")+'</div>';
     var openInfo='';
     if(mine&&K.step==="play"&&!K.opened[ME.id]){openInfo='<p class="hint mid" style="margin:4px 0">Apertura: '+(st.err?0:st.openPts)+' / 40 punti'+(K.fromDisc?' (hai preso lo scarto: devi aprire)':'')+'</p>'}
     var er=(K.er&&K.er[ME.id])||U.kerr||'';
@@ -1611,15 +1627,16 @@ function vKGame(){
       ctl='<div class="kctl"><button class="btn o sm" data-a="kcala"'+(sel.length>=3?'':' disabled')+'>Cala ('+sel.length+')</button>'+
         (ncl?'<button class="btn sm" data-a="kclose">Chiudi la mano</button>':'<button class="btn sm" data-a="kdiscard"'+(sel.length===1?'':' disabled')+'>Scarta</button>')+'</div>'+
         '<div class="kctl">'+(ops.length?'<button class="btn o sm" data-a="kclear">Annulla mosse</button>':'')+(K.fromDisc?'<button class="btn o sm" data-a="kundo">Annulla pesca</button>':'')+'</div>'+
-        '<p class="hint mid" style="margin:2px 0">Seleziona le carte: «Cala» fa una combinazione, tocca una combinazione sul tavolo per attaccare o sostituire un jolly.</p>';
+        '';
     }
-    return hdr('Round '+K.round)+'<div style="margin-bottom:8px">'+opp+'</div>'+
-      '<p class="hint" style="margin:0 0 6px">'+esc(K.msg||"")+'</p>'+
-      '<div class="ktab">'+(tbl||'<p class="hint mid" style="margin:10px 0">Nessuna combinazione sul tavolo</p>')+'</div>'+board+
-      '<p class="sub" style="margin:8px 0 6px;color:var(--ac);font-weight:700;text-align:center">'+info+'</p>'+
-      openInfo+(er?'<p class="err" style="margin:4px 0;text-align:center">'+esc(er)+'</p>':'')+
-      '<div class="khand">'+h+'</div>'+ctl+
-      (host&&!mine?'<button class="btn o sm" style="margin-top:8px" data-a="kskip">Salta il turno di '+esc(kname(cur))+'</button>':'');
+    var mt=mine&&K.step==="play"&&!openInfo?'<p class="hint mid" style="margin:0">Seleziona le carte: Cala per una combinazione, tocca il tavolo per attaccare.</p>':'';
+    return '<div class="kgm">'+hdr('Round '+K.round)+'<div style="line-height:1.9">'+opp+'</div>'+
+      '<div class="ktab">'+(tbl||'<p class="hint mid" style="margin:10px 0;width:100%">Nessuna combinazione sul tavolo</p>')+'</div>'+
+      board+
+      '<p class="sub" style="margin:0;color:var(--ac);font-weight:700;text-align:center;font-size:13px">'+info+'</p>'+
+      (K.msg?'<p class="hint mid" style="margin:0">'+esc(K.msg)+'</p>':'')+openInfo+(er?'<p class="err" style="margin:0;text-align:center">'+esc(er)+'</p>':'')+mt+ctl+
+      (host&&!mine?'<button class="btn o sm" style="margin:0" data-a="kskip">Salta il turno di '+esc(kname(cur))+'</button>':'')+srt+
+      '<div class="khand" style="--nm:'+Math.max(1,oh.length-1)+'">'+h+'</div></div>';
   case "roundend":
     var rs=K.rs||{pen:{}},order=K.players.slice().sort(function(a,b){return (K.tot[a.id]||0)-(K.tot[b.id]||0)});
     var rows=order.map(function(p){return '<div class="pl'+(p.id===ME.id?' on':'')+'"><span>'+esc(p.name)+(p.id===rs.w?' <small>ha chiuso</small>':'')+'</span><span><b style="color:var(--ac)">+'+(rs.pen[p.id]||0)+'</b> <small>tot. '+(K.tot[p.id]||0)+'</small></span></div>'}).join("");
@@ -1681,6 +1698,7 @@ document.addEventListener("click",function(e){
       else if(sel.length===1&&!applyOps(cur.hand,cur.melds,true,ME.id,[{t:"w",to:mi,card:sel[0]}]).err){kPlayStage({t:"w",to:mi,card:sel[0]})}
       else{U.kerr=t1.err||"Non si può attaccare";render()}
       break;
+    case "ksort":U.ksort=v;try{localStorage.setItem("gdp_ksort",v)}catch(er){}render();break;
     case "kclear":U.kops=[];U.ksel=[];U.kerr="";render();break;
     case "kdiscard":if((U.ksel||[]).length!==1){U.kerr="Seleziona una sola carta da scartare";render();break}ksend("play",{ops:U.kops||[],discard:U.ksel[0]});U.kops=[];U.ksel=[];break;
     case "kclose":ksend("play",{ops:U.kops||[],discard:null});U.kops=[];U.ksel=[];break;
