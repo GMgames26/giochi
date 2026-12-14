@@ -1786,7 +1786,7 @@ function bStartHand(){
   B.players.forEach(function(p){BH.hands[p.id]=deck.splice(0,3);BH.pile[p.id]=[]});
   var br=deck.pop();BH.stock=[br].concat(deck);
   B.bs=bSuit(br);B.brc=br;B.round++;B.trick=[];B.hold=false;B.last=null;B.res=null;
-  B.turn=(B.round-1)%n;B.phase="play";B.msg="Si parte: tocca a "+bname(bcur());BH.botAt=Date.now()+1500;
+  B.turn=(B.round-1)%n;B.phase="play";B.msg="Si parte: tocca a "+bname(bcur());BH.botAt=Date.now()+700;
   bbump();
 }
 function bPlay(id,c){
@@ -1794,8 +1794,8 @@ function bPlay(id,c){
   var h=BH.hands[id],i=h.indexOf(c);if(i<0)return;
   h.splice(i,1);B.trick.push({id:id,c:c});
   var n=B.players.length;
-  if(B.trick.length===n){B.hold=true;BH.resolveAt=Date.now()+2000;B.msg="";}
-  else{B.turn=(B.turn+1)%n;BH.botAt=Date.now()+1300}
+  if(B.trick.length===n){B.hold=true;BH.resolveAt=Date.now()+1500;B.msg="";}
+  else{B.turn=(B.turn+1)%n;BH.botAt=Date.now()+600}
   bbump();
 }
 function bResolve(){
@@ -1808,7 +1808,7 @@ function bResolve(){
   B.msg=bname(best.id)+" prende la mano ("+pts+" punti)";
   var empty=B.players.every(function(p){return !BH.hands[p.id].length});
   if(empty){bFinish();return}
-  B.turn=wi;BH.botAt=Date.now()+1300;bbump();
+  B.turn=wi;BH.botAt=Date.now()+600;bbump();
 }
 function bFinish(){
   var n=B.players.length,g=[];
@@ -1861,7 +1861,7 @@ function tickB(){
   var now=Date.now();
   if(B.hold){if(now>=BH.resolveAt)bResolve();return}
   var id=bcur();if(!bbot(id)||now<BH.botAt)return;
-  BH.botAt=now+1600;bPlay(id,bBotPick(id));
+  BH.botAt=now+600;bPlay(id,bBotPick(id));
 }
 function bcard(id,cls){return '<img class="kc '+(cls||'')+'" src="napoletane/'+id+'.webp" alt="" draggable="false">'}
 function vBHome(){
@@ -1888,7 +1888,7 @@ function vBRules(){
   '<p class="t">A turno si gioca una carta. Prende la mano la briscola più alta; se non ce ne sono, la carta più alta del seme di chi ha giocato per primo. Chi prende la mano comincia la successiva e tutti pescano, partendo da lui.</p>'+
   '<p class="t">Ordine delle carte: Asso, Tre, Re, Cavallo, Fante, 7, 6, 5, 4, 2.</p>'+
   '<p class="t">Punti: Asso 11, Tre 10, Re 4, Cavallo 3, Fante 2, le altre 0. In tutto sono 120: vince chi ne fa più di 60. In 4 si gioca a coppie.</p>'+
-  '<p class="t" style="margin:0">Tocca una carta per sceglierla e toccala di nuovo (o premi «Gioca») per giocarla.</p></div>';
+  '<p class="t" style="margin:0">Tocca una carta per giocarla.</p></div>';
 }
 function vBGame(){
   if(!B)return topbar('<button class="ic" data-a="br_leave"><span style="font-size:24px">&#8592;</span></button>',"")+'<div class="mid" style="margin-top:80px"><h2>Connessione alla stanza…</h2><p class="sub">Codice '+esc(U.code)+'</p></div>';
@@ -1928,7 +1928,6 @@ function vBGame(){
     '<p class="sub" style="margin:0;color:var(--ac);font-weight:700;text-align:center;font-size:13px">'+info+'</p>'+
     (B.msg?'<p class="hint mid" style="margin:0">'+esc(B.msg)+'</p>':'')+
     '<div class="bhand">'+h+'</div>'+
-    '<button class="btn" style="margin:0" data-a="br_play"'+(mine&&sel?'':' disabled')+'>Gioca'+(sel?' '+esc(bCardName(sel)):'')+'</button>'+
     (host&&!mine&&!B.hold&&!bbot(cur)?'<button class="btn o sm" style="margin:0" data-a="br_skip">Gioca per '+esc(bname(cur))+'</button>':'')+'</div>';
 }
 document.addEventListener("click",function(e){
@@ -1951,8 +1950,7 @@ document.addEventListener("click",function(e){
     case "br_sel":
       if(!B||B.phase!=="play")break;
       if(bcur()!==ME.id||B.hold){toast("Non è il tuo turno");break}
-      if(U.bsel===v){var c=v;U.bsel=null;bsend("play",{c:c});render()}else{U.bsel=v;render()}break;
-    case "br_play":if(U.bsel){var c2=U.bsel;U.bsel=null;bsend("play",{c:c2});render()}break;
+      U.bsel=null;bsend("play",{c:v});render();break;
     case "br_skip":bsend("skip");break;
     case "br_rematch":bsend("rematch");break;
   }
