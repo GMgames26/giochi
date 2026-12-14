@@ -108,11 +108,13 @@ h2{font-size:20px;font-weight:700;margin:0 0 6px;text-align:center}
 .kmc{position:relative;width:42px;margin-right:-20px}
 .kmc:last-child{margin-right:0}
 .kmc.j b{position:absolute;left:2px;bottom:2px;font-size:9px;background:#6c3fb5;color:#fff;border-radius:3px;padding:0 2px}
-.btab{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
-.bdk{display:flex;align-items:center;gap:16px}.bpl{width:56px;text-align:center;font-size:11px;color:var(--mu);font-weight:700}.bpl small{display:block;margin-top:4px}
-.bbr{width:70px;text-align:center;font-size:11px;color:var(--mu);font-weight:700}.bbr small{display:block;margin-top:4px}
-.btr{display:flex;gap:8px;justify-content:center;align-items:flex-end;min-height:120px}
-.bt{width:76px;text-align:center;font-size:11px;color:var(--mu)}.bt small{display:block;margin-top:3px}
+.btab{--tw:min(84px,21vw);flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly}
+.bdk{display:flex;align-items:flex-start;justify-content:center;gap:16px;height:calc(var(--tw)*1.45 + 22px)}
+.bpl,.bbr{width:var(--tw);text-align:center;font-size:11px;color:var(--mu);font-weight:700}.bpl small,.bbr small{display:block;margin-top:4px;height:14px;line-height:14px;white-space:nowrap}
+.bpl .kb,.bbr .kc{width:var(--tw)}
+.btr{display:flex;gap:6px;justify-content:center;align-items:flex-start;height:calc(var(--tw)*1.45 + 22px);width:100%}
+.bt{width:var(--tw);text-align:center;font-size:11px;color:var(--mu)}.bt small{display:block;margin-top:3px;height:14px;line-height:14px;overflow:hidden;white-space:nowrap}
+.bmsg{min-height:16px;margin:0}
 .bhand{display:flex;justify-content:center;gap:8px;padding-top:18px}
 .bh{background:none;border:0;padding:0;width:clamp(80px,27vw,112px);transition:transform .1s}
 .bh.sel{transform:translateY(-16px);outline:2px solid var(--ac);border-radius:6px}
@@ -1794,7 +1796,7 @@ function bPlay(id,c){
   var h=BH.hands[id],i=h.indexOf(c);if(i<0)return;
   h.splice(i,1);B.trick.push({id:id,c:c});
   var n=B.players.length;
-  if(B.trick.length===n){B.hold=true;BH.resolveAt=Date.now()+1500;B.msg="";}
+  if(B.trick.length===n){B.hold=true;BH.resolveAt=Date.now()+1000;B.msg="";}
   else{B.turn=(B.turn+1)%n;BH.botAt=Date.now()+600}
   bbump();
 }
@@ -1870,7 +1872,7 @@ function vBHome(){
   '<div class="err">'+esc(U.err)+'</div>'+
   '<button class="btn" data-a="br_new">+ Nuova partita</button>'+
   '<button class="btn o" data-a="go" data-v="bri-join">Entra con un codice</button>'+
-  '<button class="btn o" data-a="go" data-v="bri-rules">Regole</button>';
+  '<button class="btn o" data-a="go" data-v="bri-rules">Regole</button><p class="hint mid" style="margin-top:12px">Versione Briscola 4</p>';
 }
 function vBNew(){
   return topbar(back("go","bri"),"")+'<h2>Nuova partita</h2>'+
@@ -1919,14 +1921,14 @@ function vBGame(){
   var win=B.hold?bBest(B.trick,B.bs).id:null,tr='';
   B.trick.forEach(function(t){tr+='<div class="bt">'+bcard(t.c,win===t.id?'pick':'')+'<small>'+esc(bname(t.id))+'</small></div>'});
   var info=B.hold?esc(bname(win))+' prende la mano':(mine?'Tocca a te: scegli una carta':'Tocca a '+esc(bname(cur)));
-  var pile='<div class="bdk"><div class="bpl">'+(B.stockN>1?kback()+'<small>Mazzo '+B.stockN+'</small>':'<div style="height:1px"></div>')+'</div>'+
-    (B.btop?'<div class="bbr">'+bcard(B.btop)+'<small>Briscola: '+BSN[B.bs]+'</small></div>':'<div class="bbr"><small>Briscola: '+BSN[B.bs]+'</small></div>')+'</div>';
+  var pile='<div class="bdk"><div class="bpl">'+(B.stockN>1?kback()+'<small>Mazzo '+B.stockN+'</small>':'<div class="kb" style="visibility:hidden"></div><small></small>')+'</div>'+
+    '<div class="bbr">'+(B.btop?bcard(B.btop):'<div class="kb" style="opacity:.15"></div>')+'<small>Briscola: '+BSN[B.bs]+'</small></div></div>';
   var h='';
   hand.forEach(function(c){h+='<button class="bh'+(sel===c?' sel':'')+'" data-a="br_sel" data-v="'+c+'">'+bcard(c)+'</button>'});
   return '<div class="kgm">'+hdr('Mano '+B.round)+'<div style="line-height:1.9">'+opp+'</div>'+
-    '<div class="btab">'+pile+'<div class="btr">'+(tr||'<p class="hint mid" style="margin:0">Nessuna carta in tavola</p>')+'</div></div>'+
+    '<div class="btab">'+pile+'<div class="btr">'+tr+'</div></div>'+
     '<p class="sub" style="margin:0;color:var(--ac);font-weight:700;text-align:center;font-size:13px">'+info+'</p>'+
-    (B.msg?'<p class="hint mid" style="margin:0">'+esc(B.msg)+'</p>':'')+
+    '<p class="hint mid bmsg">'+esc(B.msg||"")+'</p>'+
     '<div class="bhand">'+h+'</div>'+
     (host&&!mine&&!B.hold&&!bbot(cur)?'<button class="btn o sm" style="margin:0" data-a="br_skip">Gioca per '+esc(bname(cur))+'</button>':'')+'</div>';
 }
