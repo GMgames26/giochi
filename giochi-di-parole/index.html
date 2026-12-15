@@ -149,6 +149,13 @@ h2{font-size:20px;font-weight:700;margin:0 0 6px;text-align:center}
 .bq.s{background:#7f1d1d}.bq.s::after{background:#fca5a5}
 .bq.lst{outline:2px solid #fff;outline-offset:-2px}
 .gact button.go{background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:600}
+.ctab{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;--tw:min(84px,21vw)}
+.ctb{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.ct{width:min(62px,16vw)}.ct.hl .kc{outline:2px solid var(--ac)}
+.chand{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.chand .bh{width:100%}.bh.dim{opacity:.4}
+.cch{display:flex;flex-direction:column;align-items:stretch}.cop{display:flex;flex-direction:column;gap:6px}
+.cop button{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:6px;display:flex;gap:4px;justify-content:center;width:auto}.cop .kc{width:44px}
+.smh{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.smh .kc{width:min(70px,18vw)}
 .gm.viol{border-color:#33284f}.gm.viol i{color:#a78bfa}
 #app.wor{--bg:#110d1f;--sf:#1c1632;--bd:#33284f;--tx:#f1ecff;--mu:#a99bd1;--ac:#a78bfa;--on:#1a1033}
 #app.wor:has(.kgm){height:var(--vh,100dvh);min-height:0;overflow:hidden;padding-top:10px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
@@ -562,7 +569,7 @@ function render(){
   if(typeof wri!=="undefined"&&document.activeElement===wri&&(U.screen!=="wor-game"||!WR||WR.phase!=="play")){wri.blur()}
   if(U.screen.indexOf("wor")===0)wrLoad(WR&&WR.cfg?WR.cfg.len:WRC.len);
   if(U.screen==="car"){preDeck("n");preDeck("f")}else if(U.screen.indexOf("bri")===0)preDeck("n");else if(U.screen.indexOf("s40")===0)preDeck("f");
-  var app=$("#app");app.className=U.screen==="hub"?"":(U.screen.indexOf("ncc")===0?"ncc":(U.screen.indexOf("tab")===0?"tab":((U.screen.indexOf("car")===0||U.screen.indexOf("s40")===0||U.screen.indexOf("bri")===0)?"car":(U.screen.indexOf("wor")===0?"wor":(U.screen==="tav"||/^tv/.test(U.screen)?"tav":"imp")))));
+  var app=$("#app");app.className=U.screen==="hub"?"":(U.screen.indexOf("ncc")===0?"ncc":(U.screen.indexOf("tab")===0?"tab":((U.screen.indexOf("car")===0||U.screen.indexOf("s40")===0||U.screen.indexOf("bri")===0||U.screen.indexOf("cg")===0)?"car":(U.screen.indexOf("wor")===0?"wor":(U.screen==="tav"||/^tv/.test(U.screen)?"tav":"imp")))));
   var h="";
   switch(U.screen){
     case "hub":h=vHub();break;case "imp":h=vImp();break;case "new":h=vNew();break;
@@ -571,6 +578,7 @@ function render(){
     case "tab":h=vTHome();break;case "tab-new":h=vTNew();break;case "tab-join":h=vTJoin();break;case "tab-rules":h=vTRules();break;case "tab-game":h=vTGame();break;
     case "car":h=vCarList();break;case "s40":h=vKHome();break;case "s40-new":h=vKNew();break;case "s40-join":h=vKJoin();break;case "s40-rules":h=vKRules();break;case "s40-game":h=vKGame();break;
     case "tav":h=vTavList();break;case "tvh":h=vGBHome();break;case "tvn":h=vGBNew();break;case "tvj":h=vGBJoin();break;case "tvr":h=vGBRules();break;case "tvg":h=vGBGame();break;
+    case "cgh":h=vCGHome();break;case "cgn":h=vCGNew();break;case "cgj":h=vCGJoin();break;case "cgr":h=vCGRules();break;case "cgg":h=vCGGame();break;
     case "wor":h=vWHome();break;case "wor-new":h=vWNew();break;case "wor-join":h=vWJoin();break;case "wor-rules":h=vWRules();break;case "wor-game":h=vWGame();break;
     case "bri":h=vBHome();break;case "bri-new":h=vBNew();break;case "bri-join":h=vBJoin();break;case "bri-rules":h=vBRules();break;case "bri-game":h=vBGame();break;
   }
@@ -579,7 +587,7 @@ function render(){
   if(fk!==null){var ne=document.querySelector('.crin[data-ri="'+fk+'"]');if(ne){ne.focus();try{ne.setSelectionRange(fp,fp)}catch(er){}}}
 }
 function tick(){
-  tickN();tickT();tickK();tickB();tickW();tickG();
+  tickN();tickT();tickK();tickB();tickW();tickG();tickC();
   if(!G||G.phase!=="discuss")return;
   var left=Math.max(0,Math.round((G.endsAt+skew-Date.now())/1000));
   var e=$("#tm");if(e)e.textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");
@@ -1788,8 +1796,7 @@ function vCarList(){
   return topbar(back("go","hub"),"")+'<h1>Carte</h1><p class="sub">Scegli un gioco</p>'+
   '<button class="gm gold" data-a="go" data-v="s40"><i class="ti ti-stairs-up"></i><div><b>Scala 40</b><span>2–4 giocatori, doppio mazzo</span></div></button>'+
   '<button class="gm gold" data-a="go" data-v="bri"><i class="ti ti-crown"></i><div><b>Briscola</b><span>2–4 giocatori, carte napoletane</span></div></button>'+
-  '<div class="gm" style="opacity:.55"><i class="ti ti-broom"></i><div><b>Scopa</b><span>In arrivo</span></div></div>'+
-  '<p class="hint mid" style="margin-top:10px">Altri giochi di carte arriveranno qui.</p>'+
+  ["sco","tre","set"].map(function(k){var x=CGK[k];return '<button class="gm gold" data-a="cg_open" data-v="'+k+'"><i class="ti '+x.icon+'"></i><div><b>'+x.name+'</b><span>'+x.sub+'</span></div></button>'}).join("")+
   '<p class="hint mid" style="margin-top:10px">Mazzo vettoriale di Byron Knoll, pubblico dominio.</p>';
 }
 
@@ -3011,6 +3018,415 @@ document.addEventListener("click",function(e){
       }
       if(pc&&pc.charAt(0)===my&&ms.some(function(m){return m.f===i}))U.gsel=(U.gsel===i?null:i);else U.gsel=null;
       render();break;
+  }
+});
+
+/* ===== CARTE: Scopa, Tressette, Sette e mezzo ===== */
+var CGK={
+ sco:{name:"Scopa",pfx:"sco-",min:2,max:4,step:1,def:2,icon:"ti-brush",sub:"Prendi le carte dal tavolo",goal:11},
+ tre:{name:"Tressette",pfx:"tre-",min:2,max:4,step:2,def:2,icon:"ti-cards",sub:"Rispondi al seme e prendi le mani",goal:21},
+ set:{name:"Sette e mezzo",pfx:"set-",min:2,max:8,step:1,def:4,icon:"ti-number-7",sub:"Avvicinati a 7 e mezzo senza sforare"}};
+var CGC={sco:2,tre:2,set:4};
+try{var cgs=JSON.parse(ls("gdp_cgc")||"null");if(cgs)["sco","tre","set"].forEach(function(k){if(cgs[k])CGC[k]=cgs[k]})}catch(e){}
+function cgsave(){ls("gdp_cgc",JSON.stringify(CGC))}
+var C=null,CH=null,chb=null;
+var SCP={7:21,6:18,1:16,5:15,4:14,3:13,2:12,8:10,9:10,10:10};
+var TRO=[3,2,1,10,9,8,7,6,5,4],TRT={1:3,2:1,3:1,8:1,9:1,10:1};
+function trStr(c){return 10-TRO.indexOf(bRank(c))}
+function smVal(c){var r=bRank(c);return r<=7?r:.5}
+function smTot(h){var t=0;h.forEach(function(c){t+=smVal(c)});return t}
+function isHostC(){return !!C&&C.hostId===ME.id}
+function cgMyHand(){return isHostC()?((CH&&CH.hands[ME.id])||[]):(U.ch||[])}
+function cgPl(id){return C&&C.players.filter(function(x){return x.id===id})[0]}
+function cgName(id){var p=cgPl(id);return p?p.name:"?"}
+function cgBot(id){var p=cgPl(id);return !!(p&&p.bot)}
+function cgCur(){return C&&C.players[C.turn]?C.players[C.turn].id:null}
+function cgIdx(id){for(var i=0;i<C.players.length;i++)if(C.players[i].id===id)return i;return -1}
+function cgTeams(){return C.players.length===4&&C.kind!=="set"}
+function cgSame(a,b){return cgTeams()&&(cgIdx(a)%2)===(cgIdx(b)%2)}
+function cgGroups(){
+  if(cgTeams())return [[C.players[0],C.players[2]],[C.players[1],C.players[3]]];
+  return C.players.map(function(p){return [p]});
+}
+function cgBroadcast(){if(!net||!C)return;C.t=Date.now();net.emit("state",C);if(CH&&C.phase!=="lobby")net.emit("hands",{v:C.v,h:CH.hands})}
+function cgCounts(){C.counts={};if(CH)C.players.forEach(function(p){C.counts[p.id]=(CH.hands[p.id]||[]).length});C.stockN=CH&&CH.stock?CH.stock.length:0}
+function cgBump(){C.v++;cgCounts();cgBroadcast();render()}
+function cgBind(){
+  net.on("state",function(d){
+    if(isHostC()||!d||d.game!=="c"||(U.code&&d.code!==U.code))return;
+    skew=Date.now()-d.t;
+    if(!C||C.code!==d.code||C.v<d.v){C=d;if(C.players.some(function(p){return p.id===ME.id}))clearInterval(helloTimer);U.cch=null;render()}
+  });
+  net.on("hands",function(d){
+    if(isHostC()||!d||!d.h)return;
+    var mine=d.h[ME.id]||[],js=JSON.stringify(mine);
+    if(js!==U.chs||d.v!==U.chv){var ch=js!==U.chs;U.chs=js;U.chv=d.v;U.ch=mine;if(ch)render()}
+  });
+  net.on("hello",function(d){if(isHostC()&&d)cgReduce({type:"hello",id:d.id,name:d.name})});
+  net.on("act",function(d){if(isHostC()&&d)cgReduce(d)});
+}
+function cgReset(){U.screen="cgg";U.ch=[];U.chs="";U.cch=null}
+async function createC(){
+  if(!ME.name){U.err="Scrivi il tuo nome";render();return}
+  var kind=U.cg,code=newCode();U.code=code;U.err="";C=null;skew=0;cgReset();render();
+  net=await openNet(code,CGK[kind].pfx);cgBind();
+  CH={hands:{},pile:{},stock:[],botAt:0,resolveAt:0};
+  C={game:"c",v:1,t:Date.now(),code:code,kind:kind,cfg:{max:CGC[kind]},hostId:ME.id,players:[{id:ME.id,name:ME.name}],phase:"lobby",round:0,turn:0,table:[],trick:[],hold:false,counts:{},stockN:0,wins:{},tot:{},last:null,res:null,msg:"",lead:"",sc:{},sm:{},rev:null,match:false};
+  clearInterval(chb);chb=setInterval(function(){if(isHostC())cgBroadcast()},2000);render();
+}
+async function joinC(){
+  var code=(U.code||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+  if(!ME.name){U.err="Scrivi il tuo nome";render();return}
+  if(code.length!==4){U.err="Il codice ha 4 caratteri";render();return}
+  U.code=code;U.err="";C=null;skew=0;cgReset();render();
+  net=await openNet(code,CGK[U.cg].pfx);cgBind();
+  var tries=0,hi=function(){net.emit("hello",{id:ME.id,name:ME.name})};
+  hi();
+  helloTimer=setInterval(function(){tries++;if(tries>8){clearInterval(helloTimer);if(!C)cgLeaveLocal("Stanza non trovata. Controlla il codice."+(window.__sbDiag?" ["+window.__sbDiag()+"]":""));return}hi()},1500);
+}
+function cgLeaveLocal(msg){
+  clearInterval(helloTimer);clearInterval(chb);
+  if(net){try{net.close()}catch(e){}}
+  net=null;C=null;CH=null;U.screen=msg?"cgj":"cgh";U.err=msg||"";render();
+}
+/* --- avvio mano --- */
+function cgStart(){
+  var n=C.players.length,deck=shuffle(bDeck()),k=C.kind;
+  CH.hands={};CH.pile={};C.table=[];C.trick=[];C.hold=false;C.last=null;C.res=null;C.rev=null;C.lead="";C.msg="";C.match=false;
+  C.players.forEach(function(p){CH.pile[p.id]=[]});
+  C.sc={};C.players.forEach(function(p){C.sc[p.id]=0});
+  C.turn=C.round%n;C.round++;
+  if(k==="sco"){
+    C.table=deck.splice(0,4);CH.stock=deck;CH.lastCap=null;
+    C.players.forEach(function(p){CH.hands[p.id]=CH.stock.splice(0,3)});
+  }else if(k==="tre"){
+    C.players.forEach(function(p){CH.hands[p.id]=deck.splice(0,10)});CH.stock=deck;CH.lastTrick=null;
+  }else{
+    CH.stock=deck;C.sm={};
+    C.players.forEach(function(p){CH.hands[p.id]=[CH.stock.pop()];C.sm[p.id]={st:"play"}});
+  }
+  C.phase="play";C.msg="Si parte: tocca a "+cgName(cgCur());CH.botAt=Date.now()+800;
+  cgBump();
+}
+/* --- Scopa --- */
+function scOpts(table,c){
+  var r=bRank(c),same=table.filter(function(x){return bRank(x)===r});
+  if(same.length)return same.map(function(x){return [x]});
+  var out=[],n=table.length,m,i,s,cs;
+  for(m=1;m<(1<<n);m++){s=0;cs=[];for(i=0;i<n;i++)if(m&(1<<i)){s+=bRank(table[i]);cs.push(table[i])}if(s===r)out.push(cs)}
+  return out;
+}
+function scPlay(id,c,take){
+  if(C.phase!=="play"||cgCur()!==id)return;
+  var h=CH.hands[id],i=h.indexOf(c);if(i<0)return;
+  var opts=scOpts(C.table,c),ok=false;take=take||[];
+  if(!opts.length)ok=take.length===0;
+  else opts.forEach(function(o){if(o.length===take.length&&o.every(function(x){return take.indexOf(x)>=0}))ok=true});
+  if(!ok)return;
+  h.splice(i,1);
+  var allEmpty=C.players.every(function(p){return !CH.hands[p.id].length});
+  var scopa=false;
+  if(take.length){
+    C.table=C.table.filter(function(x){return take.indexOf(x)<0});
+    CH.pile[id]=CH.pile[id].concat([c],take);CH.lastCap=id;
+    if(!C.table.length&&!(allEmpty&&!CH.stock.length)){scopa=true;C.sc[id]++}
+    C.msg=cgName(id)+(scopa?" fa scopa!":" prende "+take.length+(take.length===1?" carta":" carte"));
+  }else{C.table.push(c);C.msg=cgName(id)+" posa "+bCardName(c)}
+  C.last={id:id,c:c,take:take,scopa:scopa};
+  if(allEmpty){
+    if(CH.stock.length){C.players.forEach(function(p){CH.hands[p.id]=CH.stock.splice(0,3)})}
+    else{scEnd();return}
+  }
+  C.turn=(C.turn+1)%C.players.length;CH.botAt=Date.now()+900;cgBump();
+}
+function scEnd(){
+  if(C.table.length&&CH.lastCap){CH.pile[CH.lastCap]=CH.pile[CH.lastCap].concat(C.table);C.table=[]}
+  var gs=cgGroups(),rows=gs.map(function(g){
+    var cards=[],scope=0;g.forEach(function(p){cards=cards.concat(CH.pile[p.id]);scope+=C.sc[p.id]});
+    var best={D:0,C:0,B:0,S:0};cards.forEach(function(c){var v=SCP[bRank(c)];if(v>best[bSuit(c)])best[bSuit(c)]=v});
+    var prim=(best.D&&best.C&&best.B&&best.S)?best.D+best.C+best.B+best.S:-1;
+    return {ids:g.map(function(p){return p.id}),names:g.map(function(p){return p.name}),cards:cards.length,coins:cards.filter(function(c){return bSuit(c)==="D"}).length,sette:cards.indexOf("D7")>=0,prim:prim,scope:scope,pts:0};
+  });
+  var uniq=function(key){var mx=Math.max.apply(null,rows.map(function(r){return r[key]})),w=rows.filter(function(r){return r[key]===mx});if(w.length===1&&mx>0){w[0].pts++;w[0]["b_"+key]=1}};
+  uniq("cards");uniq("coins");uniq("prim");
+  rows.forEach(function(r){if(r.sette){r.pts++;r.b_sette=1}r.pts+=r.scope});
+  cgFinishHand(rows,CGK.sco.goal);
+}
+function cgFinishHand(rows,goal){
+  rows.forEach(function(r){var key=r.ids[0];C.tot[key]=(C.tot[key]||0)+r.pts;r.tot=C.tot[key]});
+  var tots=rows.map(function(r){return r.tot}).sort(function(a,b){return b-a});
+  var match=tots[0]>=goal&&tots[0]>(tots[1]||0);
+  if(match){var w=rows.filter(function(r){return r.tot===tots[0]})[0];w.ids.forEach(function(id){C.wins[id]=(C.wins[id]||0)+1})}
+  C.match=match;C.res={rows:rows,goal:goal};C.phase="over";C.hold=false;C.trick=[];C.msg="";cgBump();
+}
+function scBot(id){
+  var h=CH.hands[id],best=null,bs=-1e9;
+  h.forEach(function(c){
+    var opts=scOpts(C.table,c);
+    if(!opts.length){
+      var s=-bRank(c)-(bSuit(c)==="D"?3:0)-(c==="D7"?100:0);
+      var tsum=C.table.reduce(function(a,x){return a+bRank(x)},0)+bRank(c);if(tsum<=10)s-=8;
+      if(s>bs){bs=s;best={c:c,take:[]}}
+    }else opts.forEach(function(o){
+      var s=50+o.length*6+(c==="D7"?30:0);o.concat([c]).forEach(function(x){if(x==="D7")s+=40;if(bSuit(x)==="D")s+=5;if(bRank(x)===7)s+=4;if(bRank(x)===1)s+=2});
+      if(o.length===C.table.length&&(CH.stock.length||h.length>1))s+=60;
+      if(s>bs){bs=s;best={c:c,take:o}}
+    });
+  });
+  return best;
+}
+/* --- Tressette --- */
+function trLegal(c,h,trick){
+  if(!trick.length)return true;
+  if(C.stockN>0)return true;
+  var ls_=bSuit(trick[0].c);
+  return bSuit(c)===ls_||!h.some(function(x){return bSuit(x)===ls_});
+}
+function trBest(tr){var s=bSuit(tr[0].c),b=tr[0];tr.forEach(function(t){if(bSuit(t.c)===s&&trStr(t.c)>trStr(b.c))b=t});return b}
+function trPlay(id,c){
+  if(C.phase!=="play"||C.hold||cgCur()!==id)return;
+  var h=CH.hands[id],i=h.indexOf(c);if(i<0||!trLegal(c,h,C.trick))return;
+  h.splice(i,1);C.trick.push({id:id,c:c});var n=C.players.length;
+  if(C.trick.length===n){C.hold=true;CH.resolveAt=Date.now()+1000;C.msg=""}
+  else{C.turn=(C.turn+1)%n;CH.botAt=Date.now()+700}
+  cgBump();
+}
+function trResolve(){
+  var n=C.players.length,b=trBest(C.trick),wi=cgIdx(b.id);
+  C.trick.forEach(function(t){CH.pile[b.id].push(t.c)});
+  C.last={w:b.id};C.trick=[];C.hold=false;
+  for(var k=0;k<n;k++){var p=C.players[(wi+k)%n];if(CH.stock.length)CH.hands[p.id].push(CH.stock.shift())}
+  var empty=C.players.every(function(p){return !CH.hands[p.id].length});
+  if(empty){CH.lastTrick=b.id;trEnd();return}
+  C.turn=wi;C.msg=cgName(b.id)+" prende la mano";CH.botAt=Date.now()+700;cgBump();
+}
+function trEnd(){
+  var rows=cgGroups().map(function(g){
+    var th=0;g.forEach(function(p){CH.pile[p.id].forEach(function(c){th+=TRT[bRank(c)]||0});if(CH.lastTrick===p.id)th+=3});
+    return {ids:g.map(function(p){return p.id}),names:g.map(function(p){return p.name}),th:th,pts:Math.floor(th/3),rem:th%3};
+  });
+  cgFinishHand(rows,CGK.tre.goal);
+}
+function trBot(id){
+  var h=CH.hands[id],tr=C.trick,legal=h.filter(function(c){return trLegal(c,h,tr)});
+  var val=function(c){return (TRT[bRank(c)]||0)*10+trStr(c)};
+  var low=legal.slice().sort(function(a,b){return val(a)-val(b)})[0];
+  if(!tr.length)return low;
+  var b=trBest(tr),ls_=bSuit(tr[0].c);
+  var win=legal.filter(function(c){return bSuit(c)===ls_&&trStr(c)>trStr(b.c)}).sort(function(a,b2){return trStr(a)-trStr(b2)});
+  if(cgSame(id,b.id)){var g=legal.slice().sort(function(a,b2){return val(b2)-val(a)})[0];return (tr.length===C.players.length-1&&TRT[bRank(g)])?g:low}
+  if(win.length){var pts=tr.reduce(function(a,t){return a+(TRT[bRank(t.c)]||0)},0);if(pts>0||trStr(win[0])<=6)return win[0]}
+  return low;
+}
+/* --- Sette e mezzo --- */
+function smNext(){
+  var n=C.players.length,k;
+  for(k=1;k<=n;k++){var i=(C.turn+k)%n;if(C.sm[C.players[i].id].st==="play"){C.turn=i;return true}}
+  return false;
+}
+function smAct(id,type){
+  if(C.phase!=="play"||cgCur()!==id)return;
+  var s=C.sm[id];if(s.st!=="play")return;
+  if(type==="hit"){
+    if(!CH.stock.length){type="stand"}
+    else{var c=CH.stock.pop();CH.hands[id].push(c);var t=smTot(CH.hands[id]);
+      if(t>7.5){s.st="bust";C.msg=cgName(id)+" sballa!"}
+      else if(t===7.5){s.st="stand";C.msg=cgName(id)+" fa sette e mezzo!"}
+      else C.msg=cgName(id)+" pesca una carta"}
+  }
+  if(type==="stand"){s.st="stand";C.msg=cgName(id)+" sta"}
+  if(s.st==="play"){CH.botAt=Date.now()+900;cgBump();return}
+  if(!smNext()){smEnd();return}
+  CH.botAt=Date.now()+900;cgBump();
+}
+function smEnd(){
+  var rows=C.players.map(function(p){var h=CH.hands[p.id],t=smTot(h);return {id:p.id,name:p.name,cards:h.slice(),tot:t,bust:t>7.5}});
+  var ok=rows.filter(function(r){return !r.bust});
+  var win=[];
+  if(ok.length){
+    var mx=Math.max.apply(null,ok.map(function(r){return r.tot}));
+    var top=ok.filter(function(r){return r.tot===mx}),mn=Math.min.apply(null,top.map(function(r){return r.cards.length}));
+    win=top.filter(function(r){return r.cards.length===mn}).map(function(r){return r.id});
+  }
+  win.forEach(function(id){C.wins[id]=(C.wins[id]||0)+1});
+  C.res={rows:rows,win:win};C.rev=null;C.phase="over";C.msg="";cgBump();
+}
+function smBot(id){
+  var t=smTot(CH.hands[id]);
+  if(t<=4.5)return "hit";
+  var p=t===5?.7:t===5.5?.45:t===6?.25:t===6.5?.08:0;
+  return Math.random()<p?"hit":"stand";
+}
+/* --- riduttore e tick --- */
+function cgReduce(a){
+  if(!C||!isHostC())return;
+  var host=a.id===ME.id,k=C.kind,K=CGK[k];
+  switch(a.type){
+    case "hello":
+      var ex=cgPl(a.id),nm=String(a.name||"Giocatore").slice(0,12);
+      if(ex)ex.name=nm;else if(C.phase==="lobby"&&C.players.length<C.cfg.max)C.players.push({id:a.id,name:nm});
+      C.v++;cgBroadcast();render();break;
+    case "leave":if(C.phase==="lobby"){C.players=C.players.filter(function(p){return p.id!==a.id});cgBump()}break;
+    case "addbot":if(host&&C.phase==="lobby"&&C.players.length<C.cfg.max){var bn=C.players.filter(function(p){return p.bot}).length+1;C.players.push({id:"b"+rid(),name:"Bot "+bn,bot:1});cgBump()}break;
+    case "rmbot":if(host&&C.phase==="lobby"){C.players=C.players.filter(function(p){return p.id!==a.bid});cgBump()}break;
+    case "start":
+      if(host&&C.phase==="lobby"&&C.players.length>=K.min&&(k!=="tre"||C.players.length===2||C.players.length===4)){C.wins={};C.tot={};C.round=0;cgStart()}break;
+    case "play":
+      if(k==="sco")scPlay(a.id,a.c,a.take);else if(k==="tre")trPlay(a.id,a.c);break;
+    case "hit":case "stand":if(k==="set")smAct(a.id,a.type);break;
+    case "rematch":
+      if(host&&C.phase==="over"){if(C.match||k==="set"){C.tot={}}cgStart()}break;
+  }
+}
+function cgSend(type,extra){
+  var a=Object.assign({type:type,id:ME.id},extra||{});
+  if(isHostC())cgReduce(a);else if(net)net.emit("act",a);
+}
+function tickC(){
+  if(!C||!isHostC()||C.phase!=="play")return;
+  var now=Date.now();
+  if(C.hold){if(now>=CH.resolveAt)trResolve();return}
+  var id=cgCur();if(!cgBot(id)||now<CH.botAt)return;
+  CH.botAt=now+900;
+  if(C.kind==="sco"){var m=scBot(id);if(m)scPlay(id,m.c,m.take)}
+  else if(C.kind==="tre")trPlay(id,trBot(id));
+  else smAct(id,smBot(id));
+}
+/* --- schermate --- */
+function vCGHome(){
+  var k=CGK[U.cg];
+  return topbar(back("go","car"),"")+'<div class="mid" style="margin-top:6px"><i class="ti '+k.icon+'" style="font-size:44px;color:var(--ac)"></i></div><h1>'+k.name+'</h1><p class="sub">'+k.sub+'</p>'+
+  '<p class="hint" style="margin-top:8px">Il tuo nome</p><input class="inp" id="nm" maxlength="12" placeholder="Come ti chiami?" value="'+esc(ME.name)+'">'+
+  '<div class="err">'+esc(U.err)+'</div>'+
+  '<button class="btn" data-a="cg_new">+ Nuova partita</button>'+
+  '<button class="btn o" data-a="go" data-v="cgj">Entra con un codice</button>'+
+  '<button class="btn o" data-a="go" data-v="cgr">Regole</button><p class="hint mid" style="margin-top:12px">Versione Carte 1</p>';
+}
+function vCGNew(){
+  var k=CGK[U.cg];
+  return topbar(back("go","cgh"),"")+'<h2>Nuova partita</h2>'+
+  '<div class="row"><p class="lbl">Numero di giocatori</p><p class="hint">'+(U.cg==="tre"?"Con 4 si gioca a coppie: i compagni sono seduti di fronte":(U.cg==="sco"?"Con 4 si gioca a coppie":"Sfida tutti contro tutti"))+'</p><div class="st"><button data-a="cg_stp" data-v="-1" aria-label="Meno">&#8722;</button><span class="big">'+CGC[U.cg]+'</span><button data-a="cg_stp" data-v="1" aria-label="Più">+</button></div></div>'+
+  '<button class="btn" data-a="cg_create">Crea stanza</button>';
+}
+function vCGJoin(){
+  return topbar(back("go","cgh"),"")+'<h2>Entra con un codice</h2><p class="sub">Chiedi il codice a chi ha creato la stanza</p>'+
+  '<input class="inp cd" id="cd" maxlength="4" placeholder="K7QM" value="'+esc(U.code)+'" autocomplete="off">'+
+  '<div class="err">'+esc(U.err)+'</div><button class="btn" data-a="cg_join">Entra</button>';
+}
+function vCGRules(){
+  var T={
+   sco:['Mazzo napoletano da 40 carte. Ognuno riceve 3 carte e 4 restano scoperte sul tavolo. A turno si gioca una carta.','Se sul tavolo c’è una carta dello stesso valore, la prendi (è obbligatorio). Altrimenti puoi prendere più carte la cui somma fa il valore della tua: Fante 8, Cavallo 9, Re 10. Se non puoi prendere niente, la carta resta sul tavolo.','Se prendi tutte le carte del tavolo fai scopa e vale 1 punto (non vale all’ultima giocata della mano).','A fine mano i punti vanno a: più carte, più denari, il sette di denari (settebello), la primiera (la somma delle migliori carte di ogni seme: 7=21, 6=18, Asso=16, 5=15, 4=14, 3=13, 2=12, figure=10) e ogni scopa. Si gioca fino a 11 punti. In 4 si gioca a coppie.'],
+   tre:['Mazzo napoletano da 40 carte, 10 a testa. Ordine delle carte: 3, 2, Asso, Re, Cavallo, Fante, 7, 6, 5, 4. Non c’è briscola.','Si deve rispondere al seme di chi ha aperto la mano, se ce l’hai. Prende la carta più alta del seme. In 2 si pesca dopo ogni mano e finché c’è il mazzo non c’è obbligo di rispondere.','Valgono: Asso 1 punto; 2, 3, Re, Cavallo e Fante un terzo di punto ciascuno; l’ultima mano 1 punto. I terzi si sommano e a fine mano le frazioni si arrotondano per difetto. Si gioca fino a 21 punti. In 4 si gioca a coppie.'],
+   set:['Mazzo napoletano da 40 carte. Valgono: dall’Asso al 7 il numero; Fante, Cavallo e Re mezzo punto.','Ognuno ha una carta coperta, che vedi solo tu. A turno puoi chiedere un’altra carta o stare. Se superi 7 e mezzo sballi e sei fuori.','Quando tutti hanno finito si scoprono le carte. Vince chi si avvicina di più a 7 e mezzo senza superarlo. A parità vince chi ha meno carte.']};
+  return topbar(back("go","cgh"),"")+'<h2>Regole</h2><div class="card">'+T[U.cg].map(function(t,i){return '<p class="t"'+(i===T[U.cg].length-1?' style="margin:0"':'')+'>'+t+'</p>'}).join("")+'</div>';
+}
+function cgSmall(c,cls){return '<img class="kc '+(cls||'')+'" src="'+bsrc(c)+'" alt="" draggable="false">'}
+function vCGGame(){
+  var hdr=function(r){return topbar('<button class="ic" data-a="cg_leave" aria-label="Esci"><span style="font-size:22px">&#8592;</span></button>',r||"")};
+  if(!C)return topbar('<button class="ic" data-a="cg_leave"><span style="font-size:24px">&#8592;</span></button>',"")+'<div class="mid" style="margin-top:80px"><h2>Connessione alla stanza…</h2><p class="sub">Codice '+esc(U.code)+'</p></div>';
+  var me=cgPl(ME.id),k=C.kind,K=CGK[k];
+  if(C.phase==="closed")return '<div class="mid" style="margin-top:80px"><h2>Stanza chiusa</h2><p class="sub">L’host ha chiuso la partita.</p><button class="btn" data-a="cg_leave">Torna alla home</button></div>';
+  if(!me)return '<div class="mid" style="margin-top:80px"><h2>Non puoi entrare</h2><p class="sub">La stanza è piena o la partita è già iniziata.</p><button class="btn" data-a="cg_leave">Torna alla home</button></div>';
+  var host=isHostC(),n=C.players.length;
+  if(C.phase==="lobby"){
+    var pls=C.players.map(function(p){return '<div class="pl'+(p.id===ME.id?' on':'')+'"><span>'+esc(p.name)+(p.id===ME.id?' (tu)':'')+'</span><span>'+(p.id===C.hostId?'<small>host</small>':'')+(p.bot&&host?'<button data-a="cg_rmbot" data-v="'+p.id+'" class="ic" style="font-size:16px;padding:0 0 0 8px" aria-label="Rimuovi">&#10005;</button>':(p.bot?'<small>prova</small>':''))+'</span></div>'}).join("");
+    var okn=n>=K.min&&(k!=="tre"||n===2||n===4);
+    return hdr(K.name)+'<p class="sub" style="margin-bottom:0">Codice stanza</p><p class="code">'+esc(C.code)+'</p>'+
+    '<div class="mid" style="margin:8px 0 12px"><button class="btn o sm" style="width:auto;padding:0 16px;margin:0" data-a="cg_copy">Copia codice</button></div>'+
+    '<div style="margin-bottom:10px"><span class="chip ac">'+n+'/'+C.cfg.max+' giocatori</span>'+((k!=="set"&&C.cfg.max===4)?' <span class="chip">a coppie</span>':'')+'</div>'+pls+
+    (net&&net.kind==="local"?'<p class="hint mid" style="margin-top:6px">Modalità locale: gli altri giocatori devono aprire la pagina in un’altra scheda di questo browser.'+(window.__sbErr?' <br>Motivo: '+esc(window.__sbErr):'')+'</p>':'')+
+    (host?'<button class="btn o sm" data-a="cg_addbot">+ Giocatore di prova</button><p class="hint mid">Per provare da solo: aggiunge un giocatore automatico.</p><div class="grow"></div><button class="btn" data-a="cg_start"'+(okn?'':' disabled')+'>'+(okn?'Avvia partita':(k==="tre"?'Servono 2 o 4 giocatori':'Servono almeno 2 giocatori'))+'</button>':'<div class="grow"></div><p class="sub">In attesa che l’host avvii la partita…</p>');
+  }
+  if(C.phase==="over")return vCGOver(hdr,host);
+  var cur=cgCur(),mine=cur===ME.id&&!C.hold,hand=cgMyHand();
+  var opp=C.players.filter(function(p){return p.id!==ME.id}).map(function(p){
+    var x='';
+    if(k==="sco")x=' · scope '+(C.sc[p.id]||0);
+    else if(k==="set"){var s=C.sm[p.id];x=s.st==="bust"?' · sballato':(s.st==="stand"?' · sta':'')}
+    return '<span class="chip'+(p.id===cur&&!C.hold?' ac':'')+'">'+esc(p.name)+(cgSame(p.id,ME.id)?' (compagno)':'')+' · '+(C.counts[p.id]||0)+x+'</span>'}).join(" ");
+  var info=C.hold?esc(cgName(trBest(C.trick).id))+' prende la mano':(mine?'Tocca a te':'Tocca a '+esc(cgName(cur)));
+  var mid='',act='';
+  if(k==="sco"){
+    var tc=C.table.map(function(c){var hl=U.cch&&U.cch.opts.some(function(o){return o.indexOf(c)>=0});return '<div class="ct'+(hl?' hl':'')+'">'+cgSmall(c)+'</div>'}).join("");
+    mid='<div class="ctb">'+(tc||'<p class="hint">Tavolo vuoto</p>')+'</div><p class="hint mid" style="margin:0">'+(C.stockN?'Mazzo '+C.stockN:'Ultima mano')+'</p>';
+    if(U.cch){
+      act='<div class="cch"><p class="hint mid" style="margin:0 0 6px">Scegli cosa prendere con '+esc(bCardName(U.cch.c))+'</p><div class="cop">'+U.cch.opts.map(function(o,i){return '<button data-a="cg_take" data-v="'+i+'">'+o.map(function(c){return cgSmall(c)}).join("")+'</button>'}).join("")+'</div><button class="btn o sm" style="margin:6px 0 0" data-a="cg_cancel">Annulla</button></div>';
+    }
+  }else if(k==="tre"){
+    var win=C.hold?trBest(C.trick).id:null,tr='';
+    C.trick.forEach(function(t){tr+='<div class="bt">'+cgSmall(t.c,win===t.id?'pick':'')+'<small>'+esc(cgName(t.id))+'</small></div>'});
+    mid='<div class="btr" style="height:auto;min-height:calc(var(--tw)*1.45 + 22px)">'+tr+'</div><p class="hint mid" style="margin:0">'+(C.stockN?'Mazzo '+C.stockN+' · si può non rispondere al seme':'Rispondi al seme')+'</p>';
+  }else{
+    var st=C.sm[ME.id],t=smTot(hand);
+    mid='<div class="smh">'+hand.map(function(c){return cgSmall(c)}).join("")+'</div><p class="sub" style="margin:4px 0;text-align:center">Totale <b style="color:var(--ac);font-size:22px">'+t+'</b>'+(st.st==="bust"?' · sballato':(st.st==="stand"?' · stai':''))+'</p>';
+    if(mine&&st.st==="play")act='<div class="gact"><button data-a="cg_hit" class="go">Carta</button><button data-a="cg_stand">Sto</button></div>';
+  }
+  var hh='';
+  if(k!=="set"){
+    hh='<div class="'+(k==="tre"?'chand':'bhand')+'">'+hand.map(function(c){
+      var dim=k==="tre"&&C.phase==="play"&&!C.hold&&cur===ME.id&&!trLegal(c,hand,C.trick);
+      return '<button class="bh'+(dim?' dim':'')+'" data-a="cg_sel" data-v="'+c+'">'+cgSmall(c)+'</button>'}).join("")+'</div>';
+  }
+  return '<div class="kgm">'+hdr(K.name+' · mano '+C.round)+'<div style="line-height:1.9">'+opp+'</div>'+
+    '<div class="ctab">'+mid+'</div>'+
+    '<p class="sub" style="margin:0;color:var(--ac);font-weight:700;text-align:center;font-size:13px">'+info+'</p>'+
+    '<p class="hint mid bmsg">'+esc(C.msg||"")+'</p>'+hh+act+
+    (host&&!mine&&!C.hold&&!cgBot(cur)&&k!=="set"?'<button class="btn o sm" style="margin:0" data-a="cg_skip">Gioca per '+esc(cgName(cur))+'</button>':'')+'</div>';
+}
+function vCGOver(hdr,host){
+  var k=C.kind,rs=C.res,body='';
+  if(k==="set"){
+    body='<h2>'+(rs.win.length?(rs.win.map(cgName).join(" e ")+(rs.win.length>1?' vincono':' vince')):'Nessun vincitore')+'</h2><p class="sub">Si scoprono le carte</p>'+
+    rs.rows.slice().sort(function(a,b){return (a.bust-b.bust)||(b.tot-a.tot)}).map(function(r){
+      return '<div class="pl'+(rs.win.indexOf(r.id)>=0?' on':'')+'" style="flex-wrap:wrap"><span>'+esc(r.name)+(r.id===ME.id?' (tu)':'')+'</span><span><b style="color:var(--ac)">'+r.tot+'</b> <small>'+(r.bust?'sballato':'punti')+'</small></span><div class="smh" style="width:100%;margin-top:6px">'+r.cards.map(function(c){return '<img class="kc" style="width:38px" src="'+bsrc(c)+'" alt="">'}).join("")+'</div></div>'}).join("");
+  }else{
+    var rows=rs.rows.slice().sort(function(a,b){return b.tot-a.tot});
+    var tx=C.match?(rows[0].names.join(" e ")+(rows[0].names.length>1?' hanno vinto la partita':' ha vinto la partita')):'Mano finita';
+    body='<h2>'+esc(tx)+'</h2><p class="sub">'+(C.match?'':'Si gioca a '+rs.goal+' punti')+'</p>'+rows.map(function(r){
+      var det=k==="sco"?('carte '+r.cards+(r.b_cards?' ✓':'')+' · denari '+r.coins+(r.b_coins?' ✓':'')+' · settebello '+(r.sette?'✓':'–')+' · primiera '+(r.prim>0?r.prim:'–')+(r.b_prim?' ✓':'')+' · scope '+r.scope):('punti '+r.pts+(r.rem?' e '+r.rem+'/3':''));
+      return '<div class="pl'+(C.match&&r===rows[0]?' on':'')+'" style="flex-wrap:wrap"><span>'+esc(r.names.join(" e "))+(r.ids.indexOf(ME.id)>=0?' (tu)':'')+'</span><span>+'+r.pts+' <small>=</small> <b style="color:var(--ac)">'+r.tot+'</b></span><small style="width:100%;margin-top:4px">'+det+'</small></div>'}).join("");
+  }
+  var wn=C.players.map(function(p){return '<span class="chip">'+esc(p.name)+' · '+(C.wins[p.id]||0)+'</span>'}).join(" ");
+  return hdr(CGK[k].name)+body+'<p class="hint" style="margin:12px 0 4px">Vittorie</p><div>'+wn+'</div><div class="grow"></div>'+
+    (host?'<button class="btn" data-a="cg_rematch">'+((k==="set")?'Nuova mano':(C.match?'Nuova partita':'Prossima mano'))+'</button>':'<p class="sub">In attesa dell’host…</p>')+'<button class="btn o" data-a="cg_leave">Torna alla home</button>';
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-a]");if(!b||b.disabled)return;
+  var a=b.dataset.a,v=b.dataset.v;
+  if(a.indexOf("cg_")!==0&&a!=="cg_open")return;
+  switch(a){
+    case "cg_open":U.cg=v;U.err="";U.screen="cgh";render();break;
+    case "cg_new":if(!ME.name){U.err="Scrivi il tuo nome";render();break}U.err="";U.screen="cgn";render();break;
+    case "cg_stp":var K=CGK[U.cg];CGC[U.cg]=Math.min(K.max,Math.max(K.min,CGC[U.cg]+(+v)*K.step));cgsave();render();break;
+    case "cg_create":createC();break;
+    case "cg_join":joinC();break;
+    case "cg_leave":
+      if(C&&isHostC()){C.phase="closed";C.v++;cgBroadcast()}
+      else if(net&&C)net.emit("act",{type:"leave",id:ME.id});
+      cgLeaveLocal();break;
+    case "cg_copy":try{navigator.clipboard.writeText(C.code).then(function(){toast("Codice copiato")},function(){toast(C.code)})}catch(er){toast(C.code)}break;
+    case "cg_addbot":cgSend("addbot");break;
+    case "cg_rmbot":cgSend("rmbot",{bid:v});break;
+    case "cg_start":cgSend("start");break;
+    case "cg_rematch":cgSend("rematch");break;
+    case "cg_hit":cgSend("hit");break;
+    case "cg_stand":cgSend("stand");break;
+    case "cg_cancel":U.cch=null;render();break;
+    case "cg_take":if(U.cch){var o=U.cch.opts[+v],cc=U.cch.c;U.cch=null;cgSend("play",{c:cc,take:o});render()}break;
+    case "cg_sel":
+      if(!C||C.phase!=="play")break;
+      if(cgCur()!==ME.id||C.hold){toast("Non è il tuo turno");break}
+      if(C.kind==="tre"){
+        if(!trLegal(v,cgMyHand(),C.trick)){toast("Devi rispondere al seme");break}
+        cgSend("play",{c:v});break;
+      }
+      var opts=scOpts(C.table,v);
+      if(opts.length>1){U.cch={c:v,opts:opts};render();break}
+      cgSend("play",{c:v,take:opts[0]||[]});break;
+    case "cg_skip":
+      if(isHostC()&&C.phase==="play"&&!C.hold){var cid=cgCur(),h=CH.hands[cid];if(h&&h.length){
+        if(C.kind==="sco"){var m=scBot(cid);if(m)scPlay(cid,m.c,m.take)}else{var l=h.filter(function(c){return trLegal(c,h,C.trick)})[0];trPlay(cid,l)}}}
+      break;
   }
 });
 
