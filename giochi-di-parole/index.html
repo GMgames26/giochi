@@ -104,7 +104,7 @@ h2{font-size:20px;font-weight:700;margin:0 0 6px;text-align:center}
 .gcr{fill:var(--cr);stroke:#7a4a00;stroke-width:2;stroke-linejoin:round}
 .gpl{display:flex;justify-content:space-between;align-items:center;font-size:13px;min-height:30px}
 .gpl b{font-weight:500}.gpl small{color:var(--mu);font-size:12px}
-.gcp{display:inline-flex;vertical-align:middle;margin-left:6px;align-items:center}.gcp svg{width:15px;height:15px;margin-left:-3px}
+.gcp{display:inline-flex;vertical-align:middle;margin-left:6px;align-items:center}.gcp .gpc{position:static;width:15px;height:15px;margin-left:-3px;flex:none}
 .clk{background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:3px 9px;font-size:14px;font-variant-numeric:tabular-nums}
 .clk.on{border-color:var(--ac);color:var(--ac)}.clk.low{color:#ef4444;border-color:#ef4444}
 .gend{display:flex;flex-direction:column;gap:6px;margin-top:auto;flex:none}
@@ -112,8 +112,12 @@ h2{font-size:20px;font-weight:700;margin:0 0 6px;text-align:center}
 .gact button,.gof button{flex:1;background:var(--sf);border:1px solid var(--bd);color:var(--tx);border-radius:10px;padding:11px 4px;font:inherit;font-size:13px}
 .gact button.red{border-color:#ef4444;color:#ef4444}.gact button:disabled{opacity:.5}
 .gof span{flex:2;font-size:13px}
-.gpr{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mu)}
-.gpr button{background:#d3efe9;border:0;border-radius:8px;width:48px;height:48px;padding:3px}
+.gbx{position:relative;width:min(100%,calc(var(--vh,100dvh) - 300px));margin:0 auto;flex:none}
+.gbx .gbd{width:100%}
+.gpr{position:absolute;inset:0;background:rgba(23,13,19,.82);border-radius:6px;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;font-size:14px;color:var(--tx)}
+.gpb{display:flex;gap:8px}
+.gpr button{background:#d3efe9;border:0;border-radius:10px;width:clamp(44px,17%,60px);aspect-ratio:1;padding:4px;display:flex;align-items:center;justify-content:center}
+.gpr button .gpc{position:static;width:100%;height:100%}
 .gbw.f4,.gbw.tt,.gbw.bn{display:flex;flex-direction:column;align-items:center;gap:6px;flex:none}
 .f4b{display:grid;grid-template-columns:repeat(7,1fr);gap:0;background:#2563eb;padding:6px;border-radius:14px;width:min(100%,calc((var(--vh,100dvh) - 300px)*7/6));box-shadow:0 4px 0 #1e3a8a}
 .f4c{aspect-ratio:1;position:relative;cursor:pointer}
@@ -2798,7 +2802,7 @@ function vGBHome(){
   '<div class="err">'+esc(U.err)+'</div>'+
   '<button class="btn" data-a="gb_new">+ Nuova partita</button>'+
   '<button class="btn o" data-a="go" data-v="tvj">Entra con un codice</button>'+
-  '<button class="btn o" data-a="go" data-v="tvr">Regole</button><p class="hint mid" style="margin-top:12px">Versione Coppia 5</p>';
+  '<button class="btn o" data-a="go" data-v="tvr">Regole</button><p class="hint mid" style="margin-top:12px">Versione Coppia 6</p>';
 }
 function vGBNew(){
   var o=[[0,"Nessuno"],[5,"5 min"],[10,"10 min"],[15,"15 min"]].map(function(x){return '<button data-a="gb_set" data-v="'+x[0]+'" class="'+(GBC.mins===x[0]?'on':'')+'">'+x[1]+'</button>'}).join("");
@@ -2881,7 +2885,7 @@ function vGBGame(){
   else if(st.t===my)stx='<b>Tocca a te</b>'+(incheck?' · Scacco!':'')+(Object.keys(must).length?' · Presa obbligatoria':'');
   else stx='Tocca a '+esc(gbName(GB.seat[st.t]))+(incheck?' · Scacco!':'');
   var promo='';
-  if(U.gpromo)promo='<div class="gpr"><span>Promuovi in</span>'+"QRBN".split("").map(function(x){return '<button data-a="gb_promo" data-v="'+x+'">'+gbPc(my+x,"ch")+'</button>'}).join("")+'</div>';
+  if(U.gpromo)promo='<div class="gpr"><span>Promuovi il pedone in</span><div class="gpb">'+"QRBN".split("").map(function(x){return '<button data-a="gb_promo" data-v="'+x+'">'+gbPc(my+x,"ch")+'</button>'}).join("")+'</div></div>';
   var act;
   if(over){
     act='<div class="wtl">'+GB.players.map(function(p){return '<span class="chip">'+esc(p.name)+' · '+(GB.wins[p.id]||0)+'</span>'}).join(" ")+'</div>'+(host?'<button class="btn" style="margin:0" data-a="gb_rematch">Rivincita</button>':'<p class="sub" style="margin:0">In attesa dell’host…</p>')+'<button class="btn o" style="margin:0" data-a="gb_leave">Torna alla home</button>';
@@ -2890,8 +2894,8 @@ function vGBGame(){
   }else{
     act='<div class="gact"><button data-a="gb_offer"'+(GB.offer===my?' disabled':'')+'>'+(GB.offer===my?'Patta proposta…':'Proponi patta')+'</button><button data-a="gb_resign"'+(U.gconf?' class="red"':'')+'>'+(U.gconf?'Conferma abbandono':'Abbandona')+'</button></div>';
   }
-  return '<div class="kgm">'+hdr(k.name)+gbBar(opc,kind)+'<div class="gbd">'+bd+'</div>'+gbBar(my,kind)+
-    '<p class="wst">'+stx+'</p><p class="hint mid bmsg" style="color:var(--ac)">'+esc(GB.msg||"")+'</p>'+promo+'<div class="gend">'+act+'</div></div>';
+  return '<div class="kgm">'+hdr(k.name)+gbBar(opc,kind)+'<div class="gbx"><div class="gbd">'+bd+'</div>'+promo+'</div>'+gbBar(my,kind)+
+    '<p class="wst">'+stx+'</p><p class="hint mid bmsg" style="color:var(--ac)">'+esc(GB.msg||"")+'</p><div class="gend">'+act+'</div></div>';
 }
 function bnCells(a){return (a||[]).reduce(function(x,y){return y?x.concat(y):x},[])}
 function bnBoard(shots,ships,rev,click,last){
