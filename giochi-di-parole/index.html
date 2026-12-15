@@ -3,7 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Salotto</title>
+<title>Sal8</title>
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f2a44">
+<meta name="apple-mobile-web-app-title" content="Sal8">
 <meta name="claude:search" content="Raccolta di giochi di parole da fare con gli amici, ognuno sul proprio telefono e sincronizzati in tempo reale. Per ora c'è Impostore (ognuno riceve una parola segreta tranne l'impostore; si discute e si vota), Nomi, cose, città (una lettera a caso, categorie da compilare più in fretta degli altri, bandierina per contestare le parole), Taboo (a coppie: uno descrive la parola senza dire le parole vietate, il compagno indovina, gli avversari controllano). Stile scuro con font rotondo Quicksand e accento verde menta per Impostore. Simile a Spyfall o Undercover.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&amp;display=swap" rel="stylesheet">
@@ -231,6 +236,7 @@ h2{font-size:20px;font-weight:700;margin:0 0 6px;text-align:center}
 .idrow{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--sf);border:2px solid var(--bd);border-radius:14px;padding:10px 14px}
 .idrow.cur{border-color:var(--ac)}.idrow.dn{opacity:.55}
 .idrow>div{display:flex;flex-direction:column;min-width:0}.idn{font-weight:700}.idrow small{color:var(--mu);font-size:12px}
+.logo8{width:120px;height:120px;display:block;margin:0 auto 6px}
 .gm.dad{border-color:#5a3d1c}.gm.dad i{color:#e0a85a}
 #app.ld{--bg:#160f08;--sf:#241a10;--bd:#4a3318;--tx:#fbefdc;--mu:#c9a875;--ac:#e0a85a;--on:#2a1800}
 #app.ld:has(.sdg){height:100dvh;min-height:0;overflow:hidden;padding-top:10px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
@@ -539,7 +545,7 @@ function topbar(left,right){return '<div class="top"><div>'+left+'</div><div>'+(
 function back(a,v){return '<button class="ic" data-a="'+a+'"'+(v?' data-v="'+v+'"':'')+' aria-label="Indietro"><span style="font-size:24px">&#8592;</span></button>'}
 
 function vHub(){
-  return '<div style="height:24px"></div><h1>Salotto</h1><p class="sub">Da giocare con gli amici, ognuno dal proprio telefono</p>'+
+  return '<div style="height:12px"></div><h1 style="margin:0;text-align:center"><svg class="logo8" viewBox="0 0 170 170" role="img" aria-label="Sal8"><rect width="170" height="170" rx="36" fill="#1f2a44"/><text x="28" y="62" font-size="44" fill="#fdf6e6" font-weight="700" style="font-family:Quicksand,sans-serif">Sal</text><g transform="rotate(-8 124 46)"><rect x="102" y="24" width="44" height="44" rx="10" fill="#fdf6e6"/><text x="124" y="62" text-anchor="middle" font-size="44" fill="#1f2a44" font-weight="700" style="font-family:Quicksand,sans-serif">8</text></g><rect x="30" y="86" width="110" height="62" rx="16" fill="#d98e2c"/><rect x="38" y="91" width="45" height="32" rx="11" fill="#f4b860"/><rect x="87" y="91" width="45" height="32" rx="11" fill="#f4b860"/><rect x="30" y="118" width="53" height="22" rx="8" fill="#f9c97a"/><rect x="87" y="118" width="53" height="22" rx="8" fill="#f9c97a"/><rect x="24" y="136" width="122" height="12" rx="6" fill="#c07a22"/><rect x="14" y="98" width="28" height="48" rx="13" fill="#e8a23c"/><rect x="128" y="98" width="28" height="48" rx="13" fill="#e8a23c"/><rect x="18" y="101" width="20" height="9" rx="4.5" fill="#f4b860"/><rect x="132" y="101" width="20" height="9" rx="4.5" fill="#f4b860"/><rect x="30" y="148" width="9" height="11" rx="2.5" fill="#c07a22"/><rect x="131" y="148" width="9" height="11" rx="2.5" fill="#c07a22"/></svg></h1><p class="sub" style="text-align:center">Da giocare con gli amici, ognuno dal proprio telefono</p>'+
   '<button class="gm mint" data-a="go" data-v="imp"><i class="ti ti-mask"></i><div><b>Impostore</b><span>Scopri chi non conosce la parola</span></div></button>'+
   '<button class="gm sky" data-a="go" data-v="ncc"><i class="ti ti-pencil"></i><div><b>Nomi, cose, città</b><span>Una lettera, tante categorie, vince il più veloce</span></div></button>'+
   '<button class="gm coral" data-a="go" data-v="tab"><i class="ti ti-forbid"></i><div><b>Taboo</b><span>Fai indovinare la parola senza dirla</span></div></button>'+
