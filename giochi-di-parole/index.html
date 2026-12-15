@@ -231,6 +231,29 @@ h2{font-size:20px;font-weight:700;margin:0 0 6px;text-align:center}
 .idrow{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--sf);border:2px solid var(--bd);border-radius:14px;padding:10px 14px}
 .idrow.cur{border-color:var(--ac)}.idrow.dn{opacity:.55}
 .idrow>div{display:flex;flex-direction:column;min-width:0}.idn{font-weight:700}.idrow small{color:var(--mu);font-size:12px}
+.gm.dad{border-color:#5a3d1c}.gm.dad i{color:#e0a85a}
+#app.ld{--bg:#160f08;--sf:#241a10;--bd:#4a3318;--tx:#fbefdc;--mu:#c9a875;--ac:#e0a85a;--on:#2a1800}
+#app.ld:has(.sdg){height:100dvh;min-height:0;overflow:hidden;padding-top:10px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+.ldd{display:inline-grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);width:30px;height:30px;padding:4px;gap:1px;border-radius:7px;background:#fdf6e6;border:1.5px solid #8a6a3a;box-sizing:border-box;flex:none}
+.ldd em{border-radius:50%;display:block}.ldd em.o{background:#2a1800}
+.ldd.bk{background:repeating-linear-gradient(45deg,#6b2d1d,#6b2d1d 3px,#8a3b26 3px,#8a3b26 6px);border-color:#3a1a10}
+.ldd.sm{width:22px;height:22px;padding:3px;border-radius:5px}
+.ldd.lg{width:46px;height:46px;padding:6px;border-radius:9px}
+.ldd.hit{box-shadow:0 0 0 2.5px var(--ac)}.ldd.ds{opacity:.4}
+.ldrow{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--sf);border:2px solid var(--bd);border-radius:14px;padding:7px 12px}
+.ldrow.cur{border-color:var(--ac)}.ldrow.dn{opacity:.5}
+.ldrow>div:first-child{display:flex;flex-direction:column;min-width:0}.ldrow small{color:var(--mu);font-size:12px}
+.lddc{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}
+.ldm{color:#f87171;margin-left:4px}.ldp{color:#4ade80;margin-left:4px}
+.ldbid{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;background:var(--sf);border-radius:14px;padding:8px 12px;font-size:16px}.ldbid b{color:var(--ac);font-size:20px}
+.ldmine{background:var(--sf);border:2px solid var(--ac);border-radius:14px;padding:8px 12px;display:flex;flex-direction:column;gap:6px;align-items:center}
+.ldsel{display:flex;gap:8px;align-items:center}
+.ldst{display:flex;align-items:center;gap:4px;flex:none}.ldst b{min-width:28px;text-align:center;font-size:24px}
+.ldst button{width:38px;height:42px;border-radius:12px;border:1.5px solid var(--bd);background:var(--sf);font-size:22px;font-weight:700}
+.ldfs{display:flex;gap:4px;flex:1;min-width:0;justify-content:flex-end}
+.ldf{flex:1;min-width:0;max-width:38px;height:42px;border-radius:10px;border:2px solid var(--bd);background:var(--sf);display:flex;align-items:center;justify-content:center;padding:0}
+.ldf.on{border-color:var(--ac);background:#3a2a14}.ldf:disabled{opacity:.3}
+.ldcalls{display:flex;gap:8px}.ldcalls .btn{flex:1}
 .ids{color:var(--ac);font-size:20px;text-align:right;line-height:1.15}.idq3{color:var(--mu);font-size:30px;font-weight:700}
 #app.wor{--bg:#110d1f;--sf:#1c1632;--bd:#33284f;--tx:#f1ecff;--mu:#a99bd1;--ac:#a78bfa;--on:#1a1033}
 #app.wor:has(.kgm){height:var(--vh,100dvh);min-height:0;overflow:hidden;padding-top:10px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
@@ -525,6 +548,7 @@ function vHub(){
   '<button class="gm tea" data-a="go" data-v="idh"><i class="ti ti-help-circle"></i><div><b>Indovina</b><span>Numeri o personaggi: tutti vedono, tranne te</span></div></button>'+
   '<button class="gm lim" data-a="go" data-v="skh"><i class="ti ti-layout-grid"></i><div><b>Scarabeo</b><span>Parole incrociate con dizionario italiano</span></div></button>'+
   '<button class="gm ora" data-a="go" data-v="sdh"><i class="ti ti-speakerphone"></i><div><b>So dire…</b><span>Rilancia: quante cose sai dire?</span></div></button>'+
+  '<button class="gm dad" data-a="go" data-v="ldh"><i class="ti ti-dice-5"></i><div><b>Dadi del bugiardo</b><span>Punta, rilancia, scopri il bluff (stile pirati)</span></div></button>'+
   '<button class="gm pink" data-a="go" data-v="tav"><i class="ti ti-users"></i><div><b>Solo in coppia</b><span>Scacchi, Dama, Forza 4, Tris, Gobblet, Battaglia navale</span></div></button>';
 }
 function vImp(){
@@ -648,7 +672,7 @@ function render(){
   if(U.screen.indexOf("wor")===0)wrLoad(WR&&WR.cfg?WR.cfg.len:WRC.len);
   if(U.screen==="car"){preDeck("n");preDeck("f")}else if(U.screen.indexOf("bri")===0)preDeck("n");else if(U.screen.indexOf("s40")===0)preDeck("f");
   var app=$("#app");app.className=U.screen==="hub"?"":(U.screen.indexOf("ncc")===0?"ncc":(U.screen.indexOf("tab")===0?"tab":((U.screen.indexOf("car")===0||U.screen.indexOf("s40")===0||U.screen.indexOf("bri")===0||U.screen.indexOf("cg")===0)?"car":(U.screen.indexOf("wor")===0?"wor":(U.screen==="tav"||/^tv/.test(U.screen)?"tav":"imp")))));
-  if(U.screen.indexOf("sd")===0)app.className="sd";else if(/^sk[hnjrg]$/.test(U.screen))app.className="sk";if(/^id[hnjrg]$/.test(U.screen))app.className="idv";if(/^sk/.test(U.screen))skLoad();
+  if(U.screen.indexOf("sd")===0)app.className="sd";else if(/^sk[hnjrg]$/.test(U.screen))app.className="sk";if(/^id[hnjrg]$/.test(U.screen))app.className="idv";if(/^ld[hnjrg]$/.test(U.screen))app.className="ld";if(/^sk/.test(U.screen))skLoad();
   var h="";
   switch(U.screen){
     case "hub":h=vHub();break;case "imp":h=vImp();break;case "new":h=vNew();break;
@@ -658,6 +682,7 @@ function render(){
     case "car":h=vCarList();break;case "s40":h=vKHome();break;case "s40-new":h=vKNew();break;case "s40-join":h=vKJoin();break;case "s40-rules":h=vKRules();break;case "s40-game":h=vKGame();break;
     case "tav":h=vTavList();break;case "tvh":h=vGBHome();break;case "tvn":h=vGBNew();break;case "tvj":h=vGBJoin();break;case "tvr":h=vGBRules();break;case "tvg":h=vGBGame();break;
     case "idh":h=vIDHome();break;case "idn":h=vIDNew();break;case "idj":h=vIDJoin();break;case "idr":h=vIDRules();break;case "idg":h=vIDGame();break;
+    case "ldh":h=vLDHome();break;case "ldn":h=vLDNew();break;case "ldj":h=vLDJoin();break;case "ldr":h=vLDRules();break;case "ldg":h=vLDGame();break;
     case "skh":h=vSKHome();break;case "skn":h=vSKNew();break;case "skj":h=vSKJoin();break;case "skr":h=vSKRules();break;case "skg":h=vSKGame();break;
     case "sdh":h=vSDHome();break;case "sdn":h=vSDNew();break;case "sdj":h=vSDJoin();break;case "sdr":h=vSDRules();break;case "sdg":h=vSDGame();break;
     case "cgh":h=vCGHome();break;case "cgn":h=vCGNew();break;case "cgj":h=vCGJoin();break;case "cgr":h=vCGRules();break;case "cgg":h=vCGGame();break;
@@ -669,7 +694,7 @@ function render(){
   if(fk!==null){var ne=document.querySelector('.crin[data-ri="'+fk+'"]');if(ne){ne.focus();try{ne.setSelectionRange(fp,fp)}catch(er){}}}
 }
 function tick(){
-  tickN();tickT();tickK();tickB();tickW();tickG();tickC();tickS();tickSK();tickI();
+  tickN();tickT();tickK();tickB();tickW();tickG();tickC();tickS();tickSK();tickI();tickL();
   if(!G||G.phase!=="discuss")return;
   var left=Math.max(0,Math.round((G.endsAt+skew-Date.now())/1000));
   var e=$("#tm");if(e)e.textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");
@@ -4511,6 +4536,295 @@ document.addEventListener("click",function(e){
     case "id_word":var wi=document.getElementById("idw"),w=(wi?wi.value:U.idw||"").trim();if(!w){toast("Scrivi qualcosa");break}U.idw="";idSend("word",{w:w});break;
     case "id_ask":idSend("ask",{tn:+v});break;
     case "id_got":idSend("got",{tn:+v});break;
+  }
+});
+
+/* ===== Dadi del bugiardo (Liar's Dice / Perudo) ===== */
+var LDC={dice:5,wild:true,calza:true,pal:true};
+try{var ldv0=JSON.parse(ls("gdp_ldc")||"null");if(ldv0)for(var ldk in LDC)if(ldv0[ldk]!==undefined)LDC[ldk]=ldv0[ldk]}catch(e){}
+function ldsave(){ls("gdp_ldc",JSON.stringify(LDC))}
+var LD=null,LDH=null,ldb=null;
+function isHostL(){return !!LD&&LD.hostId===ME.id}
+function ldPl(id){return LD&&LD.players.filter(function(p){return p.id===id})[0]}
+function ldName(id){var p=ldPl(id);return p?p.name:"?"}
+function ldBroadcast(){if(!net||!LD)return;LD.t=Date.now();net.emit("state",LD)}
+function ldBump(){LD.v++;ldBroadcast();render()}
+function ldSend(type,extra){var a=Object.assign({type:type,id:ME.id},extra||{});if(isHostL())ldReduce(a);else if(net)net.emit("act",a)}
+function ldBind(){
+  net.on("state",function(d){
+    if(isHostL()||!d||d.game!=="l"||(U.code&&d.code!==U.code))return;
+    skew=Date.now()-d.t;
+    if(!LD||LD.code!==d.code||LD.v<d.v){LD=d;if(LD.players.some(function(p){return p.id===ME.id}))clearInterval(helloTimer);render()}
+  });
+  net.on("hello",function(d){if(isHostL()&&d)ldReduce({type:"hello",id:d.id,name:d.name})});
+  net.on("act",function(d){if(isHostL()&&d)ldReduce(d)});
+}
+async function createL(){
+  if(!ME.name){U.err="Scrivi il tuo nome";render();return}
+  var code=newCode();U.code=code;U.err="";LD=null;skew=0;U.screen="ldg";U.ldtn=0;render();
+  net=await openNet(code,"ldd-");ldBind();
+  LDH={botAt:0,revAt:0};
+  LD={game:"l",v:1,t:Date.now(),code:code,hostId:ME.id,cfg:{dice:LDC.dice,wild:LDC.wild,calza:LDC.calza,pal:LDC.pal,pm:6},players:[{id:ME.id,name:ME.name}],phase:"lobby",n:{},dice:{},turn:0,tn:0,rn:0,bid:null,pr:false,npr:false,nstart:0,pu:{},out:[],rev:null,log:[],win:null};
+  clearInterval(ldb);ldb=setInterval(function(){if(isHostL())ldBroadcast()},2000);render();
+}
+async function joinL(){
+  var code=(U.code||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+  if(!ME.name){U.err="Scrivi il tuo nome";render();return}
+  if(code.length!==4){U.err="Il codice ha 4 caratteri";render();return}
+  U.code=code;U.err="";LD=null;skew=0;U.screen="ldg";U.ldtn=0;render();
+  net=await openNet(code,"ldd-");ldBind();
+  var tries=0,hi=function(){net.emit("hello",{id:ME.id,name:ME.name})};
+  hi();
+  helloTimer=setInterval(function(){tries++;if(tries>8){clearInterval(helloTimer);if(!LD)ldLeaveLocal("Stanza non trovata. Controlla il codice.");return}hi()},1500);
+}
+function ldLeaveLocal(msg){
+  clearInterval(helloTimer);clearInterval(ldb);
+  if(net){try{net.close()}catch(e){}}
+  net=null;LD=null;LDH=null;U.screen=msg?"ldj":"ldh";U.err=msg||"";render();
+}
+/* --- regole --- */
+function ldAlive(){return LD.players.filter(function(p){return LD.n[p.id]>0})}
+function ldTotal(){var t=0;LD.players.forEach(function(p){t+=LD.n[p.id]||0});return t}
+function ldWild(){return LD.cfg.wild&&!LD.pr}
+function ldCnt(f){var c=0,w=ldWild()&&f!==1;LD.players.forEach(function(p){(LD.dice[p.id]||[]).forEach(function(d){if(d===f||(w&&d===1))c++})});return c}
+function ldMinQ(prev,f){
+  if(!prev)return 1;
+  if(LD.pr)return f===prev.f?prev.q+1:9999;
+  if(ldWild()){
+    if(f===1)return prev.f===1?prev.q+1:Math.ceil(prev.q/2);
+    if(prev.f===1)return prev.q*2+1;
+  }
+  return f>prev.f?prev.q:prev.q+1;
+}
+function ldIdx(id){for(var i=0;i<LD.players.length;i++)if(LD.players[i].id===id)return i;return 0}
+function ldNextIdx(i){var n=LD.players.length;for(var k=1;k<=n;k++){var j=(i+k)%n;if(LD.n[LD.players[j].id]>0)return j}return i}
+function ldLog(s){LD.log.push(s);if(LD.log.length>6)LD.log.shift()}
+function ldRoll(si){
+  LD.rn++;LD.tn++;LD.bid=null;LD.rev=null;LD.dice={};
+  LD.players.forEach(function(p){var a=[];for(var i=0;i<LD.n[p.id];i++)a.push(1+Math.floor(Math.random()*6));LD.dice[p.id]=a});
+  LD.turn=si;LD.phase="bid";LD.log=[];LDH.botAt=Date.now()+1500;
+}
+function ldStart(){
+  LD.n={};LD.players.forEach(function(p){LD.n[p.id]=LD.cfg.dice});
+  LD.pu={};LD.out=[];LD.pr=false;LD.npr=false;LD.win=null;LD.rn=0;
+  ldRoll(Math.floor(Math.random()*LD.players.length));ldBump();
+}
+function ldFace(f){return f===1?"uno":(["","","due","tre","quattro","cinque","sei"][f])}
+function ldResolve(kind,callerId){
+  var b=LD.bid,cnt=ldCnt(b.f),rev={kind:kind,by:callerId,tgt:b.by,q:b.q,f:b.f,cnt:cnt,wild:ldWild()&&b.f!==1,pr:LD.pr,ok:false,loser:null,gain:null,elim:false,msg:""};
+  var loser=null,gain=null;
+  if(kind==="dudo"){if(cnt>=b.q){loser=callerId;rev.ok=true}else{loser=b.by}}
+  else{if(cnt===b.q){gain=callerId;rev.ok=true}else loser=callerId}
+  if(gain&&LD.n[gain]<LD.cfg.dice){LD.n[gain]++;rev.gain=gain}else if(gain){rev.gain=gain;rev.full=true}
+  if(loser){LD.n[loser]--;rev.loser=loser;if(LD.n[loser]===0){LD.out.push(loser);rev.elim=true}}
+  var nm=ldName,bq=b.q+" "+(b.f===1?"uno":ldFace(b.f)),found=cnt+" "+(cnt===1?"dado":"dadi");
+  if(kind==="dudo"){
+    rev.msg=nm(callerId)+": “Bugiardo!” C’erano "+found+" di "+ldFace(b.f)+(rev.wild?" (jolly compresi)":"")+", la puntata era "+bq+". "+(rev.ok?"La puntata era vera: ":"Puntata falsa: ")+nm(loser)+(rev.elim?" perde l’ultimo dado ed è eliminato.":" perde un dado.");
+  }else{
+    rev.msg=nm(callerId)+": “Calza!” C’erano "+found+" di "+ldFace(b.f)+(rev.wild?" (jolly compresi)":"")+", la puntata era "+bq+". "+(rev.ok?(rev.full?"Esatto! (ha già tutti i dadi)":"Esatto! "+nm(callerId)+" riprende un dado."):nm(callerId)+(rev.elim?" sbaglia e perde l’ultimo dado: eliminato.":" sbaglia e perde un dado."));
+  }
+  var starter=kind==="dudo"?loser:callerId,si=ldIdx(starter);
+  if(LD.n[starter]<=0)si=ldNextIdx(si);
+  LD.npr=false;
+  if(loser&&LD.n[loser]===1&&LD.cfg.pal&&!LD.pu[loser]&&ldAlive().length>2){LD.pu[loser]=1;LD.npr=true;rev.nextPal=loser}
+  LD.rev=rev;LD.nstart=si;
+  if(ldAlive().length===1){LD.phase="over";LD.win=ldAlive()[0].id;LD.npr=false}
+  else{LD.phase="reveal";LDH.revAt=Date.now()}
+  ldBump();
+}
+function ldReduce(a){
+  if(!LD||!isHostL())return;
+  var host=a.id===ME.id;
+  switch(a.type){
+    case "hello":
+      var ex=ldPl(a.id),nm=String(a.name||"Giocatore").slice(0,12);
+      if(ex)ex.name=nm;else if(LD.phase==="lobby"&&LD.players.length<LD.cfg.pm)LD.players.push({id:a.id,name:nm});
+      LD.v++;ldBroadcast();render();break;
+    case "leave":if(LD.phase==="lobby"){LD.players=LD.players.filter(function(p){return p.id!==a.id});ldBump()}break;
+    case "addbot":if(host&&LD.phase==="lobby"&&LD.players.length<LD.cfg.pm){var bn=LD.players.filter(function(p){return p.bot}).length+1;LD.players.push({id:"b"+rid(),name:"Bot "+bn,bot:1});ldBump()}break;
+    case "rmbot":if(host&&LD.phase==="lobby"){LD.players=LD.players.filter(function(p){return p.id!==a.bid});ldBump()}break;
+    case "start":if(host&&LD.phase==="lobby"&&LD.players.length>=2)ldStart();break;
+    case "bid":
+      if(LD.phase==="bid"&&a.tn===LD.tn&&LD.players[LD.turn].id===a.id){
+        var q=+a.q,f=+a.f;
+        if(!(f>=1&&f<=6)||!(q>=1)||q>ldTotal()||q<ldMinQ(LD.bid,f))break;
+        LD.bid={q:q,f:f,by:a.id};ldLog(ldName(a.id)+": "+q+" × "+f);
+        LD.turn=ldNextIdx(LD.turn);LD.tn++;LDH.botAt=Date.now()+1400;ldBump()}
+      break;
+    case "dudo":
+      if(LD.phase==="bid"&&a.tn===LD.tn&&LD.bid&&LD.players[LD.turn].id===a.id&&LD.bid.by!==a.id)ldResolve("dudo",a.id);break;
+    case "calza":
+      if(LD.cfg.calza&&LD.phase==="bid"&&a.tn===LD.tn&&LD.bid&&LD.players[LD.turn].id===a.id&&LD.bid.by!==a.id)ldResolve("calza",a.id);break;
+    case "next":
+      if(LD.phase==="reveal"&&a.rn===LD.rn&&ldPl(a.id)){LD.pr=LD.npr;ldRoll(LD.nstart);ldBump()}break;
+    case "rematch":if(host&&LD.phase==="over")ldStart();break;
+  }
+}
+/* --- bot --- */
+function ldC(n,k){var r=1;for(var i=1;i<=k;i++)r=r*(n-k+i)/i;return r}
+function ldBinEQ(M,p,k){if(k<0||k>M)return 0;return ldC(M,k)*Math.pow(p,k)*Math.pow(1-p,M-k)}
+function ldBinGE(M,p,k){if(k<=0)return 1;if(k>M)return 0;var s=0;for(var j=k;j<=M;j++)s+=ldBinEQ(M,p,j);return s}
+function ldOwn(id,f){var w=ldWild()&&f!==1,c=0;(LD.dice[id]||[]).forEach(function(d){if(d===f||(w&&d===1))c++});return c}
+function ldProb(f){return(ldWild()&&f!==1)?1/3:1/6}
+function ldPTrue(id,q,f){var M=ldTotal()-LD.n[id];return ldBinGE(M,ldProb(f),q-ldOwn(id,f))}
+function ldBot(p){
+  var id=p.id,tot=ldTotal(),prev=LD.bid,tn=LD.tn,M=tot-LD.n[id],f,q;
+  var act=function(t,x){ldReduce(Object.assign({type:t,id:id,tn:tn},x||{}))};
+  if(!prev){
+    var bf=1,be=-1;
+    for(f=1;f<=6;f++){var ex=ldOwn(id,f)+M*ldProb(f)+Math.random()*0.6;if(ex>be){be=ex;bf=f}}
+    q=Math.max(1,Math.min(tot,Math.floor(be*0.85)));
+    act("bid",{q:q,f:bf});return;
+  }
+  var cand=[];
+  for(f=1;f<=6;f++){var mq=ldMinQ(prev,f);for(q=mq;q<=Math.min(tot,mq+2);q++)if(q>=1)cand.push({q:q,f:f,p:ldPTrue(id,q,f)})}
+  cand.sort(function(a,b){return a.q-b.q||b.p-a.p});
+  var pt=ldPTrue(id,prev.q,prev.f),thr=0.4+Math.random()*0.15;
+  if(LD.cfg.calza){var k=prev.q-ldOwn(id,prev.f),pe=ldBinEQ(M,ldProb(prev.f),k);if(pe>0.36&&Math.random()<0.55){act("calza");return}}
+  if(pt<0.2||!cand.length){act("dudo");return}
+  var good=cand.filter(function(c){return c.p>=thr});
+  if(!good.length){
+    if(pt<0.3||Math.random()<0.65){act("dudo");return}
+    act("bid",{q:cand[0].q,f:cand[0].f});return;
+  }
+  var pk=good[Math.min(good.length-1,Math.random()<0.3?1:0)];
+  act("bid",{q:pk.q,f:pk.f});
+}
+function tickL(){
+  if(!LD||!isHostL())return;
+  var now=Date.now();
+  if(LD.phase==="reveal"){
+    var hum=LD.players.some(function(p){return !p.bot&&LD.n[p.id]>0});
+    if(!hum&&now-LDH.revAt>3500)ldReduce({type:"next",id:ME.id,rn:LD.rn});
+    return;
+  }
+  if(LD.phase!=="bid")return;
+  var p=LD.players[LD.turn];
+  if(!p||!p.bot||now<LDH.botAt)return;
+  LDH.botAt=now+1500;ldBot(p);
+}
+/* --- UI --- */
+function ldDie(v,c){var P={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]}[v]||[],h="";for(var i=0;i<9;i++)h+='<em'+(P.indexOf(i)>=0?' class="o"':'')+'></em>';return '<span class="ldd '+(c||'')+'">'+h+'</span>'}
+function ldBack(c){return '<span class="ldd bk '+(c||'')+'"></span>'}
+function ldPlName(p){return esc(p.name)+(p.id===ME.id?' (tu)':'')}
+function ldDefault(){
+  var prev=LD.bid,tot=ldTotal(),f=1,i;
+  if(prev){f=prev.f;if(ldMinQ(prev,f)>tot){for(i=1;i<=6;i++)if(ldMinQ(prev,i)<=tot){f=i;break}}}
+  else{var best=-1;for(i=1;i<=6;i++){var o=ldOwn(ME.id,i);if(o>best){best=o;f=i}}}
+  U.ldf=f;U.ldq=Math.min(tot,ldMinQ(prev,f));U.ldtn=LD.tn;
+}
+function vLDHome(){
+  return topbar(back("go","hub"),"")+'<div class="mid" style="margin-top:6px"><i class="ti ti-dice-5" style="font-size:44px;color:var(--ac)"></i></div><h1>Dadi del bugiardo</h1><p class="sub">Il gioco dei pirati: punta, rilancia o scopri il bluff</p>'+
+  '<p class="hint" style="margin-top:8px">Il tuo nome</p><input class="inp" id="nm" maxlength="12" placeholder="Come ti chiami?" value="'+esc(ME.name)+'">'+
+  '<div class="err">'+esc(U.err)+'</div>'+
+  '<button class="btn" data-a="ld_new">+ Nuova partita</button>'+
+  '<button class="btn o" data-a="go" data-v="ldj">Entra con un codice</button>'+
+  '<button class="btn o" data-a="go" data-v="ldr">Regole</button><p class="hint mid" style="margin-top:12px">Versione Dadi 1</p>';
+}
+function vLDNew(){
+  var seg=function(k,vals,lab){return '<div class="seg">'+vals.map(function(v){return '<button data-a="ld_set" data-k="'+k+'" data-v="'+v+'" class="'+(String(LDC[k])===String(v)?'on':'')+'">'+lab(v)+'</button>'}).join("")+'</div>'};
+  var yn=function(v){return v===true||v==="true"?"Sì":"No"};
+  return topbar(back("go","ldh"),"")+'<h2>Nuova partita</h2>'+
+  '<div class="row"><p class="lbl">Dadi a testa</p>'+seg("dice",[3,5],function(v){return v})+'</div>'+
+  '<div class="row"><p class="lbl">Jolly</p><p class="hint">Gli 1 contano come qualsiasi numero</p>'+seg("wild",[true,false],yn)+'</div>'+
+  '<div class="row"><p class="lbl">Calza</p><p class="hint">Puoi dire che la puntata è esatta e riprendere un dado</p>'+seg("calza",[true,false],yn)+'</div>'+
+  '<div class="row"><p class="lbl">Palifico</p><p class="hint">Round speciale quando resti con un solo dado</p>'+seg("pal",[true,false],yn)+'</div>'+
+  '<button class="btn" data-a="ld_create">Crea stanza</button>';
+}
+function vLDJoin(){
+  return topbar(back("go","ldh"),"")+'<h2>Entra con un codice</h2><p class="sub">Chiedi il codice a chi ha creato la stanza</p>'+
+  '<input class="inp cd" id="cd" maxlength="4" placeholder="K7QM" value="'+esc(U.code)+'" autocomplete="off">'+
+  '<div class="err">'+esc(U.err)+'</div><button class="btn" data-a="ld_join">Entra</button>';
+}
+function vLDRules(){
+  var T=['Ognuno ha un bicchiere con dei dadi (3 o 5). All’inizio di ogni round i dadi vengono tirati: tu vedi solo i tuoi, degli altri sai solo quanti ne hanno.',
+  'A turno si fa una <b>puntata</b> sul totale dei dadi di tutto il tavolo, non solo i tuoi: per esempio “almeno 5 tre”. Chi è dopo di te deve <b>rilanciare</b> (più dadi, oppure lo stesso numero di dadi su una faccia più alta) oppure dire <b>Bugiardo!</b>.',
+  '<b>Bugiardo!</b> Tutti scoprono i dadi e si contano. Se la puntata era vera (c’erano almeno quei dadi) perde un dado chi ha chiamato bugiardo, altrimenti lo perde chi aveva puntato. Chi perde apre il round dopo. Senza dadi sei eliminato: vince l’ultimo rimasto.',
+  '<b>Jolly.</b> Gli 1 valgono come qualsiasi faccia. Se punti sugli 1, ne basta la metà (arrotondata per eccesso) della puntata precedente. Per tornare da una puntata sugli 1 a un’altra faccia devi puntare il doppio più uno. Chi punta sugli 1 conta solo gli 1.',
+  '<b>Calza.</b> Al posto di “bugiardo” puoi dire “calza”: la puntata è esatta. Se hai ragione riprendi un dado perso (mai più di quelli iniziali), se sbagli ne perdi uno. Dopo la calza apri tu il round.',
+  '<b>Palifico.</b> Quando resti con un solo dado (e restano più di due giocatori) il round dopo è “palifico”, una sola volta per giocatore: gli 1 non sono più jolly, apri tu e la faccia scelta con la prima puntata non si può cambiare, si può solo alzare la quantità.',
+  'Se vuoi giocare più veloce togli palifico o calza dalle impostazioni, oppure scegli 3 dadi a testa.'];
+  return topbar(back("go","ldh"),"")+'<h2>Regole</h2><div class="card">'+T.map(function(t,i){return '<p class="t"'+(i===T.length-1?' style="margin:0"':'')+'>'+t+'</p>'}).join("")+'</div>';
+}
+function vLDGame(){
+  var hdr=function(r){return topbar('<button class="ic" data-a="ld_leave" aria-label="Esci"><span style="font-size:22px">&#8592;</span></button>',r||"")};
+  if(!LD)return topbar('<button class="ic" data-a="ld_leave"><span style="font-size:24px">&#8592;</span></button>',"")+'<div class="mid" style="margin-top:80px"><h2>Connessione alla stanza…</h2><p class="sub">Codice '+esc(U.code)+'</p></div>';
+  var me=ldPl(ME.id),host=isHostL(),n=LD.players.length;
+  if(LD.phase==="closed")return '<div class="mid" style="margin-top:80px"><h2>Stanza chiusa</h2><p class="sub">L’host ha chiuso la partita.</p><button class="btn" data-a="ld_leave">Torna alla home</button></div>';
+  if(!me)return '<div class="mid" style="margin-top:80px"><h2>Non puoi entrare</h2><p class="sub">La stanza è piena o la partita è già iniziata.</p><button class="btn" data-a="ld_leave">Torna alla home</button></div>';
+  if(LD.phase==="lobby"){
+    var pls=LD.players.map(function(p){return '<div class="pl'+(p.id===ME.id?' on':'')+'"><span>'+ldPlName(p)+'</span><span>'+(p.id===LD.hostId?'<small>host</small>':'')+(p.bot&&host?'<button data-a="ld_rmbot" data-v="'+p.id+'" class="ic" style="font-size:16px;padding:0 0 0 8px" aria-label="Rimuovi">&#10005;</button>':(p.bot?'<small>prova</small>':''))+'</span></div>'}).join("");
+    return hdr("Dadi")+'<p class="sub" style="margin-bottom:0">Codice stanza</p><p class="code">'+esc(LD.code)+'</p>'+
+    '<div class="mid" style="margin:8px 0 12px"><button class="btn o sm" style="width:auto;padding:0 16px;margin:0" data-a="ld_copy">Copia codice</button></div>'+
+    '<div style="margin-bottom:10px"><span class="chip ac">'+n+' giocatori</span> <span class="chip">'+LD.cfg.dice+' dadi</span> '+(LD.cfg.wild?'<span class="chip">jolly</span> ':'')+(LD.cfg.calza?'<span class="chip">calza</span> ':'')+(LD.cfg.pal?'<span class="chip">palifico</span>':'')+'</div>'+pls+
+    (net&&net.kind==="local"?'<p class="hint mid" style="margin-top:6px">Modalità locale: gli altri giocatori devono aprire la pagina in un’altra scheda di questo browser.</p>':'')+
+    (host?'<button class="btn o sm" data-a="ld_addbot">+ Giocatore di prova</button><p class="hint mid">Per provare da solo: aggiunge un giocatore automatico.</p><div class="grow"></div><button class="btn" data-a="ld_start"'+(n<2?' disabled':'')+'>'+(n<2?'Servono almeno 2 giocatori':'Avvia partita')+'</button>':'<div class="grow"></div><p class="sub">In attesa che l’host avvii…</p>');
+  }
+  var rev=LD.rev,showAll=LD.phase==="reveal"||LD.phase==="over"&&!!rev,tot=ldTotal();
+  if(LD.phase==="over"){
+    var rk=[LD.win].concat(LD.out.slice().reverse());
+    return hdr("Dadi")+'<h2>'+esc(ldName(LD.win))+' vince!</h2><p class="sub">L’ultimo pirata con dei dadi in mano</p>'+
+    (rev?'<div class="idban" style="margin-bottom:10px;font-size:14px;text-align:left">'+esc(rev.msg)+'</div>':'')+
+    rk.map(function(id,i){return '<div class="pl'+(i===0?' on':'')+'"><span>'+(i+1)+'. '+esc(ldName(id))+(id===ME.id?' (tu)':'')+'</span><span>'+(i===0?'<small>vincitore</small>':'')+'</span></div>'}).join("")+'<div class="grow"></div>'+
+    (host?'<button class="btn" data-a="ld_rematch">Nuova partita</button>':'<p class="sub">In attesa dell’host…</p>')+'<button class="btn o" data-a="ld_leave">Torna alla home</button>';
+  }
+  var cur=LD.players[LD.turn],myTurn=LD.phase==="bid"&&cur.id===ME.id&&LD.n[ME.id]>0;
+  if(myTurn&&U.ldtn!==LD.tn)ldDefault();
+  var rows=LD.players.map(function(p){
+    var cnt=LD.n[p.id],dead=cnt<=0,isCur=LD.phase==="bid"&&p.id===cur.id,ds="";
+    if(dead)ds='<small>eliminato</small>';
+    else if(showAll)ds=(LD.dice[p.id]||[]).map(function(d){var hit=d===rev.f||(rev.wild&&d===1);return ldDie(d,'sm'+(hit?' hit':' ds'))}).join("");
+    else ds=Array(cnt+1).join(ldBack('sm'));
+    var tag=(rev&&showAll&&rev.loser===p.id?' <b class="ldm">−1</b>':'')+(rev&&showAll&&rev.gain===p.id&&!rev.full?' <b class="ldp">+1</b>':'');
+    return '<div class="ldrow'+(isCur?' cur':'')+(dead?' dn':'')+'"><div><span class="idn">'+ldPlName(p)+tag+'</span><small>'+(dead?'':cnt+(cnt===1?' dado':' dadi')+(LD.pu[p.id]&&LD.cfg.pal?' · palifico fatto':''))+'</small></div><div class="lddc">'+ds+'</div></div>'}).join("");
+  var ban;
+  if(LD.phase==="reveal")ban='<div class="idban">'+esc(rev.msg)+'</div>';
+  else ban=myTurn?'<div class="idban me">Tocca a te'+(LD.bid?': rilancia o sfida':': fai la prima puntata')+'</div>':'<div class="idban">Tocca a <b>'+esc(cur.name)+'</b></div>';
+  var pal=(LD.phase==="bid"?LD.pr:(rev&&rev.pr))?'<span class="chip ac" style="margin-left:6px">palifico</span>':'';
+  var bidc;
+  if(LD.phase==="reveal"||!LD.bid){
+    bidc=LD.phase==="reveal"?'<div class="ldbid"><span>Puntata: <b>'+rev.q+' ×</b></span>'+ldDie(rev.f,'')+'<span>di '+esc(ldName(rev.tgt))+'</span><span style="flex-basis:100%;text-align:center;color:var(--mu);font-size:13px">trovati: <b style="color:var(--ac)">'+rev.cnt+'</b></span></div>':'<div class="ldbid"><span style="color:var(--mu)">Nessuna puntata'+(LD.pr?' · palifico: la faccia scelta resta fissa':'')+'</span></div>';
+  }else bidc='<div class="ldbid"><span>Puntata: <b>'+LD.bid.q+' ×</b></span>'+ldDie(LD.bid.f,'')+'<span>di '+esc(ldName(LD.bid.by))+'</span></div>';
+  var mine=(LD.dice[ME.id]||[]).length?'<div class="ldmine"><span class="lbl" style="margin:0">I tuoi dadi</span><div class="lddc">'+(LD.dice[ME.id]||[]).map(function(d){return ldDie(d,'lg'+(showAll&&(d===rev.f||(rev.wild&&d===1))?' hit':''))}).join("")+'</div></div>':'<div class="ldmine"><span class="lbl" style="margin:0">Sei stato eliminato: guardi la partita</span></div>';
+  var act="";
+  if(LD.phase==="reveal"){
+    act='<div class="sdact"><button class="btn" style="margin:0" data-a="ld_next" data-v="'+LD.rn+'">Prossimo round</button></div>';
+  }else if(myTurn){
+    var q=U.ldq,f=U.ldf,faces="";
+    for(var i=1;i<=6;i++){var mq=ldMinQ(LD.bid,i),okf=mq<=tot;faces+='<button class="ldf'+(f===i?' on':'')+'" data-a="ld_f" data-v="'+i+'"'+(okf?'':' disabled')+'>'+ldDie(i,'sm')+'</button>'}
+    var canD=!!LD.bid&&LD.bid.by!==ME.id;
+    act='<div class="sdact"><div class="ldsel"><div class="ldst"><button data-a="ld_q" data-v="-1" aria-label="Meno">−</button><b>'+q+'</b><button data-a="ld_q" data-v="1" aria-label="Più">+</button></div><div class="ldfs">'+faces+'</div></div>'+
+      '<button class="btn" style="margin:0" data-a="ld_bid">Punta '+q+' × '+f+(f===1&&ldWild()?' (jolly)':'')+'</button>'+
+      (canD?'<div class="ldcalls"><button class="btn o" style="margin:0" data-a="ld_dudo" data-v="'+LD.tn+'">Bugiardo!</button>'+(LD.cfg.calza?'<button class="btn o" style="margin:0" data-a="ld_calza" data-v="'+LD.tn+'">Calza!</button>':'')+'</div>':'')+'</div>';
+  }else{
+    act='<p class="hint mid bmsg">'+esc(LD.log.length?LD.log[LD.log.length-1]:"")+'</p>';
+  }
+  return '<div class="kgm sdg">'+hdr('Round '+LD.rn+' · '+tot+' dadi'+pal)+ban+'<div class="idlist">'+rows+'</div>'+bidc+mine+act+'</div>';
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-a]");if(!b||b.disabled)return;
+  var a=b.dataset.a,v=b.dataset.v;
+  if(a.indexOf("ld_")!==0)return;
+  switch(a){
+    case "ld_new":if(!ME.name){U.err="Scrivi il tuo nome";render();break}U.err="";U.screen="ldn";render();break;
+    case "ld_set":var k=b.dataset.k;LDC[k]=(v==="true"?true:(v==="false"?false:+v));ldsave();render();break;
+    case "ld_create":createL();break;
+    case "ld_join":joinL();break;
+    case "ld_leave":
+      if(LD&&isHostL()){LD.phase="closed";LD.v++;ldBroadcast()}
+      else if(net&&LD)net.emit("act",{type:"leave",id:ME.id});
+      ldLeaveLocal();break;
+    case "ld_copy":try{navigator.clipboard.writeText(LD.code).then(function(){toast("Codice copiato")},function(){toast(LD.code)})}catch(er){toast(LD.code)}break;
+    case "ld_addbot":ldSend("addbot");break;
+    case "ld_rmbot":ldSend("rmbot",{bid:v});break;
+    case "ld_start":ldSend("start");break;
+    case "ld_rematch":ldSend("rematch");break;
+    case "ld_next":ldSend("next",{rn:+v});break;
+    case "ld_f":if(LD){var nf=+v,mq=ldMinQ(LD.bid,nf);U.ldf=nf;if(U.ldq<mq)U.ldq=mq;render()}break;
+    case "ld_q":if(LD){var mq2=ldMinQ(LD.bid,U.ldf);U.ldq=Math.max(mq2,Math.min(ldTotal(),U.ldq+(+v)));render()}break;
+    case "ld_bid":ldSend("bid",{q:U.ldq,f:U.ldf,tn:LD.tn});break;
+    case "ld_dudo":ldSend("dudo",{tn:+v});break;
+    case "ld_calza":ldSend("calza",{tn:+v});break;
   }
 });
 
