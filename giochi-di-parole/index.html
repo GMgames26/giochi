@@ -2446,7 +2446,7 @@ document.addEventListener("keydown",function(e){
   if(e.key==="Enter")wrTap("enter");else if(e.key==="Backspace")wrTap("del");else if(/^[a-zA-Z]$/.test(e.key))wrTap(e.key.toLowerCase());
 });
 wri.addEventListener("focus",function(){wri.blur()});
-if(window.visualViewport){var wrvv=function(){document.documentElement.style.setProperty("--vh",window.visualViewport.height+"px");document.documentElement.classList.toggle("kbo",window.visualViewport.height<560);if(window.scrollY)window.scrollTo(0,0)};window.visualViewport.addEventListener("resize",wrvv);window.visualViewport.addEventListener("scroll",wrvv);wrvv()}
+if(window.visualViewport){var wrvv=function(){document.documentElement.style.setProperty("--vh",window.visualViewport.height+"px");document.documentElement.classList.toggle("kbo",window.visualViewport.height<560);if(window.scrollY&&document.querySelector(".kgm"))window.scrollTo(0,0)};window.visualViewport.addEventListener("resize",wrvv);window.visualViewport.addEventListener("scroll",wrvv);wrvv()}
 
 /*ENG-START*/
 var CHB="RNBQKBNR";
