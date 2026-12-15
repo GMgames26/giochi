@@ -127,6 +127,18 @@ h2{font-size:20px;font-weight:700;margin:0 0 6px;text-align:center}
 .f4c.lst::after{outline:3px solid rgba(255,255,255,.7);outline-offset:-1px}
 .f4c.win::after{outline:4px solid #fff;outline-offset:-1px}
 .f4k{display:inline-block;width:14px;height:14px;border-radius:50%;margin-left:6px}.f4k.w{background:#ef4444}.f4k.b{background:#facc15}
+.utb{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;width:min(100%,calc(var(--vh,100dvh) - 300px),380px)}
+.utm{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:4px;background:var(--sf);border:2px solid var(--bd);border-radius:12px;opacity:.55;transition:opacity .15s,border-color .15s}
+.utm.on{opacity:1;border-color:var(--ac);box-shadow:0 0 0 1px var(--ac) inset}
+.utm.w,.utm.b,.utm.dr{opacity:.9}
+.utm.win{border-color:var(--ac);background:#3a1a2c}
+.utc{aspect-ratio:1;border-radius:5px;background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.utc svg{width:78%;height:78%;fill:none;stroke-width:6;stroke-linecap:round}
+.utc.w svg{stroke:#f472b6}.utc.b svg{stroke:#5eead4}
+.utc.lst{background:rgba(244,114,182,.28)}
+.utm.w .utc,.utm.b .utc,.utm.dr .utc{opacity:.25}
+.utv{position:absolute;inset:8%;width:84%;height:84%;fill:none;stroke-width:5;stroke-linecap:round;pointer-events:none}
+.utm.w .utv{stroke:#f472b6}.utm.b .utv{stroke:#5eead4}
 .ttk{margin-left:8px;color:var(--ac);font-size:15px}
 .ttb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(100%,calc(var(--vh,100dvh) - 320px),360px)}
 .ttc{aspect-ratio:1;background:var(--sf);border:1px solid var(--bd);border-radius:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
@@ -2481,8 +2493,8 @@ function dmApply(st,m){
 /* ===== DA TAVOLO: gioco in rete ===== */
 var GBK={ch:{name:"Scacchi",pfx:"sca-",icon:"ti-chess",sub:"Il classico, con tutte le regole"},dm:{name:"Dama",pfx:"dam-",icon:"ti-circle-dot",sub:"Dama italiana"},f4:{name:"Forza 4",pfx:"for-",icon:"ti-grid-dots",sub:"Allinea quattro dischi"},tt:{name:"Tris",pfx:"tri-",icon:"ti-hash",sub:"Tre simboli in fila"},bn:{name:"Battaglia navale",pfx:"nav-",icon:"ti-ship",sub:"Affonda la flotta nemica"}};
 function gbTimed(k){return k==="ch"||k==="dm"}
-var GBC={mins:0};
-try{var gsv=JSON.parse(ls("gdp_gbcfg")||"null");if(gsv&&typeof gsv.mins==="number")GBC.mins=gsv.mins}catch(e){}
+var GBC={mins:0,ult:0};
+try{var gsv=JSON.parse(ls("gdp_gbcfg")||"null");if(gsv&&typeof gsv.mins==="number")GBC.mins=gsv.mins;if(gsv&&gsv.ult)GBC.ult=1}catch(e){}
 var GB=null,GBH=null,gbhb=null;
 function gbsave(){ls("gdp_gbcfg",JSON.stringify(GBC))}
 function isHostG(){return !!GB&&GB.hostId===ME.id}
@@ -2506,7 +2518,7 @@ async function createG(){
   var kind=U.tg,code=newCode();U.code=code;U.err="";GB=null;skew=0;U.screen="tvg";U.gsel=null;U.gpromo=null;U.gconf=false;render();
   net=await openNet(code,GBK[kind].pfx);gbbind();
   GBH={botAt:0,keys:{}};
-  GB={game:"g",v:1,t:Date.now(),code:code,kind:kind,cfg:{mins:gbTimed(kind)?GBC.mins:0},hostId:ME.id,players:[{id:ME.id,name:ME.name}],seat:null,phase:"lobby",round:0,st:null,last:null,clocks:{w:0,b:0},lt:0,res:null,offer:null,wins:{}};
+  GB={game:"g",v:1,t:Date.now(),code:code,kind:kind,cfg:{mins:gbTimed(kind)?GBC.mins:0,ult:kind==="tt"&&GBC.ult?1:0},hostId:ME.id,players:[{id:ME.id,name:ME.name}],seat:null,phase:"lobby",round:0,st:null,last:null,clocks:{w:0,b:0},lt:0,res:null,offer:null,wins:{}};
   clearInterval(gbhb);gbhb=setInterval(function(){if(isHostG())gbbroadcast()},2000);render();
 }
 async function joinG(){
@@ -2573,7 +2585,52 @@ function bnValid(s){
   for(i=0;i<s.length;i++){var others={};s.forEach(function(sh,j){if(j!==i)sh.forEach(function(x){others[x]=1})});if(bnNear(s[i],others))return false}
   return true;
 }
+function utOpen(st,B){return st.m[B]===""}
+function utLegal(st){
+  var out=[],B,c;
+  for(B=0;B<9;B++){if(st.n>=0&&B!==st.n)continue;if(st.m[B]!=="")continue;for(c=0;c<9;c++)if(!st.b[B*9+c])out.push(B*9+c)}
+  return out;
+}
+function utApply(st,f,col){
+  var B=Math.floor(f/9),c=f%9;st.b[f]=col;
+  var sub=st.b.slice(B*9,B*9+9),ln=ttLine(sub),res={small:false,line:null,done:false};
+  if(ln){st.m[B]=col;res.small=true}else if(sub.every(function(x){return x})){st.m[B]="d"}
+  var mm=st.m.map(function(x){return x==="d"?"":x});res.line=ttLine(mm);
+  st.n=st.m[c]===""?c:-1;
+  return res;
+}
+function gbUlt(id,f){
+  var col=GB.seat.w===id?"w":(GB.seat.b===id?"b":null);if(!col||GB.st.t!==col)return;
+  if(typeof f!=="number"||f<0||f>80||utLegal(GB.st).indexOf(f)<0)return;
+  var st=GB.st,r=utApply(st,f,col);GB.last=[f,f];GB.offer=null;
+  if(r.line){GB.line=r.line;gbEnd(col,"Tre tris in fila");return}
+  if(st.m.every(function(x){return x!==""})){
+    var nw=st.m.filter(function(x){return x==="w"}).length,nb=st.m.filter(function(x){return x==="b"}).length;
+    GB.line=null;
+    if(nw!==nb)gbEnd(nw>nb?"w":"b","Più tris vinti ("+Math.max(nw,nb)+" a "+Math.min(nw,nb)+")");else gbEnd(null,"Tris vinti pari");
+    return;
+  }
+  st.t=col==="w"?"b":"w";GBH.botAt=Date.now()+700;gbbump();
+}
+function gbBotUlt(){
+  var col=GB.st.t,en=col==="w"?"b":"w",st=GB.st,moves=utLegal(st),best=null,bs=-1e9;
+  moves.forEach(function(f){
+    var B=Math.floor(f/9),c=f%9,sc=Math.random()*1.5,sub=st.b.slice(B*9,B*9+9);
+    sub[c]=col;if(ttLine(sub)){sc+=6;var mm=st.m.map(function(x){return x==="d"?"":x});mm[B]=col;if(ttLine(mm))sc+=100}
+    sub[c]=en;if(ttLine(sub))sc+=3;
+    if(c===4)sc+=.6;else if(c%2===0)sc+=.3;
+    if(st.m[c]===""){
+      var s2=st.b.slice(c*9,c*9+9),o=false,i;
+      for(i=0;i<9;i++)if(!s2[i]){s2[i]=en;if(ttLine(s2))o=true;s2[i]="";if(o)break}
+      if(o&&c!==B)sc-=4;
+      if(c===B&&st.m[c]==="")sc-=1;
+    }else sc-=.5;
+    if(sc>bs){bs=sc;best=f}
+  });
+  gbUlt(GB.seat[col],best);
+}
 function gbSimple(id,f){
+  if(GB.kind==="tt"&&GB.cfg.ult){gbUlt(id,f);return}
   var col=GB.seat.w===id?"w":(GB.seat.b===id?"b":null);if(!col||GB.st.t!==col)return;
   var b=GB.st.b,idx;
   if(GB.kind==="f4"){if(typeof f!=="number"||f<0||f>=F4W)return;idx=f4Drop(b,f);if(idx<0)return}
@@ -2672,7 +2729,7 @@ function gbStart(){
   if(GB.kind==="ch"){GB.st=chInit();GBH.keys[chKey(GB.st)]=1}
   else if(GB.kind==="dm")GB.st=dmInit();
   else if(GB.kind==="f4")GB.st={b:new Array(F4W*F4H).fill(""),t:"w"};
-  else if(GB.kind==="tt")GB.st={b:new Array(9).fill(""),t:"w"};
+  else if(GB.kind==="tt")GB.st=GB.cfg.ult?{b:new Array(81).fill(""),m:new Array(9).fill(""),n:-1,t:"w"}:{b:new Array(9).fill(""),t:"w"};
   else{
     GB.phase="setup";GB.st={t:"w"};GB.ready={w:false,b:false};GB.sunk={w:0,b:0};
     GB.sh={w:new Array(BN*BN).fill(""),b:new Array(BN*BN).fill("")};GBH.ships={};
@@ -2777,7 +2834,7 @@ function tickG(){
   var now=Date.now();
   if(GB.cfg.mins){var s=GB.st.t;if(GB.clocks[s]-(now-GB.lt)<=0){GB.clocks[s]=0;gbEnd(s==="w"?"b":"w","Il tempo è scaduto");return}}
   var cur=gbPl(GB.seat[GB.st.t]);
-  if(cur&&cur.bot&&now>=GBH.botAt){GBH.botAt=now+1500;if(GB.kind==="bn")gbBotNav();else if(GB.kind==="f4"||GB.kind==="tt")gbBotSimple();else gbBotMove()}
+  if(cur&&cur.bot&&now>=GBH.botAt){GBH.botAt=now+1500;if(GB.kind==="bn")gbBotNav();else if(GB.kind==="tt"&&GB.cfg.ult)gbBotUlt();else if(GB.kind==="f4"||GB.kind==="tt")gbBotSimple();else gbBotMove()}
 }
 
 /* ===== DA TAVOLO: schermate ===== */
@@ -2812,6 +2869,9 @@ function vGBHome(){
   '<button class="btn o" data-a="go" data-v="tvr">Regole</button><p class="hint mid" style="margin-top:12px">Versione Coppia 6</p>';
 }
 function vGBNew(){
+  if(U.tg==="tt")return topbar(back("go","tvh"),"")+'<h2>Nuova partita</h2>'+
+  '<div class="row"><p class="lbl">Variante</p><p class="hint">'+(GBC.ult?'Nove tris piccoli in un tris grande: dove giochi decide dove giocherà l’avversario':'La griglia 3×3 di sempre')+'</p><div class="seg"><button data-a="gb_var" data-v="0" class="'+(GBC.ult?'':'on')+'">Classico</button><button data-a="gb_var" data-v="1" class="'+(GBC.ult?'on':'')+'">Ultimate</button></div></div>'+
+  '<button class="btn" data-a="gb_create">Crea stanza</button>';
   var o=[[0,"Nessuno"],[5,"5 min"],[10,"10 min"],[15,"15 min"]].map(function(x){return '<button data-a="gb_set" data-v="'+x[0]+'" class="'+(GBC.mins===x[0]?'on':'')+'">'+x[1]+'</button>'}).join("");
   return topbar(back("go","tvh"),"")+'<h2>Nuova partita</h2>'+
   '<div class="row"><p class="lbl">Tempo per giocatore</p><p class="hint">Chi finisce il tempo perde la partita</p><div class="seg">'+o+'</div></div>'+
@@ -2824,7 +2884,7 @@ function vGBJoin(){
 }
 function vGBRules(){
   var T={f4:['Si gioca in due, a turno. Tocca una colonna: il disco cade fino in fondo.','Vince chi allinea per primo quattro dischi del proprio colore in orizzontale, verticale o diagonale. Se il tabellone si riempie senza vincitore, è patta.'],
-  tt:['Si gioca in due: uno è X e uno è O. A turno si segna una casella libera della griglia 3×3.','Vince chi allinea per primo tre simboli uguali in orizzontale, verticale o diagonale. Se le caselle finiscono, è patta.'],
+  tt:['Si gioca in due: uno è X e uno è O. A turno si segna una casella libera della griglia 3×3.','Vince chi allinea per primo tre simboli uguali in orizzontale, verticale o diagonale. Se le caselle finiscono, è patta.','<b>Variante Ultimate.</b> Ci sono nove tris piccoli disposti in un tris grande. Chi inizia gioca dove vuole; poi la casella che scegli dentro un tris piccolo decide dove deve giocare l’avversario (se scegli quella in alto a destra, lui gioca nel tris piccolo in alto a destra). Chi fa tre in fila in un tris piccolo lo conquista. Se vieni mandato in un tris già chiuso, giochi dove vuoi.','Vince chi conquista tre tris piccoli in fila nel tris grande. Se le caselle finiscono senza una fila, vince chi ha più tris piccoli, altrimenti è patta.'],
   bn:['Ognuno ha una flotta di 5 navi (da 5, 4, 3, 3 e 2 caselle) su una griglia 10×10. Le navi non possono toccarsi: tra una nave e l’altra deve restare almeno una casella libera, anche in diagonale. Puoi piazzarle a mano o in modo casuale, poi tocca Pronto.','A turno si spara toccando una casella della griglia avversaria: acqua, colpito o affondato. Vince chi affonda per primo tutte le navi dell’avversario.']};
   if(T[U.tg])return topbar(back("go","tvh"),"")+'<h2>Regole</h2><div class="card">'+T[U.tg].map(function(t,i){return '<p class="t"'+(i===T[U.tg].length-1?' style="margin:0"':'')+'>'+t+'</p>'}).join("")+'</div>';
   if(U.tg==="ch")return topbar(back("go","tvh"),"")+'<h2>Regole</h2><div class="card">'+
@@ -2920,6 +2980,17 @@ function vGBOther(hdr,host){
     var ln=GB.line||[],lst=GB.last;
     for(i=0;i<F4W*F4H;i++){var v=st.b[i];board+='<div class="f4c'+(v?' '+v:'')+(ln.indexOf(i)>=0?' win':'')+(lst&&lst[1]===i?' lst':'')+'" data-a="gb_sq" data-v="'+i+'"></div>'}
     board='<div class="f4b">'+board+'</div>';
+  }else if(kind==="tt"&&GB.cfg.ult){
+    var tl2=GB.line||[],lf=GB.last?GB.last[1]:-1,ms=utLegal(st),B,c;
+    for(B=0;B<9;B++){
+      var m=st.m[B],cells="";
+      for(c=0;c<9;c++){var f=B*9+c,v=st.b[f];
+        cells+='<div class="utc'+(v?' '+v:'')+(lf===f?' lst':'')+'"'+(!v&&!m&&!over?' data-a="gb_sq" data-v="'+f+'"':'')+'>'+(v==="w"?'<svg viewBox="0 0 40 40"><path d="M9 9L31 31M31 9L9 31"/></svg>':(v==="b"?'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="12"/></svg>':''))+'</div>'}
+      var act2=!over&&m===""&&(st.n<0||st.n===B);
+      var ov=m==="w"?'<svg class="utv" viewBox="0 0 40 40"><path d="M7 7L33 33M33 7L7 33"/></svg>':(m==="b"?'<svg class="utv" viewBox="0 0 40 40"><circle cx="20" cy="20" r="14"/></svg>':'');
+      board+='<div class="utm'+(m&&m!=="d"?' '+m:'')+(m==="d"?' dr':'')+(act2?' on':'')+(tl2.indexOf(B)>=0?' win':'')+'">'+cells+ov+'</div>';
+    }
+    board='<div class="utb">'+board+'</div>';
   }else if(kind==="tt"){
     var tl=GB.line||[];
     for(i=0;i<9;i++){var t=st.b[i],inner='';
@@ -2965,7 +3036,8 @@ document.addEventListener("click",function(e){
   if(a.indexOf("gb_")!==0)return;
   switch(a){
     case "gb_open":U.tg=v;U.err="";U.screen="tvh";render();break;
-    case "gb_new":if(!ME.name){U.err="Scrivi il tuo nome";render();break}U.err="";if(gbTimed(U.tg)){U.screen="tvn";render()}else createG();break;
+    case "gb_new":if(!ME.name){U.err="Scrivi il tuo nome";render();break}U.err="";if(gbTimed(U.tg)||U.tg==="tt"){U.screen="tvn";render()}else createG();break;
+    case "gb_var":GBC.ult=+v?1:0;gbsave();render();break;
     case "gb_set":GBC.mins=+v;gbsave();render();break;
     case "gb_create":createG();break;
     case "gb_join":joinG();break;
@@ -3028,7 +3100,9 @@ var CGK={
  set:{name:"Sette e mezzo",pfx:"set-",min:2,max:8,step:1,def:4,icon:"ti-number-7",sub:"Avvicinati a 7 e mezzo senza sforare"}};
 var CGC={sco:2,tre:2,set:4};
 try{var cgs=JSON.parse(ls("gdp_cgc")||"null");if(cgs)["sco","tre","set"].forEach(function(k){if(cgs[k])CGC[k]=cgs[k]})}catch(e){}
-function cgsave(){ls("gdp_cgc",JSON.stringify(CGC))}
+var CGS={goal:11,napoli:false};
+try{var cgo=JSON.parse(ls("gdp_cgs")||"null");if(cgo){if([11,21,31].indexOf(cgo.goal)>=0)CGS.goal=cgo.goal;CGS.napoli=!!cgo.napoli}}catch(e){}
+function cgsave(){ls("gdp_cgc",JSON.stringify(CGC));ls("gdp_cgs",JSON.stringify(CGS))}
 var C=null,CH=null,chb=null;
 var SCP={7:21,6:18,1:16,5:15,4:14,3:13,2:12,8:10,9:10,10:10};
 var TRO=[3,2,1,10,9,8,7,6,5,4],TRT={1:3,2:1,3:1,8:1,9:1,10:1};
@@ -3071,7 +3145,7 @@ async function createC(){
   var kind=U.cg,code=newCode();U.code=code;U.err="";C=null;skew=0;cgReset();render();
   net=await openNet(code,CGK[kind].pfx);cgBind();
   CH={hands:{},pile:{},stock:[],botAt:0,resolveAt:0};
-  C={game:"c",v:1,t:Date.now(),code:code,kind:kind,cfg:{max:CGC[kind]},hostId:ME.id,players:[{id:ME.id,name:ME.name}],phase:"lobby",round:0,turn:0,table:[],trick:[],hold:false,counts:{},stockN:0,wins:{},tot:{},last:null,res:null,msg:"",lead:"",sc:{},sm:{},rev:null,match:false};
+  C={game:"c",v:1,t:Date.now(),code:code,kind:kind,cfg:{max:CGC[kind],goal:kind==="sco"?CGS.goal:0,napoli:kind==="sco"&&CGS.napoli},hostId:ME.id,players:[{id:ME.id,name:ME.name}],phase:"lobby",round:0,turn:0,table:[],trick:[],hold:false,counts:{},stockN:0,wins:{},tot:{},last:null,res:null,msg:"",lead:"",sc:{},sm:{},rev:null,match:false};
   clearInterval(chb);chb=setInterval(function(){if(isHostC())cgBroadcast()},2000);render();
 }
 async function joinC(){
@@ -3150,7 +3224,12 @@ function scEnd(){
   var uniq=function(key){var mx=Math.max.apply(null,rows.map(function(r){return r[key]})),w=rows.filter(function(r){return r[key]===mx});if(w.length===1&&mx>0){w[0].pts++;w[0]["b_"+key]=1}};
   uniq("cards");uniq("coins");uniq("prim");
   rows.forEach(function(r){if(r.sette){r.pts++;r.b_sette=1}r.pts+=r.scope});
-  cgFinishHand(rows,CGK.sco.goal);
+  if(C.cfg.napoli)gs.forEach(function(g,gi){
+    var all=[];g.forEach(function(p){all=all.concat(CH.pile[p.id])});
+    var n=0;while(n<10&&all.indexOf("D"+(n+1))>=0)n++;
+    if(n>=3){rows[gi].nap=n;rows[gi].pts+=n}
+  });
+  cgFinishHand(rows,C.cfg.goal||CGK.sco.goal);
 }
 function cgFinishHand(rows,goal){
   rows.forEach(function(r){var key=r.ids[0];C.tot[key]=(C.tot[key]||0)+r.pts;r.tot=C.tot[key]});
@@ -3306,6 +3385,8 @@ function vCGNew(){
   var k=CGK[U.cg];
   return topbar(back("go","cgh"),"")+'<h2>Nuova partita</h2>'+
   '<div class="row"><p class="lbl">Numero di giocatori</p><p class="hint">'+(U.cg==="tre"?"Con 4 si gioca a coppie: i compagni sono seduti di fronte":(U.cg==="sco"?"Con 4 si gioca a coppie":"Sfida tutti contro tutti"))+'</p><div class="st"><button data-a="cg_stp" data-v="-1" aria-label="Meno">&#8722;</button><span class="big">'+CGC[U.cg]+'</span><button data-a="cg_stp" data-v="1" aria-label="Più">+</button></div></div>'+
+  (U.cg==="sco"?'<div class="row"><p class="lbl">Punteggio da raggiungere</p><p class="hint">Vince chi arriva per primo a questo totale</p><div class="seg">'+[11,21,31].map(function(g){return '<button data-a="cg_goal" data-v="'+g+'" class="'+(CGS.goal===g?'on':'')+'">'+g+'</button>'}).join("")+'</div></div>'+
+  '<div class="tgl"><div><p class="lbl">Napoli</p><p class="hint">'+(CGS.napoli?'Asso, 2 e 3 di denari: 3 punti, +1 per ogni carta successiva':'Disattivata')+'</p></div><button class="sw'+(CGS.napoli?' on':'')+'" data-a="cg_nap" aria-label="Napoli"><i></i></button></div>':'')+
   '<button class="btn" data-a="cg_create">Crea stanza</button>';
 }
 function vCGJoin(){
@@ -3315,7 +3396,7 @@ function vCGJoin(){
 }
 function vCGRules(){
   var T={
-   sco:['Mazzo napoletano da 40 carte. Ognuno riceve 3 carte e 4 restano scoperte sul tavolo. A turno si gioca una carta.','Se sul tavolo c’è una carta dello stesso valore, la prendi (è obbligatorio). Altrimenti puoi prendere più carte la cui somma fa il valore della tua: Fante 8, Cavallo 9, Re 10. Se non puoi prendere niente, la carta resta sul tavolo.','Se prendi tutte le carte del tavolo fai scopa e vale 1 punto (non vale all’ultima giocata della mano).','A fine mano i punti vanno a: più carte, più denari, il sette di denari (settebello), la primiera (la somma delle migliori carte di ogni seme: 7=21, 6=18, Asso=16, 5=15, 4=14, 3=13, 2=12, figure=10) e ogni scopa. Si gioca fino a 11 punti. In 4 si gioca a coppie.'],
+   sco:['Mazzo napoletano da 40 carte. Ognuno riceve 3 carte e 4 restano scoperte sul tavolo. A turno si gioca una carta.','Se sul tavolo c’è una carta dello stesso valore, la prendi (è obbligatorio). Altrimenti puoi prendere più carte la cui somma fa il valore della tua: Fante 8, Cavallo 9, Re 10. Se non puoi prendere niente, la carta resta sul tavolo.','Se prendi tutte le carte del tavolo fai scopa e vale 1 punto (non vale all’ultima giocata della mano).','A fine mano i punti vanno a: più carte, più denari, il sette di denari (settebello), la primiera (la somma delle migliori carte di ogni seme: 7=21, 6=18, Asso=16, 5=15, 4=14, 3=13, 2=12, figure=10) e ogni scopa. Si gioca fino a 11, 21 o 31 punti, a scelta di chi crea la stanza. In 4 si gioca a coppie.','Napoli (opzione): se nella mano hai asso, 2 e 3 di denari fanno 3 punti, e ogni denaro successivo in sequenza (4, 5, 6…) aggiunge 1 punto.'],
    tre:['Mazzo napoletano da 40 carte, 10 a testa. Ordine delle carte: 3, 2, Asso, Re, Cavallo, Fante, 7, 6, 5, 4. Non c’è briscola.','Si deve rispondere al seme di chi ha aperto la mano, se ce l’hai. Prende la carta più alta del seme. In 2 si pesca dopo ogni mano e finché c’è il mazzo non c’è obbligo di rispondere.','Valgono: Asso 1 punto; 2, 3, Re, Cavallo e Fante un terzo di punto ciascuno; l’ultima mano 1 punto. I terzi si sommano e a fine mano le frazioni si arrotondano per difetto. Si gioca fino a 21 punti. In 4 si gioca a coppie.'],
    set:['Mazzo napoletano da 40 carte. Valgono: dall’Asso al 7 il numero; Fante, Cavallo e Re mezzo punto.','Ognuno ha una carta coperta, che vedi solo tu. A turno puoi chiedere un’altra carta o stare. Se superi 7 e mezzo sballi e sei fuori.','Quando tutti hanno finito si scoprono le carte. Vince chi si avvicina di più a 7 e mezzo senza superarlo. A parità vince chi ha meno carte.']};
   return topbar(back("go","cgh"),"")+'<h2>Regole</h2><div class="card">'+T[U.cg].map(function(t,i){return '<p class="t"'+(i===T[U.cg].length-1?' style="margin:0"':'')+'>'+t+'</p>'}).join("")+'</div>';
@@ -3333,7 +3414,7 @@ function vCGGame(){
     var okn=n>=K.min&&(k!=="tre"||n===2||n===4);
     return hdr(K.name)+'<p class="sub" style="margin-bottom:0">Codice stanza</p><p class="code">'+esc(C.code)+'</p>'+
     '<div class="mid" style="margin:8px 0 12px"><button class="btn o sm" style="width:auto;padding:0 16px;margin:0" data-a="cg_copy">Copia codice</button></div>'+
-    '<div style="margin-bottom:10px"><span class="chip ac">'+n+'/'+C.cfg.max+' giocatori</span>'+((k!=="set"&&C.cfg.max===4)?' <span class="chip">a coppie</span>':'')+'</div>'+pls+
+    '<div style="margin-bottom:10px"><span class="chip ac">'+n+'/'+C.cfg.max+' giocatori</span>'+((k!=="set"&&C.cfg.max===4)?' <span class="chip">a coppie</span>':'')+(k==="sco"?' <span class="chip">a '+(C.cfg.goal||11)+' punti</span>'+(C.cfg.napoli?' <span class="chip">napoli</span>':''):'')+'</div>'+pls+
     (net&&net.kind==="local"?'<p class="hint mid" style="margin-top:6px">Modalità locale: gli altri giocatori devono aprire la pagina in un’altra scheda di questo browser.'+(window.__sbErr?' <br>Motivo: '+esc(window.__sbErr):'')+'</p>':'')+
     (host?'<button class="btn o sm" data-a="cg_addbot">+ Giocatore di prova</button><p class="hint mid">Per provare da solo: aggiunge un giocatore automatico.</p><div class="grow"></div><button class="btn" data-a="cg_start"'+(okn?'':' disabled')+'>'+(okn?'Avvia partita':(k==="tre"?'Servono 2 o 4 giocatori':'Servono almeno 2 giocatori'))+'</button>':'<div class="grow"></div><p class="sub">In attesa che l’host avvii la partita…</p>');
   }
@@ -3383,7 +3464,7 @@ function vCGOver(hdr,host){
     var rows=rs.rows.slice().sort(function(a,b){return b.tot-a.tot});
     var tx=C.match?(rows[0].names.join(" e ")+(rows[0].names.length>1?' hanno vinto la partita':' ha vinto la partita')):'Mano finita';
     body='<h2>'+esc(tx)+'</h2><p class="sub">'+(C.match?'':'Si gioca a '+rs.goal+' punti')+'</p>'+rows.map(function(r){
-      var det=k==="sco"?('carte '+r.cards+(r.b_cards?' ✓':'')+' · denari '+r.coins+(r.b_coins?' ✓':'')+' · settebello '+(r.sette?'✓':'–')+' · primiera '+(r.prim>0?r.prim:'–')+(r.b_prim?' ✓':'')+' · scope '+r.scope):('punti '+r.pts+(r.rem?' e '+r.rem+'/3':''));
+      var det=k==="sco"?('carte '+r.cards+(r.b_cards?' ✓':'')+' · denari '+r.coins+(r.b_coins?' ✓':'')+' · settebello '+(r.sette?'✓':'–')+' · primiera '+(r.prim>0?r.prim:'–')+(r.b_prim?' ✓':'')+' · scope '+r.scope+(r.nap?' · napoli '+r.nap:'')):('punti '+r.pts+(r.rem?' e '+r.rem+'/3':''));
       return '<div class="pl'+(C.match&&r===rows[0]?' on':'')+'" style="flex-wrap:wrap"><span>'+esc(r.names.join(" e "))+(r.ids.indexOf(ME.id)>=0?' (tu)':'')+'</span><span>+'+r.pts+' <small>=</small> <b style="color:var(--ac)">'+r.tot+'</b></span><small style="width:100%;margin-top:4px">'+det+'</small></div>'}).join("");
   }
   var wn=C.players.map(function(p){return '<span class="chip">'+esc(p.name)+' · '+(C.wins[p.id]||0)+'</span>'}).join(" ");
@@ -3398,6 +3479,8 @@ document.addEventListener("click",function(e){
     case "cg_open":U.cg=v;U.err="";U.screen="cgh";render();break;
     case "cg_new":if(!ME.name){U.err="Scrivi il tuo nome";render();break}U.err="";U.screen="cgn";render();break;
     case "cg_stp":var K=CGK[U.cg];CGC[U.cg]=Math.min(K.max,Math.max(K.min,CGC[U.cg]+(+v)*K.step));cgsave();render();break;
+    case "cg_goal":CGS.goal=+v;cgsave();render();break;
+    case "cg_nap":CGS.napoli=!CGS.napoli;cgsave();render();break;
     case "cg_create":createC();break;
     case "cg_join":joinC();break;
     case "cg_leave":
