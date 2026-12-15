@@ -183,7 +183,14 @@ h2{font-size:20px;font-weight:700;margin:0 0 6px;text-align:center}
 .chand{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.chand .bh{width:100%}.bh.dim{opacity:.4}
 .cch{display:flex;flex-direction:column;align-items:stretch}.cop{display:flex;flex-direction:column;gap:6px}
 .cop button{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:6px;display:flex;gap:4px;justify-content:center;width:auto}.cop .kc{width:44px}
-.smh{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.smh .kc{width:min(70px,18vw)}
+.smh{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.smh .kc{width:min(84px,21vw)}.smh .kc.new,.smr .kc.new{outline:2px solid var(--ac);outline-offset:1px}
+.smow{flex:0 1 auto;min-height:0;display:flex;flex-direction:column;max-height:46%}
+.smo{display:flex;flex-direction:column;gap:6px;overflow:auto;min-height:0}
+.smr{display:flex;align-items:center;gap:8px;background:var(--sf);border:2px solid var(--bd);border-radius:12px;padding:6px 10px;line-height:1.2}
+.smr.cur{border-color:var(--ac)}.smr.bust{opacity:.6}.smr.top{border-color:#fbbf24}
+.smr .nm{display:flex;flex-direction:column;min-width:64px;max-width:84px;flex:none}.smr .nm small{color:var(--mu);font-size:11px;min-height:13px}
+.smr .cs{display:flex;flex-wrap:wrap;gap:4px;flex:1;min-width:0}.smr .cs .kc{width:34px}
+.smr .tt{font-weight:700;color:var(--ac);font-size:20px;min-width:32px;text-align:right;flex:none}
 .gm.viol{border-color:#33284f}.gm.viol i{color:#a78bfa}
 .gm.ora{border-color:#4a2a18}.gm.ora i{color:#fb923c}
 #app.sd{--bg:#1a0f08;--sf:#2a1810;--bd:#4a2a18;--tx:#fff1e6;--mu:#d4a98a;--ac:#fb923c;--on:#2a1000}
@@ -3305,6 +3312,7 @@ function trStr(c){return 10-TRO.indexOf(bRank(c))}
 function smVal(c){var r=bRank(c);return r<=7?r:.5}
 function smTot(h){var t=0;h.forEach(function(c){t+=smVal(c)});return t}
 function isHostC(){return !!C&&C.hostId===ME.id}
+function cgHandOf(id){return isHostC()?((CH&&CH.hands[id])||[]):((U.chall||{})[id]||[])}
 function cgMyHand(){return isHostC()?((CH&&CH.hands[ME.id])||[]):(U.ch||[])}
 function cgPl(id){return C&&C.players.filter(function(x){return x.id===id})[0]}
 function cgName(id){var p=cgPl(id);return p?p.name:"?"}
@@ -3328,8 +3336,9 @@ function cgBind(){
   });
   net.on("hands",function(d){
     if(isHostC()||!d||!d.h)return;
-    var mine=d.h[ME.id]||[],js=JSON.stringify(mine);
-    if(js!==U.chs||d.v!==U.chv){var ch=js!==U.chs;U.chs=js;U.chv=d.v;U.ch=mine;if(ch)render()}
+    var mine=d.h[ME.id]||[],js=JSON.stringify(mine),fj=JSON.stringify(d.h),fch=fj!==U.chfull;
+    if(fch){U.chfull=fj;U.chall=d.h}
+    if(js!==U.chs||d.v!==U.chv){var ch=js!==U.chs;U.chs=js;U.chv=d.v;U.ch=mine;if(ch||(fch&&C&&C.kind==="set"))render()}else if(fch&&C&&C.kind==="set")render()
   });
   net.on("hello",function(d){if(isHostC()&&d)cgReduce({type:"hello",id:d.id,name:d.name})});
   net.on("act",function(d){if(isHostC()&&d)cgReduce(d)});
@@ -3361,7 +3370,7 @@ function cgLeaveLocal(msg){
 /* --- avvio mano --- */
 function cgStart(){
   var n=C.players.length,deck=shuffle(bDeck()),k=C.kind;
-  CH.hands={};CH.pile={};C.table=[];C.trick=[];C.hold=false;C.last=null;C.res=null;C.rev=null;C.lead="";C.msg="";C.match=false;
+  CH.hands={};CH.pile={};C.ld=null;C.table=[];C.trick=[];C.hold=false;C.last=null;C.res=null;C.rev=null;C.lead="";C.msg="";C.match=false;
   C.players.forEach(function(p){CH.pile[p.id]=[]});
   C.sc={};C.players.forEach(function(p){C.sc[p.id]=0});
   C.turn=C.round%n;C.round++;
@@ -3503,12 +3512,12 @@ function smAct(id,type){
   var s=C.sm[id];if(s.st!=="play")return;
   if(type==="hit"){
     if(!CH.stock.length){type="stand"}
-    else{var c=CH.stock.pop();CH.hands[id].push(c);var t=smTot(CH.hands[id]);
+    else{var c=CH.stock.pop();CH.hands[id].push(c);C.ld={id:id,c:c};var t=smTot(CH.hands[id]);
       if(t>7.5){s.st="bust";C.msg=cgName(id)+" sballa!"}
       else if(t===7.5){s.st="stand";C.msg=cgName(id)+" fa sette e mezzo!"}
       else C.msg=cgName(id)+" pesca una carta"}
   }
-  if(type==="stand"){s.st="stand";C.msg=cgName(id)+" sta"}
+  if(type==="stand"){s.st="stand";C.ld=null;C.msg=cgName(id)+" sta"}
   if(s.st==="play"){CH.botAt=Date.now()+900;cgBump();return}
   if(!smNext()){smEnd();return}
   CH.botAt=Date.now()+900;cgBump();
@@ -3620,6 +3629,11 @@ function vCGGame(){
     if(k==="sco")x=' · scope '+(C.sc[p.id]||0);
     else if(k==="set"){var s=C.sm[p.id];x=s.st==="bust"?' · sballato':(s.st==="stand"?' · sta':'')}
     return '<span class="chip'+(p.id===cur&&!C.hold?' ac':'')+'">'+esc(p.name)+(cgSame(p.id,ME.id)?' (compagno)':'')+' · '+(C.counts[p.id]||0)+x+'</span>'}).join(" ");
+  if(k==="set"){
+    opp='<div class="smo">'+C.players.filter(function(p){return p.id!==ME.id}).map(function(p){
+      var s=C.sm[p.id]||{st:"play"},h=cgHandOf(p.id),t=smTot(h),sx=s.st==="bust"?'sballato':(t===7.5?'sette e mezzo!':(s.st==="stand"?'sta':(p.id===cur?'pensa…':'')));
+      return '<div class="smr'+(p.id===cur&&s.st==="play"?' cur':'')+(s.st==="bust"?' bust':'')+(t===7.5?' top':'')+'"><div class="nm"><b>'+esc(p.name)+'</b><small>'+sx+'</small></div><div class="cs">'+h.map(function(c){return cgSmall(c,C.ld&&C.ld.id===p.id&&C.ld.c===c?'new':'')}).join("")+'</div><span class="tt">'+t+'</span></div>'}).join("")+'</div>';
+  }
   var info=C.hold?esc(cgName(trBest(C.trick).id))+' prende la mano':(mine?'Tocca a te':'Tocca a '+esc(cgName(cur)));
   var mid='',act='';
   if(k==="sco"){
@@ -3634,7 +3648,7 @@ function vCGGame(){
     mid='<div class="btr" style="height:auto;min-height:calc(var(--tw)*1.45 + 22px)">'+tr+'</div><p class="hint mid" style="margin:0">'+(C.stockN?'Mazzo '+C.stockN+' · si può non rispondere al seme':'Rispondi al seme')+'</p>';
   }else{
     var st=C.sm[ME.id],t=smTot(hand);
-    mid='<div class="smh">'+hand.map(function(c){return cgSmall(c)}).join("")+'</div><p class="sub" style="margin:4px 0;text-align:center">Totale <b style="color:var(--ac);font-size:22px">'+t+'</b>'+(st.st==="bust"?' · sballato':(st.st==="stand"?' · stai':''))+'</p>';
+    mid='<div class="smh">'+hand.map(function(c){return cgSmall(c,C.ld&&C.ld.id===ME.id&&C.ld.c===c?'new':'')}).join("")+'</div><p class="sub" style="margin:4px 0;text-align:center">Totale <b style="color:var(--ac);font-size:22px">'+t+'</b>'+(st.st==="bust"?' · sballato':(st.st==="stand"?' · stai':''))+'</p>';
     if(mine&&st.st==="play")act='<div class="gact"><button data-a="cg_hit" class="go">Carta</button><button data-a="cg_stand">Sto</button></div>';
   }
   var hh='';
@@ -3643,7 +3657,7 @@ function vCGGame(){
       var dim=k==="tre"&&C.phase==="play"&&!C.hold&&cur===ME.id&&!trLegal(c,hand,C.trick);
       return '<button class="bh'+(dim?' dim':'')+'" data-a="cg_sel" data-v="'+c+'">'+cgSmall(c)+'</button>'}).join("")+'</div>';
   }
-  return '<div class="kgm">'+hdr(K.name+' · mano '+C.round)+'<div style="line-height:1.9">'+opp+'</div>'+
+  return '<div class="kgm">'+hdr(K.name+' · mano '+C.round)+'<div style="line-height:1.9"'+(k==="set"?' class="smow"':'')+'>'+opp+'</div>'+
     '<div class="ctab">'+mid+'</div>'+
     '<p class="sub" style="margin:0;color:var(--ac);font-weight:700;text-align:center;font-size:13px">'+info+'</p>'+
     '<p class="hint mid bmsg">'+esc(C.msg||"")+'</p>'+hh+act+
