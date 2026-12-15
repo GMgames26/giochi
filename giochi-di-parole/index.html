@@ -217,6 +217,15 @@ h2{font-size:20px;font-weight:700;margin:0 0 6px;text-align:center}
 .skpk{background:var(--sf);border-radius:12px;padding:8px}
 .skpg{display:grid;grid-template-columns:repeat(11,1fr);gap:4px}
 .skpg button{padding:0!important;min-height:0!important;height:30px!important;font-size:14px}
+.gm.tea{border-color:#144a44}.gm.tea i{color:#2dd4bf}
+#app.idv{--bg:#08161a;--sf:#10262b;--bd:#144a44;--tx:#e6fffb;--mu:#8ccbc2;--ac:#2dd4bf;--on:#002a26}
+#app.idv:has(.sdg){height:100dvh;min-height:0;overflow:hidden;padding-top:10px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+.idcard{background:var(--sf);border:2px solid var(--ac);border-radius:20px;padding:20px 14px;text-align:center;display:flex;flex-direction:column;gap:8px}
+.idcard small{color:var(--mu);font-size:13px}
+.idnum{font-size:88px;font-weight:700;line-height:1;color:var(--ac)}
+.idper{font-size:32px;font-weight:700;line-height:1.15;color:var(--ac)}
+.idq{font-size:96px;font-weight:700;line-height:1;color:var(--mu)}
+.idq2{text-align:center}.idq2 b{font-size:44px;color:var(--ac)}.idq2 small{margin-left:8px;color:var(--mu)}
 #app.wor{--bg:#110d1f;--sf:#1c1632;--bd:#33284f;--tx:#f1ecff;--mu:#a99bd1;--ac:#a78bfa;--on:#1a1033}
 #app.wor:has(.kgm){height:var(--vh,100dvh);min-height:0;overflow:hidden;padding-top:10px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
 .wops{display:flex;gap:8px;overflow-x:auto;height:92px;flex:none}
@@ -507,6 +516,7 @@ function vHub(){
   '<button class="gm coral" data-a="go" data-v="tab"><i class="ti ti-forbid"></i><div><b>Taboo</b><span>Fai indovinare la parola senza dirla</span></div></button>'+
   '<button class="gm gold" data-a="go" data-v="car"><i class="ti ti-cards"></i><div><b>Carte</b><span>Scala 40 e altri giochi di carte</span></div></button>'+
   '<button class="gm viol" data-a="go" data-v="wor"><i class="ti ti-abc"></i><div><b>Parola in codice</b><span>Indovina la parola nascosta prima degli altri</span></div></button>'+
+  '<button class="gm tea" data-a="go" data-v="idh"><i class="ti ti-help-circle"></i><div><b>Indovina</b><span>Numeri o personaggi: tutti vedono, tranne te</span></div></button>'+
   '<button class="gm lim" data-a="go" data-v="skh"><i class="ti ti-layout-grid"></i><div><b>Scarabeo</b><span>Parole incrociate con dizionario italiano</span></div></button>'+
   '<button class="gm ora" data-a="go" data-v="sdh"><i class="ti ti-speakerphone"></i><div><b>So dire…</b><span>Rilancia: quante cose sai dire?</span></div></button>'+
   '<button class="gm pink" data-a="go" data-v="tav"><i class="ti ti-users"></i><div><b>Solo in coppia</b><span>Scacchi, Dama, Forza 4, Tris, Gobblet, Battaglia navale</span></div></button>';
@@ -632,7 +642,7 @@ function render(){
   if(U.screen.indexOf("wor")===0)wrLoad(WR&&WR.cfg?WR.cfg.len:WRC.len);
   if(U.screen==="car"){preDeck("n");preDeck("f")}else if(U.screen.indexOf("bri")===0)preDeck("n");else if(U.screen.indexOf("s40")===0)preDeck("f");
   var app=$("#app");app.className=U.screen==="hub"?"":(U.screen.indexOf("ncc")===0?"ncc":(U.screen.indexOf("tab")===0?"tab":((U.screen.indexOf("car")===0||U.screen.indexOf("s40")===0||U.screen.indexOf("bri")===0||U.screen.indexOf("cg")===0)?"car":(U.screen.indexOf("wor")===0?"wor":(U.screen==="tav"||/^tv/.test(U.screen)?"tav":"imp")))));
-  if(U.screen.indexOf("sd")===0)app.className="sd";else if(/^sk[hnjrg]$/.test(U.screen))app.className="sk";if(/^sk/.test(U.screen))skLoad();
+  if(U.screen.indexOf("sd")===0)app.className="sd";else if(/^sk[hnjrg]$/.test(U.screen))app.className="sk";if(/^id[hnjrg]$/.test(U.screen))app.className="idv";if(/^sk/.test(U.screen))skLoad();
   var h="";
   switch(U.screen){
     case "hub":h=vHub();break;case "imp":h=vImp();break;case "new":h=vNew();break;
@@ -641,6 +651,7 @@ function render(){
     case "tab":h=vTHome();break;case "tab-new":h=vTNew();break;case "tab-join":h=vTJoin();break;case "tab-rules":h=vTRules();break;case "tab-game":h=vTGame();break;
     case "car":h=vCarList();break;case "s40":h=vKHome();break;case "s40-new":h=vKNew();break;case "s40-join":h=vKJoin();break;case "s40-rules":h=vKRules();break;case "s40-game":h=vKGame();break;
     case "tav":h=vTavList();break;case "tvh":h=vGBHome();break;case "tvn":h=vGBNew();break;case "tvj":h=vGBJoin();break;case "tvr":h=vGBRules();break;case "tvg":h=vGBGame();break;
+    case "idh":h=vIDHome();break;case "idn":h=vIDNew();break;case "idj":h=vIDJoin();break;case "idr":h=vIDRules();break;case "idg":h=vIDGame();break;
     case "skh":h=vSKHome();break;case "skn":h=vSKNew();break;case "skj":h=vSKJoin();break;case "skr":h=vSKRules();break;case "skg":h=vSKGame();break;
     case "sdh":h=vSDHome();break;case "sdn":h=vSDNew();break;case "sdj":h=vSDJoin();break;case "sdr":h=vSDRules();break;case "sdg":h=vSDGame();break;
     case "cgh":h=vCGHome();break;case "cgn":h=vCGNew();break;case "cgj":h=vCGJoin();break;case "cgr":h=vCGRules();break;case "cgg":h=vCGGame();break;
@@ -652,7 +663,7 @@ function render(){
   if(fk!==null){var ne=document.querySelector('.crin[data-ri="'+fk+'"]');if(ne){ne.focus();try{ne.setSelectionRange(fp,fp)}catch(er){}}}
 }
 function tick(){
-  tickN();tickT();tickK();tickB();tickW();tickG();tickC();tickS();tickSK();
+  tickN();tickT();tickK();tickB();tickW();tickG();tickC();tickS();tickSK();tickI();
   if(!G||G.phase!=="discuss")return;
   var left=Math.max(0,Math.round((G.endsAt+skew-Date.now())/1000));
   var e=$("#tm");if(e)e.textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");
@@ -4291,6 +4302,193 @@ document.addEventListener("click",function(e){
     case "sk_swapgo":
       var av2=skAvail(),give=U.skxs.map(function(ix){return av2[ix]});
       U.skxm=false;U.skxs=[];skSend("swap",{t:give});render();break;
+  }
+});
+
+/* ===== INDOVINA: numeri o personaggi, tutti vedono il segreto tranne chi indovina ===== */
+var IDP={it:["Leonardo da Vinci","Dante Alighieri","Cristoforo Colombo","Giuseppe Garibaldi","Napoleone Bonaparte","Michelangelo","Galileo Galilei","Giulio Cesare","Marco Polo","Totò","Sophia Loren","Roberto Benigni","Pino Daniele","Laura Pausini","Eros Ramazzotti","Vasco Rossi","Zucchero","Gianni Morandi","Adriano Celentano","Lucio Battisti","Fabrizio De André","Mina","Renato Zero","Jovanotti","Fiorello","Maria De Filippi","Mike Bongiorno","Pippo Baudo","Checco Zalone","Alberto Angela","Rita Levi-Montalcini","Enzo Ferrari","Giorgio Armani","Valentino Rossi","Roberto Baggio","Francesco Totti","Gianluigi Buffon","Alessandro Del Piero","Paolo Maldini","Andrea Pirlo","Gianni Rivera","Federica Pellegrini","Alberto Tomba","Marcell Jacobs","Jannik Sinner","Papa Francesco","Sergio Mattarella","Silvio Berlusconi","Giorgia Meloni","Chiara Ferragni","Fedez","Maneskin","Ultimo","Giorgio Moroder","Ennio Morricone","Giuseppe Verdi","Luciano Pavarotti","Andrea Bocelli","Rossella Brescia"],
+wd:["Albert Einstein","Elvis Presley","Michael Jackson","Madonna","Beyoncé","Taylor Swift","Eminem","Freddie Mercury","John Lennon","Bob Marley","Barack Obama","Donald Trump","Elon Musk","Bill Gates","Steve Jobs","Mark Zuckerberg","Cristiano Ronaldo","Lionel Messi","Maradona","Pelé","Zlatan Ibrahimović","LeBron James","Michael Jordan","Kobe Bryant","Roger Federer","Rafael Nadal","Novak Djokovic","Usain Bolt","Lewis Hamilton","Michael Schumacher","Ayrton Senna","Muhammad Ali","Mike Tyson","Leonardo DiCaprio","Brad Pitt","Tom Cruise","Johnny Depp","Will Smith","Robert De Niro","Al Pacino","Marilyn Monroe","Audrey Hepburn","Scarlett Johansson","Angelina Jolie","Charlie Chaplin","Gandhi","Nelson Mandela","Martin Luther King","Marie Curie","Isaac Newton","Charles Darwin","Stephen Hawking","Pablo Picasso","Vincent van Gogh","William Shakespeare","Mozart","Beethoven","Cleopatra","Alessandro Magno","Giovanna d’Arco","Regina Elisabetta II","Principe Harry","Kim Kardashian","Dwayne Johnson","Arnold Schwarzenegger","Sylvester Stallone","Keanu Reeves","Harrison Ford","Jackie Chan","Bruce Lee"],
+ct:["Topolino","Paperino","Pippo","Minnie","Zio Paperone","Bugs Bunny","Duffy Duck","Titti","Silvestro","Willy il Coyote","Homer Simpson","Bart Simpson","SpongeBob","Patrick Stella","Shrek","Ciuchino","Simba","Mufasa","Nemo","Dory","Woody","Buzz Lightyear","Elsa","Anna","Olaf","Moana","Aladdin","Genio della lampada","Cenerentola","Biancaneve","Peter Pan","Pinocchio","Geppetto","Mary Poppins","Harry Potter","Hermione","Silente","Voldemort","Gandalf","Frodo","Gollum","Darth Vader","Luke Skywalker","Yoda","Spider-Man","Batman","Superman","Iron Man","Hulk","Thor","Capitan America","Wonder Woman","Joker","Mario","Luigi","Sonic","Pikachu","Link","Goku","Rufy","Naruto","Doraemon","Heidi","Lupin III","Snoopy","Charlie Brown","Winnie the Pooh","Hello Kitty","James Bond","Indiana Jones","Jack Sparrow","Forrest Gump","Rocky Balboa","Don Camillo","Fantozzi","Il Gatto e la Volpe"],
+sp:["Valentino Rossi","Marc Márquez","Francesco Bagnaia","Max Verstappen","Charles Leclerc","Fernando Alonso","Sebastian Vettel","Kimi Räikkönen","Alberto Contador","Marco Pantani","Fausto Coppi","Gino Bartali","Eddy Merckx","Tadej Pogačar","Vincenzo Nibali","Federica Brignone","Sofia Goggia","Gregorio Paltrinieri","Tania Cagnotto","Valentina Vezzali","Alex Zanardi","Bebe Vio","Pietro Mennea","Stefano Baldini","Carlo Ancelotti","José Mourinho","Pep Guardiola","Antonio Conte","Fabio Capello","Marcello Lippi","Gigi Riva","Dino Zoff","Franco Baresi","Alessandro Nesta","Fabio Cannavaro","Gennaro Gattuso","Lionel Messi","Kylian Mbappé","Erling Haaland","Neymar","Ronaldinho","Ronaldo il Fenomeno","Zinedine Zidane","David Beckham","Paolo Rossi","Marco Tardelli","Sandro Mazzola","Gianni Rivera","Roberto Mancini","Gianluca Vialli","Federico Chiesa","Nicolò Barella","Lorenzo Insigne","Ciro Immobile","Marco Verratti","Gianluigi Donnarumma","Jannik Sinner","Matteo Berrettini","Adriano Panatta","Flavia Pennetta"]};
+var IDC={kind:"n",max:100,cats:["it","wd","ct"],cycles:1,limit:20};
+try{var idv0=JSON.parse(ls("gdp_idc")||"null");if(idv0)for(var idk in IDC)if(idv0[idk]!==undefined)IDC[idk]=idv0[idk]}catch(e){}
+function idsave(){ls("gdp_idc",JSON.stringify(IDC))}
+var ID=null,IDH=null,idb=null;
+function isHostI(){return !!ID&&ID.hostId===ME.id}
+function idPl(id){return ID&&ID.players.filter(function(p){return p.id===id})[0]}
+function idName(id){var p=idPl(id);return p?p.name:"?"}
+function idBroadcast(){if(!net||!ID)return;ID.t=Date.now();net.emit("state",ID)}
+function idBump(){ID.v++;idBroadcast();render()}
+function idSend(type,extra){var a=Object.assign({type:type,id:ME.id},extra||{});if(isHostI())idReduce(a);else if(net)net.emit("act",a)}
+function idBind(){
+  net.on("state",function(d){
+    if(isHostI()||!d||d.game!=="i"||(U.code&&d.code!==U.code))return;
+    skew=Date.now()-d.t;
+    if(!ID||ID.code!==d.code||ID.v<d.v){ID=d;if(ID.players.some(function(p){return p.id===ME.id}))clearInterval(helloTimer);render()}
+  });
+  net.on("hello",function(d){if(isHostI()&&d)idReduce({type:"hello",id:d.id,name:d.name})});
+  net.on("act",function(d){if(isHostI()&&d)idReduce(d)});
+}
+async function createI(){
+  if(!ME.name){U.err="Scrivi il tuo nome";render();return}
+  var code=newCode();U.code=code;U.err="";ID=null;skew=0;U.screen="idg";render();
+  net=await openNet(code,"idv-");idBind();
+  IDH={deck:[],botAt:0,bq:0,bt:0};
+  ID={game:"i",v:1,t:Date.now(),code:code,hostId:ME.id,cfg:{kind:IDC.kind,max:IDC.max,cats:IDC.cats.slice(),cycles:IDC.cycles,limit:IDC.limit,pm:6},players:[{id:ME.id,name:ME.name}],phase:"lobby",round:0,total:0,gi:0,secret:"",q:0,res:null,totals:{},hist:[],msg:""};
+  clearInterval(idb);idb=setInterval(function(){if(isHostI())idBroadcast()},2000);render();
+}
+async function joinI(){
+  var code=(U.code||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+  if(!ME.name){U.err="Scrivi il tuo nome";render();return}
+  if(code.length!==4){U.err="Il codice ha 4 caratteri";render();return}
+  U.code=code;U.err="";ID=null;skew=0;U.screen="idg";render();
+  net=await openNet(code,"idv-");idBind();
+  var tries=0,hi=function(){net.emit("hello",{id:ME.id,name:ME.name})};
+  hi();
+  helloTimer=setInterval(function(){tries++;if(tries>8){clearInterval(helloTimer);if(!ID)idLeaveLocal("Stanza non trovata. Controlla il codice.");return}hi()},1500);
+}
+function idLeaveLocal(msg){
+  clearInterval(helloTimer);clearInterval(idb);
+  if(net){try{net.close()}catch(e){}}
+  net=null;ID=null;IDH=null;U.screen=msg?"idj":"idh";U.err=msg||"";render();
+}
+function idPool(){var l=[];ID.cfg.cats.forEach(function(c){l=l.concat(IDP[c]||[])});if(!l.length)l=IDP.it.concat(IDP.wd);return l}
+function idStart(){
+  ID.totals={};ID.players.forEach(function(p){ID.totals[p.id]=0});ID.hist=[];ID.round=0;ID.total=ID.players.length*ID.cfg.cycles;
+  IDH.deck=shuffle(idPool());idRound();
+}
+function idRound(){
+  var n=ID.players.length;ID.round++;ID.gi=(ID.round-1)%n;ID.q=0;ID.res=null;ID.msg="";
+  if(ID.cfg.kind==="n")ID.secret=String(1+Math.floor(Math.random()*ID.cfg.max));
+  else{if(!IDH.deck.length)IDH.deck=shuffle(idPool());ID.secret=IDH.deck.pop()}
+  ID.phase="play";
+  var g=ID.players[ID.gi];IDH.botAt=Date.now()+1500;IDH.bt=0;IDH.bq=g.bot?(3+Math.floor(Math.random()*11)):0;
+  idBump();
+}
+function idEnd(ok){
+  var g=ID.players[ID.gi],pen=ID.cfg.limit||25,q=ok?ID.q:Math.max(pen,ID.q);
+  ID.totals[g.id]=(ID.totals[g.id]||0)+q;
+  ID.hist.push({id:g.id,s:ID.secret,q:ID.q,ok:ok,pts:q});
+  ID.res={ok:ok,id:g.id,q:ID.q,pts:q};ID.phase="reveal";
+  ID.msg=ok?g.name+" ha indovinato con "+ID.q+(ID.q===1?" domanda":" domande"):g.name+" non ci è riuscito";
+  idBump();
+}
+function idReduce(a){
+  if(!ID||!isHostI())return;
+  var host=a.id===ME.id;
+  switch(a.type){
+    case "hello":
+      var ex=idPl(a.id),nm=String(a.name||"Giocatore").slice(0,12);
+      if(ex)ex.name=nm;else if(ID.phase==="lobby"&&ID.players.length<ID.cfg.pm)ID.players.push({id:a.id,name:nm});
+      ID.v++;idBroadcast();render();break;
+    case "leave":if(ID.phase==="lobby"){ID.players=ID.players.filter(function(p){return p.id!==a.id});idBump()}break;
+    case "addbot":if(host&&ID.phase==="lobby"&&ID.players.length<ID.cfg.pm){var bn=ID.players.filter(function(p){return p.bot}).length+1;ID.players.push({id:"b"+rid(),name:"Bot "+bn,bot:1});idBump()}break;
+    case "rmbot":if(host&&ID.phase==="lobby"){ID.players=ID.players.filter(function(p){return p.id!==a.bid});idBump()}break;
+    case "start":if(host&&ID.phase==="lobby"&&ID.players.length>=2)idStart();break;
+    case "ask":if(ID.phase==="play"&&a.rn===ID.round){ID.q=Math.max(0,ID.q+(a.d===-1?-1:1));if(ID.cfg.limit&&ID.q>=ID.cfg.limit){ID.q=ID.cfg.limit;idEnd(false)}else idBump()}break;
+    case "got":if(ID.phase==="play"&&a.rn===ID.round)idEnd(true);break;
+    case "giveup":if(ID.phase==="play"&&a.rn===ID.round)idEnd(false);break;
+    case "next":if(ID.phase==="reveal"&&a.rn===ID.round){if(ID.round>=ID.total){ID.phase="over";ID.msg="";idBump()}else idRound()}break;
+    case "rematch":if(host&&ID.phase==="over")idStart();break;
+  }
+}
+function tickI(){
+  if(!ID||!isHostI()||ID.phase!=="play")return;
+  var g=ID.players[ID.gi],now=Date.now();
+  if(!g||!g.bot||now<IDH.botAt)return;
+  IDH.botAt=now+1300;
+  if(ID.q<IDH.bq){ID.q++;if(ID.cfg.limit&&ID.q>=ID.cfg.limit){ID.q=ID.cfg.limit;idEnd(false);return}idBump()}
+  else if(ID.cfg.limit&&IDH.bq>=ID.cfg.limit)idEnd(false);
+  else idEnd(true);
+}
+function idPlName(p){return esc(p.name)+(p.id===ME.id?' (tu)':'')}
+function vIDHome(){
+  return topbar(back("go","hub"),"")+'<div class="mid" style="margin-top:6px"><i class="ti ti-help-circle" style="font-size:44px;color:var(--ac)"></i></div><h1>Indovina</h1><p class="sub">Tutti vedono il segreto, tranne chi deve indovinare</p>'+
+  '<p class="hint" style="margin-top:8px">Il tuo nome</p><input class="inp" id="nm" maxlength="12" placeholder="Come ti chiami?" value="'+esc(ME.name)+'">'+
+  '<div class="err">'+esc(U.err)+'</div>'+
+  '<button class="btn" data-a="id_new">+ Nuova partita</button>'+
+  '<button class="btn o" data-a="go" data-v="idj">Entra con un codice</button>'+
+  '<button class="btn o" data-a="go" data-v="idr">Regole</button><p class="hint mid" style="margin-top:12px">Versione Indovina 1</p>';
+}
+function vIDNew(){
+  var seg=function(k,vals,lab){return '<div class="seg">'+vals.map(function(v){return '<button data-a="id_set" data-k="'+k+'" data-v="'+v+'" class="'+(IDC[k]===v?'on':'')+'">'+lab(v)+'</button>'}).join("")+'</div>'};
+  var CN={it:"Italiani",wd:"Mondo",ct:"Cartoni e film",sp:"Sport"};
+  return topbar(back("go","idh"),"")+'<h2>Nuova partita</h2>'+
+  '<div class="row"><p class="lbl">Cosa si indovina</p>'+seg("kind",["n","p"],function(v){return v==="n"?"Un numero":"Un personaggio"})+'</div>'+
+  (IDC.kind==="n"?'<div class="row"><p class="lbl">Da 1 a…</p>'+seg("max",[20,100,1000],function(v){return v})+'</div>':
+   '<div class="row"><p class="lbl">Categorie</p><p class="hint">Almeno una</p><div class="cbs">'+Object.keys(CN).map(function(c){return '<button class="cb'+(IDC.cats.indexOf(c)>=0?' on':'')+'" data-a="id_cat" data-v="'+c+'">'+CN[c]+'</button>'}).join("")+'</div></div>')+
+  '<div class="row"><p class="lbl">Limite di domande</p><p class="hint">Oltre il limite il turno è perso</p>'+seg("limit",[10,20,0],function(v){return v||'Nessuno'})+'</div>'+
+  '<div class="row"><p class="lbl">Giri</p><p class="hint">Quante volte indovina ciascuno</p>'+seg("cycles",[1,2],function(v){return v})+'</div>'+
+  '<button class="btn" data-a="id_create">Crea stanza</button>';
+}
+function vIDJoin(){
+  return topbar(back("go","idh"),"")+'<h2>Entra con un codice</h2><p class="sub">Chiedi il codice a chi ha creato la stanza</p>'+
+  '<input class="inp cd" id="cd" maxlength="4" placeholder="K7QM" value="'+esc(U.code)+'" autocomplete="off">'+
+  '<div class="err">'+esc(U.err)+'</div><button class="btn" data-a="id_join">Entra</button>';
+}
+function vIDRules(){
+  var T=['A turno uno dei giocatori deve indovinare un segreto: un numero oppure un personaggio famoso. Sul telefono di tutti gli altri il segreto è visibile, sul suo no.','Chi indovina fa domande a voce a cui si può rispondere solo sì o no, ad esempio “è più grande di 50?” oppure “è vivo?”. Rispondono tutti gli altri, che il segreto lo vedono.','Chiunque può toccare “+1 domanda” per contare le domande. Quando la risposta è giusta si tocca “Indovinato!”.','Vince alla fine chi ha fatto meno domande in totale. Se non indovina entro il limite, o si arrende, il turno vale come il limite di domande (25 se non c’è limite).'];
+  return topbar(back("go","idh"),"")+'<h2>Regole</h2><div class="card">'+T.map(function(t,i){return '<p class="t"'+(i===T.length-1?' style="margin:0"':'')+'>'+t+'</p>'}).join("")+'</div>';
+}
+function vIDGame(){
+  var hdr=function(r){return topbar('<button class="ic" data-a="id_leave" aria-label="Esci"><span style="font-size:22px">&#8592;</span></button>',r||"")};
+  if(!ID)return topbar('<button class="ic" data-a="id_leave"><span style="font-size:24px">&#8592;</span></button>',"")+'<div class="mid" style="margin-top:80px"><h2>Connessione alla stanza…</h2><p class="sub">Codice '+esc(U.code)+'</p></div>';
+  var me=idPl(ME.id),host=isHostI(),n=ID.players.length;
+  if(ID.phase==="closed")return '<div class="mid" style="margin-top:80px"><h2>Stanza chiusa</h2><p class="sub">L’host ha chiuso la partita.</p><button class="btn" data-a="id_leave">Torna alla home</button></div>';
+  if(!me)return '<div class="mid" style="margin-top:80px"><h2>Non puoi entrare</h2><p class="sub">La stanza è piena o la partita è già iniziata.</p><button class="btn" data-a="id_leave">Torna alla home</button></div>';
+  if(ID.phase==="lobby"){
+    var pls=ID.players.map(function(p){return '<div class="pl'+(p.id===ME.id?' on':'')+'"><span>'+idPlName(p)+'</span><span>'+(p.id===ID.hostId?'<small>host</small>':'')+(p.bot&&host?'<button data-a="id_rmbot" data-v="'+p.id+'" class="ic" style="font-size:16px;padding:0 0 0 8px" aria-label="Rimuovi">&#10005;</button>':(p.bot?'<small>prova</small>':''))+'</span></div>'}).join("");
+    return hdr("Indovina")+'<p class="sub" style="margin-bottom:0">Codice stanza</p><p class="code">'+esc(ID.code)+'</p>'+
+    '<div class="mid" style="margin:8px 0 12px"><button class="btn o sm" style="width:auto;padding:0 16px;margin:0" data-a="id_copy">Copia codice</button></div>'+
+    '<div style="margin-bottom:10px"><span class="chip ac">'+n+' giocatori</span> <span class="chip">'+(ID.cfg.kind==="n"?'numero 1–'+ID.cfg.max:'personaggio')+'</span> <span class="chip">'+(ID.cfg.limit?ID.cfg.limit+' domande':'senza limite')+'</span></div>'+pls+
+    (net&&net.kind==="local"?'<p class="hint mid" style="margin-top:6px">Modalità locale: gli altri giocatori devono aprire la pagina in un’altra scheda di questo browser.</p>':'')+
+    (host?'<button class="btn o sm" data-a="id_addbot">+ Giocatore di prova</button><p class="hint mid">Per provare da solo: aggiunge un giocatore automatico.</p><div class="grow"></div><button class="btn" data-a="id_start"'+(n<2?' disabled':'')+'>'+(n<2?'Servono almeno 2 giocatori':'Avvia partita')+'</button>':'<div class="grow"></div><p class="sub">In attesa che l’host avvii…</p>');
+  }
+  var rows=ID.players.slice().sort(function(a,b){return (ID.totals[a.id]||0)-(ID.totals[b.id]||0)});
+  if(ID.phase==="over"){
+    var mn=Math.min.apply(null,ID.players.map(function(p){return ID.totals[p.id]||0})),ws=ID.players.filter(function(p){return (ID.totals[p.id]||0)===mn});
+    return hdr("Indovina")+'<h2>'+ws.map(function(p){return esc(p.name)}).join(" e ")+(ws.length>1?' vincono':' vince')+'</h2><p class="sub">Meno domande = meglio</p>'+
+    rows.map(function(p){return '<div class="pl'+((ID.totals[p.id]||0)===mn?' on':'')+'"><span>'+idPlName(p)+'</span><b style="color:var(--ac)">'+(ID.totals[p.id]||0)+'</b></div>'}).join("")+
+    '<p class="hint" style="margin:12px 0 4px">Turni</p>'+ID.hist.map(function(h){return '<div class="pl"><span>'+esc(idName(h.id))+' <small>'+esc(h.s)+'</small></span><span><small>'+(h.ok?h.q+' domande':'non indovinato')+'</small></span></div>'}).join("")+'<div class="grow"></div>'+
+    (host?'<button class="btn" data-a="id_rematch">Nuova partita</button>':'<p class="sub">In attesa dell’host…</p>')+'<button class="btn o" data-a="id_leave">Torna alla home</button>';
+  }
+  var g=ID.players[ID.gi],gme=g.id===ME.id,secret=(ID.cfg.kind==="n"?'<div class="idnum">'+esc(ID.secret)+'</div>':'<div class="idper">'+esc(ID.secret)+'</div>');
+  var chips=ID.players.map(function(p){return '<span class="chip'+(p.id===g.id?' ac':'')+'">'+esc(p.name)+(p.id===ME.id?' (tu)':'')+' · '+(ID.totals[p.id]||0)+'</span>'}).join(" ");
+  var card,act='';
+  if(ID.phase==="reveal"){
+    card='<div class="idcard"><small>'+esc(g.name)+' doveva indovinare</small>'+secret+'</div>';
+    act='<div class="sdres '+(ID.res.ok?'ok':'ko')+'">'+esc(ID.msg)+'</div><button class="btn" style="margin:0" data-a="id_next" data-v="'+ID.round+'">'+(ID.round>=ID.total?'Vedi la classifica':'Prossimo turno')+'</button>';
+  }else if(gme){
+    card='<div class="idcard"><small>Tocca a te</small><div class="idq">?</div><p class="hint mid" style="margin:0">Fai domande a voce: gli altri vedono la risposta</p></div>';
+  }else{
+    card='<div class="idcard"><small>Il segreto di '+esc(g.name)+'</small>'+secret+'<p class="hint mid" style="margin:0">Rispondi solo sì o no alle sue domande</p></div>';
+  }
+  if(ID.phase==="play")act='<div class="idq2"><b>'+ID.q+'</b><small>domande'+(ID.cfg.limit?' su '+ID.cfg.limit:'')+'</small></div><div class="gact"><button data-a="id_q" data-v="-1">−1</button><button data-a="id_q" data-v="1" class="go">+1 domanda</button></div><button class="btn" style="margin:0" data-a="id_got" data-v="'+ID.round+'">Indovinato!</button><button class="btn o sm" style="margin:0" data-a="id_giveup" data-v="'+ID.round+'">'+(gme?'Mi arrendo':'Si arrende')+'</button>';
+  return '<div class="kgm sdg">'+hdr('Turno '+ID.round+' di '+ID.total)+'<div style="line-height:1.9">'+chips+'</div>'+card+'<div class="grow"></div><div class="sdact">'+act+'</div></div>';
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-a]");if(!b||b.disabled)return;
+  var a=b.dataset.a,v=b.dataset.v;
+  if(a.indexOf("id_")!==0)return;
+  switch(a){
+    case "id_new":if(!ME.name){U.err="Scrivi il tuo nome";render();break}U.err="";U.screen="idn";render();break;
+    case "id_set":IDC[b.dataset.k]=b.dataset.k==="kind"?v:+v;idsave();render();break;
+    case "id_cat":var ix=IDC.cats.indexOf(v);if(ix>=0){if(IDC.cats.length>1)IDC.cats.splice(ix,1)}else IDC.cats.push(v);idsave();render();break;
+    case "id_create":createI();break;
+    case "id_join":joinI();break;
+    case "id_leave":
+      if(ID&&isHostI()){ID.phase="closed";ID.v++;idBroadcast()}
+      else if(net&&ID)net.emit("act",{type:"leave",id:ME.id});
+      idLeaveLocal();break;
+    case "id_copy":try{navigator.clipboard.writeText(ID.code).then(function(){toast("Codice copiato")},function(){toast(ID.code)})}catch(er){toast(ID.code)}break;
+    case "id_addbot":idSend("addbot");break;
+    case "id_rmbot":idSend("rmbot",{bid:v});break;
+    case "id_start":idSend("start");break;
+    case "id_rematch":idSend("rematch");break;
+    case "id_q":idSend("ask",{d:+v,rn:ID.round});break;
+    case "id_got":idSend("got",{rn:+v});break;
+    case "id_giveup":idSend("giveup",{rn:+v});break;
+    case "id_next":idSend("next",{rn:+v});break;
   }
 });
 
