@@ -547,12 +547,13 @@ function preDeck(k){
   var j=0,next=function(){
     if(j>=urls.length)return;
     var im=new Image();PRE.keep.push(im);
-    im.onload=im.onerror=function(){setTimeout(next,30)};
+    im.onload=im.onerror=function(){next()};
     im.src=urls[j++];
     if(im.decode)im.decode().catch(function(){});
   };
-  next();next();
+  for(var q=0;q<6;q++)next();
 }
+setTimeout(function(){preDeck("n")},600);
 function render(){
   if(typeof wri!=="undefined"&&document.activeElement===wri&&(U.screen!=="wor-game"||!WR||WR.phase!=="play")){wri.blur()}
   if(U.screen.indexOf("wor")===0)wrLoad(WR&&WR.cfg?WR.cfg.len:WRC.len);
@@ -1992,7 +1993,7 @@ function vBHome(){
   '<div class="err">'+esc(U.err)+'</div>'+
   '<button class="btn" data-a="br_new">+ Nuova partita</button>'+
   '<button class="btn o" data-a="go" data-v="bri-join">Entra con un codice</button>'+
-  '<button class="btn o" data-a="go" data-v="bri-rules">Regole</button><p class="hint mid" style="margin-top:12px">Versione Briscola 6</p>';
+  '<button class="btn o" data-a="go" data-v="bri-rules">Regole</button><p class="hint mid" style="margin-top:12px">Versione Briscola 7</p>';
 }
 function vBNew(){
   return topbar(back("go","bri"),"")+'<h2>Nuova partita</h2>'+
