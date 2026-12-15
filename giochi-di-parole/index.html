@@ -2132,7 +2132,7 @@ function vWHome(){
   '<div class="err">'+esc(U.err)+'</div>'+
   '<button class="btn" data-a="wr_new">+ Nuova partita</button>'+
   '<button class="btn o" data-a="go" data-v="wor-join">Entra con un codice</button>'+
-  '<button class="btn o" data-a="go" data-v="wor-rules">Regole</button><p class="hint mid" style="margin-top:12px">Versione Parola 1</p>';
+  '<button class="btn o" data-a="go" data-v="wor-rules">Regole</button><p class="hint mid" style="margin-top:12px">Versione Parola 2</p>';
 }
 function vWNew(){
   var ln=[4,5,6].map(function(v){return '<button data-a="wr_set" data-k="len" data-v="'+v+'" class="'+(WRC.len===v?'on':'')+'">'+v+'</button>'}).join("");
@@ -2186,7 +2186,7 @@ function vWGame(){
   }
   var ks={};rows.forEach(function(rw){for(var i=0;i<L;i++){var ch=rw.w.charAt(i),s=rw.f.charAt(i),o=ks[ch];if(!o||(o==="x")||(o==="y"&&s==="g"))ks[ch]=s}});
   var kb=["qwertyuiop","asdfghjkl","zxcvbnm"].map(function(row,i){
-    var k=row.split("").map(function(ch){return '<button class="wk'+(ks[ch]?' w'+ks[ch]:'')+'" data-a="wr_k" data-v="'+ch+'">'+ch.toUpperCase()+'</button>'}).join("");
+    var k=row.split("").map(function(ch){return '<button class="wk" data-a="wr_k" data-v="'+ch+'">'+ch.toUpperCase()+'</button>'}).join("");
     if(i===2)k='<button class="wk big" data-a="wr_k" data-v="enter" aria-label="Invia">Invio</button>'+k+'<button class="wk big" data-a="wr_k" data-v="del" aria-label="Cancella">&#9003;</button>';
     return '<div class="wkr">'+k+'</div>'}).join("");
   var msg=U.wmsg||(WR.er&&WR.er[ME.id])||"",st;
