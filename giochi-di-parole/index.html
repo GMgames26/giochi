@@ -360,11 +360,15 @@ var norm=function(s){return String(s||"").toLowerCase().normalize("NFD").replace
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){return null}}
 
+var LOGO8='<svg class="logo8" viewBox="0 0 170 170" role="img" aria-label="Sal8"><rect width="170" height="170" rx="36" fill="#1f2a44"/><text x="28" y="62" font-size="44" fill="#fdf6e6" font-weight="700" style="font-family:Quicksand,sans-serif">Sal</text><g transform="rotate(-8 124 46)"><rect x="102" y="24" width="44" height="44" rx="10" fill="#fdf6e6"/><text x="124" y="62" text-anchor="middle" font-size="44" fill="#1f2a44" font-weight="700" style="font-family:Quicksand,sans-serif">8</text></g><rect x="30" y="86" width="110" height="62" rx="16" fill="#d98e2c"/><rect x="38" y="91" width="45" height="32" rx="11" fill="#f4b860"/><rect x="87" y="91" width="45" height="32" rx="11" fill="#f4b860"/><rect x="30" y="118" width="53" height="22" rx="8" fill="#f9c97a"/><rect x="87" y="118" width="53" height="22" rx="8" fill="#f9c97a"/><rect x="24" y="136" width="122" height="12" rx="6" fill="#c07a22"/><rect x="14" y="98" width="28" height="48" rx="13" fill="#e8a23c"/><rect x="128" y="98" width="28" height="48" rx="13" fill="#e8a23c"/><rect x="18" y="101" width="20" height="9" rx="4.5" fill="#f4b860"/><rect x="132" y="101" width="20" height="9" rx="4.5" fill="#f4b860"/><rect x="30" y="148" width="9" height="11" rx="2.5" fill="#c07a22"/><rect x="131" y="148" width="9" height="11" rx="2.5" fill="#c07a22"/></svg>';
+var OWN_SALT="sal8-v1",OWN_HASH="2c9b49469ce2be91f0a0a25765eebc6bd8b309ff4fed16f71ff2fdb0b4db7051";
+var OWN=false;try{OWN=localStorage.getItem("gdp_own")===OWN_HASH}catch(e){}
+var GCL={"imp-":"A","ncc-":"B","tab-":"C","s40-":"D","bri-":"E","wor-":"F","sca-":"G","dam-":"H","for-":"J","tri-":"K","nav-":"L","gob-":"M","sap-":"N","skb-":"P","idv-":"Q","ldd-":"R","sco-":"S","tre-":"T","set-":"U"};
 var ME={id:ss("gdp_id")||rid(),name:(ls("gdp_name")||"").slice(0,12)};
 ss("gdp_id",ME.id);
 var cfg={max:6,imp:1,turns:2,rounds:3,cat:true,timer:3,last:true};
 try{var sv=JSON.parse(ls("gdp_cfg")||"null");if(sv)for(var k in cfg)if(k in sv)cfg[k]=sv[k]}catch(e){}
-var U={screen:"hub",err:"",code:"",reveal:false,sel:null};
+var U={screen:OWN?"hub":"gst",err:"",code:"",reveal:false,sel:null};
 var G=null,net=null,skew=0,helloTimer=null,hb=null;
 
 function isHost(){return !!G&&G.hostId===ME.id}
@@ -400,7 +404,7 @@ function openNet(code,pre){
   });
 }
 
-function newCode(){var a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",s="";for(var i=0;i<4;i++)s+=a[Math.floor(Math.random()*a.length)];return s}
+function newCode(p){var a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",s=GCL[p]||"";while(s.length<4)s+=a[Math.floor(Math.random()*a.length)];return s}
 
 function bind(){
   net.on("state",function(d){
@@ -414,9 +418,9 @@ function bind(){
   net.on("act",function(d){if(isHost()&&d)reduce(d)});
 }
 
-async function createGame(){skew=0;
+async function createGame(){skew=0;if(!OWN)return;
   if(!ME.name){U.err="Scrivi il tuo nome";render();return}
-  var code=newCode();U.code=code;U.err="";U.screen="game";G=null;render();
+  var code=newCode("imp-");U.code=code;U.err="";U.screen="game";G=null;render();
   net=await openNet(code);bind();
   G={v:1,t:Date.now(),code:code,cfg:Object.assign({},cfg),hostId:ME.id,players:[{id:ME.id,name:ME.name}],phase:"lobby",round:0,scores:{},used:[],impostors:[],order:[],turn:0,ready:{},votes:{},delta:{}};
   startHb();render();
@@ -545,7 +549,7 @@ function topbar(left,right){return '<div class="top"><div>'+left+'</div><div>'+(
 function back(a,v){return '<button class="ic" data-a="'+a+'"'+(v?' data-v="'+v+'"':'')+' aria-label="Indietro"><span style="font-size:24px">&#8592;</span></button>'}
 
 function vHub(){
-  return '<div style="height:12px"></div><h1 style="margin:0;text-align:center"><svg class="logo8" viewBox="0 0 170 170" role="img" aria-label="Sal8"><rect width="170" height="170" rx="36" fill="#1f2a44"/><text x="28" y="62" font-size="44" fill="#fdf6e6" font-weight="700" style="font-family:Quicksand,sans-serif">Sal</text><g transform="rotate(-8 124 46)"><rect x="102" y="24" width="44" height="44" rx="10" fill="#fdf6e6"/><text x="124" y="62" text-anchor="middle" font-size="44" fill="#1f2a44" font-weight="700" style="font-family:Quicksand,sans-serif">8</text></g><rect x="30" y="86" width="110" height="62" rx="16" fill="#d98e2c"/><rect x="38" y="91" width="45" height="32" rx="11" fill="#f4b860"/><rect x="87" y="91" width="45" height="32" rx="11" fill="#f4b860"/><rect x="30" y="118" width="53" height="22" rx="8" fill="#f9c97a"/><rect x="87" y="118" width="53" height="22" rx="8" fill="#f9c97a"/><rect x="24" y="136" width="122" height="12" rx="6" fill="#c07a22"/><rect x="14" y="98" width="28" height="48" rx="13" fill="#e8a23c"/><rect x="128" y="98" width="28" height="48" rx="13" fill="#e8a23c"/><rect x="18" y="101" width="20" height="9" rx="4.5" fill="#f4b860"/><rect x="132" y="101" width="20" height="9" rx="4.5" fill="#f4b860"/><rect x="30" y="148" width="9" height="11" rx="2.5" fill="#c07a22"/><rect x="131" y="148" width="9" height="11" rx="2.5" fill="#c07a22"/></svg></h1><p class="sub" style="text-align:center">Da giocare con gli amici, ognuno dal proprio telefono</p>'+
+  return '<div style="height:12px"></div><h1 style="margin:0;text-align:center">'+LOGO8+'</h1><p class="sub" style="text-align:center">Da giocare con gli amici, ognuno dal proprio telefono</p>'+
   '<button class="gm mint" data-a="go" data-v="imp"><i class="ti ti-mask"></i><div><b>Impostore</b><span>Scopri chi non conosce la parola</span></div></button>'+
   '<button class="gm sky" data-a="go" data-v="ncc"><i class="ti ti-pencil"></i><div><b>Nomi, cose, città</b><span>Una lettera, tante categorie, vince il più veloce</span></div></button>'+
   '<button class="gm coral" data-a="go" data-v="tab"><i class="ti ti-forbid"></i><div><b>Taboo</b><span>Fai indovinare la parola senza dirla</span></div></button>'+
@@ -555,7 +559,8 @@ function vHub(){
   '<button class="gm lim" data-a="go" data-v="skh"><i class="ti ti-layout-grid"></i><div><b>Scarabeo</b><span>Parole incrociate con dizionario italiano</span></div></button>'+
   '<button class="gm ora" data-a="go" data-v="sdh"><i class="ti ti-speakerphone"></i><div><b>So dire…</b><span>Rilancia: quante cose sai dire?</span></div></button>'+
   '<button class="gm dad" data-a="go" data-v="ldh"><i class="ti ti-dice-5"></i><div><b>Perudo</b><span>Punta, rilancia, scopri il bluff (stile pirati)</span></div></button>'+
-  '<button class="gm pink" data-a="go" data-v="tav"><i class="ti ti-users"></i><div><b>In coppia</b><span>Scacchi, Dama, Forza 4, Tris, Gobblet, Battaglia navale</span></div></button>';
+  '<button class="gm pink" data-a="go" data-v="tav"><i class="ti ti-users"></i><div><b>In coppia</b><span>Scacchi, Dama, Forza 4, Tris, Gobblet, Battaglia navale</span></div></button>'+
+  '<p class="mid" style="margin:14px 0 4px"><button class="btn o sm" style="width:auto;padding:0 16px;margin:0" data-a="gt_lock">Blocca app su questo telefono</button></p>';
 }
 function vImp(){
   return topbar(back("go","hub"),"")+
@@ -677,10 +682,12 @@ function render(){
   if(typeof wri!=="undefined"&&document.activeElement===wri&&(U.screen!=="wor-game"||!WR||WR.phase!=="play")){wri.blur()}
   if(U.screen.indexOf("wor")===0)wrLoad(WR&&WR.cfg?WR.cfg.len:WRC.len);
   if(U.screen==="car"){preDeck("n");preDeck("f")}else if(U.screen.indexOf("bri")===0)preDeck("n");else if(U.screen.indexOf("s40")===0)preDeck("f");
+  if(!OWN&&!GATE_OK.test(U.screen))U.screen=U.err?"gsj":"gst";
   var app=$("#app");app.className=U.screen==="hub"?"":(U.screen.indexOf("ncc")===0?"ncc":(U.screen.indexOf("tab")===0?"tab":((U.screen.indexOf("car")===0||U.screen.indexOf("s40")===0||U.screen.indexOf("bri")===0||U.screen.indexOf("cg")===0)?"car":(U.screen.indexOf("wor")===0?"wor":(U.screen==="tav"||/^tv/.test(U.screen)?"tav":"imp")))));
-  if(U.screen.indexOf("sd")===0)app.className="sd";else if(/^sk[hnjrg]$/.test(U.screen))app.className="sk";if(/^id[hnjrg]$/.test(U.screen))app.className="idv";if(/^ld[hnjrg]$/.test(U.screen))app.className="ld";if(/^sk/.test(U.screen))skLoad();
+  if(U.screen.indexOf("sd")===0)app.className="sd";else if(/^sk[hnjrg]$/.test(U.screen))app.className="sk";if(/^id[hnjrg]$/.test(U.screen))app.className="idv";if(/^ld[hnjrg]$/.test(U.screen))app.className="ld";if(U.screen==="gst"||U.screen==="gsj")app.className="";if(/^sk/.test(U.screen))skLoad();
   var h="";
   switch(U.screen){
+    case "gst":h=vGate();break;case "gsj":h=vGuest();break;
     case "hub":h=vHub();break;case "imp":h=vImp();break;case "new":h=vNew();break;
     case "join":h=vJoin();break;case "rules":h=vRules();break;case "game":h=vGame();break;
     case "ncc":h=vNHome();break;case "ncc-new":h=vNNew();break;case "ncc-join":h=vNJoin();break;case "ncc-rules":h=vNRules();break;case "ncc-game":h=vNGame();break;
@@ -765,9 +772,9 @@ function bindN(){
   net.on("hello",function(d){if(isHostN()&&d)reduceN({type:"hello",id:d.id,name:d.name})});
   net.on("act",function(d){if(isHostN()&&d)reduceN(d)});
 }
-async function createN(){
+async function createN(){if(!OWN)return;
   if(!ME.name){U.err="Scrivi il tuo nome";render();return}
-  var code=newCode();U.code=code;U.err="";U.screen="ncc-game";N=null;skew=0;U.ans={};U.nsub=null;U.nplay=null;U.crm=0;U.cr=null;render();
+  var code=newCode("ncc-");U.code=code;U.err="";U.screen="ncc-game";N=null;skew=0;U.ans={};U.nsub=null;U.nplay=null;U.crm=0;U.cr=null;render();
   net=await openNet(code,"ncc-");bindN();
   H={answers:{},cats:{}};
   N={game:"n",v:1,t:Date.now(),code:code,cfg:{max:ncfg.max,rounds:ncfg.rounds,time:ncfg.time,sole:ncfg.sole,contest:ncfg.contest,mode:ncfg.mode,cats:ncfg.mode==="s"?[]:ncfg.cats.map(function(i){return NCATS[i]})},hostId:ME.id,sub:{},er:{},nc:0,mk:1,players:[{id:ME.id,name:ME.name}],phase:"lobby",round:0,scores:{},usedL:[],cats:[],delta:{},fl:{},cur:{},bad:{},flags:{},ci:0};
@@ -1262,9 +1269,9 @@ function bindT(){
   net.on("hello",function(d){if(isHostT()&&d)treduce({type:"hello",id:d.id,name:d.name})});
   net.on("act",function(d){if(isHostT()&&d)treduce(d)});
 }
-async function createT(){
+async function createT(){if(!OWN)return;
   if(!ME.name){U.err="Scrivi il tuo nome";render();return}
-  var code=newCode();U.code=code;U.err="";U.screen="tab-game";T=null;skew=0;render();
+  var code=newCode("tab-");U.code=code;U.err="";U.screen="tab-game";T=null;skew=0;render();
   net=await openNet(code,"tab-");bindT();
   TH={deck:null,di:0,botNext:0,readyAt:0};
   T={game:"t",v:1,t:Date.now(),code:code,cfg:{max:tcfg.max,rounds:tcfg.rounds,dur:tcfg.dur,tabu:tcfg.tabu,skip:tcfg.skipOn?tcfg.skipN:-1},hostId:ME.id,players:[{id:ME.id,name:ME.name}],phase:"lobby",round:0,order:[],ti:0,scores:{},tp:0,sk:0,cn:0,log:[],lastPair:-1};
@@ -1665,9 +1672,9 @@ function kSync(){
   var key=K.round+"-"+K.turn+"-"+K.step+"-"+K.phase;
   if(U.kkey!==key){U.kkey=key;U.kops=[];U.ksel=[];U.kerr=""}
 }
-async function createK(){
+async function createK(){if(!OWN)return;
   if(!ME.name){U.err="Scrivi il tuo nome";render();return}
-  var code=newCode();U.code=code;U.err="";U.screen="s40-game";K=null;skew=0;U.kh=[];U.khs="";U.kops=[];U.ksel=[];U.kkey="";render();
+  var code=newCode("s40-");U.code=code;U.err="";U.screen="s40-game";K=null;skew=0;U.kh=[];U.khs="";U.kops=[];U.ksel=[];U.kkey="";render();
   net=await openNet(code,"s40-");bindK();
   KH={hands:{},stock:[],disc:[],botAt:0};
   K={game:"k",v:1,t:Date.now(),code:code,cfg:{max:kcfg.max,limit:kcfg.limit},hostId:ME.id,players:[{id:ME.id,name:ME.name}],phase:"lobby",round:0,dealer:0,turn:0,step:"draw",melds:[],opened:{},tot:{},counts:{},stockN:0,discN:0,dtop:null,drawn:null,fromDisc:false,er:{},msg:"",rs:null};
@@ -2003,9 +2010,9 @@ function bindB(){
   net.on("act",function(d){if(isHostB()&&d)breduce(d)});
 }
 function bReset(scr){U.screen=scr;U.bh=[];U.bhs="";U.bsel=null}
-async function createB(){
+async function createB(){if(!OWN)return;
   if(!ME.name){U.err="Scrivi il tuo nome";render();return}
-  var code=newCode();U.code=code;U.err="";B=null;skew=0;bReset("bri-game");render();
+  var code=newCode("bri-");U.code=code;U.err="";B=null;skew=0;bReset("bri-game");render();
   net=await openNet(code,"bri-");bindB();
   BH={hands:{},pile:{},stock:[],botAt:0,resolveAt:0};
   B={game:"b",v:1,t:Date.now(),code:code,cfg:{max:bcfg.max},hostId:ME.id,players:[{id:ME.id,name:ME.name}],phase:"lobby",round:0,turn:0,trick:[],hold:false,bs:"",brc:"",counts:{},stockN:0,btop:null,wins:{},last:null,res:null,msg:""};
@@ -2242,9 +2249,9 @@ function wrbind(){
   net.on("hello",function(d){if(isHostW()&&d)wrreduce({type:"hello",id:d.id,name:d.name})});
   net.on("act",function(d){if(isHostW()&&d)wrreduce(d)});
 }
-async function createW(){
+async function createW(){if(!OWN)return;
   if(!ME.name){U.err="Scrivi il tuo nome";render();return}
-  var code=newCode();U.code=code;U.err="";WR=null;skew=0;U.screen="wor-game";U.wc=null;U.ws=0;U.wmsg="";U.wreveal=null;U.wgu=false;render();
+  var code=newCode("wor-");U.code=code;U.err="";WR=null;skew=0;U.screen="wor-game";U.wc=null;U.ws=0;U.wmsg="";U.wreveal=null;U.wgu=false;render();
   net=await openNet(code,"wor-");wrbind();
   WRH={word:"",botAt:0,busy:false};wrLoad(WRC.len);wrLoadSecret(WRC.len);
   WR={game:"w",v:1,t:Date.now(),code:code,cfg:{max:WRC.max,len:WRC.len,tries:WRC.tries},hostId:ME.id,players:[{id:ME.id,name:ME.name,rows:[],done:0}],phase:"lobby",round:0,wins:{},res:null,er:{}};
@@ -2614,9 +2621,9 @@ function gbbind(){
   net.on("hello",function(d){if(isHostG()&&d)gbreduce({type:"hello",id:d.id,name:d.name})});
   net.on("act",function(d){if(isHostG()&&d)gbreduce(d)});
 }
-async function createG(){
+async function createG(){if(!OWN)return;
   if(!ME.name){U.err="Scrivi il tuo nome";render();return}
-  var kind=U.tg,code=newCode();U.code=code;U.err="";GB=null;skew=0;U.screen="tvg";U.gsel=null;U.gpromo=null;U.gconf=false;render();
+  var kind=U.tg,code=newCode(GBK[kind].pfx);U.code=code;U.err="";GB=null;skew=0;U.screen="tvg";U.gsel=null;U.gpromo=null;U.gconf=false;render();
   net=await openNet(code,GBK[kind].pfx);gbbind();
   GBH={botAt:0,keys:{}};
   GB={game:"g",v:1,t:Date.now(),code:code,kind:kind,cfg:{mins:gbTimed(kind)?GBC.mins:0,ult:kind==="tt"&&GBC.ult?1:0,gs:kind==="go"?GBC.gs:0},hostId:ME.id,players:[{id:ME.id,name:ME.name}],seat:null,phase:"lobby",round:0,st:null,last:null,clocks:{w:0,b:0},lt:0,res:null,offer:null,wins:{}};
@@ -3329,9 +3336,9 @@ function cgBind(){
   net.on("act",function(d){if(isHostC()&&d)cgReduce(d)});
 }
 function cgReset(){U.screen="cgg";U.ch=[];U.chs="";U.cch=null}
-async function createC(){
+async function createC(){if(!OWN)return;
   if(!ME.name){U.err="Scrivi il tuo nome";render();return}
-  var kind=U.cg,code=newCode();U.code=code;U.err="";C=null;skew=0;cgReset();render();
+  var kind=U.cg,code=newCode(CGK[kind].pfx);U.code=code;U.err="";C=null;skew=0;cgReset();render();
   net=await openNet(code,CGK[kind].pfx);cgBind();
   CH={hands:{},pile:{},stock:[],botAt:0,resolveAt:0};
   C={game:"c",v:1,t:Date.now(),code:code,kind:kind,cfg:{max:CGC[kind],goal:kind==="sco"?CGS.goal:0,napoli:kind==="sco"&&CGS.napoli},hostId:ME.id,players:[{id:ME.id,name:ME.name}],phase:"lobby",round:0,turn:0,table:[],trick:[],hold:false,counts:{},stockN:0,wins:{},tot:{},last:null,res:null,msg:"",lead:"",sc:{},sm:{},rev:null,match:false};
@@ -3723,9 +3730,9 @@ function sdBind(){
   net.on("hello",function(d){if(isHostS()&&d)sdReduce({type:"hello",id:d.id,name:d.name})});
   net.on("act",function(d){if(isHostS()&&d)sdReduce(d)});
 }
-async function createS(){
+async function createS(){if(!OWN)return;
   if(!ME.name){U.err="Scrivi il tuo nome";render();return}
-  var code=newCode();U.code=code;U.err="";SD=null;skew=0;U.screen="sdg";U.sdn=2;render();
+  var code=newCode("sap-");U.code=code;U.err="";SD=null;skew=0;U.screen="sdg";U.sdn=2;render();
   net=await openNet(code,"sap-");sdBind();
   SDH={deck:[],botAt:0,thr:{}};
   SD={game:"s",v:1,t:Date.now(),code:code,hostId:ME.id,cfg:{dur:SDC.dur,cards:SDC.cards,max:SDC.max},players:[{id:ME.id,name:ME.name}],phase:"lobby",round:0,card:"",bid:null,out:[],turn:0,lastOut:"",endsAt:0,votes:{},res:null,scores:{},msg:""};
@@ -4103,15 +4110,15 @@ function skBind(){
   net.on("act",function(d){if(isHostK2()&&d)skReduce(d)});
 }
 function skReset(){U.screen="skg";U.skrack=[];U.skrs="";U.skp=[];U.sks=null;U.skord=null;U.skxm=false;U.skxs=[];U.skpick=null;U.skz=false}
-async function createK(){
+async function createSK(){if(!OWN)return;
   if(!ME.name){U.err="Scrivi il tuo nome";render();return}
-  var code=newCode();U.code=code;U.err="";SK=null;skew=0;skReset();render();skLoad();
+  var code=newCode("skb-");U.code=code;U.err="";SK=null;skew=0;skReset();render();skLoad();
   net=await openNet(code,"skb-");skBind();
   SKH={bag:[],racks:{},botAt:0,zero:0};
   SK={game:"k",v:1,t:Date.now(),code:code,hostId:ME.id,cfg:{max:SKC.max},players:[{id:ME.id,name:ME.name}],phase:"lobby",board:new Array(225).fill(""),turn:0,scores:{},counts:{},bagN:0,last:null,msg:"",rej:null,res:null,round:0,wins:{}};
   clearInterval(skb);skb=setInterval(function(){if(isHostK2())skBroadcast()},2000);render();
 }
-async function joinK(){
+async function joinSK(){
   var code=(U.code||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
   if(!ME.name){U.err="Scrivi il tuo nome";render();return}
   if(code.length!==4){U.err="Il codice ha 4 caratteri";render();return}
@@ -4298,8 +4305,8 @@ document.addEventListener("click",function(e){
   switch(a){
     case "sk_new":if(!ME.name){U.err="Scrivi il tuo nome";render();break}U.err="";U.screen="skn";render();break;
     case "sk_stp":SKC.max=Math.min(4,Math.max(2,SKC.max+(+v)));sksave();render();break;
-    case "sk_create":createK();break;
-    case "sk_join":joinK();break;
+    case "sk_create":createSK();break;
+    case "sk_join":joinSK();break;
     case "sk_leave":
       if(SK&&isHostK2()){SK.phase="closed";SK.v++;skBroadcast()}
       else if(net&&SK)net.emit("act",{type:"leave",id:ME.id});
@@ -4368,9 +4375,9 @@ function idBind(){
   net.on("hello",function(d){if(isHostI()&&d)idReduce({type:"hello",id:d.id,name:d.name})});
   net.on("act",function(d){if(isHostI()&&d)idReduce(d)});
 }
-async function createI(){
+async function createI(){if(!OWN)return;
   if(!ME.name){U.err="Scrivi il tuo nome";render();return}
-  var code=newCode();U.code=code;U.err="";ID=null;skew=0;U.screen="idg";U.idw="";render();
+  var code=newCode("idv-");U.code=code;U.err="";ID=null;skew=0;U.screen="idg";U.idw="";render();
   net=await openNet(code,"idv-");idBind();
   IDH={words:{},botAt:0,bq:{}};
   ID={game:"i",v:1,t:Date.now(),code:code,hostId:ME.id,cfg:{src:IDC.src,kind:IDC.kind,max:IDC.max,cats:IDC.cats.slice(),limit:IDC.limit,pm:8},players:[{id:ME.id,name:ME.name}],phase:"lobby",sub:{},sec:{},done:{},qs:{},turn:0,tn:0,msg:""};
@@ -4565,9 +4572,9 @@ function ldBind(){
   net.on("hello",function(d){if(isHostL()&&d)ldReduce({type:"hello",id:d.id,name:d.name})});
   net.on("act",function(d){if(isHostL()&&d)ldReduce(d)});
 }
-async function createL(){
+async function createL(){if(!OWN)return;
   if(!ME.name){U.err="Scrivi il tuo nome";render();return}
-  var code=newCode();U.code=code;U.err="";LD=null;skew=0;U.screen="ldg";U.ldtn=0;render();
+  var code=newCode("ldd-");U.code=code;U.err="";LD=null;skew=0;U.screen="ldg";U.ldtn=0;render();
   net=await openNet(code,"ldd-");ldBind();
   LDH={botAt:0,revAt:0};
   LD={game:"l",v:1,t:Date.now(),code:code,hostId:ME.id,cfg:{dice:LDC.dice,wild:LDC.wild,calza:LDC.calza,pal:LDC.pal,pm:6},players:[{id:ME.id,name:ME.name}],phase:"lobby",n:{},dice:{},turn:0,tn:0,rn:0,bid:null,pr:false,npr:false,nstart:0,pu:{},out:[],rev:null,log:[],win:null};
@@ -4831,6 +4838,65 @@ document.addEventListener("click",function(e){
     case "ld_bid":ldSend("bid",{q:U.ldq,f:U.ldf,tn:LD.tn});break;
     case "ld_dudo":ldSend("dudo",{tn:+v});break;
     case "ld_calza":ldSend("calza",{tn:+v});break;
+  }
+});
+
+/* ===== Accesso: creatore / ospite ===== */
+function ownHash(pw){
+  var enc=new TextEncoder();
+  return crypto.subtle.importKey("raw",enc.encode(pw),"PBKDF2",false,["deriveBits"]).then(function(k){
+    return crypto.subtle.deriveBits({name:"PBKDF2",salt:enc.encode(OWN_SALT),iterations:200000,hash:"SHA-256"},k,256)}).then(function(b){
+    return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")});
+}
+var GATE_OK=/^(gst|gsj|game|ncc-game|tab-game|s40-game|bri-game|wor-game|tvg|cgg|sdg|skg|idg|ldg)$/;
+function vGate(){
+  return '<div style="height:12px"></div><h1 style="margin:0;text-align:center">'+LOGO8+'</h1><p class="sub" style="text-align:center">Giochi da fare con gli amici, ognuno dal proprio telefono</p>'+
+  '<p class="hint" style="margin-top:14px">Sei il creatore?</p><input class="inp" id="ac" type="password" placeholder="Codice di accesso" value="'+esc(U.ac||"")+'" autocomplete="off" autocapitalize="off">'+
+  '<div class="err">'+esc(U.err)+'</div><button class="btn" data-a="gt_unlock">Entra</button>'+
+  '<p class="hint mid" style="margin:6px 0">oppure</p><button class="btn o" data-a="gt_guest">Gioca come ospite</button>';
+}
+function vGuest(){
+  return topbar(back("go","gst"),"")+'<h2>Entra in una stanza</h2><p class="sub">Chiedi il codice a chi ha creato la partita</p>'+
+  '<p class="hint" style="margin-top:8px">Il tuo nome</p><input class="inp" id="nm" maxlength="12" placeholder="Come ti chiami?" value="'+esc(ME.name)+'">'+
+  '<p class="hint" style="margin-top:8px">Codice stanza</p><input class="inp cd" id="cd" maxlength="4" placeholder="K7QM" value="'+esc(U.code)+'" autocomplete="off" autocapitalize="characters">'+
+  '<div class="err">'+esc(U.err)+'</div><button class="btn" data-a="gt_join">Entra nella stanza</button>';
+}
+function gJoin(){
+  var code=(U.code||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+  if(!ME.name){U.err="Scrivi il tuo nome";render();return}
+  if(code.length!==4){U.err="Il codice ha 4 caratteri";render();return}
+  var pfx=null;for(var p in GCL)if(GCL[p]===code[0])pfx=p;
+  if(!pfx){U.err="Codice non valido";render();return}
+  U.code=code;U.err="";
+  Object.keys(GBK).forEach(function(k){if(GBK[k].pfx===pfx)U.tg=k});
+  Object.keys(CGK).forEach(function(k){if(CGK[k].pfx===pfx)U.cg=k});
+  var J={"imp-":joinGame,"ncc-":joinN,"tab-":joinT,"s40-":joinK,"bri-":joinB,"wor-":joinW,"sap-":joinS,"skb-":joinSK,"idv-":joinI,"ldd-":joinL};
+  var f=J[pfx]||(GBK&&Object.keys(GBK).some(function(k){return GBK[k].pfx===pfx})?joinG:joinC);
+  f();
+}
+document.addEventListener("input",function(e){if(e.target&&e.target.id==="ac")U.ac=e.target.value});
+document.addEventListener("keydown",function(e){
+  if(e.key!=="Enter"||!e.target)return;
+  if(e.target.id==="ac")click8("gt_unlock");else if(e.target.id==="cd"&&U.screen==="gsj")click8("gt_join");
+});
+function click8(a){var b=document.createElement("button");b.dataset.a=a;document.body.appendChild(b);b.click();b.remove()}
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-a]");if(!b)return;
+  var a=b.dataset.a;if(a.indexOf("gt_")!==0)return;
+  switch(a){
+    case "gt_guest":U.err="";U.screen="gsj";render();break;
+    case "gt_join":gJoin();break;
+    case "gt_lock":try{localStorage.removeItem("gdp_own")}catch(er){}OWN=false;U.screen="gst";U.err="";U.ac="";render();break;
+    case "gt_unlock":
+      var pw=(U.ac||"").trim();
+      if(!pw){U.err="Scrivi il codice di accesso";render();break}
+      var ok=function(h){
+        if(h===OWN_HASH){OWN=true;try{localStorage.setItem("gdp_own",OWN_HASH)}catch(er){}U.ac="";U.err="";U.screen="hub"}
+        else U.err="Codice di accesso errato";
+        render();
+      };
+      try{ownHash(pw).then(ok,function(){U.err="Questo browser non riesce a controllare il codice";render()})}catch(er){U.err="Questo browser non riesce a controllare il codice";render()}
+      break;
   }
 });
 
