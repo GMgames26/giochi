@@ -3670,7 +3670,9 @@ function vCGGame(){
     return '<span class="chip'+(p.id===cur&&!C.hold?' ac':'')+'">'+esc(p.name)+(cgSame(p.id,ME.id)?' (compagno)':'')+' · '+(C.counts[p.id]||0)+x+'</span>'}).join(" ");
   if(k==="set"){
     opp='<div class="smo">'+C.players.filter(function(p){return p.id!==ME.id}).map(function(p){
-      var s=C.sm[p.id]||{st:"play"},h=cgHandOf(p.id),t=smTot(h),sx=s.st==="bust"?'sballato':(t===7.5?'sette e mezzo!':(s.st==="stand"?'sta':(p.id===cur?'pensa…':'')));
+      var s=C.sm[p.id]||{st:"play"},h=cgHandOf(p.id),t=smTot(h);
+      if(s.st==="play"&&p.id!==cur&&C.phase==="play")return '<div class="smr"><div class="nm"><b>'+esc(p.name)+'</b><small>deve ancora giocare</small></div><div class="cs"></div><span class="tt">?</span></div>';
+      var sx=s.st==="bust"?'sballato':(t===7.5?'sette e mezzo!':(s.st==="stand"?'sta':(p.id===cur?'pensa…':'')));
       return '<div class="smr'+(p.id===cur&&s.st==="play"?' cur':'')+(s.st==="bust"?' bust':'')+(t===7.5?' top':'')+'"><div class="nm"><b>'+esc(p.name)+'</b><small>'+sx+'</small></div><div class="cs">'+h.map(function(c){return cgSmall(c,C.ld&&C.ld.id===p.id&&C.ld.c===c?'new':'')}).join("")+'</div><span class="tt">'+t+'</span></div>'}).join("")+'</div>';
   }
   var info=C.hold?esc(cgName(trBest(C.trick).id))+' prende la mano':(mine?'Tocca a te':'Tocca a '+esc(cgName(cur)));
