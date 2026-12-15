@@ -4028,7 +4028,7 @@ var SKP=(function(){
 var SKD=null;
 function skLoad(){
   if(SKD||U.skLoading)return;U.skLoading=1;
-  try{fetch("it.dawg").then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(b){SKD=new Uint32Array(b);U.skLoading=0;if(/^sk/.test(U.screen))render()}).catch(function(){U.skLoading=0;U.skErr=1})}catch(e){U.skLoading=0;U.skErr=1}
+  try{fetch("it.dawg?v=2").then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(b){SKD=new Uint32Array(b);U.skLoading=0;if(/^sk/.test(U.screen))render()}).catch(function(){U.skLoading=0;U.skErr=1})}catch(e){U.skLoading=0;U.skErr=1}
 }
 function skStep(n,c){if(!n)return 0;for(var e=n;;e++){var v=SKD[e];if((v&31)===c)return v;if(v&64)return 0}}
 function skHas(w){
