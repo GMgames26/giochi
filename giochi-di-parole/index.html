@@ -46,6 +46,23 @@ h2{font-size:20px;font-weight:700;margin:0 0 6px;text-align:center}
 .seg button{flex:1;height:42px;border-radius:12px;border:1.5px solid var(--bd);background:var(--sf);font-weight:600}
 .seg button.on{background:var(--ac);border-color:var(--ac);color:var(--on)}
 .tgl{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ngr{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(430px,calc(100% - 24px));background:#2a0f12;border:2px solid #ff6b6b;border-radius:18px;padding:10px 16px 8px;text-align:center;z-index:50;box-shadow:0 8px 30px #000a}
+.ngt{font-weight:700;font-size:16px;color:#ffb4b4}.ngs{font-size:12px;color:var(--mu)}
+.ngn{font-size:54px;font-weight:800;line-height:1;color:#ff6b6b;margin:2px 0 6px}
+.ngr .bar{margin:0;height:8px}.ngr .bar div{background:#ff6b6b}
+/* impostazioni compatte */
+.top{min-height:34px;margin-bottom:0}.row ~ .btn,.row+.btn{margin-top:8px}
+#app>h2:first-of-type,.top+h2{margin:0 0 4px;font-size:19px}
+.row{padding:9px 0}
+.row:has(>.st){display:grid;grid-template-columns:1fr auto;column-gap:10px;align-items:center}
+.row:has(>.st)>.st{grid-column:2;grid-row:1 / span 2;margin:0;gap:6px}
+.row:has(>.st)>.st button{width:38px;height:38px;font-size:20px}
+.row:has(>.st)>.st .big{font-size:24px;min-width:36px}
+.row:has(>.st)>.hint.mid{grid-column:1 / span 2}
+.seg{margin-top:6px}.seg button{height:38px}
+.cbs{margin-top:6px;gap:5px}.cb{padding:6px 11px}
+@media (max-height:900px){.row:has(.cbs) .hint,.row:has(.seg) .hint{display:none}.row .hint{font-size:11.5px}.row{padding:6px 0}.seg button{height:34px}.cb{padding:5px 10px;font-size:12.5px}.cbs{gap:4px;margin-top:5px}.row .btn,.row~.btn{min-height:46px}#app{padding-top:10px}.lbl{font-size:15px}.top{min-height:28px}h2{font-size:17px;margin-bottom:0}.row{padding:5px 0}.seg{margin-top:4px}.seg button{height:32px}.cb{padding:4px 9px}.btn{margin-top:6px}#app{padding-bottom:12px}}
+@media (max-height:700px){.row .hint{display:none}}
 .sw{width:52px;height:30px;border-radius:15px;border:1.5px solid var(--bd);background:var(--sf);position:relative;flex:none;padding:0}
 .sw i{position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:var(--mu)}
 .sw.on{background:var(--ac);border-color:var(--ac)}
@@ -809,10 +826,16 @@ function nStartRound(){
   var pool=LETTERS.filter(function(l){return N.usedL.indexOf(l)<0});
   if(!pool.length){N.usedL=[];pool=LETTERS.slice()}
   N.letter=pick(pool);N.usedL.push(N.letter);
-  N.cats=N.cfg.cats.slice();N.delta={};N.fl={};N.cur={};N.bad={};N.flags={};N.ci=0;
+  N.stopEnds=0;N.stopBy="";N.cats=N.cfg.cats.slice();N.delta={};N.fl={};N.cur={};N.bad={};N.flags={};N.ci=0;
   H.answers={};
   N.startsAt=Date.now()+3000;N.endsAt=N.cfg.time>0?N.startsAt+N.cfg.time*1000:0;
   N.phase="play";nbump();
+}
+function nGrace(by){
+  N.stopEnds=Date.now()+5000;N.stopBy=by||"";
+  var r=N.round;
+  setTimeout(function(){if(N&&isHostN()&&N.phase==="play"&&N.round===r)nCollect()},5100);
+  nbump();
 }
 function nCollect(){
   N.phase="collect";
@@ -882,7 +905,7 @@ function reduceN(a){
         N.scores={};N.round=0;N.usedL=[];nStartRound()}break;
     case "cats":nCats(a);break;
     case "stop":
-      if(N.phase==="play"&&Date.now()>=N.startsAt)nCollect();break;
+      if(N.phase==="play"&&Date.now()>=N.startsAt&&!N.stopEnds){var sp=N.players.filter(function(p){return p.id===a.id})[0];nGrace(sp?sp.name:"")}break;
     case "answers":
       if(N.phase==="collect"){
         H.answers[a.id]=(a.a||[]).map(function(x){return String(x||"").slice(0,200)});
@@ -956,6 +979,10 @@ function nHook(){
     if(isHostN())reduceN({type:"answers",id:ME.id,a:arr});else if(net)net.emit("act",{type:"answers",id:ME.id,a:arr});
   }
 }
+function nGraceBox(){
+  var sl=Math.max(0,Math.ceil((N.stopEnds+skew-Date.now())/1000));
+  return '<div class="ngr"><div class="ngt">'+(N.stopBy?esc(N.stopBy)+(N.stopBy===ME.name?' (tu)':'')+' ha premuto Stop!':'Tempo scaduto!')+'</div><div class="ngs">Finisci di scrivere</div><div class="ngn" id="ngn">'+sl+'</div><div class="bar"><div id="ngb"></div></div></div>';
+}
 function nValidate(){
   if(!N||N.phase!=="play")return;
   var L=N.letter.toLowerCase(),all=true;
@@ -973,7 +1000,13 @@ function tickN(){
       var en=N.endsAt+skew,left=Math.max(0,Math.ceil((en-now)/1000));
       var t=$("#ntm");if(t)t.textContent=Math.floor(left/60)+":"+String(left%60).padStart(2,"0");
       var b=$("#ntb");if(b)b.style.width=Math.min(100,Math.max(0,(en-now)/(N.cfg.time*1000)*100))+"%";
-      if(left<=0&&isHostN())nCollect();
+      if(left<=0&&isHostN()&&!N.stopEnds)nGrace("");
+    }
+    if(N.stopEnds){
+      var sl=Math.max(0,Math.ceil((N.stopEnds+skew-now)/1000));
+      var g=$("#ngn");if(g)g.textContent=sl;
+      var gb=$("#ngb");if(gb)gb.style.width=Math.min(100,Math.max(0,(N.stopEnds+skew-now)/5000*100))+"%";
+      if(sl<=0&&isHostN()&&N.phase==="play")nCollect();
     }
   }else if(N.phase==="review"){
     var re=N.revEnds+skew,l2=Math.max(0,Math.ceil((re-now)/1000));
@@ -1042,7 +1075,7 @@ function vNGame(){
     var counting=Date.now()<N.startsAt+skew;U.ncount=counting;
     if(counting)return hdr(rnd)+'<div class="mid" style="margin-top:50px"><p class="sub">La lettera è</p><div class="code" style="font-size:110px">'+esc(N.letter)+'</div><p class="sub">Si parte tra</p><div class="clock" id="ncd">3</div></div>';
     var f=N.cats.map(function(c,i){return '<p class="hint" style="margin-top:10px">'+esc(c)+'</p><input class="inp ncin" data-ci="'+i+'" autocomplete="off" autocapitalize="words" value="'+esc((U.ans&&U.ans[i])||"")+'">'}).join("");
-    return hdr(rnd)+'<div style="display:flex;align-items:center;justify-content:space-between"><div class="code" style="font-size:56px;letter-spacing:0">'+esc(N.letter)+'</div>'+(N.endsAt?'<div class="clock" style="font-size:38px;margin:0" id="ntm">--</div>':'<span class="chip">Senza limite</span>')+'</div>'+(N.endsAt?'<div class="bar"><div id="ntb"></div></div>':'')+f+'<div style="height:14px"></div><button class="btn" id="nstop" data-a="nstop" disabled>Stop!</button>';
+    return hdr(rnd)+'<div style="display:flex;align-items:center;justify-content:space-between"><div class="code" style="font-size:56px;letter-spacing:0">'+esc(N.letter)+'</div>'+(N.endsAt?'<div class="clock" style="font-size:38px;margin:0" id="ntm">--</div>':'<span class="chip">Senza limite</span>')+'</div>'+(N.endsAt?'<div class="bar"><div id="ntb"></div></div>':'')+f+'<div style="height:14px"></div><button class="btn" id="nstop" data-a="nstop" disabled>Stop!</button>'+(N.stopEnds?nGraceBox():'');
   case "collect":
     return hdr(rnd)+'<div class="mid" style="margin-top:80px"><h2>Tempo scaduto</h2><p class="sub">Raccolgo le risposte…</p></div>';
   case "review":
@@ -4913,6 +4946,7 @@ document.addEventListener("click",function(e){
   }
 });
 
+(function(){var _r=render;render=function(){var a=document.activeElement,ci=a&&a.classList&&a.classList.contains("ncin")?a.dataset.ci:null,ps=ci!=null?a.selectionStart:0;_r.apply(this,arguments);if(ci!=null){var e=document.querySelector('.ncin[data-ci="'+ci+'"]');if(e){e.focus();try{e.setSelectionRange(ps,ps)}catch(_){}}}}})();
 var ti=document.createElement("link");ti.rel="stylesheet";ti.href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css";document.head.appendChild(ti);
 render();
 </script>
