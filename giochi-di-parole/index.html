@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Giochi di parole</title>
+<title>Salotto</title>
 <meta name="claude:search" content="Raccolta di giochi di parole da fare con gli amici, ognuno sul proprio telefono e sincronizzati in tempo reale. Per ora c'è Impostore (ognuno riceve una parola segreta tranne l'impostore; si discute e si vota), Nomi, cose, città (una lettera a caso, categorie da compilare più in fretta degli altri, bandierina per contestare le parole), Taboo (a coppie: uno descrive la parola senza dire le parole vietate, il compagno indovina, gli avversari controllano). Stile scuro con font rotondo Quicksand e accento verde menta per Impostore. Simile a Spyfall o Undercover.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&amp;display=swap" rel="stylesheet">
@@ -539,7 +539,7 @@ function topbar(left,right){return '<div class="top"><div>'+left+'</div><div>'+(
 function back(a,v){return '<button class="ic" data-a="'+a+'"'+(v?' data-v="'+v+'"':'')+' aria-label="Indietro"><span style="font-size:24px">&#8592;</span></button>'}
 
 function vHub(){
-  return '<div style="height:24px"></div><h1>Giochi di parole</h1><p class="sub">Da giocare con gli amici, ognuno dal proprio telefono</p>'+
+  return '<div style="height:24px"></div><h1>Salotto</h1><p class="sub">Da giocare con gli amici, ognuno dal proprio telefono</p>'+
   '<button class="gm mint" data-a="go" data-v="imp"><i class="ti ti-mask"></i><div><b>Impostore</b><span>Scopri chi non conosce la parola</span></div></button>'+
   '<button class="gm sky" data-a="go" data-v="ncc"><i class="ti ti-pencil"></i><div><b>Nomi, cose, città</b><span>Una lettera, tante categorie, vince il più veloce</span></div></button>'+
   '<button class="gm coral" data-a="go" data-v="tab"><i class="ti ti-forbid"></i><div><b>Taboo</b><span>Fai indovinare la parola senza dirla</span></div></button>'+
