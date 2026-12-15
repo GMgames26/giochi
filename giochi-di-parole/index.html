@@ -2526,12 +2526,18 @@ function f4Line(b,idx,col){
 var TTL=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
 function ttLine(b){for(var i=0;i<8;i++){var l=TTL[i];if(b[l[0]]&&b[l[0]]===b[l[1]]&&b[l[0]]===b[l[2]])return l}return null}
 var BN=10,BNS=[5,4,3,3,2];
+function bnNear(cells,occ){
+  for(var i=0;i<cells.length;i++){var r=Math.floor(cells[i]/BN),c=cells[i]%BN;
+    for(var dr=-1;dr<=1;dr++)for(var dc=-1;dc<=1;dc++){var rr=r+dr,cc=c+dc;if(rr<0||rr>=BN||cc<0||cc>=BN)continue;if(occ[rr*BN+cc])return true}}
+  return false;
+}
 function bnRandom(){
   var occ={},ships=[],i,tries;
   for(i=0;i<BNS.length;i++){
     for(tries=0;tries<500;tries++){
       var h=Math.random()<.5,r=Math.floor(Math.random()*(h?BN:BN-BNS[i]+1)),c=Math.floor(Math.random()*(h?BN-BNS[i]+1:BN)),cells=[],ok=true,k;
       for(k=0;k<BNS[i];k++){var x=(h?r:r+k)*BN+(h?c+k:c);if(occ[x]){ok=false;break}cells.push(x)}
+      if(ok&&bnNear(cells,occ))ok=false;
       if(ok){cells.forEach(function(x){occ[x]=1});ships.push(cells);break}
     }
     if(tries>=500)return bnRandom();
@@ -2549,7 +2555,9 @@ function bnValid(s){
       if(k>0){if(h){if(x!==a[k-1]+1||Math.floor(x/BN)!==Math.floor(a[0]/BN))return false}else if(x!==a[k-1]+BN)return false}
     }
   }
-  lens.sort();return lens.join()===BNS.slice().sort().join();
+  lens.sort();if(lens.join()!==BNS.slice().sort().join())return false;
+  for(i=0;i<s.length;i++){var others={};s.forEach(function(sh,j){if(j!==i)sh.forEach(function(x){others[x]=1})});if(bnNear(s[i],others))return false}
+  return true;
 }
 function gbSimple(id,f){
   var col=GB.seat.w===id?"w":(GB.seat.b===id?"b":null);if(!col||GB.st.t!==col)return;
@@ -2787,7 +2795,7 @@ function vGBHome(){
   '<div class="err">'+esc(U.err)+'</div>'+
   '<button class="btn" data-a="gb_new">+ Nuova partita</button>'+
   '<button class="btn o" data-a="go" data-v="tvj">Entra con un codice</button>'+
-  '<button class="btn o" data-a="go" data-v="tvr">Regole</button><p class="hint mid" style="margin-top:12px">Versione Coppia 4</p>';
+  '<button class="btn o" data-a="go" data-v="tvr">Regole</button><p class="hint mid" style="margin-top:12px">Versione Coppia 5</p>';
 }
 function vGBNew(){
   var o=[[0,"Nessuno"],[5,"5 min"],[10,"10 min"],[15,"15 min"]].map(function(x){return '<button data-a="gb_set" data-v="'+x[0]+'" class="'+(GBC.mins===x[0]?'on':'')+'">'+x[1]+'</button>'}).join("");
@@ -2803,7 +2811,7 @@ function vGBJoin(){
 function vGBRules(){
   var T={f4:['Si gioca in due, a turno. Tocca una colonna: il disco cade fino in fondo.','Vince chi allinea per primo quattro dischi del proprio colore in orizzontale, verticale o diagonale. Se il tabellone si riempie senza vincitore, è patta.'],
   tt:['Si gioca in due: uno è X e uno è O. A turno si segna una casella libera della griglia 3×3.','Vince chi allinea per primo tre simboli uguali in orizzontale, verticale o diagonale. Se le caselle finiscono, è patta.'],
-  bn:['Ognuno ha una flotta di 5 navi (da 5, 4, 3, 3 e 2 caselle) su una griglia 10×10. Prima di iniziare puoi rimescolare lo schieramento finché non ti piace, poi tocca Pronto.','A turno si spara toccando una casella della griglia avversaria: acqua, colpito o affondato. Vince chi affonda per primo tutte le navi dell’avversario.']};
+  bn:['Ognuno ha una flotta di 5 navi (da 5, 4, 3, 3 e 2 caselle) su una griglia 10×10. Le navi non possono toccarsi: tra una nave e l’altra deve restare almeno una casella libera, anche in diagonale. Puoi piazzarle a mano o in modo casuale, poi tocca Pronto.','A turno si spara toccando una casella della griglia avversaria: acqua, colpito o affondato. Vince chi affonda per primo tutte le navi dell’avversario.']};
   if(T[U.tg])return topbar(back("go","tvh"),"")+'<h2>Regole</h2><div class="card">'+T[U.tg].map(function(t,i){return '<p class="t"'+(i===T[U.tg].length-1?' style="margin:0"':'')+'>'+t+'</p>'}).join("")+'</div>';
   if(U.tg==="ch")return topbar(back("go","tvh"),"")+'<h2>Regole</h2><div class="card">'+
   '<p class="t">Si gioca in due. Chi ha il bianco muove per primo. Tocca un pezzo per vedere dove può andare e poi tocca la casella di arrivo.</p>'+
@@ -2975,8 +2983,9 @@ document.addEventListener("click",function(e){
       var ln=BNS[sl],rr=Math.floor(ci/BN),cc=ci%BN,cells=[];
       if(U.bnH)cc=Math.min(cc,BN-ln);else rr=Math.min(rr,BN-ln);
       for(q=0;q<ln;q++)cells.push((U.bnH?rr:rr+q)*BN+(U.bnH?cc+q:cc));
-      var used=bnCells(U.bnShips);
-      if(cells.some(function(x){return used.indexOf(x)>=0})){toast("Si sovrappone a un’altra nave");break}
+      var usedO={};bnCells(U.bnShips).forEach(function(x){usedO[x]=1});
+      if(cells.some(function(x){return usedO[x]})){toast("Si sovrappone a un’altra nave");break}
+      if(bnNear(cells,usedO)){toast("Lascia una casella libera attorno alle navi");break}
       U.bnShips[sl]=cells;U.bnSel=null;for(q=0;q<BNS.length;q++)if(!U.bnShips[q]){U.bnSel=q;break}
       render();break}
     case "gb_bnready":if(bnCells(U.bnShips).length===17)gbsend("ready",{ships:U.bnShips});break;
