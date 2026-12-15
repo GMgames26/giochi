@@ -130,7 +130,12 @@ h2{font-size:20px;font-weight:700;margin:0 0 6px;text-align:center}
 .ttc.w svg{stroke:#f472b6}.ttc.b svg{stroke:#5eead4}
 .ttc.win{border-color:var(--ac);background:#3a1a2c}
 .bnb{display:grid;grid-template-columns:repeat(10,1fr);gap:1px;background:#0a2a45;border:2px solid #0a2a45;border-radius:8px;overflow:hidden}
-.bnb.big{width:min(100%,calc(var(--vh,100dvh) - 430px),360px);min-width:230px}.bnb.small{width:min(52%,160px)}
+.bnb.big{width:min(100%,calc(var(--vh,100dvh) - 450px),360px);min-width:230px}
+.bntr{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.bnt{display:flex;width:auto!important;flex:none;margin:0;min-height:0;justify-content:flex-start;gap:2px;padding:7px 8px;background:var(--sf);border:1px solid var(--bd);border-radius:9px}
+.bnt i{display:block;width:11px;height:11px;background:#7c8a99;border-radius:2px}
+.bnt.pl{opacity:.45}.bnt.sl{border-color:var(--ac);box-shadow:0 0 0 2px rgba(244,114,182,.35);opacity:1}.bnt.sl i{background:var(--ac)}
+.gact button:disabled.go{opacity:.4}.bnb.small{width:min(52%,160px)}
 .bnl{font-size:11px;color:var(--mu);margin-top:2px}
 .bq{aspect-ratio:1;background:#1d6fa5;position:relative}
 .bq[data-a]{cursor:pointer}
@@ -2761,7 +2766,7 @@ function vGBHome(){
   '<div class="err">'+esc(U.err)+'</div>'+
   '<button class="btn" data-a="gb_new">+ Nuova partita</button>'+
   '<button class="btn o" data-a="go" data-v="tvj">Entra con un codice</button>'+
-  '<button class="btn o" data-a="go" data-v="tvr">Regole</button><p class="hint mid" style="margin-top:12px">Versione Coppia 2</p>';
+  '<button class="btn o" data-a="go" data-v="tvr">Regole</button><p class="hint mid" style="margin-top:12px">Versione Coppia 3</p>';
 }
 function vGBNew(){
   var o=[[0,"Nessuno"],[5,"5 min"],[10,"10 min"],[15,"15 min"]].map(function(x){return '<button data-a="gb_set" data-v="'+x[0]+'" class="'+(GBC.mins===x[0]?'on':'')+'">'+x[1]+'</button>'}).join("");
@@ -2856,11 +2861,12 @@ function vGBGame(){
   return '<div class="kgm">'+hdr(k.name)+gbBar(opc,kind)+'<div class="gbd">'+bd+'</div>'+gbBar(my,kind)+
     '<p class="wst">'+stx+'</p><p class="hint mid bmsg" style="color:var(--ac)">'+esc(GB.msg||"")+'</p>'+promo+'<div class="gend">'+act+'</div></div>';
 }
+function bnCells(a){return (a||[]).reduce(function(x,y){return y?x.concat(y):x},[])}
 function bnBoard(shots,ships,rev,click,last){
   var h='',i,sset={};(ships||[]).forEach(function(x){sset[x]=1});var rset={};(rev||[]).forEach(function(x){rset[x]=1});
   for(i=0;i<BN*BN;i++){
     var sv=shots[i]||"",cl="bq"+(sset[i]?" sp":"")+(sv?" "+sv:"")+(!sv&&rset[i]?" rv":"")+(last&&last[0]===i?" lst":"");
-    h+='<div class="'+cl+'"'+(click&&!sv?' data-a="gb_sh" data-v="'+i+'"':'')+'></div>';
+    h+='<div class="'+cl+'"'+(click&&(!sv||click==="gb_bnc")?' data-a="'+(click===true?"gb_sh":click)+'" data-v="'+i+'"':'')+'></div>';
   }
   return h;
 }
@@ -2878,10 +2884,11 @@ function vGBOther(hdr,host){
       board+='<div class="ttc'+(t?' '+t:'')+(tl.indexOf(i)>=0?' win':'')+'" data-a="gb_sq" data-v="'+i+'">'+inner+'</div>'}
     board='<div class="ttb">'+board+'</div>';
   }else{
-    var mine=(U.bnShips||[]).reduce(function(a,x){return a.concat(x)},[]);
+    var mine=bnCells(U.bnShips);
     if(GB.phase==="setup"){
-      if(U.bnRound!==GB.round){U.bnShips=bnRandom();U.bnRound=GB.round;mine=U.bnShips.reduce(function(a,x){return a.concat(x)},[])}
-      board='<div class="bnb big">'+bnBoard([],mine,null,false)+'</div>';
+      if(U.bnRound!==GB.round){U.bnShips=[null,null,null,null,null];U.bnSel=0;U.bnH=true;U.bnRound=GB.round;mine=[]}
+      var tray=BNS.map(function(len,ix){var sq='';for(var q=0;q<len;q++)sq+='<i></i>';return '<button class="bnt'+(U.bnShips[ix]?' pl':'')+(U.bnSel===ix?' sl':'')+'" data-a="gb_bnt" data-v="'+ix+'" aria-label="Nave da '+len+'">'+sq+'</button>'}).join("");
+      board='<div class="bnb big">'+bnBoard([],mine,null,GB.ready[my]?false:"gb_bnc")+'</div>'+(GB.ready[my]?'':'<div class="bntr">'+tray+'</div>');
     }else{
       var eb='<div class="bnb big">'+bnBoard(GB.sh[my],null,over&&GB.rev?GB.rev[opc]:null,myTurn,null)+'</div>';
       var ob='<div class="bnl">La tua flotta</div><div class="bnb small">'+bnBoard(GB.sh[opc],mine,null,false)+'</div>';
@@ -2891,13 +2898,14 @@ function vGBOther(hdr,host){
       msg={m:"mancato: acqua",h:"colpito!",s:"colpito e affondato!"}[GB.lr.r];msg=(GB.lr.by===my?"Tu: ":gbName(GB.seat[GB.lr.by])+": ")+msg}
   }
   if(over)stx=GB.res.w?('<b>'+(GB.seat[GB.res.w]===ME.id?'Hai vinto!':esc(gbName(GB.seat[GB.res.w]))+' ha vinto')+'</b> · '+esc(GB.res.why)):('<b>Patta</b> · '+esc(GB.res.why));
-  else if(GB.phase==="setup")stx=GB.ready[my]?'<b>Flotta pronta</b> · in attesa dell’avversario':'<b>Schiera la tua flotta</b>';
+  else if(GB.phase==="setup")stx=GB.ready[my]?'<b>Flotta pronta</b> · in attesa dell’avversario':'<b>Schiera la tua flotta</b> · tocca la griglia';
   else stx=myTurn?'<b>Tocca a te</b>':'Tocca a '+esc(gbName(GB.seat[st.t]));
   var act;
   if(over){
     act='<div class="wtl">'+GB.players.map(function(p){return '<span class="chip">'+esc(p.name)+' · '+(GB.wins[p.id]||0)+'</span>'}).join(" ")+'</div>'+(host?'<button class="btn" style="margin:0" data-a="gb_rematch">Rivincita</button>':'<p class="sub" style="margin:0">In attesa dell’host…</p>')+'<button class="btn o" style="margin:0" data-a="gb_leave">Torna alla home</button>';
   }else if(GB.phase==="setup"&&!GB.ready[my]){
-    act='<div class="gact"><button data-a="gb_bnshuf">Rimescola</button><button data-a="gb_bnready" class="go">Pronto</button></div><div class="gact"><button data-a="gb_resign"'+(U.gconf?' class="red"':'')+'>'+(U.gconf?'Conferma abbandono':'Abbandona')+'</button></div>';
+    var full=bnCells(U.bnShips).length===17;
+    act='<div class="gact"><button data-a="gb_bnrot">'+(U.bnH?'Orizzontale':'Verticale')+' ↻</button><button data-a="gb_bnshuf">Casuale</button><button data-a="gb_bnclr">Svuota</button></div><div class="gact"><button data-a="gb_bnready" class="go"'+(full?'':' disabled')+'>Pronto</button></div><div class="gact"><button data-a="gb_resign"'+(U.gconf?' class="red"':'')+'>'+(U.gconf?'Conferma abbandono':'Abbandona')+'</button></div>';
   }else if(GB.offer&&GB.offer!==my){
     act='<div class="gof"><span>'+esc(gbName(GB.seat[GB.offer]))+' propone la patta</span><button data-a="gb_accept">Accetta</button><button data-a="gb_decline">Rifiuta</button></div>';
   }else{
@@ -2933,8 +2941,24 @@ document.addEventListener("click",function(e){
     case "gb_resign":if(!U.gconf){U.gconf=true;render()}else{U.gconf=false;gbsend("resign")}break;
     case "gb_promo":
       if(U.gpromo){var pm=U.gpromo;U.gpromo=null;U.gsel=null;gbsend("move",{f:pm.f,t:pm.t,p:v});render()}break;
-    case "gb_bnshuf":U.bnShips=bnRandom();render();break;
-    case "gb_bnready":gbsend("ready",{ships:U.bnShips});break;
+    case "gb_bnshuf":U.bnShips=bnRandom();U.bnSel=null;render();break;
+    case "gb_bnclr":U.bnShips=[null,null,null,null,null];U.bnSel=0;render();break;
+    case "gb_bnrot":U.bnH=!U.bnH;render();break;
+    case "gb_bnt":{var tx=+v;if(U.bnShips[tx])U.bnShips[tx]=null;U.bnSel=tx;render();break}
+    case "gb_bnc":{
+      if(!GB||GB.phase!=="setup"||!U.bnShips)break;
+      var ci=+v,occ=-1,q;
+      U.bnShips.forEach(function(sh,ix){if(sh&&sh.indexOf(ci)>=0)occ=ix});
+      var sl=U.bnSel;
+      if(sl==null||U.bnShips[sl]){if(occ>=0){U.bnShips[occ]=null;U.bnSel=occ;render()}break}
+      var ln=BNS[sl],rr=Math.floor(ci/BN),cc=ci%BN,cells=[];
+      if(U.bnH)cc=Math.min(cc,BN-ln);else rr=Math.min(rr,BN-ln);
+      for(q=0;q<ln;q++)cells.push((U.bnH?rr:rr+q)*BN+(U.bnH?cc+q:cc));
+      var used=bnCells(U.bnShips);
+      if(cells.some(function(x){return used.indexOf(x)>=0})){toast("Si sovrappone a un’altra nave");break}
+      U.bnShips[sl]=cells;U.bnSel=null;for(q=0;q<BNS.length;q++)if(!U.bnShips[q]){U.bnSel=q;break}
+      render();break}
+    case "gb_bnready":if(bnCells(U.bnShips).length===17)gbsend("ready",{ships:U.bnShips});break;
     case "gb_sh":if(GB&&GB.phase==="play"&&GB.st.t===gbMyCol())gbsend("move",{f:+v});break;
     case "gb_sq":
       if(GB&&GB.phase==="play"&&(GB.kind==="f4"||GB.kind==="tt")){if(GB.st.t===gbMyCol())gbsend("move",{f:GB.kind==="f4"?(+v)%F4W:+v});break}
