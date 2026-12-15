@@ -548,8 +548,8 @@ function vHub(){
   '<button class="gm tea" data-a="go" data-v="idh"><i class="ti ti-help-circle"></i><div><b>Indovina</b><span>Numeri o personaggi: tutti vedono, tranne te</span></div></button>'+
   '<button class="gm lim" data-a="go" data-v="skh"><i class="ti ti-layout-grid"></i><div><b>Scarabeo</b><span>Parole incrociate con dizionario italiano</span></div></button>'+
   '<button class="gm ora" data-a="go" data-v="sdh"><i class="ti ti-speakerphone"></i><div><b>So dire…</b><span>Rilancia: quante cose sai dire?</span></div></button>'+
-  '<button class="gm dad" data-a="go" data-v="ldh"><i class="ti ti-dice-5"></i><div><b>Dadi del bugiardo</b><span>Punta, rilancia, scopri il bluff (stile pirati)</span></div></button>'+
-  '<button class="gm pink" data-a="go" data-v="tav"><i class="ti ti-users"></i><div><b>Solo in coppia</b><span>Scacchi, Dama, Forza 4, Tris, Gobblet, Battaglia navale</span></div></button>';
+  '<button class="gm dad" data-a="go" data-v="ldh"><i class="ti ti-dice-5"></i><div><b>Perudo</b><span>Punta, rilancia, scopri il bluff (stile pirati)</span></div></button>'+
+  '<button class="gm pink" data-a="go" data-v="tav"><i class="ti ti-users"></i><div><b>In coppia</b><span>Scacchi, Dama, Forza 4, Tris, Gobblet, Battaglia navale</span></div></button>';
 }
 function vImp(){
   return topbar(back("go","hub"),"")+
@@ -3016,7 +3016,7 @@ function gbPc(code,kind,cls){
   return '<svg class="gpc '+(code.charAt(0)==="w"?"gwp":"gbp")+(cls?" "+cls:"")+'"><use href="#g'+code.charAt(1)+'"/></svg>'}
 function vTavList(){
   var b=function(k){var x=GBK[k];return '<button class="gm pink" data-a="gb_open" data-v="'+k+'"><i class="ti '+x.icon+'"></i><div><b>'+x.name+'</b><span>'+x.sub+'</span></div></button>'};
-  return topbar(back("go","hub"),"")+'<h1>Solo in coppia</h1><p class="sub">Sfida un amico, uno contro uno</p>'+["ch","dm","f4","tt","go","bn"].map(b).join("");
+  return topbar(back("go","hub"),"")+'<h1>In coppia</h1><p class="sub">Sfida un amico, uno contro uno</p>'+["ch","dm","f4","tt","go","bn"].map(b).join("");
 }
 function vGBHome(){
   var k=GBK[U.tg];
@@ -4539,7 +4539,7 @@ document.addEventListener("click",function(e){
   }
 });
 
-/* ===== Dadi del bugiardo (Liar's Dice / Perudo) ===== */
+/* ===== Perudo (Liar's Dice / Perudo) ===== */
 var LDC={dice:5,wild:true,calza:true,pal:true};
 try{var ldv0=JSON.parse(ls("gdp_ldc")||"null");if(ldv0)for(var ldk in LDC)if(ldv0[ldk]!==undefined)LDC[ldk]=ldv0[ldk]}catch(e){}
 function ldsave(){ls("gdp_ldc",JSON.stringify(LDC))}
@@ -4714,12 +4714,12 @@ function ldDefault(){
   U.ldf=f;U.ldq=Math.min(tot,ldMinQ(prev,f));U.ldtn=LD.tn;
 }
 function vLDHome(){
-  return topbar(back("go","hub"),"")+'<div class="mid" style="margin-top:6px"><i class="ti ti-dice-5" style="font-size:44px;color:var(--ac)"></i></div><h1>Dadi del bugiardo</h1><p class="sub">Il gioco dei pirati: punta, rilancia o scopri il bluff</p>'+
+  return topbar(back("go","hub"),"")+'<div class="mid" style="margin-top:6px"><i class="ti ti-dice-5" style="font-size:44px;color:var(--ac)"></i></div><h1>Perudo</h1><p class="sub">Il gioco dei pirati: punta, rilancia o scopri il bluff</p>'+
   '<p class="hint" style="margin-top:8px">Il tuo nome</p><input class="inp" id="nm" maxlength="12" placeholder="Come ti chiami?" value="'+esc(ME.name)+'">'+
   '<div class="err">'+esc(U.err)+'</div>'+
   '<button class="btn" data-a="ld_new">+ Nuova partita</button>'+
   '<button class="btn o" data-a="go" data-v="ldj">Entra con un codice</button>'+
-  '<button class="btn o" data-a="go" data-v="ldr">Regole</button><p class="hint mid" style="margin-top:12px">Versione Dadi 1</p>';
+  '<button class="btn o" data-a="go" data-v="ldr">Regole</button><p class="hint mid" style="margin-top:12px">Versione Perudo 1</p>';
 }
 function vLDNew(){
   var seg=function(k,vals,lab){return '<div class="seg">'+vals.map(function(v){return '<button data-a="ld_set" data-k="'+k+'" data-v="'+v+'" class="'+(String(LDC[k])===String(v)?'on':'')+'">'+lab(v)+'</button>'}).join("")+'</div>'};
@@ -4754,7 +4754,7 @@ function vLDGame(){
   if(!me)return '<div class="mid" style="margin-top:80px"><h2>Non puoi entrare</h2><p class="sub">La stanza è piena o la partita è già iniziata.</p><button class="btn" data-a="ld_leave">Torna alla home</button></div>';
   if(LD.phase==="lobby"){
     var pls=LD.players.map(function(p){return '<div class="pl'+(p.id===ME.id?' on':'')+'"><span>'+ldPlName(p)+'</span><span>'+(p.id===LD.hostId?'<small>host</small>':'')+(p.bot&&host?'<button data-a="ld_rmbot" data-v="'+p.id+'" class="ic" style="font-size:16px;padding:0 0 0 8px" aria-label="Rimuovi">&#10005;</button>':(p.bot?'<small>prova</small>':''))+'</span></div>'}).join("");
-    return hdr("Dadi")+'<p class="sub" style="margin-bottom:0">Codice stanza</p><p class="code">'+esc(LD.code)+'</p>'+
+    return hdr("Perudo")+'<p class="sub" style="margin-bottom:0">Codice stanza</p><p class="code">'+esc(LD.code)+'</p>'+
     '<div class="mid" style="margin:8px 0 12px"><button class="btn o sm" style="width:auto;padding:0 16px;margin:0" data-a="ld_copy">Copia codice</button></div>'+
     '<div style="margin-bottom:10px"><span class="chip ac">'+n+' giocatori</span> <span class="chip">'+LD.cfg.dice+' dadi</span> '+(LD.cfg.wild?'<span class="chip">jolly</span> ':'')+(LD.cfg.calza?'<span class="chip">calza</span> ':'')+(LD.cfg.pal?'<span class="chip">palifico</span>':'')+'</div>'+pls+
     (net&&net.kind==="local"?'<p class="hint mid" style="margin-top:6px">Modalità locale: gli altri giocatori devono aprire la pagina in un’altra scheda di questo browser.</p>':'')+
@@ -4763,7 +4763,7 @@ function vLDGame(){
   var rev=LD.rev,showAll=LD.phase==="reveal"||LD.phase==="over"&&!!rev,tot=ldTotal();
   if(LD.phase==="over"){
     var rk=[LD.win].concat(LD.out.slice().reverse());
-    return hdr("Dadi")+'<h2>'+esc(ldName(LD.win))+' vince!</h2><p class="sub">L’ultimo pirata con dei dadi in mano</p>'+
+    return hdr("Perudo")+'<h2>'+esc(ldName(LD.win))+' vince!</h2><p class="sub">L’ultimo pirata con dei dadi in mano</p>'+
     (rev?'<div class="idban" style="margin-bottom:10px;font-size:14px;text-align:left">'+esc(rev.msg)+'</div>':'')+
     rk.map(function(id,i){return '<div class="pl'+(i===0?' on':'')+'"><span>'+(i+1)+'. '+esc(ldName(id))+(id===ME.id?' (tu)':'')+'</span><span>'+(i===0?'<small>vincitore</small>':'')+'</span></div>'}).join("")+'<div class="grow"></div>'+
     (host?'<button class="btn" data-a="ld_rematch">Nuova partita</button>':'<p class="sub">In attesa dell’host…</p>')+'<button class="btn o" data-a="ld_leave">Torna alla home</button>';
