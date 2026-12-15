@@ -195,7 +195,10 @@ h2{font-size:20px;font-weight:700;margin:0 0 6px;text-align:center}
 .bq.lst{outline:2px solid #fff;outline-offset:-2px}
 .gact button.go{background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:600}
 .ctab{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;--tw:min(84px,21vw)}
-.ctb{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.ctb{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;position:relative}
+.pcd{position:absolute;left:50%;top:50%;width:min(70px,18vw);z-index:5;transform:translate(-50%,-50%);animation:pcin .45s ease-out both;filter:drop-shadow(0 6px 10px #000a)}
+.ct.tk{position:relative;z-index:1;transition:transform .9s cubic-bezier(.5,0,.3,1) .7s,opacity .5s ease-in 1.3s;}
+@keyframes pcin{from{transform:translate(-50%,-190%) scale(1.25);opacity:.2}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
 .ct{width:min(62px,16vw)}.ct.hl .kc{outline:2px solid var(--ac)}
 .chand{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.chand .bh{width:100%}.bh.dim{opacity:.4}
 .cch{display:flex;flex-direction:column;align-items:stretch}.cop{display:flex;flex-direction:column;gap:6px}
@@ -3441,6 +3444,11 @@ function scPlay(id,c,take){
   else opts.forEach(function(o){if(o.length===take.length&&o.every(function(x){return take.indexOf(x)>=0}))ok=true});
   if(!ok)return;
   h.splice(i,1);
+  if(take.length){C.sh={id:id,c:c,take:take.slice()};C.hold=true;CH.resolveAt=Date.now()+2400;CH.scP={id:id,c:c,take:take.slice()};C.msg=cgName(id)+" prende con "+bCardName(c);cgBump();return}
+  scAfter(id,c,take);
+}
+function scResolve(){var q=CH.scP;C.hold=false;C.sh=null;CH.scP=null;if(q)scAfter(q.id,q.c,q.take)}
+function scAfter(id,c,take){
   var allEmpty=C.players.every(function(p){return !CH.hands[p.id].length});
   var scopa=false;
   if(take.length){
@@ -3607,7 +3615,7 @@ function cgSend(type,extra){
 function tickC(){
   if(!C||!isHostC()||C.phase!=="play")return;
   var now=Date.now();
-  if(C.hold){if(now>=CH.resolveAt)trResolve();return}
+  if(C.hold){if(now>=CH.resolveAt){if(C.kind==="sco")scResolve();else trResolve()}return}
   var id=cgCur();if(!cgBot(id)||now<CH.botAt)return;
   CH.botAt=now+900;
   if(C.kind==="sco"){var m=scBot(id);if(m)scPlay(id,m.c,m.take)}
@@ -3675,11 +3683,11 @@ function vCGGame(){
       var sx=s.st==="bust"?'sballato':(t===7.5?'sette e mezzo!':(s.st==="stand"?'sta':(p.id===cur?'pensa…':'')));
       return '<div class="smr'+(p.id===cur&&s.st==="play"?' cur':'')+(s.st==="bust"?' bust':'')+(t===7.5?' top':'')+'"><div class="nm"><b>'+esc(p.name)+'</b><small>'+sx+'</small></div><div class="cs">'+h.map(function(c){return cgSmall(c,C.ld&&C.ld.id===p.id&&C.ld.c===c?'new':'')}).join("")+'</div><span class="tt">'+t+'</span></div>'}).join("")+'</div>';
   }
-  var info=C.hold?esc(cgName(trBest(C.trick).id))+' prende la mano':(mine?'Tocca a te':'Tocca a '+esc(cgName(cur)));
+  var info=C.sh?'':C.hold?esc(cgName(trBest(C.trick).id))+' prende la mano':(mine?'Tocca a te':'Tocca a '+esc(cgName(cur)));
   var mid='',act='';
   if(k==="sco"){
-    var tc=C.table.map(function(c){var hl=U.cch&&U.cch.opts.some(function(o){return o.indexOf(c)>=0});return '<div class="ct'+(hl?' hl':'')+'">'+cgSmall(c)+'</div>'}).join("");
-    mid='<div class="ctb">'+(tc||'<p class="hint">Tavolo vuoto</p>')+'</div><p class="hint mid" style="margin:0">'+(C.stockN?'Mazzo '+C.stockN:'Ultima mano')+'</p>';
+    var tc=C.table.map(function(c){var hl=U.cch&&U.cch.opts.some(function(o){return o.indexOf(c)>=0});var tk=C.sh&&C.sh.take.indexOf(c)>=0;return '<div class="ct'+(hl?' hl':'')+(tk?' tk':'')+'">'+cgSmall(c)+'</div>'}).join("");
+    mid='<div class="ctb">'+(tc||'<p class="hint">Tavolo vuoto</p>')+(C.sh?'<div class="pcd">'+cgSmall(C.sh.c)+'</div>':'')+'</div><p class="hint mid" style="margin:0">'+(C.stockN?'Mazzo '+C.stockN:'Ultima mano')+'</p>';
     if(U.cch){
       act='<div class="cch"><p class="hint mid" style="margin:0 0 6px">Scegli cosa prendere con '+esc(bCardName(U.cch.c))+'</p><div class="cop">'+U.cch.opts.map(function(o,i){return '<button data-a="cg_take" data-v="'+i+'">'+o.map(function(c){return cgSmall(c)}).join("")+'</button>'}).join("")+'</div><button class="btn o sm" style="margin:6px 0 0" data-a="cg_cancel">Annulla</button></div>';
     }
@@ -4955,6 +4963,8 @@ document.addEventListener("click",function(e){
 });
 
 (function(){var _r=render;render=function(){var a=document.activeElement,ci=a&&a.classList&&a.classList.contains("ncin")?a.dataset.ci:null,ps=ci!=null?a.selectionStart:0;_r.apply(this,arguments);if(ci!=null){var e=document.querySelector('.ncin[data-ci="'+ci+'"]');if(e){e.focus();try{e.setSelectionRange(ps,ps)}catch(_){}}}}})();
+(function(){var _r2=render;render=function(){_r2.apply(this,arguments);if(typeof C!=="undefined"&&C&&C.sh){var pc=document.querySelector(".pcd");if(pc){var b=pc.parentNode.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2;
+ var tk=[].slice.call(document.querySelectorAll(".ct.tk"));setTimeout(function(){tk.forEach(function(e){var r=e.getBoundingClientRect();e.style.transform="translate("+(cx-(r.left+r.width/2))+"px,"+(cy-(r.top+r.height/2))+"px) scale(.8)";e.style.opacity="0"})},30)}}}})();
 var ti=document.createElement("link");ti.rel="stylesheet";ti.href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css";document.head.appendChild(ti);
 render();
 </script>
