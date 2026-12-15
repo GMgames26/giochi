@@ -3343,7 +3343,13 @@ var SCP={7:21,6:18,1:16,5:15,4:14,3:13,2:12,8:10,9:10,10:10};
 var TRO=[3,2,1,10,9,8,7,6,5,4],TRT={1:3,2:1,3:1,8:1,9:1,10:1};
 function trStr(c){return 10-TRO.indexOf(bRank(c))}
 function smVal(c){var r=bRank(c);return r<=7?r:.5}
-function smTot(h){var t=0;h.forEach(function(c){t+=smVal(c)});return t}
+function smMat(h){var m=0,t=0;h.forEach(function(c){if(c==="D10")m++;else t+=smVal(c)});if(!m)return null;
+  var vs=[7,6,5,4,3,2,1,.5];
+  for(var i=0;i<m;i++){var v=.5;for(var j=0;j<vs.length;j++){if(t+vs[j]<=7.5){v=vs[j];break}}t+=v;if(i===m-1)return v}
+  return null}
+function smTot(h){var t=0,m=0;h.forEach(function(c){if(c==="D10")m++;else t+=smVal(c)});
+  for(var i=0;i<m;i++){var v=.5,vs=[7,6,5,4,3,2,1,.5];for(var j=0;j<vs.length;j++){if(t+vs[j]<=7.5){v=vs[j];break}}t+=v}
+  return t}
 function isHostC(){return !!C&&C.hostId===ME.id}
 function cgHandOf(id){return isHostC()?((CH&&CH.hands[id])||[]):((U.chall||{})[id]||[])}
 function cgMyHand(){return isHostC()?((CH&&CH.hands[ME.id])||[]):(U.ch||[])}
@@ -3681,7 +3687,7 @@ function vCGGame(){
     mid='<div class="btr" style="height:auto;min-height:calc(var(--tw)*1.45 + 22px)">'+tr+'</div><p class="hint mid" style="margin:0">'+(C.stockN?'Mazzo '+C.stockN+' · si può non rispondere al seme':'Rispondi al seme')+'</p>';
   }else{
     var st=C.sm[ME.id],t=smTot(hand);
-    mid='<div class="smh">'+hand.map(function(c){return cgSmall(c,C.ld&&C.ld.id===ME.id&&C.ld.c===c?'new':'')}).join("")+'</div><p class="sub" style="margin:4px 0;text-align:center">Totale <b style="color:var(--ac);font-size:22px">'+t+'</b>'+(st.st==="bust"?' · sballato':(st.st==="stand"?' · stai':''))+'</p>';
+    mid='<div class="smh">'+hand.map(function(c){return cgSmall(c,C.ld&&C.ld.id===ME.id&&C.ld.c===c?'new':'')}).join("")+'</div><p class="sub" style="margin:4px 0;text-align:center">Totale <b style="color:var(--ac);font-size:22px">'+t+'</b>'+(smMat(hand)!=null?' <small style="color:var(--mu)">(matta = '+smMat(hand)+')</small>':'')+(st.st==="bust"?' · sballato':(st.st==="stand"?' · stai':''))+'</p>';
     if(mine&&st.st==="play")act='<div class="gact"><button data-a="cg_hit" class="go">Carta</button><button data-a="cg_stand">Sto</button></div>';
   }
   var hh='';
