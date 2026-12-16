@@ -5091,14 +5091,20 @@ function mkRoom(o){
 }
 /* ===== MEMORY ===== */
 var MMT=[["01_pizza","🍕"],["02_gelato","🍦"],["03_caffe","☕"],["04_limone","🍋"],["05_anguria","🍉"],["06_peperoncino","🌶️"],["07_gatto","🐱"],["08_cane","🐶"],["09_pesce","🐟"],["10_gufo","🦉"],["11_farfalla","🦋"],["12_tartaruga","🐢"],["13_sole","☀️"],["14_luna","🌙"],["15_stella","⭐"],["16_fiore","🌸"],["17_albero","🌳"],["18_fungo","🍄"],["19_chitarra","🎸"],["20_pallone","⚽"],["21_bicicletta","🚲"],["22_chiave","🔑"],["23_razzo","🚀"],["24_cuore","❤️"],["25_libro","📖"],["26_ombrello","☂️"],["27_corona","👑"],["28_orologio","⏰"]];
-var MM=mkRoom({k:"mm",g:"m",pfx:"mem-",pm:6,min:2,icon:"ti-brain",title:"Memory",sub:"Trova le coppie, a turno, con gli amici",cfg0:{pairs:8},
+var MMTH={
+ classico:{n:"Classico",dir:"memoria/",t:MMT},
+ magia:{n:"Magia",dir:"memoria/magia/",t:[["01_bacchetta","🪄"],["02_libro","📕"],["03_calderone","🍲"],["04_drago","🐉"],["05_candela","🕯️"],["06_rospo","🐸"],["07_fenice","🔥"],["08_unicorno","🦄"],["09_pozione","⚗️"],["10_scopa","🧹"],["11_serpente","🐍"],["12_ragno","🕷️"],["13_gufo","🦉"],["14_albero","🌳"],["15_auto_volante","🚗"]]}};
+function mmTh(S){return MMTH[(S&&S.cfg&&S.cfg.theme)||"classico"]||MMTH.classico}
+var MM=mkRoom({k:"mm",g:"m",pfx:"mem-",pm:6,min:2,icon:"ti-brain",title:"Memory",sub:"Trova le coppie, a turno, con gli amici",cfg0:{pairs:8,theme:"classico"},
   newH:function(){return {botAt:0,seen:{}}},
   newS:function(){return {cards:[],up:[],own:{},turn:0,tn:0,sc:{},res:null,win:[]}},
-  chips:function(S){return '<span class="chip">'+S.cfg.pairs+' coppie</span>'},
-  newView:function(R){return '<div class="row"><p class="lbl">Numero di coppie</p><p class="hint">Più coppie, partita più lunga</p>'+R.seg("pairs",[6,8,12,18,24],function(v){return v})+'</div>'},
+  chips:function(S){return '<span class="chip">'+S.cfg.pairs+' coppie</span> <span class="chip">'+mmTh(S).n+'</span>'},
+  newView:function(R){var th=MMTH[R.cfg.theme]||MMTH.classico,mx=th.t.length,vals=[6,8,12,18,24].filter(function(v){return v<=mx});
+    return '<div class="row"><p class="lbl">Tema</p><p class="hint">Le immagini delle carte</p>'+R.seg("theme",Object.keys(MMTH),function(v){return MMTH[v].n})+'</div>'+
+    '<div class="row"><p class="lbl">Numero di coppie</p><p class="hint">Più coppie, partita più lunga</p>'+R.seg("pairs",vals,function(v){return v})+'</div>'},
   rules:['Le carte sono coperte. A turno giri due carte: se sono uguali le tieni (e giri ancora), altrimenti si rigirano e passa il turno.','Ricorda dove sono le carte che vedi girare agli altri. Vince chi alla fine ha più coppie.','Puoi scegliere da 6 a 24 coppie. Le immagini cambiano a ogni partita.'],
   start:function(R){
-    var S=R.S,pr=S.cfg.pairs,idx=shuffle(MMT.map(function(x,i){return i})).slice(0,pr),c=[];
+    var S=R.S,th=mmTh(S),pr=Math.min(S.cfg.pairs,th.t.length);S.cfg.pairs=pr;var idx=shuffle(th.t.map(function(x,i){return i})).slice(0,pr),c=[];
     idx.forEach(function(i){c.push(i,i)});
     S.cards=shuffle(c);S.up=[];S.own={};S.sc={};S.res=null;S.win=[];S.players.forEach(function(p){S.sc[p.id]=0});
     S.turn=Math.floor(Math.random()*S.players.length);S.tn=1;S.phase="play";R.H.seen={};R.H.botAt=Date.now()+1200;R.bump();
@@ -5117,7 +5123,7 @@ var MM=mkRoom({k:"mm",g:"m",pfx:"mem-",pm:6,min:2,icon:"ti-brain",title:"Memory"
   reset:function(){U.mmx=0}
 });
 function mmCols(n){return n<=24?4:6}
-function mmFace(t){var m=MMT[t];return '<span class="mmf"><b>'+m[1]+'</b><img src="memoria/'+m[0]+'.png" alt="" draggable="false" onerror="this.remove()"></span>'}
+function mmFace(t,S){var th=mmTh(S),m=th.t[t];return '<span class="mmf"><b>'+m[1]+'</b><img src="'+th.dir+m[0]+'.png" alt="" draggable="false" onerror="this.remove()"></span>'}
 function mmView(R,host){
   var S=R.S,cur=S.players[S.turn],my=S.phase==="play"&&cur.id===ME.id&&!S.res;
   var n=S.cards.length,cols=mmCols(n);
@@ -5125,7 +5131,7 @@ function mmView(R,host){
     var own=S.own[i],up=S.up.indexOf(i)>=0;
     var cls=own!==undefined?'ok':(up?'up':'dn');
     var oc=own!==undefined?' style="--oc:'+mmCol(S,own)+'"':'';
-    return '<button class="mmc '+cls+'"'+oc+' data-a="mm_flip" data-v="'+i+'"'+(my&&own===undefined&&!up&&S.up.length<2?'':' disabled')+'><span class="mmi"><span class="mmb"></span>'+mmFace(t)+'</span></button>';
+    return '<button class="mmc '+cls+'"'+oc+' data-a="mm_flip" data-v="'+i+'"'+(my&&own===undefined&&!up&&S.up.length<2?'':' disabled')+'><span class="mmi"><span class="mmb"></span>'+mmFace(t,S)+'</span></button>';
   }).join("");
   var rows=S.players.map(function(p,pi){
     return '<div class="mmp'+(S.phase==="play"&&p.id===cur.id?' cur':'')+'" style="--oc:'+mmCol(S,p.id)+'"><i></i><b>'+esc(p.name)+(p.id===ME.id?' (tu)':'')+'</b><span>'+(S.sc[p.id]||0)+'</span></div>';
