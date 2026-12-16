@@ -63,7 +63,7 @@ html:has(#app.sc),html:has(#app.sc) body{background:#0d3a2e}
 #app.sc .lb,#app.sc .lb.gd{font-size:11px;font-weight:700;letter-spacing:.06em;margin-top:2px}#app.sc .lb{color:var(--mu)}#app.sc .gd{color:var(--ac)}#app.sc .rd{color:#ff9a86}
 #app.sc .btn.o{border-color:var(--ac);color:var(--ac)}#app.sc .btn.o.sm{border-color:var(--bd);color:var(--mu)}
 .scr{display:flex;flex-direction:column;gap:10px;position:relative;flex:1}
-#app.sc{height:100dvh;min-height:0;overflow:hidden;padding:calc(20px + env(safe-area-inset-top)) 14px calc(10px + env(safe-area-inset-bottom))}
+#app.sc{height:100dvh;min-height:0;overflow:hidden;padding:calc(36px + env(safe-area-inset-top)) 14px calc(10px + env(safe-area-inset-bottom))}
 #app.sc .scr{min-height:0;gap:6px;flex:1}
 #app.sc .scht{font-size:17px;line-height:1.1}#app.sc .schs{font-size:11px}
 #app.sc .scsl{width:46px;height:46px;border-radius:11px}#app.sc .scsl img{width:42px!important;height:42px!important}
@@ -76,7 +76,7 @@ html:has(#app.sc),html:has(#app.sc) body{background:#0d3a2e}
 #app.sc .scbt .btn{min-height:44px;padding:0}
 #app.sc .scbn{padding:4px 10px;font-size:11px}
 #app.sc .scpk{margin:6px 0}#app.sc .scsm{gap:4px}
-#app.sc .scdg{grid-template-columns:repeat(8,1fr);gap:6px 4px;padding:8px 6px}
+#app.sc .scdg{grid-template-columns:repeat(8,1fr);gap:6px 4px;padding:8px 6px}#app.sc .scdg.big{grid-template-columns:repeat(6,1fr);gap:10px 6px;padding:12px 8px}
 #app.sc .scfan{height:196px;flex:none}#app.sc .scttl{margin:14px 0 10px}#app.sc .scbigt{font-size:38px}#app.sc .scsub{font-size:18px}
 #app.sc .scrul p{font-size:12px;line-height:1.35}#app.sc .scrul h4{margin:6px 0 1px;font-size:13px}
 @media(max-height:740px){#app.sc .scgr{width:88%;margin:0 auto}#app.sc .schd{padding-right:6%;padding-left:6%}}@media(max-height:690px){#app.sc .scgr{width:78%}#app.sc .schd{padding-right:12%;padding-left:12%}#app.sc .scsl{width:38px;height:38px}#app.sc .scsl img{width:34px!important;height:34px!important}}
@@ -558,7 +558,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="16/12 · 19:20";
+var APPV="16/12 · 20:10";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -931,7 +931,8 @@ function render(){
   if(U.screen==="car"){preDeck("n");preDeck("f")}else if(U.screen.indexOf("bri")===0)preDeck("n");else if(U.screen.indexOf("s40")===0)preDeck("f");
   if(!OWN&&!GATE_OK.test(U.screen))U.screen=U.err?"gsj":"gst";
   var app=$("#app");app.className=U.screen==="hub"?"":(U.screen.indexOf("ncc")===0?"ncc":(U.screen.indexOf("tab")===0?"tab":((U.screen.indexOf("car")===0||U.screen.indexOf("s40")===0||U.screen.indexOf("bri")===0||U.screen.indexOf("cg")===0)?"car":(U.screen.indexOf("wor")===0?"wor":(U.screen==="tav"||/^tv/.test(U.screen)?"tav":"imp")))));
-  if(U.screen.indexOf("sd")===0)app.className="sd";else if(/^sk[hnjrg]$/.test(U.screen))app.className="sk";if(/^id[hnjrg]$/.test(U.screen))app.className="idv";if(/^ld[hnjrg]$/.test(U.screen))app.className="ld";if(/^mm[hnjrg]$/.test(U.screen))app.className="mm";if(/^hg[hnjrg]$/.test(U.screen))app.className="hg";if(/^pb[hnjrg]$/.test(U.screen))app.className="pb";if(/^lp[hnjrg]$/.test(U.screen))app.className="lp";if(/^sc[hgra]$/.test(U.screen))app.className="sc";if(/^su[hg]$/.test(U.screen))app.className="su"+(SUC.theme==="chiaro"?" sul":"");if(U.screen==="gst"||U.screen==="gsj")app.className="";if(/^sk/.test(U.screen))skLoad();
+  if(U.screen.indexOf("sd")===0)app.className="sd";else if(/^sk[hnjrg]$/.test(U.screen))app.className="sk";if(/^id[hnjrg]$/.test(U.screen))app.className="idv";if(/^ld[hnjrg]$/.test(U.screen))app.className="ld";if(/^mm[hnjrg]$/.test(U.screen))app.className="mm";if(/^hg[hnjrg]$/.test(U.screen))app.className="hg";if(/^pb[hnjrg]$/.test(U.screen))app.className="pb";if(/^lp[hnjrg]$/.test(U.screen))app.className="lp";if(/^sc[hgra]$/.test(U.screen))app.className="sc";
+  try{var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute("content",app.className==="sc"?"#0d3a2e":"#1f2a44")}catch(e){}if(/^su[hg]$/.test(U.screen))app.className="su"+(SUC.theme==="chiaro"?" sul":"");if(U.screen==="gst"||U.screen==="gsj")app.className="";if(/^sk/.test(U.screen))skLoad();
   var h="";
   switch(U.screen){
     case "gst":h=vGate();break;case "gsj":h=vGuest();break;
@@ -6861,7 +6862,7 @@ function vSCDeck(){
   var pn=RGR.deck.filter(function(c){return c.fx}).length,sg=RGR.deck.filter(function(c){return c.seal}).length,ed=RGR.deck.filter(function(c){return c.ed}).length;
   var back=RGR.phase==="round"?"round":RGR.phase;
   return '<div class="scr">'+rgHdr(pick?'Scegli una carta':'Il tuo mazzo',pick?(pick+' · '+RGSM[pick].n+': '+RGSM[pick].d):RGR.deck.length+' carte','<button class="scpill" data-a="sc_dclose">Chiudi</button>')+
-  '<div class="sccn three"><div><small>POTENZIATE</small><b>'+pn+'</b></div><div><small>SIGILLI</small><b>'+sg+'</b></div><div><small>EDIZIONI</small><b>'+ed+'</b></div></div><div class="sctabs">'+tabs+'</div><div class="scdg">'+g+'</div>'+det+'<div class="scfl"></div>'+
+  '<div class="sccn three"><div><small>POTENZIATE</small><b>'+pn+'</b></div><div><small>SIGILLI</small><b>'+sg+'</b></div><div><small>EDIZIONI</small><b>'+ed+'</b></div></div><div class="sctabs">'+tabs+'</div><div class="scdg'+(cs.length<=12?" big":"")+'">'+g+'</div>'+det+'<div class="scfl"></div>'+
   '<div class="scbt">'+(pick?'<button class="btn o" data-a="sc_dclose">Annulla</button><button class="btn" data-a="sc_dapply"'+(sel?'':' disabled')+'>Usa il '+pick+'</button>':'<button class="btn" data-a="sc_dclose">Torna indietro</button>')+'</div></div>';
 }
 function vSCEnd(){
