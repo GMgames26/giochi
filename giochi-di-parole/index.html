@@ -72,6 +72,20 @@ h2{font-size:20px;font-weight:700;margin:0 0 6px;text-align:center}
 .mmf b{font-size:min(9vw,40px);font-weight:400}
 .mmf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .mmc.ok .mmf{box-shadow:inset 0 0 0 4px var(--oc);filter:saturate(.85) brightness(.92)}
+#app.pb{--bg:#1c1022;--sf:#2a1a33;--bd:#4d3160;--tx:#f8eaff;--mu:#c9a6dc;--ac:#e879f9;--on:#2a0636}
+#app.lp{--bg:#0b0f1a;--sf:#151c2e;--bd:#2a3550;--tx:#e8edf8;--mu:#93a1c4;--ac:#fbbf24;--on:#201500}
+#app.pb:has(.grow),#app.lp:has(.grow){height:100dvh;min-height:0;overflow:auto}
+.pbg{display:flex;flex-direction:column;gap:8px;flex:1}
+.pbq{font-size:22px;font-weight:800;text-align:center;padding:18px 12px;background:var(--sf);border:2px solid var(--bd);border-radius:18px;line-height:1.3;margin:4px 0}
+button.pl{cursor:pointer;color:var(--tx);font:inherit;font-weight:600}
+.pl.sel{border-color:var(--ac);box-shadow:inset 0 0 0 2px var(--ac)}.pl:disabled{opacity:.55}.pl.lpd{opacity:.4;text-decoration:line-through}
+.pbr{background:var(--sf);border:1.5px solid var(--bd);border-radius:14px;padding:8px 12px;margin-bottom:6px}.pbr.win{border-color:var(--ac)}
+.pbrh{display:flex;justify-content:space-between;font-weight:700}.pbrh b{color:var(--ac)}
+.pbbar{height:8px;background:var(--bd);border-radius:6px;margin-top:6px;overflow:hidden}.pbbar i{display:block;height:100%;background:var(--ac)}
+.pbr small{display:block;color:var(--mu);margin-top:4px}
+.lpme{text-align:center;background:var(--sf);border:2px solid var(--ac);border-radius:18px;padding:16px;margin:8px 0}.lpr{font-size:64px;line-height:1}.lpme h3{margin:6px 0;font-size:24px;color:var(--ac)}.lpme p{margin:6px 0;color:var(--tx)}.lpme .lpx{color:var(--mu)}
+.lpbar{display:flex;justify-content:space-between;align-items:center;font-size:18px}.lpbar span{font-variant-numeric:tabular-nums;color:var(--ac);font-weight:800}
+.lpdd{display:flex;justify-content:space-between;font-size:14px;padding:4px 2px;color:var(--mu)}
 .hgg{display:flex;flex-direction:column;gap:8px}
 .hgs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:2px}
 .hgfig{display:flex;gap:12px;align-items:center}.hgf{width:104px;height:128px;color:var(--ac);flex:none}
@@ -444,7 +458,7 @@ function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionSt
 var LOGO8='<svg class="logo8" viewBox="0 0 170 170" role="img" aria-label="Sal8"><rect width="170" height="170" rx="36" fill="#1f2a44"/><text x="28" y="62" font-size="44" fill="#fdf6e6" font-weight="700" style="font-family:Quicksand,sans-serif">Sal</text><g transform="rotate(-8 124 46)"><rect x="102" y="24" width="44" height="44" rx="10" fill="#fdf6e6"/><text x="124" y="62" text-anchor="middle" font-size="44" fill="#1f2a44" font-weight="700" style="font-family:Quicksand,sans-serif">8</text></g><rect x="30" y="86" width="110" height="62" rx="16" fill="#d98e2c"/><rect x="38" y="91" width="45" height="32" rx="11" fill="#f4b860"/><rect x="87" y="91" width="45" height="32" rx="11" fill="#f4b860"/><rect x="30" y="118" width="53" height="22" rx="8" fill="#f9c97a"/><rect x="87" y="118" width="53" height="22" rx="8" fill="#f9c97a"/><rect x="24" y="136" width="122" height="12" rx="6" fill="#c07a22"/><rect x="14" y="98" width="28" height="48" rx="13" fill="#e8a23c"/><rect x="128" y="98" width="28" height="48" rx="13" fill="#e8a23c"/><rect x="18" y="101" width="20" height="9" rx="4.5" fill="#f4b860"/><rect x="132" y="101" width="20" height="9" rx="4.5" fill="#f4b860"/><rect x="30" y="148" width="9" height="11" rx="2.5" fill="#c07a22"/><rect x="131" y="148" width="9" height="11" rx="2.5" fill="#c07a22"/></svg>';
 var OWN_SALT="sal8-v1",OWN_HASH="2c9b49469ce2be91f0a0a25765eebc6bd8b309ff4fed16f71ff2fdb0b4db7051";
 var OWN=false;try{OWN=localStorage.getItem("gdp_own")===OWN_HASH}catch(e){}
-var GCL={"imp-":"A","ncc-":"B","tab-":"C","s40-":"D","bri-":"E","wor-":"F","sca-":"G","dam-":"H","for-":"J","tri-":"K","nav-":"L","gob-":"M","sap-":"N","skb-":"P","idv-":"Q","ldd-":"R","sco-":"S","tre-":"T","set-":"U","mem-":"V","hgm-":"W"};
+var GCL={"imp-":"A","ncc-":"B","tab-":"C","s40-":"D","bri-":"E","wor-":"F","sca-":"G","dam-":"H","for-":"J","tri-":"K","nav-":"L","gob-":"M","sap-":"N","skb-":"P","idv-":"Q","ldd-":"R","sco-":"S","tre-":"T","set-":"U","mem-":"V","hgm-":"W","lup-":"X","pro-":"Y"};
 var ME={id:ss("gdp_id")||rid(),name:(ls("gdp_name")||"").slice(0,12)};
 ss("gdp_id",ME.id);
 var cfg={max:6,imp:1,turns:2,rounds:3,cat:true,timer:3,last:true};
@@ -641,6 +655,8 @@ function vHub(){
   '<button class="gm ora" data-a="go" data-v="sdh"><i class="ti ti-speakerphone"></i><div><b>So dire…</b><span>Rilancia: quante cose sai dire?</span></div></button>'+
   '<button class="gm dad" data-a="go" data-v="ldh"><i class="ti ti-dice-5"></i><div><b>Perudo</b><span>Punta, rilancia, scopri il bluff (stile pirati)</span></div></button>'+
   '<button class="gm tea" data-a="go" data-v="mmh"><i class="ti ti-brain"></i><div><b>Memory</b><span>Trova le coppie, vince chi ne ha di più</span></div></button>'+
+  '<button class="gm viol" data-a="go" data-v="lph"><i class="ti ti-moon-stars"></i><div><b>Lupi</b><span>Il villaggio contro i lupi: scopri chi mente</span></div></button>'+
+  '<button class="gm pink" data-a="go" data-v="pbh"><i class="ti ti-users-group"></i><div><b>Chi è più probabile?</b><span>Una domanda, tutti votano un amico</span></div></button>'+
   '<button class="gm coral" data-a="go" data-v="hgh"><i class="ti ti-skull"></i><div><b>Impiccato</b><span>Uno sceglie la parola, gli altri la indovinano</span></div></button>'+
   '<button class="gm sky" data-a="go" data-v="suh"><i class="ti ti-numbers"></i><div><b>Sudoku</b><span>3 livelli, appunti, massimo 3 errori</span></div></button>'+
   '<button class="gm pink" data-a="go" data-v="tav"><i class="ti ti-users"></i><div><b>In coppia</b><span>Scacchi, Dama, Forza 4, Tris, Gobblet, Battaglia navale</span></div></button>'+
@@ -768,7 +784,7 @@ function render(){
   if(U.screen==="car"){preDeck("n");preDeck("f")}else if(U.screen.indexOf("bri")===0)preDeck("n");else if(U.screen.indexOf("s40")===0)preDeck("f");
   if(!OWN&&!GATE_OK.test(U.screen))U.screen=U.err?"gsj":"gst";
   var app=$("#app");app.className=U.screen==="hub"?"":(U.screen.indexOf("ncc")===0?"ncc":(U.screen.indexOf("tab")===0?"tab":((U.screen.indexOf("car")===0||U.screen.indexOf("s40")===0||U.screen.indexOf("bri")===0||U.screen.indexOf("cg")===0)?"car":(U.screen.indexOf("wor")===0?"wor":(U.screen==="tav"||/^tv/.test(U.screen)?"tav":"imp")))));
-  if(U.screen.indexOf("sd")===0)app.className="sd";else if(/^sk[hnjrg]$/.test(U.screen))app.className="sk";if(/^id[hnjrg]$/.test(U.screen))app.className="idv";if(/^ld[hnjrg]$/.test(U.screen))app.className="ld";if(/^mm[hnjrg]$/.test(U.screen))app.className="mm";if(/^hg[hnjrg]$/.test(U.screen))app.className="hg";if(/^su[hg]$/.test(U.screen))app.className="su"+(SUC.theme==="chiaro"?" sul":"");if(U.screen==="gst"||U.screen==="gsj")app.className="";if(/^sk/.test(U.screen))skLoad();
+  if(U.screen.indexOf("sd")===0)app.className="sd";else if(/^sk[hnjrg]$/.test(U.screen))app.className="sk";if(/^id[hnjrg]$/.test(U.screen))app.className="idv";if(/^ld[hnjrg]$/.test(U.screen))app.className="ld";if(/^mm[hnjrg]$/.test(U.screen))app.className="mm";if(/^hg[hnjrg]$/.test(U.screen))app.className="hg";if(/^pb[hnjrg]$/.test(U.screen))app.className="pb";if(/^lp[hnjrg]$/.test(U.screen))app.className="lp";if(/^su[hg]$/.test(U.screen))app.className="su"+(SUC.theme==="chiaro"?" sul":"");if(U.screen==="gst"||U.screen==="gsj")app.className="";if(/^sk/.test(U.screen))skLoad();
   var h="";
   switch(U.screen){
     case "gst":h=vGate();break;case "gsj":h=vGuest();break;
@@ -781,6 +797,8 @@ function render(){
     case "idh":h=vIDHome();break;case "idn":h=vIDNew();break;case "idj":h=vIDJoin();break;case "idr":h=vIDRules();break;case "idg":h=vIDGame();break;
     case "mmh":h=MM.vHome();break;case "mmn":h=MM.vNew();break;case "mmj":h=MM.vJoin();break;case "mmr":h=MM.vRules();break;case "mmg":h=MM.vGame();break;
     case "hgh":h=HG.vHome();break;case "hgn":h=HG.vNew();break;case "hgj":h=HG.vJoin();break;case "hgr":h=HG.vRules();break;case "hgg":h=HG.vGame();break;
+    case "lph":h=LP.vHome();break;case "lpn":h=LP.vNew();break;case "lpj":h=LP.vJoin();break;case "lpr":h=LP.vRules();break;case "lpg":h=LP.vGame();break;
+    case "pbh":h=PB.vHome();break;case "pbn":h=PB.vNew();break;case "pbj":h=PB.vJoin();break;case "pbr":h=PB.vRules();break;case "pbg":h=PB.vGame();break;
     case "suh":h=vSUHome();break;case "sug":h=vSUGame();break;
     case "ldh":h=vLDHome();break;case "ldn":h=vLDNew();break;case "ldj":h=vLDJoin();break;case "ldr":h=vLDRules();break;case "ldg":h=vLDGame();break;
     case "skh":h=vSKHome();break;case "skn":h=vSKNew();break;case "skj":h=vSKJoin();break;case "skr":h=vSKRules();break;case "skg":h=vSKGame();break;
@@ -794,7 +812,7 @@ function render(){
   if(fk!==null){var ne=document.querySelector('.crin[data-ri="'+fk+'"]');if(ne){ne.focus();try{ne.setSelectionRange(fp,fp)}catch(er){}}}
 }
 function tick(){
-  tickN();tickT();tickK();tickB();tickW();tickG();tickC();tickS();tickSK();tickI();tickL();tickMM();tickHG();tickSU();
+  tickN();tickT();tickK();tickB();tickW();tickG();tickC();tickS();tickSK();tickI();tickL();tickMM();tickHG();tickLP();tickPB();tickSU();
   if(!G||G.phase!=="discuss")return;
   var left=Math.max(0,Math.round((G.endsAt+skew-Date.now())/1000));
   var e=$("#tm");if(e)e.textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");
@@ -5332,6 +5350,326 @@ HG.click=function(a,b){
   return false;
 };
 document.addEventListener("input",function(e){var t=e.target;if(!t)return;if(t.id==="hgw")U.hgw=t.value;else if(t.id==="hgh")U.hgh=t.value});
+/* ===== CHI È PIÙ PROBABILE ===== */
+var PBQ=["dimentichi il compleanno di un amico","vinca un reality show","finisca in prigione per una multa non pagata","si perda con il navigatore acceso","pianga durante un film Disney","diventi milionario","si addormenti a una festa","mandi un messaggio all’ex alle 3 di notte","arrivi in ritardo al proprio matrimonio","si trasferisca all’estero senza dire niente a nessuno","mangi un’intera pizza da solo","litighi con un arbitro","diventi famoso su internet","rompa il telefono nel modo più stupido","salti la fila al supermercato","faccia amicizia con uno sconosciuto in treno","si dimentichi dove ha parcheggiato","partecipi a un programma di cucina","si presenti a una cena senza avvisare","cambi lavoro cinque volte in un anno","resti chiuso fuori casa in pigiama","adotti dieci gatti","scriva un libro","scappi da un ragno gigante urlando","si lasci convincere a fare bungee jumping","dica una bugia e si faccia scoprire subito","vinca alla lotteria e lo dica a tutti","finisca in ospedale per una cosa assurda","si metta a ballare in mezzo alla strada","si dimentichi il portafoglio a casa","non risponda mai ai messaggi","risponda ai messaggi dopo tre giorni","organizzi una festa a sorpresa","si perda in una città che conosce benissimo","metta l’ananas sulla pizza e ne vada fiero","guardi una serie intera in un weekend","faccia un tatuaggio di cui si pentirà","si innamori di una persona incontrata in vacanza","apra un’attività strana","diventi un influencer","si iscriva in palestra e non ci vada mai","faccia il giro del mondo","si addormenti al cinema","si metta a cantare al karaoke senza essere invitato","sbagli strada anche con il navigatore","resti senza benzina","parli da solo in pubblico","mangi qualcosa scaduto da mesi","faccia una figuraccia davanti a tutti","arrivi puntuale a un appuntamento","si ricordi tutti i compleanni","prenda un aereo senza controllare la data","si addormenti su un mezzo pubblico e salti la fermata","cucini una cena disastrosa","si faccia ritirare la patente","faccia un regalo orribile e dica che è bellissimo","diventi un cuoco stellato","si lasci scappare un segreto","rovini una sorpresa","dimentichi il nome di una persona appena conosciuta","pianga a un matrimonio","faccia la spesa e torni senza la cosa principale","si presenti in ritardo al proprio compleanno","vinca una gara di mangiate","si metta a litigare per una cosa di nessuna importanza","faccia amicizia con tutto il quartiere","viva fino a 100 anni","diventi sindaco","faccia il bagno di notte in pieno inverno","dica “arrivo tra cinque minuti” e ci metta un’ora","prenda in giro il capo senza accorgersi che è dietro","lasci una recensione pessima per un motivo ridicolo","si faccia truffare da un finto principe","perda le chiavi tutti i giorni","sia il primo a sapere ogni pettegolezzo","si metta a dieta il lunedì e la lasci il martedì","faccia una scommessa assurda e la perda","faccia il pigiama party a 50 anni","scambi il sale con lo zucchero","dica di sì a tutto","si dimentichi di spegnere il forno","faccia un discorso commovente a un matrimonio","diventi vegano per una settimana","porti sfortuna a tutti","vinca un Oscar","riceva una multa dal vigile mentre è in bagno","impazzisca al primo saldo del black friday","usi male un congiuntivo a un esame","sopravviva a un film horror da solo al buio","cambi idea dopo aver ordinato al ristorante","si metta a ridere nel momento sbagliato","resti incastrato in un ascensore","faccia colazione a mezzanotte","ricordi a memoria una canzone dimenticata","si trasformi in un genitore apprensivo","vada a vivere in montagna","si perda a un festival","non sappia dire di no a un cucciolo","abbia sempre il telefono scarico","si faccia male giocando a un videogioco","ordini tre dolci a fine cena","dimentichi di scaricare la bici","organizzi il viaggio più bello del gruppo"];
+function pbQ(i){return "Chi è più probabile che "+PBQ[i]+"?"}
+var PB=mkRoom({k:"pb",g:"p",pfx:"pro-",pm:12,min:3,icon:"ti-users-group",title:"Chi è più probabile?",sub:"Una domanda, tutti votano un amico",cfg0:{rounds:10,anon:true},
+  newH:function(){return {votes:{},botAt:0,used:[]}},
+  newS:function(){return {rn:0,total:10,qi:-1,voted:{},res:null,sc:{},tot:{}}},
+  chips:function(S){return '<span class="chip">'+S.cfg.rounds+' domande</span> <span class="chip">voti '+(S.cfg.anon?'anonimi':'pubblici')+'</span>'},
+  newView:function(R){return '<div class="row"><p class="lbl">Numero di domande</p>'+R.seg("rounds",[5,10,15,20],function(v){return v})+'</div>'+
+    '<div class="row"><p class="lbl">Voti</p><p class="hint">Anonimi: si vede solo il risultato. Pubblici: si vede anche chi ha votato chi.</p>'+R.seg("anon",[true,false],function(v){return v?"Anonimi":"Pubblici"})+'</div>'},
+  rules:['A ogni round compare una domanda che inizia con “Chi è più probabile che…”.','Tutti votano in segreto uno dei giocatori (puoi votare anche te stesso). Quando hanno votato tutti si scopre il risultato.','Chi prende più voti si prende il “titolo” del round. In caso di parità lo prendono tutti i pari.','Alla fine vince il titolo di “campione” chi ha accumulato più titoli. Si può giocare con voti anonimi oppure pubblici.'],
+  start:function(R){
+    var S=R.S,H=R.H;S.sc={};S.tot={};S.players.forEach(function(p){S.sc[p.id]=0;S.tot[p.id]=0});
+    S.rn=0;S.total=Math.min(S.cfg.rounds,PBQ.length);H.used=[];S.res=null;pbRound(R);
+  },
+  act:function(R,a,host){
+    var S=R.S,H=R.H;
+    if(a.type==="vote"&&S.phase==="vote"&&a.rn===S.rn&&!S.voted[a.id]&&R.pl(a.t)){
+      H.votes[a.id]=a.t;S.voted[a.id]=1;
+      if(S.players.every(function(p){return S.voted[p.id]}))pbReveal(R);else R.bump();
+    }
+    else if(a.type==="next"&&S.phase==="res"&&a.rn===S.rn&&host){pbRound(R)}
+  },
+  view:function(R,host){return pbView(R,host)},
+  reset:function(){U.pbv=""}
+});
+function pbRound(R){
+  var S=R.S,H=R.H;
+  if(S.rn>=S.total){S.phase="over";R.bump();return}
+  var qi;do{qi=Math.floor(Math.random()*PBQ.length)}while(H.used.indexOf(qi)>=0);H.used.push(qi);
+  S.qi=qi;S.rn++;S.voted={};H.votes={};S.res=null;S.phase="vote";H.botAt=Date.now()+1500+Math.random()*2500;U.pbv="";R.bump();
+}
+function pbReveal(R){
+  var S=R.S,H=R.H,cnt={},mx=0;
+  S.players.forEach(function(p){cnt[p.id]=0});
+  Object.keys(H.votes).forEach(function(v){cnt[H.votes[v]]++});
+  S.players.forEach(function(p){S.tot[p.id]+=cnt[p.id];mx=Math.max(mx,cnt[p.id])});
+  var top=S.players.filter(function(p){return cnt[p.id]===mx&&mx>0}).map(function(p){return p.id});
+  top.forEach(function(id){S.sc[id]++});
+  S.res={cnt:cnt,top:top,by:S.cfg.anon?null:Object.assign({},H.votes)};
+  S.phase="res";R.bump();
+}
+function tickPB(){
+  var R=PB,S=R.S;if(!S||!R.isHost()||S.phase!=="vote")return;
+  var now=Date.now();if(now<R.H.botAt)return;
+  var b=S.players.filter(function(p){return p.bot&&!S.voted[p.id]})[0];
+  if(b){R.H.botAt=now+700+Math.random()*1500;var t=S.players[Math.floor(Math.random()*S.players.length)].id;R.reduce({type:"vote",id:b.id,t:t,rn:S.rn})}
+}
+function pbView(R,host){
+  var S=R.S,top=R.hdr('Domanda '+S.rn+'/'+S.total);if(U.pbk!==S.rn){U.pbk=S.rn;U.pbv=""}
+  if(S.phase==="over"){
+    var rk=S.players.slice().sort(function(a,b){return S.sc[b.id]-S.sc[a.id]||S.tot[b.id]-S.tot[a.id]}),mx=S.sc[rk[0].id];
+    return R.hdr("Chi è più probabile?")+'<h2>'+esc(rk.filter(function(p){return S.sc[p.id]===mx}).map(function(p){return p.name}).join(", "))+' è il campione!</h2><p class="sub">Più titoli di tutti</p>'+
+    rk.map(function(p,i){return '<div class="pl'+(S.sc[p.id]===mx?' on':'')+'"><span>'+(i+1)+'. '+esc(p.name)+(p.id===ME.id?' (tu)':'')+'</span><span>'+S.sc[p.id]+' titoli · '+S.tot[p.id]+' voti</span></div>'}).join("")+'<div class="grow"></div>'+
+    (host?'<button class="btn" data-a="pb_rematch">Nuova partita</button>':'<p class="sub">In attesa dell’host…</p>')+'<button class="btn o" data-a="pb_leave">Torna alla home</button>';
+  }
+  var q='<div class="pbq">'+esc(pbQ(S.qi))+'</div>';
+  if(S.phase==="vote"){
+    var done=S.voted[ME.id],nv=Object.keys(S.voted).length;
+    return '<div class="pbg">'+top+q+'<p class="sub" style="margin:0">'+(done?'Hai votato. Aspetta gli altri…':'Tocca la persona che scegli')+'</p>'+
+    S.players.map(function(p){return '<button class="pl pbb'+(U.pbv===p.id?' sel':'')+'" data-a="pb_v" data-v="'+p.id+'"'+(done?' disabled':'')+'><span>'+esc(p.name)+(p.id===ME.id?' (tu)':'')+'</span><span>'+(S.voted[p.id]?'<small>ha votato</small>':'')+'</span></button>'}).join("")+
+    '<div class="grow"></div><p class="hint mid">'+nv+'/'+S.players.length+' hanno votato</p></div>';
+  }
+  var r=S.res,order=S.players.slice().sort(function(a,b){return r.cnt[b.id]-r.cnt[a.id]}),mxv=Math.max.apply(null,order.map(function(p){return r.cnt[p.id]}))||1;
+  return '<div class="pbg">'+top+q+
+  '<div class="idban me">'+(r.top.length?(r.top.map(function(id){return esc(R.name(id))}).join(" e ")+' '+(r.top.length>1?'sono i più votati':'è il più votato')):'Nessun voto')+'</div>'+
+  order.map(function(p){var n=r.cnt[p.id],voters=r.by?S.players.filter(function(x){return r.by[x.id]===p.id}).map(function(x){return esc(x.name)}).join(", "):"";
+    return '<div class="pbr'+(r.top.indexOf(p.id)>=0?' win':'')+'"><div class="pbrh"><span>'+esc(p.name)+(p.id===ME.id?' (tu)':'')+'</span><b>'+n+'</b></div><div class="pbbar"><i style="width:'+Math.round(n/mxv*100)+'%"></i></div>'+(voters?'<small>'+voters+'</small>':'')+'</div>'}).join("")+
+  '<div class="grow"></div>'+(host?'<button class="btn" data-a="pb_next" data-v="'+S.rn+'">'+(S.rn>=S.total?'Vedi classifica':'Prossima domanda')+'</button>':'<p class="sub">In attesa dell’host…</p>')+'</div>';
+}
+PB.click_=PB.click;
+PB.click=function(a,b){
+  if(PB.click_(a,b))return true;
+  var S=PB.S,v=b.dataset.v;
+  switch(a){
+    case "pb_v":if(S&&S.phase==="vote"&&!S.voted[ME.id]){U.pbv=v;PB.send("vote",{t:v,rn:S.rn})}return true;
+    case "pb_next":PB.send("next",{rn:+v});return true;
+  }
+  return false;
+};
+
+/* ===== LUPI ===== */
+var LPR={lupo:{n:"Lupo",e:"🐺",d:"Ogni notte i lupi scelgono chi sbranare. Di giorno fingi di essere un abitante. Vinci quando i lupi sono tanti quanti gli altri."},
+  contadino:{n:"Contadino",e:"🧑‍🌾",d:"Non hai poteri. Ascolta, ragiona e vota per scoprire i lupi."},
+  veggente:{n:"Veggente",e:"🔮",d:"Ogni notte scegli un giocatore e scopri se è un lupo. Il risultato lo vedi qui, in “Il mio ruolo”."},
+  guardia:{n:"Guardia",e:"🛡️",d:"Ogni notte scegli un giocatore da proteggere dai lupi (anche te stesso). Non puoi proteggere la stessa persona due notti di fila."},
+  cacciatore:{n:"Cacciatore",e:"🏹",d:"Se vieni eliminato, di notte o di giorno, porti con te un altro giocatore a tua scelta."}};
+function lpWolves(n,c){return c.wolves||(n<=8?1:(n<=12?2:3))}
+var LP=mkRoom({k:"lp",g:"l",pfx:"lup-",pm:15,min:5,icon:"ti-moon-stars",title:"Lupi",sub:"Il villaggio contro i lupi: scopri chi è il nemico",cfg0:{wolves:0,hunter:false,day:180,reveal:true},
+  newH:function(){return {roles:{},night:{},votes:{},seen:[],lastGuard:"",botAt:0,hres:null}},
+  newS:function(){return {rn:0,alive:{},dead:[],ready:{},acted:{},voted:{},nAt:0,endsAt:0,dawn:null,vres:null,hunter:"",after:"",win:"",roles:null,hmsg:""}},
+  chips:function(S){return '<span class="chip">'+(S.cfg.wolves?S.cfg.wolves:'lupi auto')+(S.cfg.wolves?' lupi':'')+'</span> '+(S.cfg.hunter?'<span class="chip">cacciatore</span> ':'')+'<span class="chip">giorno '+Math.round(S.cfg.day/60)+' min</span>'},
+  newView:function(R){return '<div class="row"><p class="lbl">Numero di lupi</p><p class="hint">Automatico: 1 fino a 8 giocatori, 2 fino a 12, poi 3</p>'+R.seg("wolves",[0,1,2,3],function(v){return v?v:"Auto"})+'</div>'+
+    '<div class="row"><p class="lbl">Cacciatore</p><p class="hint">Ruolo in più: quando muore porta con sé qualcuno</p>'+R.seg("hunter",[false,true],function(v){return v?"Sì":"No"})+'</div>'+
+    '<div class="row"><p class="lbl">Durata della discussione</p>'+R.seg("day",[120,180,300],function(v){return v/60+" min"})+'</div>'+
+    '<div class="row"><p class="lbl">Ruolo degli eliminati</p><p class="hint">Rivelarlo o tenerlo segreto fino alla fine</p>'+R.seg("reveal",[true,false],function(v){return v?"Rivelato":"Segreto"})+'</div>'},
+  rules:['Da 5 a 15 giocatori. Ognuno riceve in segreto un ruolo. I lupi sono pochi e si conoscono tra loro; tutti gli altri sono il villaggio.','Il villaggio vince se elimina tutti i lupi. I lupi vincono quando sono tanti quanti gli altri giocatori vivi.','NOTTE: sul telefono tutti vedono la stessa schermata e devono toccare un giocatore. Chi ha un potere sceglie davvero (i lupi chi sbranare, il Veggente chi spiare, la Guardia chi proteggere), gli altri toccano a caso: così nessuno capisce chi ha un ruolo. Se i lupi scelgono persone diverse, ne viene sorteggiata una.','ALBA: si scopre chi è stato sbranato. Se la Guardia aveva protetto quella persona non muore nessuno.','GIORNO: si discute a voce. Poi tutti votano chi eliminare (o nessuno). Chi ha più voti esce; in caso di parità non esce nessuno. Se è attivo, il Cacciatore eliminato porta con sé un altro giocatore.','“Il mio ruolo” mostra in privato il tuo ruolo e i tuoi indizi: tienilo nascosto agli altri.'],
+  start:function(R){lpStart(R)},
+  act:function(R,a,host){lpAct(R,a,host)},
+  view:function(R,host){return lpView(R,host)},
+  reset:function(){U.lpr=false;U.lpt="";U.lpn=0}
+});
+LP.P=null;
+LP.bind_=LP.bind;
+LP.bind=function(){LP.bind_();LP.P=null;net.on("priv",function(d){if(!d||d.to!==ME.id||LP.isHost())return;var j=JSON.stringify(d);if(j!==LP.pj){LP.pj=j;LP.P=d;render()}})};
+LP.bump_=LP.bump;
+LP.bump=function(){LP.bump_();lpPriv(LP)};
+function lpMine(R){
+  if(!R.S||!R.H&&R.isHost())return null;
+  if(R.isHost()){var H=R.H,role=H.roles[ME.id];return role?lpInfo(R,ME.id):null}
+  return R.P;
+}
+function lpInfo(R,id){
+  var H=R.H,S=R.S,role=H.roles[id];if(!role)return null;
+  var o={to:id,code:S.code,role:role};
+  if(role==="lupo")o.mates=S.players.filter(function(p){return H.roles[p.id]==="lupo"&&p.id!==id}).map(function(p){return p.name});
+  if(role==="veggente")o.seen=H.seen.map(function(x){return {rn:x.rn,n:R.name(x.id),w:x.wolf}});
+  if(role==="guardia")o.lg=H.lastGuard;
+  return o;
+}
+function lpPriv(R){
+  var S=R.S;if(!S||!R.isHost()||!net||S.phase==="lobby")return;
+  S.players.forEach(function(p){if(p.id===ME.id||p.bot)return;var o=lpInfo(R,p.id);if(o)net.emit("priv",o)});
+}
+function lpAlive(S){return S.players.filter(function(p){return S.alive[p.id]})}
+function lpStart(R){
+  var S=R.S,H=R.H,n=S.players.length,w=Math.min(lpWolves(n,S.cfg),Math.floor((n-1)/2)||1),rl=[];
+  for(var i=0;i<w;i++)rl.push("lupo");rl.push("veggente");rl.push("guardia");
+  if(S.cfg.hunter&&n>=6)rl.push("cacciatore");
+  while(rl.length<n)rl.push("contadino");
+  rl=shuffle(rl);H.roles={};H.night={};H.votes={};H.seen=[];H.lastGuard="";H.hres=null;
+  S.alive={};S.dead=[];S.ready={};S.acted={};S.voted={};S.dawn=null;S.vres=null;S.hunter="";S.after="";S.win="";S.roles=null;S.hmsg="";S.rn=0;
+  S.players.forEach(function(p,i){H.roles[p.id]=rl[i];S.alive[p.id]=1;if(p.bot)S.ready[p.id]=1});
+  S.phase="role";U.lpr=false;U.lpt="";R.bump();
+}
+function lpNight(R){
+  var S=R.S,H=R.H;S.rn++;S.phase="night";H.night={};S.acted={};S.nAt=Date.now();S.vres=null;S.hmsg="";U.lpt="";U.lpr=false;
+  H.botAt=Date.now()+1500;R.bump();
+}
+function lpKill(R,id,how){
+  var S=R.S;if(!S.alive[id])return;delete S.alive[id];
+  var e={id:id,rn:S.rn,how:how};if(S.cfg.reveal)e.role=R.H.roles[id];S.dead.push(e);
+}
+function lpWin(R){
+  var S=R.S,H=R.H,al=lpAlive(S),wl=al.filter(function(p){return H.roles[p.id]==="lupo"}).length,ot=al.length-wl;
+  var w="";if(wl===0)w="villaggio";else if(wl>=ot)w="lupi";
+  if(w){S.win=w;S.phase="over";S.roles=Object.assign({},H.roles);R.bump();return true}
+  return false;
+}
+function lpResolveNight(R){
+  var S=R.S,H=R.H,al=lpAlive(S),wolfT=[],gT="",seerId="",guardId="";
+  al.forEach(function(p){
+    var r=H.roles[p.id],t=H.night[p.id];if(!t||!S.alive[t])return;
+    if(r==="lupo")wolfT.push(t);else if(r==="veggente")seerId=p.id;else if(r==="guardia"){guardId=p.id}
+  });
+  al.forEach(function(p){var r=H.roles[p.id],t=H.night[p.id];if(r==="veggente"&&t&&S.alive[t])H.seen.push({rn:S.rn,id:t,wolf:H.roles[t]==="lupo"})});
+  if(guardId){var g=H.night[guardId];if(g&&S.alive[g]&&g!==H.lastGuard){gT=g;H.lastGuard=g}else H.lastGuard=""}
+  var T=wolfT.length?wolfT[Math.floor(Math.random()*wolfT.length)]:"",dead=[];
+  if(T&&T!==gT){lpKill(R,T,"notte");dead.push(T)}
+  S.dawn={dead:dead,saved:!!(T&&T===gT)};
+  var hk=dead.filter(function(id){return H.roles[id]==="cacciatore"})[0];
+  if(lpWin(R))return;
+  if(hk&&S.cfg.hunter){S.phase="hunter";S.hunter=hk;S.after="day";H.botAt=Date.now()+2000;R.bump();return}
+  lpDay(R);
+}
+function lpDay(R){var S=R.S;S.phase="day";S.endsAt=Date.now()+S.cfg.day*1000;U.lpt="";R.bump()}
+function lpVoteStart(R){var S=R.S;S.phase="vote";S.voted={};R.H.votes={};S.endsAt=Date.now()+90000;R.H.botAt=Date.now()+1500;U.lpt="";R.bump()}
+function lpResolveVote(R){
+  var S=R.S,H=R.H,cnt={},mx=0;
+  lpAlive(S).forEach(function(p){cnt[p.id]=0});
+  Object.keys(H.votes).forEach(function(v){var t=H.votes[v];if(t!=="none"&&cnt[t]!==undefined)cnt[t]++});
+  Object.keys(cnt).forEach(function(id){mx=Math.max(mx,cnt[id])});
+  var top=Object.keys(cnt).filter(function(id){return cnt[id]===mx&&mx>0}),out=top.length===1?top[0]:"";
+  S.vres={cnt:cnt,by:Object.assign({},H.votes),out:out};
+  if(out)lpKill(R,out,"voto");
+  if(lpWin(R))return;
+  if(out&&H.roles[out]==="cacciatore"&&S.cfg.hunter){S.phase="hunter";S.hunter=out;S.after="vres";H.botAt=Date.now()+2000;R.bump();return}
+  S.phase="vres";R.bump();
+}
+function lpAct(R,a,host){
+  var S=R.S,H=R.H;
+  if(a.type==="ready"&&S.phase==="role"&&!S.ready[a.id]){S.ready[a.id]=1;if(S.players.every(function(p){return S.ready[p.id]}))lpNight(R);else R.bump()}
+  else if(a.type==="skip"&&host&&S.phase==="role"){lpNight(R)}
+  else if(a.type==="night"&&S.phase==="night"&&a.rn===S.rn&&S.alive[a.id]&&S.alive[a.t]){H.night[a.id]=a.t;S.acted[a.id]=1;R.bump()}
+  else if(a.type==="tovote"&&host&&S.phase==="day"){lpVoteStart(R)}
+  else if(a.type==="vote"&&S.phase==="vote"&&a.rn===S.rn&&S.alive[a.id]&&!S.voted[a.id]&&(a.t==="none"||S.alive[a.t])){
+    H.votes[a.id]=a.t;S.voted[a.id]=1;
+    if(lpAlive(S).every(function(p){return S.voted[p.id]}))lpResolveVote(R);else R.bump();
+  }
+  else if(a.type==="hunt"&&S.phase==="hunter"&&a.id===S.hunter&&S.alive[a.t]){lpHunt(R,a.t)}
+  else if(a.type==="next"&&host&&S.phase==="vres"&&a.rn===S.rn){lpNight(R)}
+  else if(a.type==="dayok"&&host&&S.phase==="day"&&false){}
+}
+function lpHunt(R,t){
+  var S=R.S;lpKill(R,t,"cacciatore");S.hmsg=R.name(S.hunter)+" porta con sé "+R.name(t);
+  if(lpWin(R))return;
+  if(S.after==="vres"){S.phase="vres";R.bump()}else lpDay(R);
+}
+function tickLP(){
+  var R=LP,S=R.S;if(!S||!R.isHost()||S.phase==="lobby"||S.phase==="over")return;
+  var now=Date.now(),H=R.H;
+  if(R.pt&&now-R.pt>2000){R.pt=now;lpPriv(R)}else if(!R.pt)R.pt=now;
+  if(S.phase==="night"){
+    if(now>=H.botAt){
+      var al=lpAlive(S),b=al.filter(function(p){return p.bot&&!S.acted[p.id]})[0];
+      if(b){H.botAt=now+500+Math.random()*1200;var tg=al[Math.floor(Math.random()*al.length)].id;
+        if(H.roles[b.id]==="lupo"){var c=al.filter(function(p){return H.roles[p.id]!=="lupo"});tg=c[Math.floor(Math.random()*c.length)].id}
+        H.night[b.id]=tg;S.acted[b.id]=1;R.bump()}
+    }
+    var all=lpAlive(S).every(function(p){return S.acted[p.id]});
+    if((all&&now>=S.nAt+10000)||now>=S.nAt+120000)lpResolveNight(R);
+  }else if(S.phase==="day"){
+    if(now>=S.endsAt)lpVoteStart(R);
+  }else if(S.phase==="vote"){
+    if(now>=H.botAt){
+      var al2=lpAlive(S),b2=al2.filter(function(p){return p.bot&&!S.voted[p.id]})[0];
+      if(b2){H.botAt=now+600+Math.random()*1200;var o2=al2.filter(function(p){return p.id!==b2.id&&(H.roles[b2.id]!=="lupo"||H.roles[p.id]!=="lupo")}),tv=Math.random()<0.15?"none":o2[Math.floor(Math.random()*o2.length)].id;R.reduce({type:"vote",id:b2.id,t:tv,rn:S.rn})}
+    }
+    if(S.phase==="vote"&&now>=S.endsAt){lpAlive(S).forEach(function(p){if(!S.voted[p.id]){H.votes[p.id]="none";S.voted[p.id]=1}});lpResolveVote(R)}
+  }else if(S.phase==="hunter"){
+    var hp=R.pl(S.hunter);
+    if(hp&&hp.bot&&now>=H.botAt){var c2=lpAlive(S).filter(function(p){return p.id!==S.hunter});lpHunt(R,c2[Math.floor(Math.random()*c2.length)].id)}
+  }else if(S.phase==="vres"||S.phase==="role"){
+    var hum=S.players.some(function(q){return !q.bot});
+    if(!hum){if(!R.auto)R.auto=now;if(now-R.auto>2500){R.auto=0;if(S.phase==="vres")lpNight(R);else lpNight(R)}}
+  }
+}
+function lpTime(S){var left=Math.max(0,Math.round((S.endsAt+skew-Date.now())/1000));return String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0")}
+function lpTickTimer(){var e=$("#lpt");if(e&&LP.S&&(LP.S.phase==="day"||LP.S.phase==="vote"))e.textContent=lpTime(LP.S)}
+setInterval(lpTickTimer,500);
+function lpPlayers(R,mode,dis,skip){
+  var S=R.S;
+  return S.players.map(function(p){
+    var al=S.alive[p.id],d=!al||dis||p.id===skip;
+    return '<button class="pl pbb'+(U.lpt===p.id?' sel':'')+(al?'':' lpd')+'" data-a="'+mode+'" data-v="'+p.id+'"'+(d?' disabled':'')+'><span>'+esc(p.name)+(p.id===ME.id?' (tu)':'')+'</span><span>'+(al?'':'<small>fuori</small>')+'</span></button>'}).join("");
+}
+function lpDeadList(S,R){
+  if(!S.dead.length)return '';
+  return '<p class="hint" style="margin:6px 0 2px">Eliminati</p>'+S.dead.map(function(d){return '<div class="lpdd"><span>'+esc(R.name(d.id))+'</span><small>'+(d.role?LPR[d.role].e+' '+LPR[d.role].n:'ruolo segreto')+' · '+(d.how==="notte"?'sbranato di notte':(d.how==="voto"?'eliminato dal voto':'colpito dal cacciatore'))+'</small></div>'}).join("");
+}
+function lpMePanel(R){
+  var P=lpMine(R);if(!P)return '';
+  var r=LPR[P.role],h='<div class="lpme"><div class="lpr">'+r.e+'</div><h3>'+r.n+'</h3><p>'+r.d+'</p>';
+  if(P.mates)h+='<p class="lpx">'+(P.mates.length?'Gli altri lupi: <b>'+P.mates.map(esc).join(", ")+'</b>':'Sei l’unico lupo.')+'</p>';
+  if(P.seen)h+='<p class="lpx">'+(P.seen.length?P.seen.map(function(x){return 'Notte '+x.rn+': <b>'+esc(x.n)+'</b> '+(x.w?'è un lupo':'non è un lupo')}).join("<br>"):'Nessuna notte ancora.')+'</p>';
+  if(P.lg){var nn=R.name(P.lg);h+='<p class="lpx">Ieri hai protetto <b>'+esc(nn)+'</b>: stanotte non puoi rifarlo.</p>'}
+  return h+'</div>';
+}
+function lpView(R,host){
+  var S=R.S,k="lp",top=R.hdr(S.phase==="role"?"Il tuo ruolo":(S.phase==="over"?"Lupi":'Notte '+S.rn));
+  var mine=lpMine(R),alive=!!S.alive[ME.id],role=mine?mine.role:"";
+  var meBtn=(S.phase!=="role"&&S.phase!=="over")?'<button class="btn o sm" style="margin:6px 0" data-a="lp_me">'+(U.lpr?'Nascondi il mio ruolo':'Il mio ruolo')+'</button>'+(U.lpr?lpMePanel(R):''):'';
+  if(U.lpk!==S.phase+":"+S.rn){U.lpk=S.phase+":"+S.rn;U.lpt="";U.lpr=false}
+  if(S.phase==="over"){
+    var vw=S.win==="villaggio";
+    return R.hdr("Lupi")+'<h2>'+(vw?'Vince il villaggio!':'Vincono i lupi!')+'</h2><p class="sub">'+(vw?'Tutti i lupi sono stati scoperti.':'I lupi hanno preso il controllo del villaggio.')+'</p>'+
+    S.players.map(function(p){var rr=LPR[S.roles[p.id]];return '<div class="pl'+(S.alive[p.id]?' on':'')+'"><span>'+esc(p.name)+(p.id===ME.id?' (tu)':'')+'</span><span>'+rr.e+' '+rr.n+(S.alive[p.id]?'':' · fuori')+'</span></div>'}).join("")+'<div class="grow"></div>'+
+    (host?'<button class="btn" data-a="lp_rematch">Nuova partita</button>':'<p class="sub">In attesa dell’host…</p>')+'<button class="btn o" data-a="lp_leave">Torna alla home</button>';
+  }
+  if(S.phase==="role"){
+    var rd=Object.keys(S.ready).length;
+    if(!mine)return top+'<div class="mid" style="margin-top:60px"><h2>Ricevo il ruolo…</h2></div>';
+    return top+lpMePanel(R)+'<div class="grow"></div><p class="hint mid">'+rd+'/'+S.players.length+' pronti. Non farti vedere dagli altri!</p>'+
+    (S.ready[ME.id]?'<p class="sub">Aspetta gli altri…</p>':'<button class="btn" data-a="lp_ready">Ho visto, continua</button>')+
+    (host?'<button class="btn o sm" data-a="lp_skip">Vai avanti senza aspettare</button>':'');
+  }
+  if(S.phase==="night"){
+    var na=Object.keys(S.acted).length,nal=lpAlive(S).length;
+    if(!alive)return top+'<div class="mid" style="margin-top:50px"><h2>Sei fuori dal gioco</h2><p class="sub">È notte. Aspetta la mattina e non parlare.</p></div>'+meBtn;
+    return top+'<p class="sub" style="margin:0">È notte. Tocca un giocatore per fare la tua scelta.<br><small>Se non hai poteri, tocca a caso: serve a non far capire chi ha un ruolo.</small></p>'+
+    lpPlayers(R,"lp_t")+'<div class="grow"></div><p class="hint mid">'+(S.acted[ME.id]?'Scelta fatta. Puoi cambiarla. ':'')+na+'/'+nal+' hanno scelto</p>'+meBtn;
+  }
+  if(S.phase==="hunter"){
+    var mh=S.hunter===ME.id;
+    return R.hdr("Cacciatore")+'<div class="mid" style="margin-top:20px"><div class="lpr">🏹</div><h2>'+(mh?'Scegli chi portare con te':esc(R.name(S.hunter))+' è il Cacciatore!')+'</h2><p class="sub">'+(mh?'Ultimo colpo prima di uscire.':'Sta scegliendo chi portare con sé…')+'</p></div>'+
+    (mh?lpPlayers(R,"lp_h",false,ME.id):"");
+  }
+  var bar=function(t){return '<div class="lpbar"><b>'+t+'</b>'+((S.phase==="day"||S.phase==="vote")?'<span id="lpt">'+lpTime(S)+'</span>':'')+'</div>'};
+  if(S.phase==="day"){
+    var dw=S.dawn,msg=dw.dead.length?dw.dead.map(function(id){return esc(R.name(id))}).join(" e ")+(dw.dead.length>1?' sono stati sbranati':' è stato sbranato')+' durante la notte.':(dw.saved?'Questa notte nessuno è morto: i lupi sono stati fermati!':'Questa notte nessuno è morto.');
+    return R.hdr("Giorno "+S.rn)+bar("Discussione")+'<div class="idban me" style="margin:8px 0">'+msg+'</div>'+(S.hmsg?'<div class="idban" style="margin-bottom:6px">'+esc(S.hmsg)+'</div>':'')+
+    lpPlayers(R,"none",true)+lpDeadList(S,R)+'<div class="grow"></div>'+(alive?'':'<p class="hint mid">Sei fuori dal gioco: guarda e non parlare.</p>')+meBtn+
+    (host?'<button class="btn" data-a="lp_day">Vai al voto</button>':'');
+  }
+  if(S.phase==="vote"){
+    var nv=Object.keys(S.voted).length,nl=lpAlive(S).length;
+    return R.hdr("Voto")+bar("Chi eliminare?")+
+    (alive?(S.voted[ME.id]?'<p class="sub">Hai votato. Aspetta gli altri…</p>':'<p class="sub" style="margin:0">Tocca chi vuoi eliminare</p>'):'<p class="sub">Sei fuori dal gioco.</p>')+
+    lpPlayers(R,"lp_v",S.voted[ME.id]||!alive)+
+    (alive&&!S.voted[ME.id]?'<button class="pl pbb" data-a="lp_v" data-v="none"><span>Nessuno</span><span></span></button>':'')+
+    '<div class="grow"></div><p class="hint mid">'+nv+'/'+nl+' hanno votato</p>'+meBtn;
+  }
+  if(S.phase==="vres"){
+    var vr=S.vres,rows=[];
+    Object.keys(vr.cnt).sort(function(a,b){return vr.cnt[b]-vr.cnt[a]}).forEach(function(id){
+      var vs=Object.keys(vr.by).filter(function(v){return vr.by[v]===id}).map(function(v){return esc(R.name(v))}).join(", ");
+      rows.push('<div class="pbr'+(vr.out===id?' win':'')+'"><div class="pbrh"><span>'+esc(R.name(id))+'</span><b>'+vr.cnt[id]+'</b></div>'+(vs?'<small>'+vs+'</small>':'')+'</div>')});
+    var od=vr.out?S.dead.filter(function(d){return d.id===vr.out})[0]:null;
+    return R.hdr("Risultato del voto")+'<div class="idban me" style="margin:8px 0">'+(vr.out?esc(R.name(vr.out))+' è stato eliminato'+(od&&od.role?': era '+LPR[od.role].e+' '+LPR[od.role].n+'.':'.'):'Nessuno viene eliminato (parità o nessun voto).')+'</div>'+(S.hmsg?'<div class="idban" style="margin-bottom:6px">'+esc(S.hmsg)+'</div>':'')+
+    rows.join("")+lpDeadList(S,R)+'<div class="grow"></div>'+meBtn+(host?'<button class="btn" data-a="lp_next" data-v="'+S.rn+'">Fai scendere la notte</button>':'<p class="sub">In attesa dell’host…</p>');
+  }
+  return top;
+}
+LP.click_=LP.click;
+LP.click=function(a,b){
+  if(LP.click_(a,b))return true;
+  var S=LP.S,v=b.dataset.v;
+  switch(a){
+    case "lp_me":U.lpr=!U.lpr;render();return true;
+    case "lp_ready":LP.send("ready");return true;
+    case "lp_skip":LP.send("skip");return true;
+    case "lp_t":
+      if(S&&S.phase==="night"){var P=lpMine(LP);if(P&&P.role==="guardia"&&P.lg===v){toast("Non puoi proteggere la stessa persona due notti di fila");return true}U.lpt=v;LP.send("night",{t:v,rn:S.rn});render()}return true;
+    case "lp_day":LP.send("tovote");return true;
+    case "lp_v":if(S&&S.phase==="vote"){U.lpt=v;LP.send("vote",{t:v,rn:S.rn})}return true;
+    case "lp_h":if(S&&S.phase==="hunter")LP.send("hunt",{t:v});return true;
+    case "lp_next":LP.send("next",{rn:+v});return true;
+  }
+  return false;
+};
+
 /* ===== SUDOKU ===== */
 var SUC={level:"facile",mode:"aiuto",theme:"scuro"};
 try{var suv=JSON.parse(ls("gdp_suc")||"null");if(suv){if(["facile","medio","difficile"].indexOf(suv.level)>=0)SUC.level=suv.level;if(["aiuto","classico"].indexOf(suv.mode)>=0)SUC.mode=suv.mode;if(["scuro","chiaro"].indexOf(suv.theme)>=0)SUC.theme=suv.theme}}catch(e){}
@@ -5518,7 +5856,7 @@ function ownHash(pw){
     return crypto.subtle.deriveBits({name:"PBKDF2",salt:enc.encode(OWN_SALT),iterations:200000,hash:"SHA-256"},k,256)}).then(function(b){
     return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")});
 }
-var GATE_OK=/^(gst|gsj|game|ncc-game|tab-game|s40-game|bri-game|wor-game|tvg|cgg|sdg|skg|idg|ldg|mmg|hgg)$/;
+var GATE_OK=/^(gst|gsj|game|ncc-game|tab-game|s40-game|bri-game|wor-game|tvg|cgg|sdg|skg|idg|ldg|mmg|hgg|lpg|pbg)$/;
 function vGate(){
   return '<div style="height:12px"></div><h1 style="margin:0;text-align:center">'+LOGO8+'</h1><p class="sub" style="text-align:center">Giochi da fare con gli amici, ognuno dal proprio telefono</p>'+
   '<p class="hint" style="margin-top:14px">Sei il creatore?</p><input class="inp" id="ac" type="password" placeholder="Codice di accesso" value="'+esc(U.ac||"")+'" autocomplete="off" autocapitalize="off">'+
@@ -5540,7 +5878,7 @@ function gJoin(){
   U.code=code;U.err="";
   Object.keys(GBK).forEach(function(k){if(GBK[k].pfx===pfx)U.tg=k});
   Object.keys(CGK).forEach(function(k){if(CGK[k].pfx===pfx)U.cg=k});
-  var J={"imp-":joinGame,"ncc-":joinN,"tab-":joinT,"s40-":joinK,"bri-":joinB,"wor-":joinW,"sap-":joinS,"skb-":joinSK,"idv-":joinI,"ldd-":joinL,"mem-":function(){MM.join()},"hgm-":function(){HG.join()}};
+  var J={"imp-":joinGame,"ncc-":joinN,"tab-":joinT,"s40-":joinK,"bri-":joinB,"wor-":joinW,"sap-":joinS,"skb-":joinSK,"idv-":joinI,"ldd-":joinL,"mem-":function(){MM.join()},"hgm-":function(){HG.join()},"lup-":function(){LP.join()},"pro-":function(){PB.join()}};
   var f=J[pfx]||(GBK&&Object.keys(GBK).some(function(k){return GBK[k].pfx===pfx})?joinG:joinC);
   f();
 }
