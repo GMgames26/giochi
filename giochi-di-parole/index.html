@@ -195,9 +195,21 @@ html:has(#app.sc),html:has(#app.sc) body{background:#0d3a2e}
 .mmf b{font-size:min(9vw,40px);font-weight:400}
 .mmf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .mmc.ok .mmf{box-shadow:inset 0 0 0 4px var(--oc);filter:saturate(.85) brightness(.92)}
+#app.mp{--bg:#0e1b22;--sf:#16282f;--bd:#2c4651;--tx:#e8f6f8;--mu:#93b7c0;--ac:#2dd4bf;--on:#02221e}
 #app.pb{--bg:#1c1022;--sf:#2a1a33;--bd:#4d3160;--tx:#f8eaff;--mu:#c9a6dc;--ac:#e879f9;--on:#2a0636}
 #app.lp{--bg:#0b0f1a;--sf:#151c2e;--bd:#2a3550;--tx:#e8edf8;--mu:#93a1c4;--ac:#fbbf24;--on:#201500}
-#app.pb:has(.grow),#app.lp:has(.grow){height:100dvh;min-height:0;overflow:auto}
+#app.pb:has(.grow),#app.lp:has(.grow),#app.mp:has(.grow){height:100dvh;min-height:0;overflow:auto}
+.mpo small{display:block;font-size:12px;letter-spacing:.1em;margin-bottom:4px;opacity:.8}
+.mpo{border-radius:18px;padding:16px 14px;font-weight:800;font-size:19px;line-height:1.25;text-align:center;border:2px solid var(--bd);background:var(--sf);color:var(--tx);font-family:inherit;cursor:pointer;width:100%}
+.mpo.a{border-color:#7a2f3c}.mpo.b{border-color:#1f5470}
+.mpo.a.sel{background:#fb7185;color:#2a0610;border-color:#fb7185}.mpo.b.sel{background:#38bdf8;color:#04202e;border-color:#38bdf8}
+.mpo:disabled{opacity:.6}
+.mpv{text-align:center;color:var(--mu);font-weight:700;font-size:13px}
+.mpt{text-align:center;font-weight:800;font-size:13px;color:var(--mu);letter-spacing:.06em;text-transform:uppercase;margin:2px 0}
+.mpg2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mpg2 .btn{margin:0}
+.mpg2 .btn.a{background:#fb7185;color:#2a0610}.mpg2 .btn.b{background:#38bdf8;color:#04202e}
+.mpr{background:var(--sf);border:1.5px solid var(--bd);border-radius:14px;padding:8px 12px}.mpr.win{border-color:var(--ac)}.mpr.a .pbbar i{background:#fb7185}.mpr.b .pbbar i{background:#38bdf8}
+.mpr small{display:block;color:var(--mu);margin-top:4px}
 .pbg{display:flex;flex-direction:column;gap:8px;flex:1}
 .pbq{font-size:22px;font-weight:800;text-align:center;padding:18px 12px;background:var(--sf);border:2px solid var(--bd);border-radius:18px;line-height:1.3;margin:4px 0}
 button.pl{cursor:pointer;color:var(--tx);font:inherit;font-weight:600}
@@ -558,7 +570,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="16/12 · 20:10";
+var APPV="16/12 · 20:35";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -604,7 +616,7 @@ function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionSt
 var LOGO8='<svg class="logo8" viewBox="0 0 170 170" role="img" aria-label="Sal8"><rect width="170" height="170" rx="36" fill="#1f2a44"/><text x="28" y="62" font-size="44" fill="#fdf6e6" font-weight="700" style="font-family:Quicksand,sans-serif">Sal</text><g transform="rotate(-8 124 46)"><rect x="102" y="24" width="44" height="44" rx="10" fill="#fdf6e6"/><text x="124" y="62" text-anchor="middle" font-size="44" fill="#1f2a44" font-weight="700" style="font-family:Quicksand,sans-serif">8</text></g><rect x="30" y="86" width="110" height="62" rx="16" fill="#d98e2c"/><rect x="38" y="91" width="45" height="32" rx="11" fill="#f4b860"/><rect x="87" y="91" width="45" height="32" rx="11" fill="#f4b860"/><rect x="30" y="118" width="53" height="22" rx="8" fill="#f9c97a"/><rect x="87" y="118" width="53" height="22" rx="8" fill="#f9c97a"/><rect x="24" y="136" width="122" height="12" rx="6" fill="#c07a22"/><rect x="14" y="98" width="28" height="48" rx="13" fill="#e8a23c"/><rect x="128" y="98" width="28" height="48" rx="13" fill="#e8a23c"/><rect x="18" y="101" width="20" height="9" rx="4.5" fill="#f4b860"/><rect x="132" y="101" width="20" height="9" rx="4.5" fill="#f4b860"/><rect x="30" y="148" width="9" height="11" rx="2.5" fill="#c07a22"/><rect x="131" y="148" width="9" height="11" rx="2.5" fill="#c07a22"/></svg>';
 var OWN_SALT="sal8-v1",OWN_HASH="2c9b49469ce2be91f0a0a25765eebc6bd8b309ff4fed16f71ff2fdb0b4db7051";
 var OWN=false;try{OWN=localStorage.getItem("gdp_own")===OWN_HASH}catch(e){}
-var GCL={"imp-":"A","ncc-":"B","tab-":"C","s40-":"D","bri-":"E","wor-":"F","sca-":"G","dam-":"H","for-":"J","tri-":"K","nav-":"L","gob-":"M","sap-":"N","skb-":"P","idv-":"Q","ldd-":"R","sco-":"S","tre-":"T","set-":"U","mem-":"V","hgm-":"W","lup-":"X","pro-":"Y"};
+var GCL={"imp-":"A","ncc-":"B","tab-":"C","s40-":"D","bri-":"E","wor-":"F","sca-":"G","dam-":"H","for-":"J","tri-":"K","nav-":"L","gob-":"M","sap-":"N","skb-":"P","idv-":"Q","ldd-":"R","sco-":"S","tre-":"T","set-":"U","mem-":"V","hgm-":"W","lup-":"X","pro-":"Y","mop-":"Z"};
 var ME={id:ss("gdp_id")||rid(),name:(ls("gdp_name")||"").slice(0,12)};
 ss("gdp_id",ME.id);
 var cfg={max:6,imp:1,turns:2,rounds:3,cat:true,timer:3,last:true};
@@ -803,6 +815,7 @@ function vHub(){
   '<button class="gm tea" data-a="go" data-v="mmh"><i class="ti ti-brain"></i><div><b>Memory</b><span>Trova le coppie, vince chi ne ha di più</span></div></button>'+
   '<button class="gm viol" data-a="go" data-v="lph"><i class="ti ti-moon-stars"></i><div><b>Lupi</b><span>Il villaggio contro i lupi: scopri chi mente</span></div></button>'+
   '<button class="gm pink" data-a="go" data-v="pbh"><i class="ti ti-users-group"></i><div><b>Chi è più probabile?</b><span>Una domanda, tutti votano un amico</span></div></button>'+
+  '<button class="gm mint" data-a="go" data-v="mph"><i class="ti ti-arrows-split-2"></i><div><b>Meglio o peggio?</b><span>Dilemmi: scegli e indovina la maggioranza</span></div></button>'+
   '<button class="gm coral" data-a="go" data-v="hgh"><i class="ti ti-skull"></i><div><b>Impiccato</b><span>Uno sceglie la parola, gli altri la indovinano</span></div></button>'+
   '<button class="gm sky" data-a="go" data-v="suh"><i class="ti ti-numbers"></i><div><b>Sudoku</b><span>3 livelli, appunti, massimo 3 errori</span></div></button>'+
   '<button class="gm gold" data-a="go" data-v="sch"><i class="ti ti-cards"></i><div><b>Scopa Roguelike</b><span>Da solo: prese, portafortuna, boss, 8 tavoli</span></div></button>'+
@@ -931,7 +944,7 @@ function render(){
   if(U.screen==="car"){preDeck("n");preDeck("f")}else if(U.screen.indexOf("bri")===0)preDeck("n");else if(U.screen.indexOf("s40")===0)preDeck("f");
   if(!OWN&&!GATE_OK.test(U.screen))U.screen=U.err?"gsj":"gst";
   var app=$("#app");app.className=U.screen==="hub"?"":(U.screen.indexOf("ncc")===0?"ncc":(U.screen.indexOf("tab")===0?"tab":((U.screen.indexOf("car")===0||U.screen.indexOf("s40")===0||U.screen.indexOf("bri")===0||U.screen.indexOf("cg")===0)?"car":(U.screen.indexOf("wor")===0?"wor":(U.screen==="tav"||/^tv/.test(U.screen)?"tav":"imp")))));
-  if(U.screen.indexOf("sd")===0)app.className="sd";else if(/^sk[hnjrg]$/.test(U.screen))app.className="sk";if(/^id[hnjrg]$/.test(U.screen))app.className="idv";if(/^ld[hnjrg]$/.test(U.screen))app.className="ld";if(/^mm[hnjrg]$/.test(U.screen))app.className="mm";if(/^hg[hnjrg]$/.test(U.screen))app.className="hg";if(/^pb[hnjrg]$/.test(U.screen))app.className="pb";if(/^lp[hnjrg]$/.test(U.screen))app.className="lp";if(/^sc[hgra]$/.test(U.screen))app.className="sc";
+  if(U.screen.indexOf("sd")===0)app.className="sd";else if(/^sk[hnjrg]$/.test(U.screen))app.className="sk";if(/^id[hnjrg]$/.test(U.screen))app.className="idv";if(/^ld[hnjrg]$/.test(U.screen))app.className="ld";if(/^mm[hnjrg]$/.test(U.screen))app.className="mm";if(/^hg[hnjrg]$/.test(U.screen))app.className="hg";if(/^pb[hnjrg]$/.test(U.screen))app.className="pb";if(/^mp[hnjrg]$/.test(U.screen))app.className="mp";if(/^lp[hnjrg]$/.test(U.screen))app.className="lp";if(/^sc[hgra]$/.test(U.screen))app.className="sc";
   try{var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute("content",app.className==="sc"?"#0d3a2e":"#1f2a44")}catch(e){}if(/^su[hg]$/.test(U.screen))app.className="su"+(SUC.theme==="chiaro"?" sul":"");if(U.screen==="gst"||U.screen==="gsj")app.className="";if(/^sk/.test(U.screen))skLoad();
   var h="";
   switch(U.screen){
@@ -946,6 +959,7 @@ function render(){
     case "mmh":h=MM.vHome();break;case "mmn":h=MM.vNew();break;case "mmj":h=MM.vJoin();break;case "mmr":h=MM.vRules();break;case "mmg":h=MM.vGame();break;
     case "hgh":h=HG.vHome();break;case "hgn":h=HG.vNew();break;case "hgj":h=HG.vJoin();break;case "hgr":h=HG.vRules();break;case "hgg":h=HG.vGame();break;
     case "lph":h=LP.vHome();break;case "lpn":h=LP.vNew();break;case "lpj":h=LP.vJoin();break;case "lpr":h=LP.vRules();break;case "lpg":h=LP.vGame();break;
+    case "mph":h=MP.vHome();break;case "mpn":h=MP.vNew();break;case "mpj":h=MP.vJoin();break;case "mpr":h=MP.vRules();break;case "mpg":h=MP.vGame();break;
     case "pbh":h=PB.vHome();break;case "pbn":h=PB.vNew();break;case "pbj":h=PB.vJoin();break;case "pbr":h=PB.vRules();break;case "pbg":h=PB.vGame();break;
     case "suh":h=vSUHome();break;case "sug":h=vSUGame();break;case "sch":h=vSCHome();break;case "scg":h=vSCGame();break;case "scr":h=vSCRules();break;case "sca":h=vSCAch();break;
     case "ldh":h=vLDHome();break;case "ldn":h=vLDNew();break;case "ldj":h=vLDJoin();break;case "ldr":h=vLDRules();break;case "ldg":h=vLDGame();break;
@@ -960,7 +974,7 @@ function render(){
   if(fk!==null){var ne=document.querySelector('.crin[data-ri="'+fk+'"]');if(ne){ne.focus();try{ne.setSelectionRange(fp,fp)}catch(er){}}}
 }
 function tick(){
-  tickN();tickT();tickK();tickB();tickW();tickG();tickC();tickS();tickSK();tickI();tickL();tickMM();tickHG();tickLP();tickPB();tickSU();
+  tickN();tickT();tickK();tickB();tickW();tickG();tickC();tickS();tickSK();tickI();tickL();tickMM();tickHG();tickLP();tickPB();tickMP();tickSU();
   if(!G||G.phase!=="discuss")return;
   var left=Math.max(0,Math.round((G.endsAt+skew-Date.now())/1000));
   var e=$("#tm");if(e)e.textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");
@@ -5578,6 +5592,89 @@ PB.click=function(a,b){
   return false;
 };
 
+/* ===== MEGLIO O PEGGIO ===== */
+var MPQ=[["Mangiare solo pizza per un anno","Mangiare solo pasta per un anno"],["Non usare mai più il telefono","Non guardare mai più la TV"],["Parlare sempre in rima","Parlare sempre sussurrando"],["Vivere al mare tutto l’anno","Vivere in montagna tutto l’anno"],["Sapere quando morirai","Sapere come morirai"],["Avere sempre i piedi bagnati","Avere sempre le mani appiccicose"],["Rinunciare al caffè per sempre","Rinunciare al gelato per sempre"],["Essere sempre in anticipo di un’ora","Essere sempre in ritardo di un’ora"],["Poter volare ma solo a un metro da terra","Essere invisibile ma solo quando nessuno ti guarda"],["Una vacanza di lusso da solo","Una vacanza in tenda con tutti gli amici"],["Cantare ogni volta che sei nervoso","Ballare ogni volta che sei nervoso"],["Non poter mai tagliare i capelli","Non poter mai tagliare le unghie"],["Avere il Wi-Fi velocissimo ma niente aria condizionata","Avere l’aria condizionata ma il Wi-Fi lentissimo"],["Leggere nel pensiero ma sentire tutto","Sentirti dire sempre la verità da tutti"],["Mangiare un limone intero","Bere un bicchiere di aceto"],["Vivere nel passato per un giorno","Vivere nel futuro per un giorno"],["Perdere sempre le chiavi","Perdere sempre il telefono"],["Avere un cane che parla","Avere un gatto che ti giudica ad alta voce"],["Fare la doccia sempre fredda","Fare la doccia sempre bollente"],["Non dormire mai più ma senza stanchezza","Dormire il doppio ma con sogni bellissimi"],["Rivedere sempre lo stesso film","Ascoltare sempre la stessa canzone"],["Una cena stellata in silenzio","Una cena al sacco con musica a palla"],["Dover dire sempre la verità","Poter mentire ma farti scoprire sempre"],["Avere un’ora in più ogni giorno","Avere 1000 euro in più ogni mese"],["Mangiare solo dolce per sempre","Mangiare solo salato per sempre"],["Scrivere a mano ogni messaggio","Mandare solo vocali per sempre"],["Essere il più bravo di tutti in uno sport","Essere il più simpatico di tutti in ogni festa"],["Perdere il senso dell’olfatto","Perdere il senso del gusto"],["Un amico sempre sincero","Un amico sempre allegro"],["Nuotare con gli squali","Saltare con il paracadute"],["Fare il turno di notte per sempre","Fare il turno di mattina presto per sempre"],["Una casa enorme lontana da tutto","Una casa piccola in pieno centro"],["Vivere senza musica","Vivere senza film e serie"],["Camminare sempre a piedi nudi","Indossare sempre le scarpe da sci"],["Avere un pappagallo che ripete i tuoi segreti","Avere un microfono sempre acceso"],["Dimenticare tutti i nomi delle persone","Dimenticare tutte le facce delle persone"],["Fare un viaggio nello spazio","Fare un viaggio nel fondo dell’oceano"],["Giocare solo a giochi da tavolo","Giocare solo ai videogiochi"],["Cucinare tutti i giorni","Lavare i piatti tutti i giorni"],["Una settimana senza internet","Una settimana senza bere caffè o tè"],["Essere famoso ma senza privacy","Essere sconosciuto ma felice"],["Parlare tutte le lingue ma con accento terribile","Parlarne una sola ma perfettamente"],["Trovare 50 euro per terra ogni giorno","Vincere un viaggio ogni anno"],["Avere sempre il singhiozzo","Avere sempre il solletico"],["Dormire su un’amaca per sempre","Dormire su un materasso durissimo per sempre"],["Fare colazione con la pizza","Cenare con i biscotti"],["Una vita senza stress ma noiosa","Una vita piena di avventure ma imprevedibile"],["Dover ridere a ogni notizia triste","Dover piangere a ogni barzelletta"],["Mangiare con le bacchette per sempre","Mangiare solo con le mani per sempre"],["Essere sempre il primo a parlare","Essere sempre l’ultimo a parlare"],["Un estate infinita","Un inverno infinito"],["Non poter mai dire di no","Non poter mai dire di sì"],["Suonare benissimo uno strumento","Cantare benissimo"],["Avere una memoria perfetta","Avere un’immaginazione senza limiti"],["Vincere una gara di mangiate","Vincere una gara di ballo"],["Perdere il bagaglio all’andata","Perdere il bagaglio al ritorno"],["Vivere dieci anni in più ma senza amici","Vivere come adesso con tutti gli amici"],["Fare un viaggio in treno di dodici ore","Fare un viaggio in aereo con tre scali"],["Cambiare sempre vestiti tre volte al giorno","Portare sempre lo stesso vestito per un mese"],["Avere il super olfatto","Avere la super vista"],["Sapere sempre che ore sono","Sapere sempre che tempo farà"],["Un tuffo in piscina gelata a Capodanno","Una grigliata sotto la pioggia a Ferragosto"],["Dover spiegare tutto con i gesti","Dover spiegare tutto con i disegni"],["Mangiare l’ananas sulla pizza ogni volta","Mangiare la pizza senza mozzarella ogni volta"],["Vivere in un film horror","Vivere in una commedia imbarazzante"],["Avere dieci fratelli","Non avere nessun amico"],["Salire sempre le scale","Prendere sempre l’ascensore pieno di gente"],["Fare un regalo sbagliato a tutti","Non fare mai regali a nessuno"],["Suonare il clacson a ogni semaforo","Fischiare a ogni persona che incontri"],["Perdere il telefono in vacanza","Perdere il portafoglio in vacanza"],["Avere un maggiordomo che sbaglia tutto","Fare tutto da solo ma bene"],["Mangiare piccante a ogni pasto","Mangiare sempre senza sale"],["Un’auto velocissima senza freni","Una bici bellissima senza ruote"],["Ricevere un abbraccio da uno sconosciuto ogni giorno","Ricevere un complimento da un amico ogni giorno"],["Svegliarsi sempre con la sveglia alle 5","Addormentarsi sempre alle 9 di sera"],["Un bacio sulla guancia da tutti","Una stretta di mano a tutti"],["Essere sempre troppo vestito","Essere sempre troppo poco vestito"],["Dover raccontare tutti i tuoi sogni","Dover raccontare tutti i tuoi pensieri a cena"],["Una torta gigante da solo","Dieci torte piccole con gli amici"],["Poter teletrasportarti ma solo nei posti già visti","Volare ma solo di notte"],["Camminare per un’ora sotto la pioggia","Stare un’ora al sole a mezzogiorno d’agosto"],["Non poter più usare il forno","Non poter più usare il frigorifero"],["Vivere in una città rumorosa","Vivere in un paese dove non succede mai nulla"],["Dover imitare un animale ogni mattina","Dover cantare una canzone a ogni pasto"],["Una vita da gatto","Una vita da cane"],["Mangiare sempre al ristorante","Mangiare sempre a casa di mamma"],["Svegliarti con i capelli blu","Svegliarti con le sopracciglia sparite"],["Partecipare a un reality","Presentare un telegiornale in diretta"],["Giocare a nascondino in un museo di notte","Giocare a nascondino in una casa stregata"]];
+var MP=mkRoom({k:"mp",g:"q",pfx:"mop-",pm:12,min:3,icon:"ti-arrows-split-2",title:"Meglio o peggio?",sub:"Un dilemma: scegli e indovina cosa sceglie la maggioranza",cfg0:{rounds:10,anon:true},
+  newH:function(){return {votes:{},botAt:0,used:[]}},
+  newS:function(){return {rn:0,total:10,qi:-1,voted:{},res:null,sc:{}}},
+  chips:function(S){return '<span class="chip">'+S.cfg.rounds+' dilemmi</span> <span class="chip">scelte '+(S.cfg.anon?'anonime':'pubbliche')+'</span>'},
+  newView:function(R){return '<div class="row"><p class="lbl">Numero di dilemmi</p>'+R.seg("rounds",[5,10,15,20],function(v){return v})+'</div>'+
+    '<div class="row"><p class="lbl">Scelte</p><p class="hint">Anonime: si vedono solo i totali. Pubbliche: si vede anche chi ha scelto cosa.</p>'+R.seg("anon",[true,false],function(v){return v?"Anonime":"Pubbliche"})+'</div>'},
+  rules:['A ogni round compare un dilemma con due opzioni, A e B.','Scegli quella che preferisci, poi indovina quale delle due sceglierà la maggioranza del gruppo.','Quando hanno votato tutti si scopre il risultato. Chi ha indovinato la maggioranza prende 1 punto. In caso di parità il punto va a tutti.','Alla fine vince chi ha più punti. Si può giocare con scelte anonime oppure pubbliche.'],
+  start:function(R){
+    var S=R.S,H=R.H;S.sc={};S.players.forEach(function(p){S.sc[p.id]=0});
+    S.rn=0;S.total=Math.min(S.cfg.rounds,MPQ.length);H.used=[];S.res=null;mpRound(R);
+  },
+  act:function(R,a,host){
+    var S=R.S,H=R.H;
+    if(a.type==="vote"&&S.phase==="vote"&&a.rn===S.rn&&!S.voted[a.id]&&R.pl(a.id)&&(a.c==="A"||a.c==="B")&&(a.g==="A"||a.g==="B")){
+      H.votes[a.id]={c:a.c,g:a.g};S.voted[a.id]=1;
+      if(S.players.every(function(p){return S.voted[p.id]}))mpReveal(R);else R.bump();
+    }
+    else if(a.type==="next"&&S.phase==="res"&&a.rn===S.rn&&host){mpRound(R)}
+  },
+  view:function(R,host){return mpView(R,host)},
+  reset:function(){U.mpc="";U.mpk=0}
+});
+function mpRound(R){
+  var S=R.S,H=R.H;
+  if(S.rn>=S.total){S.phase="over";R.bump();return}
+  var qi;do{qi=Math.floor(Math.random()*MPQ.length)}while(H.used.indexOf(qi)>=0);H.used.push(qi);
+  S.qi=qi;S.rn++;S.voted={};H.votes={};S.res=null;S.phase="vote";H.botAt=Date.now()+1500+Math.random()*2500;U.mpc="";R.bump();
+}
+function mpReveal(R){
+  var S=R.S,H=R.H,cnt={A:0,B:0};
+  S.players.forEach(function(p){var v=H.votes[p.id];if(v)cnt[v.c]++});
+  var win=cnt.A>cnt.B?"A":(cnt.B>cnt.A?"B":"T"),ok=[],by={};
+  S.players.forEach(function(p){var v=H.votes[p.id];by[p.id]=v?v.c:"";if(v&&(win==="T"||v.g===win)){ok.push(p.id);S.sc[p.id]++}});
+  S.res={cnt:cnt,win:win,ok:ok,by:S.cfg.anon?null:by};
+  S.phase="res";R.bump();
+}
+function tickMP(){
+  var R=MP,S=R.S;if(!S||!R.isHost()||S.phase!=="vote")return;
+  var now=Date.now();if(now<R.H.botAt)return;
+  var b=S.players.filter(function(p){return p.bot&&!S.voted[p.id]})[0];
+  if(b){R.H.botAt=now+700+Math.random()*1500;R.reduce({type:"vote",id:b.id,c:Math.random()<.5?"A":"B",g:Math.random()<.5?"A":"B",rn:S.rn})}
+}
+function mpView(R,host){
+  var S=R.S,top=R.hdr('Dilemma '+S.rn+'/'+S.total);if(U.mpk!==S.rn){U.mpk=S.rn;U.mpc=""}
+  if(S.phase==="over"){
+    var rk=S.players.slice().sort(function(a,b){return S.sc[b.id]-S.sc[a.id]}),mx=S.sc[rk[0].id];
+    return R.hdr("Meglio o peggio?")+'<h2>'+esc(rk.filter(function(p){return S.sc[p.id]===mx}).map(function(p){return p.name}).join(", "))+' vince!</h2><p class="sub">Il più in sintonia con il gruppo</p>'+
+    rk.map(function(p,i){return '<div class="pl'+(S.sc[p.id]===mx?' on':'')+'"><span>'+(i+1)+'. '+esc(p.name)+(p.id===ME.id?' (tu)':'')+'</span><span>'+S.sc[p.id]+' punti</span></div>'}).join("")+'<div class="grow"></div>'+
+    (host?'<button class="btn" data-a="mp_rematch">Nuova partita</button>':'<p class="sub">In attesa dell’host…</p>')+'<button class="btn o" data-a="mp_leave">Torna alla home</button>';
+  }
+  var q=MPQ[S.qi];
+  if(S.phase==="vote"){
+    var done=S.voted[ME.id],nv=Object.keys(S.voted).length,c=U.mpc;
+    var opt=function(L,t,fn,sel,dis){return '<button class="mpo '+L.toLowerCase()+(sel===L?' sel':'')+'" data-a="'+fn+'" data-v="'+L+'"'+(dis?' disabled':'')+'><small>'+L+'</small>'+esc(t)+'</button>'};
+    var h='<div class="pbg">'+top;
+    if(done)return h+'<p class="mpt">Hai votato. Aspetta gli altri…</p>'+opt("A",q[0],"mp_x","",1)+'<div class="mpv">oppure</div>'+opt("B",q[1],"mp_x","",1)+'<div class="grow"></div><p class="hint mid">'+nv+'/'+S.players.length+' hanno votato</p></div>';
+    h+='<p class="mpt">Cosa scegli tu?</p>'+opt("A",q[0],"mp_c",c)+'<div class="mpv">oppure</div>'+opt("B",q[1],"mp_c",c);
+    if(c)h+='<p class="mpt" style="margin-top:6px">E secondo te cosa sceglie la maggioranza?</p><div class="mpg2"><button class="btn a" data-a="mp_g" data-v="A">Vince A</button><button class="btn b" data-a="mp_g" data-v="B">Vince B</button></div>';
+    return h+'<div class="grow"></div><p class="hint mid">'+nv+'/'+S.players.length+' hanno votato</p></div>';
+  }
+  var r=S.res,tot=(r.cnt.A+r.cnt.B)||1;
+  var row=function(L,t){var n=r.cnt[L],who=r.by?S.players.filter(function(x){return r.by[x.id]===L}).map(function(x){return esc(x.name)}).join(", "):"";
+    return '<div class="mpr '+L.toLowerCase()+(r.win===L?' win':'')+'"><div class="pbrh"><span>'+L+' · '+esc(t)+'</span><b>'+n+'</b></div><div class="pbbar"><i style="width:'+Math.round(n/tot*100)+'%"></i></div>'+(who?'<small>'+who+'</small>':'')+'</div>'};
+  var okn=r.ok.map(function(id){return esc(R.name(id))}).join(", ")||"Nessuno";
+  return '<div class="pbg">'+top+'<div class="idban me">'+(r.win==="T"?'Parità! Punto a tutti':'Ha vinto '+r.win+' · '+esc(q[r.win==="A"?0:1]))+'</div>'+row("A",q[0])+row("B",q[1])+
+  '<p class="mpt" style="margin-top:6px">'+(r.win==="T"?'Punto per tutti':'Hanno indovinato la maggioranza')+'</p><p class="sub" style="margin:0">'+(r.win==="T"?esc(S.players.map(function(p){return p.name}).join(", ")):okn)+'</p>'+
+  '<div class="grow"></div>'+(host?'<button class="btn" data-a="mp_next" data-v="'+S.rn+'">'+(S.rn>=S.total?'Vedi classifica':'Prossimo dilemma')+'</button>':'<p class="sub">In attesa dell’host…</p>')+'</div>';
+}
+MP.click_=MP.click;
+MP.click=function(a,b){
+  if(MP.click_(a,b))return true;
+  var S=MP.S,v=b.dataset.v;
+  switch(a){
+    case "mp_c":if(S&&S.phase==="vote"&&!S.voted[ME.id]){U.mpc=v;render()}return true;
+    case "mp_g":if(S&&S.phase==="vote"&&!S.voted[ME.id]&&U.mpc){MP.send("vote",{c:U.mpc,g:v,rn:S.rn})}return true;
+    case "mp_x":return true;
+    case "mp_next":MP.send("next",{rn:+v});return true;
+  }
+  return false;
+};
+
 /* ===== LUPI ===== */
 var LPR={lupo:{n:"Lupo",e:"🐺",d:"Ogni notte i lupi scelgono chi sbranare. Di giorno fingi di essere un abitante. Vinci quando i lupi sono tanti quanti gli altri."},
   contadino:{n:"Contadino",e:"🧑‍🌾",d:"Non hai poteri. Ascolta, ragiona e vota per scoprire i lupi."},
@@ -6968,7 +7065,7 @@ function ownHash(pw){
     return crypto.subtle.deriveBits({name:"PBKDF2",salt:enc.encode(OWN_SALT),iterations:200000,hash:"SHA-256"},k,256)}).then(function(b){
     return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")});
 }
-var GATE_OK=/^(gst|gsj|game|ncc-game|tab-game|s40-game|bri-game|wor-game|tvg|cgg|sdg|skg|idg|ldg|mmg|hgg|lpg|pbg)$/;
+var GATE_OK=/^(gst|gsj|game|ncc-game|tab-game|s40-game|bri-game|wor-game|tvg|cgg|sdg|skg|idg|ldg|mmg|hgg|lpg|pbg|mpg)$/;
 function vGate(){
   return '<div style="height:12px"></div><h1 style="margin:0;text-align:center">'+LOGO8+'</h1><p class="sub" style="text-align:center">Giochi da fare con gli amici, ognuno dal proprio telefono</p>'+
   '<p class="hint" style="margin-top:14px">Sei il creatore?</p><input class="inp" id="ac" type="password" placeholder="Codice di accesso" value="'+esc(U.ac||"")+'" autocomplete="off" autocapitalize="off">'+
@@ -6990,7 +7087,7 @@ function gJoin(){
   U.code=code;U.err="";
   Object.keys(GBK).forEach(function(k){if(GBK[k].pfx===pfx)U.tg=k});
   Object.keys(CGK).forEach(function(k){if(CGK[k].pfx===pfx)U.cg=k});
-  var J={"imp-":joinGame,"ncc-":joinN,"tab-":joinT,"s40-":joinK,"bri-":joinB,"wor-":joinW,"sap-":joinS,"skb-":joinSK,"idv-":joinI,"ldd-":joinL,"mem-":function(){MM.join()},"hgm-":function(){HG.join()},"lup-":function(){LP.join()},"pro-":function(){PB.join()}};
+  var J={"imp-":joinGame,"ncc-":joinN,"tab-":joinT,"s40-":joinK,"bri-":joinB,"wor-":joinW,"sap-":joinS,"skb-":joinSK,"idv-":joinI,"ldd-":joinL,"mem-":function(){MM.join()},"hgm-":function(){HG.join()},"lup-":function(){LP.join()},"pro-":function(){PB.join()},"mop-":function(){MP.join()}};
   var f=J[pfx]||(GBK&&Object.keys(GBK).some(function(k){return GBK[k].pfx===pfx})?joinG:joinC);
   f();
 }
