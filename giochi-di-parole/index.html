@@ -94,7 +94,7 @@ html:has(#app.sc),html:has(#app.sc) body{background:#0d3a2e}
 .scht,.scmt,.scnm,.scbigt,.scsub,.scpts,.scbig{font-family:Fraunces,Georgia,serif;font-weight:900}
 .scht{font-size:20px}.schs{font-size:12px;color:var(--mu)}
 .scpill{border:1.5px solid var(--ac);color:var(--ac);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;background:none}.scpill.gold{background:var(--ac);color:var(--on)}
-.scc{position:relative;display:block;padding:0;border:0;background:none;border-radius:7px;flex:none;width:100%;transition:transform .12s}
+.scc{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;position:relative;display:block;padding:0;border:0;background:none;border-radius:7px;flex:none;width:100%;transition:transform .12s}
 .scc img{width:100%;display:block;border-radius:7px;aspect-ratio:264/408;object-fit:cover}
 .scc::after,.scc::before{content:"";position:absolute;inset:0;border-radius:7px;pointer-events:none}
 .fx-dorata{box-shadow:0 0 0 2px #e6b04a,0 0 16px rgba(230,176,74,.75)}.fx-dorata::after{background:linear-gradient(135deg,rgba(255,215,100,.6),rgba(255,170,0,.12) 60%,rgba(255,215,100,.45))}
@@ -127,8 +127,8 @@ html:has(#app.sc),html:has(#app.sc) body{background:#0d3a2e}
 .scsc{background:#f3e9d2;color:#14352b;border-radius:10px;border:2px solid #d8c79a;padding:3px 8px;display:flex;gap:6px;align-items:center}.scsc b{font-family:Fraunces,Georgia,serif;font-size:16px}.scsc span{font-size:10px;font-weight:700}
 .scbn{background:#3a1d17;border:2px solid #e0583f;color:#ffd5cb;border-radius:12px;padding:6px 10px;font-size:12px;text-align:left;display:flex;gap:6px;align-items:center}
 .sctb{background:rgba(0,0,0,.18);border:2px solid #1f6a55;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
-.scgr{position:relative}.scpop{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;text-align:center;background:rgba(7,28,22,.95);border:2px solid var(--ac);border-radius:18px;padding:10px 20px 12px;min-width:176px;box-shadow:0 10px 34px rgba(0,0,0,.65);animation:scpin .16s ease-out;cursor:pointer}
-.scpop .pc{font-size:12px;color:var(--ac);letter-spacing:.08em;text-transform:uppercase;font-weight:800;margin-bottom:4px;white-space:nowrap}
+.scgr{position:relative}.scpop{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;text-align:center;background:rgba(7,28,22,.95);border:2px solid var(--ac);border-radius:18px;padding:10px 12px 12px;width:214px;box-sizing:border-box;box-shadow:0 10px 34px rgba(0,0,0,.65);cursor:pointer}.scpop.first{animation:scpin .16s ease-out}
+.scpop .pc{overflow:hidden;text-overflow:ellipsis;font-size:12px;color:var(--ac);letter-spacing:.08em;text-transform:uppercase;font-weight:800;margin-bottom:4px;white-space:nowrap}
 .scpop .scfm{justify-content:center;font-size:30px}#app.sc .scpop .scfm{font-size:30px}#app.sc .scpop .scfm .f,#app.sc .scpop .scfm .m{padding:2px 16px;border-radius:10px}
 .scpop .pt{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:40px;color:#fff;line-height:1.1}.scpop .ps{font-size:12px;color:var(--mu)}
 .scpop.end{animation:scfly .9s cubic-bezier(.5,0,.75,.4) forwards;pointer-events:none}
@@ -590,7 +590,7 @@ var U={screen:OWN?"hub":"gst",err:"",code:"",reveal:false,sel:null};
 var G=null,net=null,skew=0,helloTimer=null,hb=null;
 
 function isHost(){return !!G&&G.hostId===ME.id}
-function toast(t){var e=$("#toast");e.textContent=t;e.className="toast show";setTimeout(function(){e.className="toast"},1600)}
+var TOASTT=0;function toast(t,ms){var e=$("#toast");e.textContent=t;e.className="toast show";clearTimeout(TOASTT);TOASTT=setTimeout(function(){e.className="toast"},ms||1600)}
 
 function openNet(code,pre){
   var name=(pre||"imp-")+code.toLowerCase();
@@ -6539,11 +6539,34 @@ function rgSkipCh(){
 }
 
 /* ---- schermate Scopa roguelike ---- */
+function rgBrief(c){
+  var a=[];
+  if(c.fx==="matta")a.push(c.mv?"Matta: vale "+c.mv+".":"Matta: scegli tu il valore (1–10).");
+  else if(c.fx)a.push(RGFX[c.fx].n+": "+RGFX[c.fx].d);
+  if(c.seal)a.push(RGSE[c.seal].n+": "+RGSE[c.seal].d);
+  if(c.ed)a.push("Edizione "+RGED[c.ed].n.toLowerCase()+": "+RGED[c.ed].d.replace("Edizione leggendaria: ","").replace("Edizione rara: ",""));
+  return a.join("  ·  ");
+}
+function rgHold(){
+  var tm=null,sx=0,sy=0;
+  function cardOf(e){return e.target.closest?e.target.closest(".scc[data-sp]"):null}
+  function st(e){
+    var c=cardOf(e);if(!c)return;var q=e.touches?e.touches[0]:e;sx=q.clientX;sy=q.clientY;clearTimeout(tm);
+    tm=setTimeout(function(){tm=null;RG.lpAt=Date.now();RG.sheet="c"+(c.dataset.a==="sc_h"?"h":"t")+c.dataset.v;render()},450);
+  }
+  function mv(e){if(!tm)return;var q=e.touches?e.touches[0]:e;if(Math.abs(q.clientX-sx)>10||Math.abs(q.clientY-sy)>10){clearTimeout(tm);tm=null}}
+  function en(){clearTimeout(tm);tm=null}
+  document.addEventListener("touchstart",st,{passive:true});document.addEventListener("touchmove",mv,{passive:true});
+  document.addEventListener("touchend",en);document.addEventListener("touchcancel",en);
+  document.addEventListener("mousedown",st);document.addEventListener("mousemove",mv);document.addEventListener("mouseup",en);
+  document.addEventListener("contextmenu",function(e){if(cardOf(e))e.preventDefault()});
+}
+rgHold();
 function rgCard(c,o){
   o=o||{};
   var cl="scc"+(c.fx?" fx-"+c.fx:"")+(c.ed?" ed-"+c.ed:"")+(o.cls?" "+o.cls:""),st=o.w?"width:"+o.w+"px;":"";
-  var in_='<img src="'+bsrc(c.id)+'" alt="" draggable="false">'+(c.seal?'<i class="scs s-'+c.seal+'">'+RGSE[c.seal].g+'</i>':'')+(c.fx==="matta"&&c.mv?'<b class="scmv">'+c.mv+'</b>':'')+(o.i&&(c.fx||c.seal||c.ed)?'<i class="scin" data-a="sc_cinfo" data-v="'+o.i+'">i</i>':'');
-  if(o.a)return '<button class="'+cl+'" data-a="'+o.a+'" data-v="'+o.v+'" style="'+st+'">'+in_+'</button>';
+  var in_='<img src="'+bsrc(c.id)+'" alt="" draggable="false">'+(c.seal?'<i class="scs s-'+c.seal+'">'+RGSE[c.seal].g+'</i>':'')+(c.fx==="matta"&&c.mv?'<b class="scmv">'+c.mv+'</b>':'')+'';
+  if(o.a)return '<button class="'+cl+'" data-a="'+o.a+'" data-v="'+o.v+'"'+(o.i&&(c.fx||c.seal||c.ed)?' data-sp="1"':'')+' style="'+st+'">'+in_+'</button>';
   return '<div class="'+cl+'" style="'+st+'">'+in_+'</div>';
 }
 function rgPfImg(k,s,cls){var p=RGPF[k-1];if(!p.img)return '<span class="scpi scpe r'+p.r+' '+(cls||"")+'" style="width:'+s+'px;height:'+s+'px;font-size:'+Math.round(s*0.56)+'px">'+p.e+'</span>';return '<img class="scpi '+(cls||"")+'" src="'+p.img+'" alt="" style="width:'+s+'px;height:'+s+'px">'}
@@ -6583,7 +6606,7 @@ function rgSheet(){
     if(cc.fx){tg.push("CARTA "+RGFX[cc.fx].n.toUpperCase());ds2+='<p><b>'+RGFX[cc.fx].n+'.</b> '+RGFX[cc.fx].d+'</p>'}
     if(cc.seal){tg.push(RGSE[cc.seal].n.toUpperCase());ds2+='<p><b>'+RGSE[cc.seal].n+'.</b> '+RGSE[cc.seal].d+'</p>'}
     if(cc.ed){tg.push("EDIZIONE "+RGED[cc.ed].n.toUpperCase());ds2+='<p><b>'+RGED[cc.ed].n+'.</b> '+RGED[cc.ed].d+'</p>'}
-    if(cc.fx==="matta")ds2+='<p>'+(s[1]==="t"||cc.mv?'Sul tavolo vale <b>'+cc.mv+'</b>, non il numero stampato.':'Quando la giochi scegli tu il valore da 1 a 10.')+'</p>';
+    if(cc.fx==="matta"&&cc.mv&&s[1]==="t")ds2+='<p>Sul tavolo vale <b>'+cc.mv+'</b>, non il numero stampato.</p>';
     h='<div class="scinf">'+rgCard(cc,{w:84})+'<div><div class="sctag">'+tg.join(" · ")+'</div><div class="scnm">'+rgCn(cc)+'</div><div class="scds">'+ds2+'</div></div></div><button class="btn o" data-a="sc_close">Chiudi</button>';
   }else if(/^pf/.test(s)){
     var k=+s.slice(2),it=RGPF[k-1];
@@ -6618,7 +6641,7 @@ function rgPopHtml(an,stp,dF,dM){
   if(!an)return "";
   if(an.end)return '<div class="scpop end"><div class="pt">+'+rgN(an.p)+'</div><div class="ps">punti</div></div>';
   var c=stp.t==="pf"?stp.lab+': '+stp.tx:(stp.t==="base"&&an.steps.length>1?'Carte':stp.lab);
-  return '<div class="scpop" data-a="sc_skip"><div class="pc">'+c+'</div><div class="scfm"><span class="f bump">'+rgN(dF)+'</span>×<span class="m bump">'+rgM(dM)+'</span></div></div>';
+  return '<div class="scpop'+(an.i===0?' first':'')+'" data-a="sc_skip"><div class="pc">'+c+'</div><div class="scfm"><span class="f bump">'+rgN(dF)+'</span>×<span class="m bump">'+rgM(dM)+'</span></div></div>';
 }
 function rgBarFx(){
   var b=document.querySelector("#app .scpn .scbar i[data-to]");if(!b)return;
@@ -6768,7 +6791,7 @@ function vSCHome(){
   '<button class="btn" data-a="sc_new">Nuova partita</button>'+
   (has?'<div class="scpn row"><div><div class="lb">PARTITA IN CORSO</div><div class="scnm">Tavolo '+dd.tav+' · Sfida '+(dd.sf+1)+'</div></div><button class="scpill gold" data-a="sc_cont">Continua</button></div>':'')+
   '<div class="lb">MAZZO DI PARTENZA</div><div class="scdks">'+decks+'</div><div class="lb">LIVELLO DI SFIDA</div><div class="sclvs">'+lvs+'</div><div class="scfl"></div>'+
-  '<div class="scft"><span>Record: tavolo '+(p.best||0)+'</span><span>Miglior totale: '+rgN(p.bestPts||0)+'</span></div><div class="scft" style="justify-content:center;opacity:.5;font-size:10px">versione 16/12 · 17:30</div>';
+  '<div class="scft"><span>Record: tavolo '+(p.best||0)+'</span><span>Miglior totale: '+rgN(p.bestPts||0)+'</span></div><div class="scft" style="justify-content:center;opacity:.5;font-size:10px">versione 16/12 · 17:50</div>';
 }
 function vSCRules(){
   return topbar(back("go",RG&&RG.back==="scg"?"scg":"sch"),"")+'<h2>Scopa Roguelike</h2><p class="sub">Supera 8 tavoli da 3 sfide: piccola, media e boss.</p><div class="scrul">'+
@@ -6788,10 +6811,12 @@ document.addEventListener("click",function(e){
     case "sc_cont":if(rgLoad()){U.screen="scg";RG.v="map";RG.sheet=null;RG.pop=null;RGSNAP=null;render()}break;
     case "sc_home":RGR=null;U.screen="sch";render();break;
     case "sc_rulesv":RG.sheet=null;RG.back=U.screen;U.screen="scr";render();break;
-    case "sc_h":rgSelect(+v);break;
+    case "sc_h":if(Date.now()-(RG.lpAt||0)<800)break;rgSelect(+v);(function(){var cc=RGR.R&&RGR.R.hand[+v];if(cc&&RG.hs===+v&&(cc.fx||cc.seal||cc.ed))toast(rgBrief(cc),2600)})();break;
     case "sc_t":
-      if(RG.hs<0){toast("Prima tocca una carta della tua mano");break}
-      var i=RG.ts.indexOf(+v);if(i>=0)RG.ts.splice(i,1);else RG.ts.push(+v);render();break;
+      if(Date.now()-(RG.lpAt||0)<800)break;
+      var tc=RGR.R.table[+v];
+      if(RG.hs<0){toast(tc&&(tc.fx||tc.seal||tc.ed)?rgBrief(tc)+"  ·  Prima tocca una carta della tua mano.":"Prima tocca una carta della tua mano",2600);break}
+      var i=RG.ts.indexOf(+v);if(i>=0)RG.ts.splice(i,1);else{RG.ts.push(+v);if(tc&&(tc.fx||tc.seal||tc.ed))toast(rgBrief(tc),2600)}render();break;
     case "sc_mv":RG.mv=+v;RG.ts=[];rgPre();render();break;
     case "sc_play":rgPlay();break;
     case "sc_disc":rgDiscard();break;
