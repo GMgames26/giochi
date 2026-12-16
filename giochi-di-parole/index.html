@@ -7,6 +7,7 @@
 <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <meta name="theme-color" content="#1f2a44">
 <meta name="apple-mobile-web-app-title" content="Sal8">
 <meta name="claude:search" content="Raccolta di giochi di parole da fare con gli amici, ognuno sul proprio telefono e sincronizzati in tempo reale. Per ora c'è Impostore (ognuno riceve una parola segreta tranne l'impostore; si discute e si vota), Nomi, cose, città (una lettera a caso, categorie da compilare più in fretta degli altri, bandierina per contestare le parole), Taboo (a coppie: uno descrive la parola senza dire le parole vietate, il compagno indovina, gli avversari controllano). Stile scuro con font rotondo Quicksand e accento verde menta per Impostore. Simile a Spyfall o Undercover.">
@@ -6700,7 +6701,7 @@ function vSCHome(){
   '<button class="btn" data-a="sc_new">Nuova partita</button>'+
   (has?'<div class="scpn row"><div><div class="lb">PARTITA IN CORSO</div><div class="scnm">Tavolo '+dd.tav+' · Sfida '+(dd.sf+1)+'</div></div><button class="scpill gold" data-a="sc_cont">Continua</button></div>':'')+
   '<div class="lb">MAZZO DI PARTENZA</div><div class="scdks">'+decks+'</div><div class="lb">LIVELLO DI SFIDA</div><div class="sclvs">'+lvs+'</div><div class="scfl"></div>'+
-  '<div class="scft"><span>Record: tavolo '+(p.best||0)+'</span><span>Miglior totale: '+rgN(p.bestPts||0)+'</span></div>';
+  '<div class="scft"><span>Record: tavolo '+(p.best||0)+'</span><span>Miglior totale: '+rgN(p.bestPts||0)+'</span></div><div class="scft" style="justify-content:center;opacity:.5;font-size:10px">versione 16/12 · 16:25</div>';
 }
 function vSCRules(){
   return topbar(back("go",RG&&RG.back==="scg"?"scg":"sch"),"")+'<h2>Scopa Roguelike</h2><p class="sub">Supera 8 tavoli da 3 sfide: piccola, media e boss.</p><div class="scrul">'+
