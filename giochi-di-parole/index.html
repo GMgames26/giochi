@@ -53,6 +53,8 @@ h2{font-size:20px;font-weight:700;margin:0 0 6px;text-align:center}
 
 #app.mm{--bg:#0f1226;--sf:#1a1f3d;--bd:#2f3668;--tx:#eef0ff;--mu:#9aa3d6;--ac:#7c8cff;--on:#0b0e24}
 #app.hg{--bg:#1a1410;--sf:#281f17;--bd:#4a3a28;--tx:#f7ecd9;--mu:#c2a888;--ac:#f08a5d;--on:#2a1000}
+#app.su.sul{--bg:#ffffff;--sf:#f1f4f3;--bd:#c3ccc9;--tx:#101514;--mu:#5b6764;--ac:#1d5fd1;--on:#ffffff}
+#app.su.sul .suc.sel{background:rgba(29,95,209,.22)}#app.su.sul .suc.bad{color:#d92d2d;background:rgba(217,45,45,.12)}#app.su.sul .suc.gv{color:#101514}#app.su.sul .sust b.er{color:#d92d2d}
 #app.su{--bg:#0f1a17;--sf:#16241f;--bd:#2b4a40;--tx:#eaf7f1;--mu:#8fb8a8;--ac:#4fd1a1;--on:#04251a}
 #app.mm:has(.mmg),#app.hg:has(.hgg){height:100dvh;min-height:0;overflow:auto}
 .mmg{display:flex;flex-direction:column;gap:8px}
@@ -87,8 +89,8 @@ h2{font-size:20px;font-weight:700;margin:0 0 6px;text-align:center}
 .suc.l3{border-left:2px solid var(--tx)}.suc.t3{border-top:2px solid var(--tx)}.suc.r3{border-right:0}.suc.b3{border-bottom:0}
 .suc.l3:first-child{border-left:0}.suc.t3{margin-top:0}
 .suc.gv{color:var(--tx);font-weight:800}
-.suc.pe{background:rgba(79,209,161,.10)}.suc.sel{background:rgba(79,209,161,.38)}
-.suc.hl{background:var(--ac);color:var(--on)}.suc.dm{background:rgba(0,0,0,.38)}.suc.fl{opacity:.55!important}.suc.hl.gv{color:var(--on)}
+.suc.pe{background:transparent}.suc.sel{background:rgba(79,209,161,.38)}
+.suc.hl{background:var(--ac);color:var(--on)}.suc.dm{background:transparent}.suc.fl{opacity:1}.suc.hl.gv{color:var(--on)}
 .suc.bad{color:#ff6b6b;background:rgba(255,107,107,.18)}
 .suc .nt{display:grid;grid-template-columns:repeat(3,1fr);width:100%;height:100%;padding:1px}
 .suc .nt i{font-style:normal;font-size:clamp(8px,2.5vw,11px);color:var(--mu);display:flex;align-items:center;justify-content:center;font-weight:600}.suc .nt i.h{color:var(--ac);font-weight:900}
@@ -765,7 +767,7 @@ function render(){
   if(U.screen==="car"){preDeck("n");preDeck("f")}else if(U.screen.indexOf("bri")===0)preDeck("n");else if(U.screen.indexOf("s40")===0)preDeck("f");
   if(!OWN&&!GATE_OK.test(U.screen))U.screen=U.err?"gsj":"gst";
   var app=$("#app");app.className=U.screen==="hub"?"":(U.screen.indexOf("ncc")===0?"ncc":(U.screen.indexOf("tab")===0?"tab":((U.screen.indexOf("car")===0||U.screen.indexOf("s40")===0||U.screen.indexOf("bri")===0||U.screen.indexOf("cg")===0)?"car":(U.screen.indexOf("wor")===0?"wor":(U.screen==="tav"||/^tv/.test(U.screen)?"tav":"imp")))));
-  if(U.screen.indexOf("sd")===0)app.className="sd";else if(/^sk[hnjrg]$/.test(U.screen))app.className="sk";if(/^id[hnjrg]$/.test(U.screen))app.className="idv";if(/^ld[hnjrg]$/.test(U.screen))app.className="ld";if(/^mm[hnjrg]$/.test(U.screen))app.className="mm";if(/^hg[hnjrg]$/.test(U.screen))app.className="hg";if(/^su[hg]$/.test(U.screen))app.className="su";if(U.screen==="gst"||U.screen==="gsj")app.className="";if(/^sk/.test(U.screen))skLoad();
+  if(U.screen.indexOf("sd")===0)app.className="sd";else if(/^sk[hnjrg]$/.test(U.screen))app.className="sk";if(/^id[hnjrg]$/.test(U.screen))app.className="idv";if(/^ld[hnjrg]$/.test(U.screen))app.className="ld";if(/^mm[hnjrg]$/.test(U.screen))app.className="mm";if(/^hg[hnjrg]$/.test(U.screen))app.className="hg";if(/^su[hg]$/.test(U.screen))app.className="su"+(SUC.theme==="chiaro"?" sul":"");if(U.screen==="gst"||U.screen==="gsj")app.className="";if(/^sk/.test(U.screen))skLoad();
   var h="";
   switch(U.screen){
     case "gst":h=vGate();break;case "gsj":h=vGuest();break;
@@ -5323,8 +5325,8 @@ HG.click=function(a,b){
 };
 document.addEventListener("input",function(e){var t=e.target;if(!t)return;if(t.id==="hgw")U.hgw=t.value;else if(t.id==="hgh")U.hgh=t.value});
 /* ===== SUDOKU ===== */
-var SUC={level:"facile",mode:"aiuto"};
-try{var suv=JSON.parse(ls("gdp_suc")||"null");if(suv){if(["facile","medio","difficile"].indexOf(suv.level)>=0)SUC.level=suv.level;if(["aiuto","classico"].indexOf(suv.mode)>=0)SUC.mode=suv.mode}}catch(e){}
+var SUC={level:"facile",mode:"aiuto",theme:"scuro"};
+try{var suv=JSON.parse(ls("gdp_suc")||"null");if(suv){if(["facile","medio","difficile"].indexOf(suv.level)>=0)SUC.level=suv.level;if(["aiuto","classico"].indexOf(suv.mode)>=0)SUC.mode=suv.mode;if(["scuro","chiaro"].indexOf(suv.theme)>=0)SUC.theme=suv.theme}}catch(e){}
 function susave(){ls("gdp_suc",JSON.stringify(SUC))}
 var SU=null;
 var SULV={facile:{g:40,n:"Facile"},medio:{g:32,n:"Medio"},difficile:{g:26,n:"Difficile"}};
@@ -5435,6 +5437,7 @@ function vSUHome(){
   return topbar(back("go","hub"),"")+'<div class="mid" style="margin-top:6px"><i class="ti ti-numbers" style="font-size:44px;color:var(--ac)"></i></div><h1>Sudoku</h1><p class="sub">Riempi la griglia, massimo 3 errori</p>'+
   '<div class="row"><p class="lbl">Livello</p>'+seg("level",[["facile","Facile"],["medio","Medio"],["difficile","Difficile"]])+'</div>'+
   '<div class="row"><p class="lbl">Modalità</p><p class="hint keep">'+(SUC.mode==="aiuto"?'Scegli un numero e tocca le caselle: vedi dove sono già i numeri uguali e dove non può andare':'Tocca una casella e poi un numero, senza evidenziazioni')+'</p>'+seg("mode",[["aiuto","Evidenzia numeri"],["classico","Classica"]])+'</div>'+
+  '<div class="row"><p class="lbl">Aspetto</p>'+seg("theme",[["scuro","Scuro"],["chiaro","Chiaro"]])+'</div>'+
   '<button class="btn" data-a="su_start">Nuova partita</button>'+(has?'<button class="btn o" data-a="su_cont">Continua partita</button>':'');
 }
 function vSUGame(){
