@@ -4482,7 +4482,7 @@ sp:["Valentino Rossi","Marc Márquez","Francesco Bagnaia","Max Verstappen","Char
 var IDC={src:"r",kind:"n",max:10000,cats:["it","wd","ct"],limit:12};
 try{var idv0=JSON.parse(ls("gdp_idc3")||"null");if(idv0)for(var idk in IDC)if(idv0[idk]!==undefined)IDC[idk]=idv0[idk]}catch(e){}
 function idN(v){return String(v).replace(/\B(?=(\d{3})+(?!\d))/g,".")}
-function idFmt(x){return ID&&ID.cfg.src==="r"&&ID.cfg.kind==="n"?idN(x):x}
+function idFmt(x){if(ID&&ID.cfg.src==="r"&&ID.cfg.kind==="n")return idN(x);if(ID&&ID.cfg.src==="r"&&ID.cfg.kind==="e")return x+(String(x)==="1"?" anno":" anni");return x}
 function idsave(){ls("gdp_idc3",JSON.stringify(IDC))}
 var ID=null,IDH=null,idb=null;
 function isHostI(){return !!ID&&ID.hostId===ME.id}
@@ -4525,6 +4525,7 @@ function idLeaveLocal(msg){
 }
 function idPool(){var l=[];ID.cfg.cats.forEach(function(c){l=l.concat(IDP[c]||[])});if(!l.length)l=IDP.it.concat(IDP.wd);return l}
 function idRandomSecret(pool,used){
+  if(ID.cfg.kind==="e"){var y;do{y=String(1+Math.floor(Math.random()*100))}while(used.indexOf(y)>=0&&used.length<100);return y}
   if(ID.cfg.kind==="n"){var x;do{x=String(1+Math.floor(Math.random()*ID.cfg.max))}while(used.indexOf(x)>=0&&used.length<ID.cfg.max);return x}
   var l=pool.filter(function(s){return used.indexOf(s)<0});if(!l.length)l=pool;return l[Math.floor(Math.random()*l.length)];
 }
@@ -4600,8 +4601,8 @@ function vIDNew(){
   var CN={it:"Italiani",wd:"Mondo",ct:"Cartoni e film",sp:"Sport"};
   return topbar(back("go","idh"),"")+'<h2>Nuova partita</h2>'+
   '<div class="row"><p class="lbl">Chi sceglie i segreti</p><p class="hint">'+(IDC.src==="w"?'Ognuno scrive un segreto, poi l’app li mescola e li assegna a caso (mai il proprio)':'L’app li sceglie a caso')+'</p>'+seg("src",["r","w"],function(v){return v==="r"?"A caso":"Scritti da voi"})+'</div>'+
-  (IDC.src==="w"?'':'<div class="row"><p class="lbl">Cosa si indovina</p>'+seg("kind",["n","p"],function(v){return v==="n"?"Un numero":"Un personaggio"})+'</div>'+
-  (IDC.kind==="n"?'<div class="row"><p class="lbl">Da 1 a…</p>'+seg("max",[100,1000,10000],function(v){return idN(v)})+'</div>':
+  (IDC.src==="w"?'':'<div class="row"><p class="lbl">Cosa si indovina</p>'+seg("kind",["n","e","p"],function(v){return v==="n"?"Un numero":(v==="e"?"Un’età":"Un personaggio")})+'</div>'+
+  (IDC.kind==="e"?'<div class="row"><p class="lbl">Età da indovinare</p><p class="hint">Un’età da 1 a 100 anni</p></div>':IDC.kind==="n"?'<div class="row"><p class="lbl">Da 1 a…</p>'+seg("max",[100,1000,10000],function(v){return idN(v)})+'</div>':
    '<div class="row"><p class="lbl">Categorie</p><p class="hint">Almeno una</p><div class="cbs">'+Object.keys(CN).map(function(c){return '<button class="cb'+(IDC.cats.indexOf(c)>=0?' on':'')+'" data-a="id_cat" data-v="'+c+'">'+CN[c]+'</button>'}).join("")+'</div></div>'))+
   '<div class="row"><p class="lbl">Turni a testa</p><p class="hint">Ogni turno è una domanda o un tentativo</p>'+seg("limit",[8,12,16,20],function(v){return v})+'</div>'+
   '<button class="btn" data-a="id_create">Crea stanza</button>';
@@ -4625,7 +4626,7 @@ function vIDGame(){
     var pls=ID.players.map(function(p){return '<div class="pl'+(p.id===ME.id?' on':'')+'"><span>'+idPlName(p)+'</span><span>'+(p.id===ID.hostId?'<small>host</small>':'')+(p.bot&&host?'<button data-a="id_rmbot" data-v="'+p.id+'" class="ic" style="font-size:16px;padding:0 0 0 8px" aria-label="Rimuovi">&#10005;</button>':(p.bot?'<small>prova</small>':''))+'</span></div>'}).join("");
     return hdr("Indovina")+'<p class="sub" style="margin-bottom:0">Codice stanza</p><p class="code">'+esc(ID.code)+'</p>'+
     '<div class="mid" style="margin:8px 0 12px"><button class="btn o sm" style="width:auto;padding:0 16px;margin:0" data-a="id_copy">Copia codice</button></div>'+
-    '<div style="margin-bottom:10px"><span class="chip ac">'+n+' giocatori</span> <span class="chip">'+(ID.cfg.src==="w"?'segreti scritti da voi':(ID.cfg.kind==="n"?'numero 1–'+idN(ID.cfg.max):'personaggio'))+'</span> <span class="chip">'+ID.cfg.limit+' turni a testa</span></div>'+pls+
+    '<div style="margin-bottom:10px"><span class="chip ac">'+n+' giocatori</span> <span class="chip">'+(ID.cfg.src==="w"?'segreti scritti da voi':(ID.cfg.kind==="n"?'numero 1–'+idN(ID.cfg.max):(ID.cfg.kind==="e"?'età 1–100 anni':'personaggio')))+'</span> <span class="chip">'+ID.cfg.limit+' turni a testa</span></div>'+pls+
     (net&&net.kind==="local"?'<p class="hint mid" style="margin-top:6px">Modalità locale: gli altri giocatori devono aprire la pagina in un’altra scheda di questo browser.</p>':'')+
     (host?'<button class="btn o sm" data-a="id_addbot">+ Giocatore di prova</button><p class="hint mid">Per provare da solo: aggiunge un giocatore automatico.</p><div class="grow"></div><button class="btn" data-a="id_start"'+(n<2?' disabled':'')+'>'+(n<2?'Servono almeno 2 giocatori':'Avvia partita')+'</button>':'<div class="grow"></div><p class="sub">In attesa che l’host avvii…</p>');
   }
