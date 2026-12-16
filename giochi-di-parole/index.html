@@ -5086,7 +5086,7 @@ function mkRoom(o){
   return R;
 }
 /* ===== MEMORY ===== */
-var MMT=[["01_pizza","🍕"],["02_gelato","🍦"],["03_caffe","☕"],["04_limone","🍋"],["05_anguria","🍉"],["06_peperoncino","🌶️"],["07_gatto","🐱"],["08_cane","🐶"],["09_pesce","🐟"],["10_gufo","🦉"],["11_farfalla","🦋"],["12_tartaruga","🐢"],["13_sole","☀️"],["14_luna","🌙"],["15_stella","⭐"],["16_fiore","🌸"],["17_albero","🌳"],["18_fungo","🍄"],["19_chitarra","🎸"],["20_pallone","⚽"],["21_bicicletta","🚲"],["22_chiave","🔑"],["23_razzo","🚀"],["24_cuore","❤️"]];
+var MMT=[["01_pizza","🍕"],["02_gelato","🍦"],["03_caffe","☕"],["04_limone","🍋"],["05_anguria","🍉"],["06_peperoncino","🌶️"],["07_gatto","🐱"],["11_farfalla","🦋"],["12_tartaruga","🐢"],["13_sole","☀️"],["14_luna","🌙"],["15_stella","⭐"],["16_fiore","🌸"],["17_albero","🌳"],["18_fungo","🍄"],["19_chitarra","🎸"],["20_pallone","⚽"],["21_bicicletta","🚲"],["22_chiave","🔑"],["23_razzo","🚀"],["24_cuore","❤️"],["25_libro","📖"],["26_ombrello","☂️"],["27_corona","👑"],["28_orologio","⏰"]];
 var MM=mkRoom({k:"mm",g:"m",pfx:"mem-",pm:6,min:2,icon:"ti-brain",title:"Memory",sub:"Trova le coppie, a turno, con gli amici",cfg0:{pairs:8},
   newH:function(){return {botAt:0,seen:{}}},
   newS:function(){return {cards:[],up:[],own:{},turn:0,tn:0,sc:{},res:null,win:[]}},
