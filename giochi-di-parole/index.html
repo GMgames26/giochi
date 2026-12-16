@@ -127,7 +127,7 @@ html:has(#app.sc),html:has(#app.sc) body{background:#0d3a2e}
 .scsc{background:#f3e9d2;color:#14352b;border-radius:10px;border:2px solid #d8c79a;padding:3px 8px;display:flex;gap:6px;align-items:center}.scsc b{font-family:Fraunces,Georgia,serif;font-size:16px}.scsc span{font-size:10px;font-weight:700}
 .scbn{background:#3a1d17;border:2px solid #e0583f;color:#ffd5cb;border-radius:12px;padding:6px 10px;font-size:12px;text-align:left;display:flex;gap:6px;align-items:center}
 .sctb{background:rgba(0,0,0,.18);border:2px solid #1f6a55;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
-.scgr{position:relative}.scpop{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;text-align:center;background:rgba(7,28,22,.95);border:2px solid var(--ac);border-radius:18px;padding:10px 12px 12px;width:214px;box-sizing:border-box;box-shadow:0 10px 34px rgba(0,0,0,.65);cursor:pointer}.scpop.first{animation:scpin .16s ease-out}
+.scgr{position:relative}.scpop{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;text-align:center;background:rgba(7,28,22,.95);border:2px solid var(--ac);border-radius:18px;padding:10px 12px 12px;width:214px;box-sizing:border-box;box-shadow:0 10px 34px rgba(0,0,0,.65);cursor:pointer}.scpop.first{animation:scpin .16s ease-out}#rgpop{position:fixed;z-index:60}#rgpop .scfm .bump{animation:scbump .3s ease-out}
 .scpop .pc{overflow:hidden;text-overflow:ellipsis;font-size:12px;color:var(--ac);letter-spacing:.08em;text-transform:uppercase;font-weight:800;margin-bottom:4px;white-space:nowrap}
 .scpop .scfm{justify-content:center;font-size:30px}#app.sc .scpop .scfm{font-size:30px}#app.sc .scpop .scfm .f,#app.sc .scpop .scfm .m{padding:2px 16px;border-radius:10px}
 .scpop .pt{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:40px;color:#fff;line-height:1.1}.scpop .ps{font-size:12px;color:var(--mu)}
@@ -6643,9 +6643,30 @@ function rgPopHtml(an,stp,dF,dM){
   var c=stp.t==="pf"?stp.lab+': '+stp.tx:(stp.t==="base"&&an.steps.length>1?'Carte':stp.lab);
   return '<div class="scpop'+(an.i===0?' first':'')+'" data-a="sc_skip"><div class="pc">'+c+'</div><div class="scfm"><span class="f bump">'+rgN(dF)+'</span>×<span class="m bump">'+rgM(dM)+'</span></div></div>';
 }
+function rgPopSync(){
+  var pp=RG.pop,an=pp&&pp.k==="cap"?pp:null,g=document.querySelector("#app .scgr"),e=document.getElementById("rgpop");
+  if(!an||!g||!/^scg/.test(U.screen)||!RGR||!RGR.R){if(e)e.remove();return}
+  var r=g.getBoundingClientRect();
+  if(!e){
+    e=document.createElement("div");e.id="rgpop";e.className="scpop first";e.setAttribute("data-a","sc_skip");
+    e.innerHTML='<div class="pc"></div><div class="scfm"><span class="f"></span>×<span class="m"></span></div>';
+    e.dataset.mode="step";document.body.appendChild(e);
+  }
+  e.style.left=(r.left+r.width/2)+"px";e.style.top=(r.top+r.height/2)+"px";
+  if(an.end){
+    if(e.dataset.mode!=="end"){e.dataset.mode="end";e.className="scpop end";e.removeAttribute("data-a");e.innerHTML='<div class="pt">+'+rgN(an.p)+'</div><div class="ps">punti</div>'}
+    return;
+  }
+  var stp=an.steps[an.i];if(!stp)return;
+  var c=stp.t==="pf"?stp.lab+': '+stp.tx:(stp.t==="base"&&an.steps.length>1?'Carte':stp.lab);
+  var pc=e.querySelector(".pc"),f=e.querySelector(".f"),m=e.querySelector(".m");
+  if(pc.textContent!==c)pc.textContent=c;
+  function bump(el,v){if(el.textContent!==v){el.textContent=v;el.classList.remove("bump");void el.offsetWidth;el.classList.add("bump")}}
+  bump(f,rgN(stp.f));bump(m,rgM(stp.m));
+}
 function rgBarFx(){
   var b=document.querySelector("#app .scpn .scbar i[data-to]");if(!b)return;
-  var f=+b.dataset.from,t=+b.dataset.to,end=b.dataset.end==="1",pop=document.querySelector("#app .scpop.end");
+  var f=+b.dataset.from,t=+b.dataset.to,end=b.dataset.end==="1",pop=document.querySelector("#rgpop.end");
   var v=document.querySelector("#app .scpv"),sf=+v.dataset.from,st=+v.dataset.to;
   if(pop){
     var br=b.parentNode.getBoundingClientRect(),pr=pop.getBoundingClientRect();
@@ -6686,7 +6707,7 @@ function vSCRound(){
   var ending=an&&an.end;
   var dF=stp?stp.f:(R.lf||0),dM=stp?stp.m:(R.lm||1);
   var cap=an?(an.end?'+'+rgN(an.p)+' punti'+(an.den?' · +'+an.den+' denari':'')+(an.x?' · pescata':'')+(an.br?' · vetro rotto':''):(stp.t==="pf"?stp.lab+': '+stp.tx:(stp.t==="base"&&an.steps.length>1?'Carte':stp.lab))):'PUNTI / OBIETTIVO';
-  setTimeout(rgBarFx,0);
+  setTimeout(function(){rgPopSync();rgBarFx()},0);
   var title='Tavolo '+RGR.tav+' · '+rgChName(RGR.tav,RGR.sf);
   var modal="";
   if(an){}
@@ -6705,7 +6726,7 @@ function vSCRound(){
   '<div class="sccn"><div><small>MOSSE</small><b>'+R.mv+' / '+R.mvMax+'</b></div><div><small>SCARTI</small><b>'+R.dc+' / '+R.dcMax+(R.fd?'<i>+1 gratis</i>':'')+'</b></div><div><small>DENARI</small><b class="gd">'+RGR.money+'</b></div><div><small>MAZZO</small><b>'+R.draw.length+'</b></div></div>'+
   rgSmRow()+
   (R.bst?'<button class="scbn" data-a="sc_boss"><i class="ti '+RGBOSS[R.bst].i+'"></i> '+RGBOSS[R.bst].n+': '+RGBOSS[R.bst].d+'</button>':'')+
-  '<div class="sctb"><div class="lb">TAVOLO · '+R.table.length+' / 8 CARTE</div><div class="scgr">'+cells+rgPopHtml(an,stp,dF,dM)+'</div><div class="scnt">'+rgHint()+'</div></div>'+
+  '<div class="sctb"><div class="lb">TAVOLO · '+R.table.length+' / 8 CARTE</div><div class="scgr">'+cells+'</div><div class="scnt">'+rgHint()+'</div></div>'+
   mrow+'<div class="schd">'+hand+'</div>'+
   '<div class="scbt"><button class="btn" data-a="sc_play"'+(canP?'':' disabled')+'>Gioca carta</button><button class="btn o" data-a="sc_disc"'+(RG.hs>=0&&disc?'':' disabled')+'>Scarta</button></div>'+
   rgPopup()+modal+rgSheet()+'</div>';
@@ -6791,7 +6812,7 @@ function vSCHome(){
   '<button class="btn" data-a="sc_new">Nuova partita</button>'+
   (has?'<div class="scpn row"><div><div class="lb">PARTITA IN CORSO</div><div class="scnm">Tavolo '+dd.tav+' · Sfida '+(dd.sf+1)+'</div></div><button class="scpill gold" data-a="sc_cont">Continua</button></div>':'')+
   '<div class="lb">MAZZO DI PARTENZA</div><div class="scdks">'+decks+'</div><div class="lb">LIVELLO DI SFIDA</div><div class="sclvs">'+lvs+'</div><div class="scfl"></div>'+
-  '<div class="scft"><span>Record: tavolo '+(p.best||0)+'</span><span>Miglior totale: '+rgN(p.bestPts||0)+'</span></div><div class="scft" style="justify-content:center;opacity:.5;font-size:10px">versione 16/12 · 17:50</div>';
+  '<div class="scft"><span>Record: tavolo '+(p.best||0)+'</span><span>Miglior totale: '+rgN(p.bestPts||0)+'</span></div><div class="scft" style="justify-content:center;opacity:.5;font-size:10px">versione 16/12 · 18:15</div>';
 }
 function vSCRules(){
   return topbar(back("go",RG&&RG.back==="scg"?"scg":"sch"),"")+'<h2>Scopa Roguelike</h2><p class="sub">Supera 8 tavoli da 3 sfide: piccola, media e boss.</p><div class="scrul">'+
