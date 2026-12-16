@@ -63,7 +63,7 @@ html:has(#app.sc),html:has(#app.sc) body{background:#0d3a2e}
 #app.sc .lb,#app.sc .lb.gd{font-size:11px;font-weight:700;letter-spacing:.06em;margin-top:2px}#app.sc .lb{color:var(--mu)}#app.sc .gd{color:var(--ac)}#app.sc .rd{color:#ff9a86}
 #app.sc .btn.o{border-color:var(--ac);color:var(--ac)}#app.sc .btn.o.sm{border-color:var(--bd);color:var(--mu)}
 .scr{display:flex;flex-direction:column;gap:10px;position:relative;flex:1}
-#app.sc{height:100dvh;min-height:0;overflow:hidden;padding:calc(8px + env(safe-area-inset-top)) 14px calc(10px + env(safe-area-inset-bottom))}
+#app.sc{height:100dvh;min-height:0;overflow:hidden;padding:calc(20px + env(safe-area-inset-top)) 14px calc(10px + env(safe-area-inset-bottom))}
 #app.sc .scr{min-height:0;gap:6px;flex:1}
 #app.sc .scht{font-size:17px;line-height:1.1}#app.sc .schs{font-size:11px}
 #app.sc .scsl{width:46px;height:46px;border-radius:11px}#app.sc .scsl img{width:42px!important;height:42px!important}
@@ -110,6 +110,7 @@ html:has(#app.sc),html:has(#app.sc) body{background:#0d3a2e}
 .scc.hsel{box-shadow:0 0 0 3px var(--ac),0 6px 14px rgba(0,0,0,.5);transform:translateY(-14px);z-index:2}
 .scs{position:absolute;right:-5px;bottom:-5px;width:20px;height:20px;border-radius:50%;border:2px solid #fff;color:#fff;font-size:11px;font-style:normal;display:flex;align-items:center;justify-content:center;z-index:3;box-shadow:0 2px 5px rgba(0,0,0,.5)}
 .s-rosso{background:#dc2626}.s-blu{background:#2563eb}.s-viola{background:#7c3aed}.s-dorato{background:#d99a1e}
+.scin{position:absolute;right:2px;top:2px;width:22px;height:22px;border-radius:50%;background:rgba(10,36,28,.88);border:1.5px solid #f3e9d2;color:#f3e9d2;font:700 13px/19px Georgia,serif;font-style:italic;text-align:center;z-index:4;box-shadow:0 1px 4px rgba(0,0,0,.5)}.scc.sm .scin{display:none}
 .scmv{position:absolute;left:3px;top:3px;min-width:18px;height:18px;border-radius:9px;background:#c084fc;color:#1a0b2e;font-size:12px;display:flex;align-items:center;justify-content:center;z-index:3}
 .scsr{display:flex;gap:7px;justify-content:space-between}
 .scsl{width:58px;height:58px;border-radius:13px;border:2px dashed #3c7664;box-sizing:border-box;display:flex;align-items:center;justify-content:center;color:#4f8e7a;font-size:22px;background:none;padding:0;flex:none}
@@ -6518,7 +6519,7 @@ function rgSkipCh(){
 function rgCard(c,o){
   o=o||{};
   var cl="scc"+(c.fx?" fx-"+c.fx:"")+(c.ed?" ed-"+c.ed:"")+(o.cls?" "+o.cls:""),st=o.w?"width:"+o.w+"px;":"";
-  var in_='<img src="'+bsrc(c.id)+'" alt="" draggable="false">'+(c.seal?'<i class="scs s-'+c.seal+'">'+RGSE[c.seal].g+'</i>':'')+(c.fx==="matta"&&c.mv?'<b class="scmv">'+c.mv+'</b>':'');
+  var in_='<img src="'+bsrc(c.id)+'" alt="" draggable="false">'+(c.seal?'<i class="scs s-'+c.seal+'">'+RGSE[c.seal].g+'</i>':'')+(c.fx==="matta"&&c.mv?'<b class="scmv">'+c.mv+'</b>':'')+(o.i&&(c.fx||c.seal||c.ed)?'<i class="scin" data-a="sc_cinfo" data-v="'+o.i+'">i</i>':'');
   if(o.a)return '<button class="'+cl+'" data-a="'+o.a+'" data-v="'+o.v+'" style="'+st+'">'+in_+'</button>';
   return '<div class="'+cl+'" style="'+st+'">'+in_+'</div>';
 }
@@ -6552,6 +6553,15 @@ function rgSheet(){
     h='<h3>Abbandonare la partita?</h3><p class="sub">Perdi i progressi di questa corsa.</p><button class="btn" data-a="sc_quit">Sì, abbandona</button><button class="btn o" data-a="sc_close">No, continua</button>';
   }else if(s==="boss"){
     var b=RGBOSS[rgBossId()];h='<h3>'+b.n+'</h3><p class="sub">'+b.d+(rgHas(15)?' (annullata dall’Occhio blu)':'')+'</p><button class="btn o" data-a="sc_close">Chiudi</button>';
+  }else if(/^c[ht]\d+$/.test(s)){
+    var Rr=RGR.R,cc=Rr&&(s[1]==="h"?Rr.hand:Rr.table)[+s.slice(2)];
+    if(!cc){RG.sheet=null;return ""}
+    var tg=[],ds2="";
+    if(cc.fx){tg.push("CARTA "+RGFX[cc.fx].n.toUpperCase());ds2+='<p><b>'+RGFX[cc.fx].n+'.</b> '+RGFX[cc.fx].d+'</p>'}
+    if(cc.seal){tg.push(RGSE[cc.seal].n.toUpperCase());ds2+='<p><b>'+RGSE[cc.seal].n+'.</b> '+RGSE[cc.seal].d+'</p>'}
+    if(cc.ed){tg.push("EDIZIONE "+RGED[cc.ed].n.toUpperCase());ds2+='<p><b>'+RGED[cc.ed].n+'.</b> '+RGED[cc.ed].d+'</p>'}
+    if(cc.fx==="matta")ds2+='<p>'+(s[1]==="t"||cc.mv?'Sul tavolo vale <b>'+cc.mv+'</b>, non il numero stampato.':'Quando la giochi scegli tu il valore da 1 a 10.')+'</p>';
+    h='<div class="scinf">'+rgCard(cc,{w:84})+'<div><div class="sctag">'+tg.join(" · ")+'</div><div class="scnm">'+rgCn(cc)+'</div><div class="scds">'+ds2+'</div></div></div><button class="btn o" data-a="sc_close">Chiudi</button>';
   }else if(/^pf/.test(s)){
     var k=+s.slice(2),it=RGPF[k-1];
     h='<div class="scinf">'+rgPfImg(k,110)+'<div><div class="sctag r'+it.r+'">'+RGRAR[it.r].toUpperCase()+'</div><div class="scnm">'+it.n+'</div><div class="scds">'+it.d+'</div></div></div>'+
@@ -6584,10 +6594,10 @@ function rgHint(){
 function vSCRound(){
   var R=RGR.R,mx=rgMax(),i,cells="";
   for(i=0;i<8;i++){
-    if(i<R.table.length)cells+=rgCard(R.table[i],{a:"sc_t",v:i,cls:(RG.ts.indexOf(i)>=0?"sel":"")+(RG.hs<0?" dis":"")});
+    if(i<R.table.length)cells+=rgCard(R.table[i],{a:"sc_t",v:i,i:"t"+i,cls:(RG.ts.indexOf(i)>=0?"sel":"")+(RG.hs<0?" dis":"")});
     else cells+='<div class="scem"></div>';
   }
-  var hand="";R.hand.forEach(function(c,j){hand+=rgCard(c,{a:"sc_h",v:j,cls:j===RG.hs?"hsel":""})});
+  var hand="";R.hand.forEach(function(c,j){hand+=rgCard(c,{a:"sc_h",v:j,i:"h"+j,cls:j===RG.hs?"hsel":""})});
   var mrow="";
   if(RG.hs>=0&&R.hand[RG.hs]&&R.hand[RG.hs].fx==="matta"){
     mrow='<div class="scmr"><span>Valore Matta</span>';for(i=1;i<=10;i++)mrow+='<button data-a="sc_mv" data-v="'+i+'" class="'+(RG.mv===i?"on":"")+'">'+i+'</button>';mrow+='</div>';
@@ -6701,7 +6711,7 @@ function vSCHome(){
   '<button class="btn" data-a="sc_new">Nuova partita</button>'+
   (has?'<div class="scpn row"><div><div class="lb">PARTITA IN CORSO</div><div class="scnm">Tavolo '+dd.tav+' · Sfida '+(dd.sf+1)+'</div></div><button class="scpill gold" data-a="sc_cont">Continua</button></div>':'')+
   '<div class="lb">MAZZO DI PARTENZA</div><div class="scdks">'+decks+'</div><div class="lb">LIVELLO DI SFIDA</div><div class="sclvs">'+lvs+'</div><div class="scfl"></div>'+
-  '<div class="scft"><span>Record: tavolo '+(p.best||0)+'</span><span>Miglior totale: '+rgN(p.bestPts||0)+'</span></div><div class="scft" style="justify-content:center;opacity:.5;font-size:10px">versione 16/12 · 16:25</div>';
+  '<div class="scft"><span>Record: tavolo '+(p.best||0)+'</span><span>Miglior totale: '+rgN(p.bestPts||0)+'</span></div><div class="scft" style="justify-content:center;opacity:.5;font-size:10px">versione 16/12 · 16:50</div>';
 }
 function vSCRules(){
   return topbar(back("go",RG&&RG.back==="scg"?"scg":"sch"),"")+'<h2>Scopa Roguelike</h2><p class="sub">Supera 8 tavoli da 3 sfide: piccola, media e boss.</p><div class="scrul">'+
@@ -6732,6 +6742,7 @@ document.addEventListener("click",function(e){
     case "sc_close":RG.sheet=null;render();break;
     case "sc_boss":RG.sheet="boss";render();break;
     case "sc_info":RG.sheet="pf"+v;render();break;
+    case "sc_cinfo":RG.sheet="c"+v;render();break;
     case "sc_sell":rgSell(+v);break;
     case "sc_mvl":case "sc_mvr":{var ix=RGR.pf.indexOf(+v),jx=ix+(a==="sc_mvl"?-1:1);if(ix>=0&&jx>=0&&jx<RGR.pf.length){var tq=RGR.pf[ix];RGR.pf[ix]=RGR.pf[jx];RGR.pf[jx]=tq;rgSave();render()}break}
     case "sc_skip":rgSkip();break;
