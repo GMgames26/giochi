@@ -148,7 +148,7 @@ h2{font-size:20px;font-weight:700;margin:0 0 6px;text-align:center}
 .scbb{display:flex;gap:10px}.scbb .btn{margin-top:4px;min-height:44px}.scbb .btn:not(.o){flex:2}
 .scfl{flex:1}.scdt{display:flex;gap:6px;justify-content:center}.scdt i{width:26px;height:6px;border-radius:4px;background:#2f6b5a}.scdt i.d,.scdt i.n{background:var(--ac)}
 .scof{background:var(--sf);border:2px solid var(--bd);border-radius:14px;padding:8px 10px;display:flex;gap:10px;align-items:center}.scof.sold{opacity:.5}.scol{width:52px;flex:none;display:flex;justify-content:center}
-.sctx{flex:1;display:flex;flex-direction:column;gap:1px}.sctag{font-size:9px;font-weight:700;letter-spacing:.06em;color:var(--ac)}.sctag.r0{color:#e8dcc0}.sctag.r1{color:#7db8ff}.sctag.r2{color:var(--ac)}
+.sctx{flex:1;display:flex;flex-direction:column;gap:1px}.sctag{font-size:9px;font-weight:700;letter-spacing:.06em;color:var(--ac)}.sctag.r0{color:#e8dcc0}.sctag.r1{color:#7db8ff}.sctag.r2{color:#c58bff}.sctag.r3{color:#ff9a4a}.scpe{display:flex;align-items:center;justify-content:center;border-radius:11px;box-sizing:border-box;line-height:1;background:#f3e9d2}.scpe.r1{background:#dbeaff}.scpe.r2{background:#ecdcff}.scpe.r3{background:linear-gradient(135deg,#ffe3a6,#ffb35c)}.scof .scpe{border-radius:10px}
 .scnm{font-size:16px}.scds{font-size:11px;color:var(--mu);line-height:1.3}
 .scpr2{background:var(--ac);color:var(--on);font-weight:700;border-radius:11px;padding:7px 12px;font-size:14px;border:0;flex:none}.scpr2.no{opacity:.45}
 .scmini{width:40px;height:56px;border-radius:8px;background:#f3e9d2;color:#14352b;border:2px solid #d8c79a;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-family:Fraunces,Georgia,serif;font-weight:900;font-size:22px}
@@ -6018,29 +6018,114 @@ document.addEventListener("click",function(e){
 /* ===== SCOPA ROGUELIKE (solitario) ===== */
 var RGSU=["D","C","S","B"],RGSN={D:"Denari",C:"Coppe",S:"Spade",B:"Bastoni"};
 var RGFN={1:"Asso",8:"Fante",9:"Cavallo",10:"Re"};
-var RGBL=[{n:"Mano da bar",s:"Sfida piccola",x:1,pz:3},{n:"Partita seria",s:"Sfida media",x:2,pz:4},{n:"",s:"Boss del tavolo",x:4,pz:6}];
-var RGBASE=[150,300,600,1200,2400,4800,9600,19200];
+var RGBL=[{n:"Mano da bar",s:"Sfida piccola",x:1,pz:3},{n:"Partita seria",s:"Sfida media",x:1.6,pz:4},{n:"",s:"Boss del tavolo",x:2.5,pz:6}];
+var RGBASE=[120,400,1300,4500,15000,50000,170000,600000];
 var RGLV=[{n:"Base",x:1},{n:"Duro",x:1.6},{n:"Infernale",x:2.6}];
 var RGBOSS={oste:{n:"L’Oste",d:"Le Coppe non fanno fiches.",i:"ti-chef-hat"},vigile:{n:"Il Vigile",d:"Nessuno scarto.",i:"ti-traffic-cone"},pignolo:{n:"Il Pignolo",d:"La scopa non vale.",i:"ti-ruler-2"},pieno:{n:"Il Tavolo Pieno",d:"Il banco gioca 2 carte.",i:"ti-table"}};
 var RGDECK={classico:{n:"Classico",d:"40 carte semplici.",c:"D7",fx:""},dorato:{n:"Dorato",d:"3 carte dorate, 1 scarto in meno.",c:"D1",fx:"dorata"},pesante:{n:"Pesante",d:"5 carte pesanti, mano da 4.",c:"C10",fx:"pesante"}};
-var RGRAR=["Comune","Rara","Leggendaria"];
+var RGRAR=["Comune","Rara","Epica","Leggendaria"];
 var RGPF=[
- ["cornetto","Cornetto",0,"+4 molt. sulle prese a più carte."],["ferro_di_cavallo","Ferro di cavallo",0,"+1 scarto per sfida."],
- ["quadrifoglio","Quadrifoglio",1,"×2 il molt. sulla prima presa del round."],["gatto_nero","Gatto nero",1,"+0,5 molt. per ogni sfida saltata."],
- ["il_gobbo","Il Gobbo",1,"×3 il molt. se prendi solo carte dello stesso seme."],["nonna","Nonna",0,"Le figure danno +10 fiches."],
- ["santino","Santino",0,"+3 fiches per ogni carta nel mazzo."],["salvadanaio","Salvadanaio",0,"+1 denaro per ogni mossa avanzata."],
- ["bar_sport","Bar sport",1,"Il banco salta un turno ogni 3."],["spazzino","Spazzino",1,"La scopa vale anche se resta 1 carta."],
- ["occhialini","Occhialini",2,"Puoi sommare con valore +1."],["mano_lunga","Mano lunga",2,"+1 carta in mano."],
- ["coccinella","Coccinella",0,"×2 il molt. se prendi un 7."],["dado_doro","Dado d’oro",1,"Ogni presa: da +1 a +6 molt. a caso."],
- ["occhio_blu","Occhio blu",2,"Annulla la regola del boss."],["stella_cadente","Stella cadente",1,"×2 il molt. all’ultima mossa del round."],
- ["moneta_fontana","Moneta nella fontana",1,"+2 denari a ogni sfida superata."],["lenticchie","Lenticchie",0,"+10 fiches per ogni sfida superata."],
- ["fiocco_rosso","Fiocco rosso",1,"+1 posto per la Smorfia."],["rondine","Rondine",1,"+1 mossa per sfida."],
- ["pentola_doro","Pentola d’oro",1,"Gli interessi arrivano fino a 10 denari."],["pesce_rosso","Pesce rosso",0,"Il primo scarto di ogni round è gratis."],
- ["moka","Moka",0,"+3 molt. sulla prima mossa del round."],["fungo_porcino","Fungo porcino",0,"+25 fiches per ogni Bastoni presa."],
- ["campanella","Campanella",1,"×1,5 il molt. se continui una catena."],["melograno","Melograno",1,"+2 molt. per ogni seme diverso nella presa."],
- ["lampada_magica","Lampada magica",2,"Inizi ogni sfida con un numero della Smorfia."],["maschera_pulcinella","Maschera di Pulcinella",0,"+20 fiches per ogni carta speciale presa."],
- ["uva","Uva",0,"+2 denari se prendi 3 carte dal tavolo."],["brindisi","Brindisi",1,"Dopo una scopa guadagni 1 mossa."]
-].map(function(a,i){var r=a[2];return {k:i+1,img:"portafortuna/"+(i<9?"0":"")+(i+1)+"_"+a[0]+".png",n:a[1],r:r,d:a[3],p:r===0?4+(i%2):(r===1?6+(i%3):9+(i%2))}});
+ {k:1,img:"portafortuna/01_cornetto.png",n:"Cornetto",r:0,d:"+4 molt. sulle prese a più carte.",e:"",p:4+(0%2)},
+ {k:2,img:"portafortuna/02_ferro_di_cavallo.png",n:"Ferro di cavallo",r:0,d:"+1 scarto per sfida.",e:"",p:4+(1%2)},
+ {k:3,img:"portafortuna/03_quadrifoglio.png",n:"Quadrifoglio",r:1,d:"×2 il molt. sulla prima presa del round.",e:"",p:6+(2%3)},
+ {k:4,img:"portafortuna/04_gatto_nero.png",n:"Gatto nero",r:1,d:"+0,5 molt. per ogni sfida saltata.",e:"",p:6+(3%3)},
+ {k:5,img:"portafortuna/05_il_gobbo.png",n:"Il Gobbo",r:1,d:"×3 il molt. se prendi solo carte dello stesso seme.",e:"",p:6+(4%3)},
+ {k:6,img:"portafortuna/06_nonna.png",n:"Nonna",r:0,d:"Le figure danno +10 fiches.",e:"",p:4+(5%2)},
+ {k:7,img:"portafortuna/07_santino.png",n:"Santino",r:0,d:"+3 fiches per ogni carta nel mazzo.",e:"",p:4+(6%2)},
+ {k:8,img:"portafortuna/08_salvadanaio.png",n:"Salvadanaio",r:0,d:"+1 denaro per ogni mossa avanzata.",e:"",p:4+(7%2)},
+ {k:9,img:"portafortuna/09_bar_sport.png",n:"Bar sport",r:1,d:"Il banco salta un turno ogni 3.",e:"",p:6+(8%3)},
+ {k:10,img:"portafortuna/10_spazzino.png",n:"Spazzino",r:1,d:"La scopa vale anche se resta 1 carta.",e:"",p:6+(9%3)},
+ {k:11,img:"portafortuna/11_occhialini.png",n:"Occhialini",r:2,d:"Puoi sommare con valore +1.",e:"",p:10+(10%3)},
+ {k:12,img:"portafortuna/12_mano_lunga.png",n:"Mano lunga",r:2,d:"+1 carta in mano.",e:"",p:10+(11%3)},
+ {k:13,img:"portafortuna/13_coccinella.png",n:"Coccinella",r:0,d:"×2 il molt. se prendi un 7.",e:"",p:4+(12%2)},
+ {k:14,img:"portafortuna/14_dado_doro.png",n:"Dado d’oro",r:1,d:"Ogni presa: da +1 a +6 molt. a caso.",e:"",p:6+(13%3)},
+ {k:15,img:"portafortuna/15_occhio_blu.png",n:"Occhio blu",r:2,d:"Annulla la regola del boss.",e:"",p:10+(14%3)},
+ {k:16,img:"portafortuna/16_stella_cadente.png",n:"Stella cadente",r:1,d:"×2 il molt. all’ultima mossa del round.",e:"",p:6+(15%3)},
+ {k:17,img:"portafortuna/17_moneta_fontana.png",n:"Moneta nella fontana",r:1,d:"+2 denari a ogni sfida superata.",e:"",p:6+(16%3)},
+ {k:18,img:"portafortuna/18_lenticchie.png",n:"Lenticchie",r:0,d:"+10 fiches per ogni sfida superata.",e:"",p:4+(17%2)},
+ {k:19,img:"portafortuna/19_fiocco_rosso.png",n:"Fiocco rosso",r:1,d:"+1 posto per la Smorfia.",e:"",p:6+(18%3)},
+ {k:20,img:"portafortuna/20_rondine.png",n:"Rondine",r:1,d:"+1 mossa per sfida.",e:"",p:6+(19%3)},
+ {k:21,img:"portafortuna/21_pentola_doro.png",n:"Pentola d’oro",r:1,d:"Gli interessi arrivano fino a 10 denari.",e:"",p:6+(20%3)},
+ {k:22,img:"portafortuna/22_pesce_rosso.png",n:"Pesce rosso",r:0,d:"Il primo scarto di ogni round è gratis.",e:"",p:4+(21%2)},
+ {k:23,img:"portafortuna/23_moka.png",n:"Moka",r:0,d:"+3 molt. sulla prima mossa del round.",e:"",p:4+(22%2)},
+ {k:24,img:"portafortuna/24_fungo_porcino.png",n:"Fungo porcino",r:0,d:"+25 fiches per ogni Bastoni presa.",e:"",p:4+(23%2)},
+ {k:25,img:"portafortuna/25_campanella.png",n:"Campanella",r:1,d:"×1,5 il molt. se continui una catena.",e:"",p:6+(24%3)},
+ {k:26,img:"portafortuna/26_melograno.png",n:"Melograno",r:1,d:"+2 molt. per ogni seme diverso nella presa.",e:"",p:6+(25%3)},
+ {k:27,img:"portafortuna/27_lampada_magica.png",n:"Lampada magica",r:2,d:"Inizi ogni sfida con un numero della Smorfia.",e:"",p:10+(26%3)},
+ {k:28,img:"portafortuna/28_maschera_pulcinella.png",n:"Maschera di Pulcinella",r:0,d:"+20 fiches per ogni carta speciale presa.",e:"",p:4+(27%2)},
+ {k:29,img:"portafortuna/29_uva.png",n:"Uva",r:0,d:"+2 denari se prendi 3 carte dal tavolo.",e:"",p:4+(28%2)},
+ {k:30,img:"portafortuna/30_brindisi.png",n:"Brindisi",r:1,d:"Dopo una scopa guadagni 1 mossa.",e:"",p:6+(29%3)},
+ {k:31,img:null,n:"Tazzina",r:0,d:"+25 fiches se prendi almeno una Coppe.",e:"☕",p:4+(30%2)},
+ {k:32,img:null,n:"Spadino",r:0,d:"+3 molt. se prendi almeno una Spade.",e:"🗡️",p:4+(31%2)},
+ {k:33,img:null,n:"Sacchetto di monete",r:0,d:"+15 fiches per ogni Denari presa.",e:"💰",p:4+(32%2)},
+ {k:34,img:null,n:"Panettone",r:0,d:"+40 fiches se prendi una sola carta dal tavolo.",e:"🍞",p:4+(33%2)},
+ {k:35,img:null,n:"Gettone",r:0,d:"+2 molt. se la tua carta vale 5 o meno.",e:"🪙",p:4+(34%2)},
+ {k:36,img:null,n:"Calzino rosso",r:0,d:"+2 molt. se la tua carta è una figura (8-10).",e:"🧦",p:4+(35%2)},
+ {k:37,img:null,n:"Cappello di paglia",r:0,d:"+0,5 molt. per ogni carta già presa nel round.",e:"👒",p:4+(36%2)},
+ {k:38,img:null,n:"Orologio a cucù",r:0,d:"+12 fiches per ogni mossa che ti resta.",e:"🕰️",p:4+(37%2)},
+ {k:39,img:null,n:"Bilancia",r:0,d:"+4 molt. se la tua carta è un 10.",e:"⚖️",p:4+(38%2)},
+ {k:40,img:null,n:"Dado a sei facce",r:0,d:"Tira un dado: da +10 a +60 fiches.",e:"🎲",p:4+(39%2)},
+ {k:41,img:null,n:"Moneta da due",r:0,d:"+1 denaro per ogni Denari presa.",e:"🟡",p:4+(40%2)},
+ {k:42,img:null,n:"Cartolina",r:0,d:"+20 fiches se il tavolo ha 6 carte o più.",e:"✉️",p:4+(41%2)},
+ {k:43,img:null,n:"Pane e salame",r:0,d:"+8 fiches per ogni presa già fatta nel round.",e:"🥖",p:4+(42%2)},
+ {k:44,img:null,n:"Ombrello",r:0,d:"+3 molt. se la tua carta ha valore pari.",e:"☂️",p:4+(43%2)},
+ {k:45,img:null,n:"Tombola",r:0,d:"+3 molt. se la tua carta ha valore dispari.",e:"🔢",p:4+(44%2)},
+ {k:46,img:null,n:"Caffè corretto",r:0,d:"+50 fiches alla prima mossa del round.",e:"🥃",p:4+(45%2)},
+ {k:47,img:null,n:"Presepe",r:0,d:"+4 molt. se la presa ha almeno 3 semi diversi.",e:"🎄",p:4+(46%2)},
+ {k:48,img:null,n:"Fisarmonica",r:0,d:"+1 molt. per ogni carta che resta sul tavolo.",e:"🪗",p:4+(47%2)},
+ {k:49,img:null,n:"Tricolore",r:0,d:"+20 fiches per ogni seme diverso nella presa.",e:"🇮🇹",p:4+(48%2)},
+ {k:50,img:null,n:"Gallina",r:0,d:"A fine sfida +1 denaro per ogni scarto non usato.",e:"🐔",p:4+(49%2)},
+ {k:51,img:null,n:"Zampogna",r:0,d:"+30 fiches se la presa contiene un asso.",e:"🎶",p:4+(50%2)},
+ {k:52,img:null,n:"Anello",r:0,d:"+2 molt. se prendi una carta del tuo stesso seme.",e:"💍",p:4+(51%2)},
+ {k:53,img:null,n:"Vecchia strada",r:0,d:"+15 fiches per ogni carta presa dal tavolo.",e:"🛤️",p:4+(52%2)},
+ {k:54,img:null,n:"Cassetta delle offerte",r:0,d:"+1 denaro per ogni scopa.",e:"📦",p:4+(53%2)},
+ {k:55,img:null,n:"Sveglia",r:0,d:"+3 molt. se ti restano 3 mosse o meno.",e:"⏰",p:4+(54%2)},
+ {k:56,img:null,n:"Fiasco",r:0,d:"+3 molt. se prendi una sola carta dal tavolo.",e:"🍷",p:4+(55%2)},
+ {k:57,img:null,n:"Bottone",r:0,d:"+20 fiches per ogni carta che ti resta in mano.",e:"🔘",p:4+(56%2)},
+ {k:58,img:null,n:"Bicicletta",r:0,d:"+2 molt. per ogni portafortuna che possiedi.",e:"🚲",p:4+(57%2)},
+ {k:59,img:null,n:"Torrone",r:1,d:"×1,5 se prendi una carta speciale.",e:"🍬",p:6+(58%3)},
+ {k:60,img:null,n:"Sole di mezzogiorno",r:1,d:"×2 se la presa contiene il Settebello.",e:"☀️",p:6+(59%3)},
+ {k:61,img:null,n:"Tarantella",r:1,d:"×3 se la presa è un Napoli (asso, 2 e 3 di Denari).",e:"💃",p:6+(60%3)},
+ {k:62,img:null,n:"Scopa di saggina",r:1,d:"×2 su ogni scopa.",e:"🧹",p:6+(61%3)},
+ {k:63,img:null,n:"Cestino di vimini",r:1,d:"+10 molt. se prendi 4 o più carte dal tavolo.",e:"🧺",p:6+(62%3)},
+ {k:64,img:null,n:"Pigna",r:1,d:"+6 molt. se prendi solo carte di Denari.",e:"🌰",p:6+(63%3)},
+ {k:65,img:null,n:"Fornello",r:1,d:"×2 se continui una catena di almeno 2 prese.",e:"🔥",p:6+(64%3)},
+ {k:66,img:null,n:"Specchio",r:1,d:"×1,2 per ogni portafortuna che possiedi.",e:"🪞",p:6+(65%3)},
+ {k:67,img:null,n:"Bilancino",r:1,d:"+1 molt. ogni 10 fiches che hai in quel momento.",e:"🧮",p:6+(66%3)},
+ {k:68,img:null,n:"Teca di vetro",r:1,d:"Le carte di vetro non si rompono mai.",e:"🔮",p:6+(67%3)},
+ {k:69,img:null,n:"Fontana dei desideri",r:1,d:"+1 denaro per ogni presa di 3 o più carte.",e:"⛲",p:6+(68%3)},
+ {k:70,img:null,n:"Il Re",r:1,d:"+8 molt. se la tua carta è un 10.",e:"👑",p:6+(69%3)},
+ {k:71,img:null,n:"Il Cavallo",r:1,d:"×2 se la tua carta è un 9.",e:"🐴",p:6+(70%3)},
+ {k:72,img:null,n:"Il Fante",r:1,d:"+120 fiches se la tua carta è un 8.",e:"🛡️",p:6+(71%3)},
+ {k:73,img:null,n:"Ruota della fortuna",r:1,d:"Una volta su due ×2, altrimenti +20 fiches.",e:"🎡",p:6+(72%3)},
+ {k:74,img:null,n:"Vecchio libro",r:1,d:"+0,5 molt. per ogni sfida già superata.",e:"📖",p:6+(73%3)},
+ {k:75,img:null,n:"Cantastorie",r:2,d:"Copia il portafortuna alla sua destra.",e:"📣",p:10+(74%3)},
+ {k:76,img:null,n:"Specchio delle brame",r:2,d:"Copia il portafortuna alla sua sinistra.",e:"🪞",p:10+(75%3)},
+ {k:77,img:null,n:"Il Banchiere",r:2,d:"+0,1 al ×molt. ogni 5 denari che possiedi (×1,1, ×1,2…).",e:"🏦",p:10+(76%3)},
+ {k:78,img:null,n:"Mastro pasticciere",r:2,d:"Parte da ×1 e cresce di 0,25 per ogni scopa che fai (per sempre).",e:"🎂",p:10+(77%3)},
+ {k:79,img:null,n:"Tavola imbandita",r:2,d:"×2 se il tavolo ha 7 carte o più.",e:"🍽️",p:10+(78%3)},
+ {k:80,img:null,n:"Mano santa",r:2,d:"×2,5 se giochi l’ultima carta della mano.",e:"🙏",p:10+(79%3)},
+ {k:81,img:null,n:"Gran fiera",r:2,d:"×1,5 per ogni seme diverso nella presa.",e:"🎪",p:10+(80%3)},
+ {k:82,img:null,n:"Re Magio",r:2,d:"×2,5 se la presa contiene un 10.",e:"🌟",p:10+(81%3)},
+ {k:83,img:null,n:"Cenone",r:2,d:"×2 se prendi 3 o più carte dal tavolo.",e:"🦃",p:10+(82%3)},
+ {k:84,img:null,n:"Tombolata",r:2,d:"+20 molt. alla prima mossa del round.",e:"🎰",p:10+(83%3)},
+ {k:85,img:null,n:"Vecchio saggio",r:2,d:"×1,25 per ogni portafortuna comune che possiedi.",e:"🧙",p:10+(84%3)},
+ {k:86,img:null,n:"Azzardo",r:2,d:"Una volta su due ×3, altrimenti niente.",e:"🃏",p:10+(85%3)},
+ {k:87,img:null,n:"Ciabatta fortunata",r:2,d:"+2 mosse per sfida.",e:"🩴",p:10+(86%3)},
+ {k:88,img:null,n:"Cassaforte",r:2,d:"Interessi: +1 denaro ogni 4 denari, fino a 15.",e:"🔐",p:10+(87%3)},
+ {k:89,img:null,n:"Maestro del mazzo",r:2,d:"+0,1 al ×molt. per ogni carta speciale nel mazzo.",e:"🎴",p:10+(88%3)},
+ {k:90,img:null,n:"Cerimoniere",r:2,d:"×3 se la presa ha due fra scopa, settebello e napoli.",e:"🎩",p:10+(89%3)},
+ {k:91,img:null,n:"Fenice",r:3,d:"×4 su ogni scopa.",e:"🔥",p:15+(90%3)},
+ {k:92,img:null,n:"Orologio del nonno",r:3,d:"+0,3 al ×molt. per ogni mossa già giocata nel round.",e:"⏳",p:15+(91%3)},
+ {k:93,img:null,n:"Stella polare",r:3,d:"×2,5 sempre.",e:"🌠",p:15+(92%3)},
+ {k:94,img:null,n:"Albero di Natale",r:3,d:"×1,5 per ogni portafortuna che possiedi.",e:"🎄",p:15+(93%3)},
+ {k:95,img:null,n:"Tombola grande",r:3,d:"+50 molt. se prendi 4 o più carte dal tavolo.",e:"🏆",p:15+(94%3)},
+ {k:96,img:null,n:"Lotto dei sogni",r:3,d:"+1,5 al ×molt. per ogni numero della Smorfia che possiedi.",e:"🌙",p:15+(95%3)},
+ {k:97,img:null,n:"Cilindro del mago",r:3,d:"×2 per ogni carta speciale nella presa.",e:"🎩",p:15+(96%3)},
+ {k:98,img:null,n:"Scrigno dei ricordi",r:3,d:"+0,25 al ×molt. per ogni sfida superata.",e:"🗝️",p:15+(97%3)},
+ {k:99,img:null,n:"Sole di Napoli",r:3,d:"Settebello ×4, scopa ×3, napoli ×4 (si moltiplicano).",e:"🌋",p:15+(98%3)},
+ {k:100,img:null,n:"Ouroboros",r:3,d:"×2 per ogni portafortuna che si è attivato prima di lui.",e:"♾️",p:15+(99%3)}
+];
 var RGSM={17:{n:"La disgrazia",d:"Distrugge una carta del mazzo.",t:"deck"},13:{n:"Sant’Antonio",d:"Duplica una carta del mazzo.",t:"deck"},33:{n:"Gli anni di Cristo",d:"+1 scarto per questa sfida.",t:"round"},90:{n:"La paura",d:"Ripristina la mossa precedente.",t:"round"},1:{n:"L’Italia",d:"Rende dorata una carta del mazzo.",t:"deck"},22:{n:"Il pazzo",d:"Rende matta una carta del mazzo.",t:"deck"},47:{n:"Il morto",d:"Rende pesante una carta del mazzo.",t:"deck"},77:{n:"Le gambe",d:"Rende fortunata una carta del mazzo.",t:"deck"}};
 var RGFX={dorata:{n:"Dorata",d:"Quando viene presa, guadagni 2 denari.",p:3},fortunata:{n:"Fortunata",d:"+2 al moltiplicatore se la prendi.",p:4},pesante:{n:"Pesante",d:"Una carta di pietra: +40 fiches.",p:4},vetro:{n:"Di vetro",d:"Moltiplicatore ×2, ma può rompersi.",p:5},matta:{n:"Matta",d:"Scegli tu il valore (1–10) quando la giochi.",p:5},calamita:{n:"Calamita",d:"Prende una carta extra dal tavolo.",p:5}};
 var RGSE={rosso:{n:"Sigillo rosso",d:"Ripete l’effetto della carta.",p:4,g:"↻"},blu:{n:"Sigillo blu",d:"Se resta in mano a fine round dà punti.",p:4,g:"⚑"},viola:{n:"Sigillo viola",d:"Se viene presa, crea un numero della Smorfia.",p:5,g:"+"},dorato:{n:"Sigillo dorato",d:"Quando viene presa dà 3 denari.",p:4,g:"●"}};
@@ -6061,7 +6146,7 @@ function rgCn(c){return (RGFN[c.v]||c.v)+" di "+RGSN[c.s]}
 function rgMk(s,v){RGR.un++;return {u:RGR.un,id:s+v,s:s,v:v,fx:"",seal:"",ed:""}}
 function rgNew(deck,lv){
   var seed=(Date.now()%1000000007)|0;
-  RGR={seed:seed,rs:seed,un:0,deck:[],deckId:deck,lv:lv,money:4,pf:[],sm:[],tav:1,sf:0,phase:"map",skips:0,cleared:0,total:0,st:{prese:0,scope:0,den:0,best:{pts:0,lab:"",tav:0}},boss:[],shop:null,R:null,rew:null,why:""};
+  RGR={seed:seed,rs:seed,un:0,deck:[],deckId:deck,lv:lv,money:4,pf:[],sm:[],tav:1,sf:0,phase:"map",skips:0,cleared:0,total:0,st:{prese:0,scope:0,den:0,best:{pts:0,lab:"",tav:0}},boss:[],shop:null,R:null,rew:null,why:"",ps:{}};
   var i,s,v;for(s=0;s<4;s++)for(v=1;v<=10;v++)RGR.deck.push(rgMk(RGSU[s],v));
   var n=deck==="dorato"?3:(deck==="pesante"?5:0),idx=rgShuf(RGR.deck.map(function(c,j){return j}));
   for(i=0;i<n;i++)RGR.deck[idx[i]].fx=deck==="dorato"?"dorata":"pesante";
@@ -6072,7 +6157,7 @@ function rgBossId(){return RGR.boss[RGR.tav-1]}
 function rgBossOn(){return rgHas(15)?"":(RGR.sf===2?rgBossId():"")}
 function rgTarget(){return Math.round(RGBASE[RGR.tav-1]*RGBL[RGR.sf].x*RGLV[RGR.lv-1].x/5)*5}
 function rgChName(t,s){return s===2?RGBOSS[RGR.boss[t-1]].n:RGBL[s].n}
-function rgMax(){return {mv:10+(rgHas(20)?1:0),dc:Math.max(0,3+(rgHas(2)?1:0)-(RGR.deckId==="dorato"?1:0)),hand:(RGR.deckId==="pesante"?4:5)+(rgHas(12)?1:0)}}
+function rgMax(){return {mv:10+(rgHas(20)?1:0)+(rgHas(87)?2:0),dc:Math.max(0,3+(rgHas(2)?1:0)-(RGR.deckId==="dorato"?1:0)),hand:(RGR.deckId==="pesante"?4:5)+(rgHas(12)?1:0)}}
 function rgSlots(){return 2+(rgHas(19)?1:0)}
 /* ---- round ---- */
 function rgCp(c){return JSON.parse(JSON.stringify(c))}
@@ -6131,30 +6216,105 @@ function rgCalc(R,c,val,sel,prev){
   if(xm!==1){m*=xm;steps.push({t:"fx",lab:"Carte speciali",x:xm,f:f,m:m})}
   /* portafortuna, da sinistra a destra: l'ordine conta */
   var spc=C.filter(function(x){return x.fx||x.seal||x.ed}).length,sv={};C.forEach(function(x){sv[x.s]=1});
-  RGR.pf.forEach(function(k,slot){
-    var df=0,dm=0,mx=1,dd=0,tx="";
+  var nS=Object.keys(sv).length,act=0,npf=RGR.pf.length,vv=function(x){return x===c?val:rgTv(x)};
+  var cntS=function(s){return C.filter(function(x){return x.s===s}).length};
+  var hl=R.hand.length-(R.hand.indexOf(c)>=0?1:0);
+  var pfs=RGR.ps||{};
+  function eff(k,slot,dep){
+    var o={df:0,dm:0,mx:1,dd:0};
     switch(k){
-      case 1:if(nT>=2)dm=4;break;
-      case 3:if(R.cap===0)mx=2;break;
-      case 4:dm=0.5*RGR.skips;break;
-      case 5:if(same)mx=3;break;
-      case 6:df=10*C.filter(function(x){return (x===c?val:rgTv(x))>=8&&x.fx!=="matta"}).length;break;
-      case 7:df=3*R.draw.length;break;
-      case 13:if(C.some(function(x){return (x===c?val:rgTv(x))===7}))mx=2;break;
-      case 14:dm=prev?3.5:1+rgRi(6);break;
-      case 16:if(R.mv===1)mx=2;break;
-      case 18:df=10*RGR.cleared;break;
-      case 23:if(R.n===0)dm=3;break;
-      case 24:df=25*C.filter(function(x){return x.s==="B"}).length;break;
-      case 25:if(R.chain>=1)mx=1.5;break;
-      case 26:dm=2*Object.keys(sv).length;break;
-      case 28:df=20*spc;break;
-      case 29:if(nT>=3)dd=2;break;
+      case 1:if(nT>=2)o.dm=4;break;
+      case 3:if(R.cap===0)o.mx=2;break;
+      case 4:o.dm=0.5*RGR.skips;break;
+      case 5:if(same)o.mx=3;break;
+      case 6:o.df=10*C.filter(function(x){return vv(x)>=8&&x.fx!=="matta"}).length;break;
+      case 7:o.df=3*R.draw.length;break;
+      case 13:if(C.some(function(x){return vv(x)===7}))o.mx=2;break;
+      case 14:o.dm=prev?3.5:1+rgRi(6);break;
+      case 16:if(R.mv===1)o.mx=2;break;
+      case 18:o.df=10*RGR.cleared;break;
+      case 23:if(R.n===0)o.dm=3;break;
+      case 24:o.df=25*cntS("B");break;
+      case 25:if(R.chain>=1)o.mx=1.5;break;
+      case 26:o.dm=2*nS;break;
+      case 28:o.df=20*spc;break;
+      case 29:if(nT>=3)o.dd=2;break;
+      case 31:if(cntS("C"))o.df=25;break;
+      case 32:if(cntS("S"))o.dm=3;break;
+      case 33:o.df=15*cntS("D");break;
+      case 34:if(nT===1)o.df=40;break;
+      case 35:if(val<=5)o.dm=2;break;
+      case 36:if(val>=8)o.dm=2;break;
+      case 37:o.dm=0.5*R.won.length;break;
+      case 38:o.df=12*R.mv;break;
+      case 39:if(val===10)o.dm=4;break;
+      case 40:o.df=prev?35:10*(1+rgRi(6));break;
+      case 41:o.dd=cntS("D");break;
+      case 42:if(R.table.length>=6)o.df=20;break;
+      case 43:o.df=8*R.cap;break;
+      case 44:if(val%2===0)o.dm=3;break;
+      case 45:if(val%2===1)o.dm=3;break;
+      case 46:if(R.n===0)o.df=50;break;
+      case 47:if(nS>=3)o.dm=4;break;
+      case 48:o.dm=rest.length;break;
+      case 49:o.df=20*nS;break;
+      case 51:if(C.some(function(x){return vv(x)===1}))o.df=30;break;
+      case 52:if(sel.some(function(x){return x.s===c.s}))o.dm=2;break;
+      case 53:o.df=15*nT;break;
+      case 54:if(scopa)o.dd=1;break;
+      case 55:if(R.mv<=3)o.dm=3;break;
+      case 56:if(nT===1)o.dm=3;break;
+      case 57:o.df=20*hl;break;
+      case 58:o.dm=2*npf;break;
+      case 59:if(spc)o.mx=1.5;break;
+      case 60:if(sett)o.mx=2;break;
+      case 61:if(nap)o.mx=3;break;
+      case 62:if(scopa)o.mx=2;break;
+      case 63:if(nT>=4)o.dm=10;break;
+      case 64:if(C.every(function(x){return x.s==="D"}))o.dm=6;break;
+      case 65:if(R.chain>=2)o.mx=2;break;
+      case 66:if(npf>1)o.mx=Math.pow(1.2,npf);break;
+      case 67:o.dm=Math.floor(f/10);break;
+      case 69:if(nT>=2)o.dd=1;break;
+      case 70:if(val===10)o.dm=8;break;
+      case 71:if(val===9)o.mx=2;break;
+      case 72:if(val===8)o.df=120;break;
+      case 73:if(prev)o.mx=1.5;else if(rgRnd()<0.5)o.mx=2;else o.df=20;break;
+      case 74:o.dm=0.5*RGR.cleared;break;
+      case 75:case 76:{
+        if(dep)break;var nb=RGR.pf[slot+(k===75?1:-1)];
+        if(nb&&nb!==75&&nb!==76){var e2=eff(nb,slot+(k===75?1:-1),1);if(e2){e2.cp=nb;return e2}}
+        break}
+      case 77:if(RGR.money>=5)o.mx=1+0.1*Math.floor(RGR.money/5);break;
+      case 78:if(pfs[78])o.mx=1+0.25*pfs[78];break;
+      case 79:if(R.table.length>=7)o.mx=2;break;
+      case 80:if(hl===0)o.mx=2.5;break;
+      case 81:if(nS>=2)o.mx=Math.pow(1.5,nS);break;
+      case 82:if(C.some(function(x){return vv(x)===10}))o.mx=2.5;break;
+      case 83:if(nT>=3)o.mx=2;break;
+      case 84:if(R.n===0)o.dm=20;break;
+      case 85:var nc=RGR.pf.filter(function(q){return RGPF[q-1].r===0}).length;if(nc)o.mx=Math.pow(1.25,nc);break;
+      case 86:if(prev)o.mx=1.5;else if(rgRnd()<0.5)o.mx=3;break;
+      case 89:var ns=RGR.deck.filter(function(x){return x.fx||x.seal||x.ed}).length;if(ns)o.mx=1+0.1*ns;break;
+      case 90:if((scopa?1:0)+(sett?1:0)+(nap?1:0)>=2)o.mx=3;break;
+      case 91:if(scopa)o.mx=4;break;
+      case 92:if(R.n)o.mx=1+0.3*R.n;break;
+      case 93:o.mx=2.5;break;
+      case 94:o.mx=Math.pow(1.5,npf);break;
+      case 95:if(nT>=4)o.dm=50;break;
+      case 96:if(RGR.sm.length)o.mx=1+1.5*RGR.sm.length;break;
+      case 97:if(spc)o.mx=Math.pow(2,spc);break;
+      case 98:if(RGR.cleared)o.mx=1+0.25*RGR.cleared;break;
+      case 99:{var q=(sett?4:1)*(scopa?3:1)*(nap?4:1);if(q>1)o.mx=q;break}
+      case 100:if(act)o.mx=Math.pow(2,act);break;
     }
-    if(!(df||dm||dd)&&mx===1)return;
-    f+=df;m+=dm;m*=mx;den+=dd;
-    tx=(df?"+"+df+" fiches":"")+(dm?(tx?" ":"")+"+"+rgM(dm)+" molt.":"")+(mx!==1?"×"+rgM(mx)+" molt.":"")+(dd?"+"+dd+" denari":"");
-    steps.push({t:"pf",k:k,slot:slot,lab:RGPF[k-1].n,tx:tx,f:f,m:m});
+    return (o.df||o.dm||o.dd||o.mx!==1)?o:null;
+  }
+  RGR.pf.forEach(function(k,slot){
+    var o=eff(k,slot,0);if(!o)return;
+    f+=o.df;m+=o.dm;m*=o.mx;den+=o.dd;act++;
+    var tx=(o.df?"+"+o.df+" fiches":"")+(o.dm?(o.df?" ":"")+"+"+rgM(o.dm)+" molt.":"")+(o.mx!==1?(o.df||o.dm?" ":"")+"×"+rgM(Math.round(o.mx*100)/100)+" molt.":"")+(o.dd?(o.df||o.dm||o.mx!==1?" ":"")+"+"+o.dd+" denari":"");
+    steps.push({t:"pf",k:k,slot:slot,lab:RGPF[k-1].n+(o.cp?" ("+RGPF[o.cp-1].n+")":""),tx:tx,f:f,m:m});
   });
   return {pts:Math.round(f*m),f:f,m:m,den:den,draw:t.draw,smo:t.smo,lab:lab,C:C,ex:ex,sel:sel,scopa:scopa,nT:nT,glass:C.filter(function(x){return x.fx==="vetro"}),rest:rest,steps:steps};
 }
@@ -6196,9 +6356,9 @@ function rgPlay(){
     var T=R.table,sc=sel.map(function(i){return T[i]}),r=rgCalc(R,c,val,sc,false);
     R.score+=r.pts;RGR.money+=r.den;RGR.st.den+=r.den;RGR.st.prese++;R.cap++;R.chain++;
     r.C.forEach(function(x){if(x!==c)R.table.splice(R.table.indexOf(x),1);R.won.push(x)});
-    if(r.scopa){RGR.st.scope++;if(rgHas(30))R.mv++}
+    if(r.scopa){RGR.st.scope++;if(rgHas(30))R.mv++;if(rgHas(78)){RGR.ps=RGR.ps||{};RGR.ps[78]=(RGR.ps[78]||0)+1}}
     for(var k=0;k<r.smo&&RGR.sm.length<rgSlots();k++){var ks=Object.keys(RGSM);RGR.sm.push(+ks[rgRi(ks.length)])}
-    r.glass.forEach(function(x){if(rgRnd()<0.25){var di=RGR.deck.findIndex(function(d){return d.u===x.u});if(di>=0){RGR.deck.splice(di,1);r.broke=(r.broke||0)+1}}});
+    if(!rgHas(68))r.glass.forEach(function(x){if(rgRnd()<0.25){var di=RGR.deck.findIndex(function(d){return d.u===x.u});if(di>=0){RGR.deck.splice(di,1);r.broke=(r.broke||0)+1}}});
     if(r.draw&&R.draw.length)R.hand.push(R.draw.pop());
     if(r.pts>RGR.st.best.pts)RGR.st.best={pts:r.pts,lab:r.lab==="Presa"?rgCn(c):r.lab.replace("!",""),tav:RGR.tav};
     R.lf=r.f;R.lm=r.m;
@@ -6252,7 +6412,7 @@ function rgEnd(why){
   var tot=0;b.forEach(function(x){tot+=x[1]});
   R.bonus=b;R.score+=tot;R.why=why;RGR.total+=R.score;
   if(R.score>=R.t){
-    R.done=1;var pz=RGBL[RGR.sf].pz,adv=R.mv*(1+(rgHas(8)?1:0)),cap=rgHas(21)?10:5,it=Math.min(cap,Math.floor(RGR.money/5)),mo=rgHas(17)?2:0;
+    R.done=1;var pz=RGBL[RGR.sf].pz,adv=R.mv*(1+(rgHas(8)?1:0)),cap=rgHas(88)?15:(rgHas(21)?10:5),it=Math.min(cap,Math.floor(RGR.money/(rgHas(88)?4:5))),mo=(rgHas(17)?2:0)+(rgHas(50)?R.dc:0);
     R.rew={pz:pz,adv:adv,it:it,mo:mo,tot:pz+adv+it+mo};RGR.money+=R.rew.tot;RGR.cleared++;
   }else{
     R.done=2;
@@ -6285,14 +6445,16 @@ function rgRandCard(){
   else{var es=Object.keys(RGED);c.ed=es[rgRi(es.length)];pr=RGED[c.ed].p}
   return {kind:"card",c:c,p:pr,sold:0};
 }
+var RGW=[[92,8,0,0],[85,15,0,0],[66,28,6,0],[55,33,11,1],[38,36,22,4],[28,34,29,9],[18,32,34,16],[10,28,38,24]];
 function rgShopGen(keep){
-  var sh=RGR.shop||{rr:0},pfo=[],w;
-  var pool=RGPF.filter(function(x){return !rgHas(x.k)}),i;
-  var picked=[];
+  var sh=RGR.shop||{rr:0},w=RGW[Math.min(7,RGR.tav-1)].slice();
+  var pool=RGPF.filter(function(x){return !rgHas(x.k)}),i,picked=[];
   for(i=0;i<3&&pool.length;i++){
-    var tot=0,ws=pool.map(function(x){w=x.r===0?6:(x.r===1?3.2:0.8);tot+=w;return w}),r=rgRnd()*tot,j=0;
-    while(j<ws.length-1&&r>ws[j]){r-=ws[j];j++}
-    var it=pool.splice(j,1)[0];picked.push({kind:"pf",k:it.k,p:it.p,sold:0});
+    var av=[0,1,2,3].map(function(r){return pool.some(function(x){return x.r===r})?w[r]:0}),tot=av[0]+av[1]+av[2]+av[3],r0=rgRnd()*tot,rr=0;
+    while(rr<3&&r0>=av[rr]){r0-=av[rr];rr++}
+    if(!av[rr])rr=av.findIndex(function(v){return v>0});
+    var cand=pool.filter(function(x){return x.r===rr}),it=cand[rgRi(cand.length)];
+    pool.splice(pool.indexOf(it),1);picked.push({kind:"pf",k:it.k,p:it.p,sold:0});
   }
   var cards=[rgRandCard(),rgRandCard(),{kind:"pack",p:4,sold:0}];
   RGR.shop={rr:keep?sh.rr:0,items:picked.concat(cards)};
@@ -6358,7 +6520,7 @@ function rgCard(c,o){
   if(o.a)return '<button class="'+cl+'" data-a="'+o.a+'" data-v="'+o.v+'" style="'+st+'">'+in_+'</button>';
   return '<div class="'+cl+'" style="'+st+'">'+in_+'</div>';
 }
-function rgPfImg(k,s,cls){return '<img class="scpi '+(cls||"")+'" src="'+RGPF[k-1].img+'" alt="" style="width:'+s+'px;height:'+s+'px">'}
+function rgPfImg(k,s,cls){var p=RGPF[k-1];if(!p.img)return '<span class="scpi scpe r'+p.r+' '+(cls||"")+'" style="width:'+s+'px;height:'+s+'px;font-size:'+Math.round(s*0.56)+'px">'+p.e+'</span>';return '<img class="scpi '+(cls||"")+'" src="'+p.img+'" alt="" style="width:'+s+'px;height:'+s+'px">'}
 function rgHdr(t,s,r){return '<div class="sch"><div><div class="scht">'+t+'</div><div class="schs">'+s+'</div></div>'+r+'</div>'}
 function rgSlotsRow(sellable){
   var h="";
@@ -6439,7 +6601,7 @@ function vSCRound(){
   else if(R.done===1){
     var w=R.rew,bn="";(R.bonus||[]).forEach(function(b){bn+='<div class="scpr"><span>'+b[0]+'</span><b>+'+rgN(b[1])+' punti</b></div>'});
     modal='<div class="scov"></div><div class="scmd"><div class="scmt">Sfida superata!</div><div class="sub">Hai fatto '+rgN(R.score)+' punti su '+rgN(R.t)+' ('+R.why.toLowerCase()+')</div><div class="scbar"><i style="width:100%"></i></div>'+
-    (bn?'<div class="scsep"></div>'+bn:'')+'<div class="scsep"></div><div class="scpr"><span>Premio della sfida</span><b>+'+w.pz+' denari</b></div>'+(w.adv?'<div class="scpr"><span>Mosse avanzate ('+R.mv+')</span><b>+'+w.adv+' denari</b></div>':'')+'<div class="scpr"><span>Interessi</span><b>+'+w.it+' denari</b></div>'+(w.mo?'<div class="scpr"><span>Moneta nella fontana</span><b>+'+w.mo+' denari</b></div>':'')+
+    (bn?'<div class="scsep"></div>'+bn:'')+'<div class="scsep"></div><div class="scpr"><span>Premio della sfida</span><b>+'+w.pz+' denari</b></div>'+(w.adv?'<div class="scpr"><span>Mosse avanzate ('+R.mv+')</span><b>+'+w.adv+' denari</b></div>':'')+'<div class="scpr"><span>Interessi</span><b>+'+w.it+' denari</b></div>'+(w.mo?'<div class="scpr"><span>Bonus portafortuna</span><b>+'+w.mo+' denari</b></div>':'')+
     '<div class="scsep"></div><div class="sctot"><span>Totale</span><b>+'+w.tot+' denari</b></div><button class="btn" data-a="sc_win">'+(RGR.tav===8&&RGR.sf===2?'Concludi la partita':'Vai al negozio')+'</button></div>';
   }else if(R.done===2){
     var bn2="";(R.bonus||[]).forEach(function(b){bn2+='<div class="scpr"><span>'+b[0]+'</span><b>+'+rgN(b[1])+' punti</b></div>'});
