@@ -3747,7 +3747,7 @@ function vCGGame(){
   var mid='',act='';
   if(k==="sco"){
     var tc=C.table.map(function(c){var hl=U.cch&&U.cch.opts.some(function(o){return o.indexOf(c)>=0});var tk=C.sh&&C.sh.take.indexOf(c)>=0;return '<div class="ct'+(hl?' hl':'')+(tk?' tk':'')+'">'+cgSmall(c)+'</div>'}).join("");
-    mid='<div class="ctb"><div class="ctr">'+(tc||'<p class="hint">Tavolo vuoto</p>')+'</div><div class="cps">'+(C.sh?'<div class="pcd">'+cgSmall(C.sh.c)+'</div>':'')+'</div></div><p class="hint mid" style="margin:0">'+(C.stockN?'Mazzo '+C.stockN:'Ultima mano')+'</p>';
+    mid='<div class="ctb"><div class="ctr">'+(tc||'<p class="hint">Tavolo vuoto</p>')+'</div><div class="cps">'+(C.sh?'<div class="pcd">'+cgSmall(C.sh.c)+'</div>':'')+'</div></div><p class="hint mid" style="margin:0">'+(C.stockN?'Mazzo '+C.stockN:(C.cfg.scopone?'Scopone: tutte le carte sono in mano':'Ultima mano'))+'</p>';
     if(U.cch){
       act='<div class="cch"><p class="hint mid" style="margin:0 0 6px">Scegli cosa prendere con '+esc(bCardName(U.cch.c))+'</p><div class="cop">'+U.cch.opts.map(function(o,i){return '<button data-a="cg_take" data-v="'+i+'">'+o.map(function(c){return cgSmall(c)}).join("")+'</button>'}).join("")+'</div><button class="btn o sm" style="margin:6px 0 0" data-a="cg_cancel">Annulla</button></div>';
     }
@@ -3762,11 +3762,11 @@ function vCGGame(){
   }
   var hh='';
   if(k!=="set"){
-    hh='<div class="'+(k==="tre"?'chand':'bhand')+'">'+hand.map(function(c){
+    hh='<div class="'+((k==="tre"||C.cfg.scopone)?'chand':'bhand')+'">'+hand.map(function(c){
       var dim=k==="tre"&&C.phase==="play"&&!C.hold&&cur===ME.id&&!trLegal(c,hand,C.trick);
       return '<button class="bh'+(dim?' dim':'')+'" data-a="cg_sel" data-v="'+c+'">'+cgSmall(c)+'</button>'}).join("")+'</div>';
   }
-  return '<div class="kgm">'+hdr(K.name+' · mano '+C.round)+'<div style="line-height:1.9"'+(k==="set"?' class="smow"':'')+'>'+opp+'</div>'+
+  return '<div class="kgm">'+hdr((C.cfg.scopone?'Scopone':K.name)+' · mano '+C.round)+'<div style="line-height:1.9"'+(k==="set"?' class="smow"':'')+'>'+opp+'</div>'+
     '<div class="ctab">'+mid+'</div>'+
     '<p class="sub" style="margin:0;color:var(--ac);font-weight:700;text-align:center;font-size:13px">'+info+'</p>'+
     '<p class="hint mid bmsg">'+esc(C.msg||"")+'</p>'+hh+act+
