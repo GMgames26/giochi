@@ -78,7 +78,15 @@ h2{font-size:20px;font-weight:700;margin:0 0 6px;text-align:center}
 #app.sc .scfan{height:120px}#app.sc .scbigt{font-size:38px}#app.sc .scsub{font-size:18px}
 #app.sc .scrul p{font-size:12px;line-height:1.35}#app.sc .scrul h4{margin:6px 0 1px;font-size:13px}
 @media(max-height:740px){#app.sc .scgr{width:88%;margin:0 auto}#app.sc .schd{padding-right:6%;padding-left:6%}}@media(max-height:690px){#app.sc .scgr{width:78%}#app.sc .schd{padding-right:12%;padding-left:12%}#app.sc .scsl{width:38px;height:38px}#app.sc .scsl img{width:34px!important;height:34px!important}}
-#app.sc .scof{padding:6px 10px}#app.sc .scbl{padding:9px 12px;gap:4px}
+#app.sc .scof{padding:6px 10px}
+.scsl{position:relative}.scsl.buzz{animation:scbuzz .34s ease-in-out;box-shadow:0 0 0 2px #fff,0 0 16px var(--ac);z-index:5;overflow:visible}
+@keyframes scbuzz{0%,100%{transform:translate(0,0) rotate(0)}15%{transform:translate(-3px,0) rotate(-6deg) scale(1.12)}35%{transform:translate(3px,0) rotate(6deg) scale(1.12)}55%{transform:translate(-2px,0) rotate(-4deg) scale(1.1)}75%{transform:translate(2px,0) rotate(3deg) scale(1.08)}}
+.scfb{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:3px;background:var(--ac);color:var(--on);font-style:normal;font-weight:800;font-size:12px;border-radius:8px;padding:2px 7px;white-space:nowrap;z-index:6;box-shadow:0 3px 8px rgba(0,0,0,.5);animation:scfb .4s ease-out}
+@keyframes scfb{from{opacity:0;transform:translate(-50%,-6px)}to{opacity:1;transform:translate(-50%,0)}}
+.scfm .bump{animation:scbump .3s ease-out}@keyframes scbump{0%{transform:scale(1.3)}100%{transform:scale(1)}}
+.scfm{position:relative}.scfin{position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:12px;padding:3px 10px}
+.scpn[data-a=sc_skip]{cursor:pointer}
+#app.sc .scbl{padding:9px 12px;gap:4px}
 
 .sch{display:flex;justify-content:space-between;align-items:center}
 .scht,.scmt,.scnm,.scbigt,.scsub,.scpts,.scbig{font-family:Fraunces,Georgia,serif;font-weight:900}
@@ -6018,18 +6026,18 @@ var RGDECK={classico:{n:"Classico",d:"40 carte semplici.",c:"D7",fx:""},dorato:{
 var RGRAR=["Comune","Rara","Leggendaria"];
 var RGPF=[
  ["cornetto","Cornetto",0,"+4 molt. sulle prese a più carte."],["ferro_di_cavallo","Ferro di cavallo",0,"+1 scarto per sfida."],
- ["quadrifoglio","Quadrifoglio",1,"La prima presa del round conta doppia."],["gatto_nero","Gatto nero",1,"+0,5 molt. per ogni sfida saltata."],
- ["il_gobbo","Il Gobbo",1,"×3 se prendi solo carte dello stesso seme."],["nonna","Nonna",0,"Le figure danno +10 fiches."],
+ ["quadrifoglio","Quadrifoglio",1,"×2 il molt. sulla prima presa del round."],["gatto_nero","Gatto nero",1,"+0,5 molt. per ogni sfida saltata."],
+ ["il_gobbo","Il Gobbo",1,"×3 il molt. se prendi solo carte dello stesso seme."],["nonna","Nonna",0,"Le figure danno +10 fiches."],
  ["santino","Santino",0,"+3 fiches per ogni carta nel mazzo."],["salvadanaio","Salvadanaio",0,"+1 denaro per ogni mossa avanzata."],
  ["bar_sport","Bar sport",1,"Il banco salta un turno ogni 3."],["spazzino","Spazzino",1,"La scopa vale anche se resta 1 carta."],
  ["occhialini","Occhialini",2,"Puoi sommare con valore +1."],["mano_lunga","Mano lunga",2,"+1 carta in mano."],
- ["coccinella","Coccinella",0,"+3 molt. se prendi un 7."],["dado_doro","Dado d’oro",1,"Ogni presa: da +1 a +6 molt. a caso."],
- ["occhio_blu","Occhio blu",2,"Annulla la regola del boss."],["stella_cadente","Stella cadente",1,"L’ultima mossa del round vale doppio."],
+ ["coccinella","Coccinella",0,"×2 il molt. se prendi un 7."],["dado_doro","Dado d’oro",1,"Ogni presa: da +1 a +6 molt. a caso."],
+ ["occhio_blu","Occhio blu",2,"Annulla la regola del boss."],["stella_cadente","Stella cadente",1,"×2 il molt. all’ultima mossa del round."],
  ["moneta_fontana","Moneta nella fontana",1,"+2 denari a ogni sfida superata."],["lenticchie","Lenticchie",0,"+10 fiches per ogni sfida superata."],
  ["fiocco_rosso","Fiocco rosso",1,"+1 posto per la Smorfia."],["rondine","Rondine",1,"+1 mossa per sfida."],
  ["pentola_doro","Pentola d’oro",1,"Gli interessi arrivano fino a 10 denari."],["pesce_rosso","Pesce rosso",0,"Il primo scarto di ogni round è gratis."],
  ["moka","Moka",0,"+3 molt. sulla prima mossa del round."],["fungo_porcino","Fungo porcino",0,"+25 fiches per ogni Bastoni presa."],
- ["campanella","Campanella",1,"La catena dà il doppio."],["melograno","Melograno",1,"+2 molt. per ogni seme diverso nella presa."],
+ ["campanella","Campanella",1,"×1,5 il molt. se continui una catena."],["melograno","Melograno",1,"+2 molt. per ogni seme diverso nella presa."],
  ["lampada_magica","Lampada magica",2,"Inizi ogni sfida con un numero della Smorfia."],["maschera_pulcinella","Maschera di Pulcinella",0,"+20 fiches per ogni carta speciale presa."],
  ["uva","Uva",0,"+2 denari se prendi 3 carte dal tavolo."],["brindisi","Brindisi",1,"Dopo una scopa guadagni 1 mossa."]
 ].map(function(a,i){var r=a[2];return {k:i+1,img:"portafortuna/"+(i<9?"0":"")+(i+1)+"_"+a[0]+".png",n:a[1],r:r,d:a[3],p:r===0?4+(i%2):(r===1?6+(i%3):9+(i%2))}});
@@ -6098,14 +6106,16 @@ function rgEff(x,t,boss){
 function rgCalc(R,c,val,sel,prev){
   var rest=R.table.filter(function(t){return sel.indexOf(t)<0}),all=[c].concat(sel),ex=[];
   if(all.some(function(x){return x.fx==="calamita"})&&rest.length){rest=rest.slice().sort(function(a,b){return rgTv(b)-rgTv(a)});ex=[rest[0]]}
-  var C=all.concat(ex),boss=R.bst,t={f:0,m:1,den:0,draw:0,smo:0,glass:0,poly:0},nT=sel.length,lab="Presa",i,x,v;
+  var C=all.concat(ex),boss=R.bst,t={f:0,m:1,den:0,draw:0,smo:0,glass:0,poly:0},nT=sel.length,lab="Presa",x,v,steps=[];
   C.forEach(function(x){
     v=x===c?val:rgTv(x);
     if(!(boss==="oste"&&x.s==="C"))t.f+=v;
     rgEff(x,t,boss);if(x.seal==="rosso")rgEff(x,t,boss);
   });
+  steps.push({t:"base",lab:"Carte",f:t.f,m:t.m});
+  var cf=t.f,cm=t.m;
   t.m+=nT===2?1:(nT===3?3:(nT>=4?6:0));
-  var ch=R.chain*(rgHas(25)?2:1);t.m+=ch;
+  var ch=R.chain;t.m+=ch;
   var scopa=(R.table.length-nT-ex.length)<=(rgHas(10)?1:0)&&boss!=="pignolo";
   if(scopa){t.f+=20;t.m+=5;lab="Scopa!"}
   var sett=C.some(function(x){return x.id==="D7"});
@@ -6115,32 +6125,47 @@ function rgCalc(R,c,val,sel,prev){
   var same=C.every(function(x){return x.s===C[0].s});
   if(same)t.m+=2;
   if(lab==="Presa"&&nT>=3)lab="Presa a "+(nT+1)+" carte!";
-  /* portafortuna */
+  if(t.f!==cf||t.m!==cm)steps.push({t:"combo",lab:lab==="Presa"?"Presa":lab,f:t.f,m:t.m});
+  var f=t.f,m=t.m,den=t.den;
+  var xm=Math.pow(2,t.glass)*Math.pow(1.5,t.poly);
+  if(xm!==1){m*=xm;steps.push({t:"fx",lab:"Carte speciali",x:xm,f:f,m:m})}
+  /* portafortuna, da sinistra a destra: l'ordine conta */
   var spc=C.filter(function(x){return x.fx||x.seal||x.ed}).length,sv={};C.forEach(function(x){sv[x.s]=1});
-  if(rgHas(1)&&nT>=2)t.m+=4;
-  if(rgHas(4))t.m+=0.5*RGR.skips;
-  if(rgHas(6))t.f+=10*C.filter(function(x){return (x===c?val:rgTv(x))>=8&&x.fx!=="matta"}).length;
-  if(rgHas(7))t.f+=3*R.draw.length;
-  if(rgHas(13)&&C.some(function(x){return (x===c?val:rgTv(x))===7}))t.m+=3;
-  if(rgHas(14))t.m+=prev?3.5:1+rgRi(6);
-  if(rgHas(18))t.f+=10*RGR.cleared;
-  if(rgHas(23)&&R.n===0)t.m+=3;
-  if(rgHas(24))t.f+=25*C.filter(function(x){return x.s==="B"}).length;
-  if(rgHas(26))t.m+=2*Object.keys(sv).length;
-  if(rgHas(28))t.f+=20*spc;
-  if(rgHas(29)&&nT>=3)t.den+=2;
-  var mul=Math.pow(2,t.glass)*Math.pow(1.5,t.poly)*(rgHas(5)&&same?3:1),mm=t.m*mul,pts=t.f*mm;
-  if(rgHas(3)&&R.cap===0)pts*=2;
-  if(rgHas(16)&&R.mv===1)pts*=2;
-  return {pts:Math.round(pts),f:t.f,m:mm,den:t.den,draw:t.draw,smo:t.smo,lab:lab,C:C,ex:ex,sel:sel,scopa:scopa,nT:nT,glass:C.filter(function(x){return x.fx==="vetro"}),rest:rest};
+  RGR.pf.forEach(function(k,slot){
+    var df=0,dm=0,mx=1,dd=0,tx="";
+    switch(k){
+      case 1:if(nT>=2)dm=4;break;
+      case 3:if(R.cap===0)mx=2;break;
+      case 4:dm=0.5*RGR.skips;break;
+      case 5:if(same)mx=3;break;
+      case 6:df=10*C.filter(function(x){return (x===c?val:rgTv(x))>=8&&x.fx!=="matta"}).length;break;
+      case 7:df=3*R.draw.length;break;
+      case 13:if(C.some(function(x){return (x===c?val:rgTv(x))===7}))mx=2;break;
+      case 14:dm=prev?3.5:1+rgRi(6);break;
+      case 16:if(R.mv===1)mx=2;break;
+      case 18:df=10*RGR.cleared;break;
+      case 23:if(R.n===0)dm=3;break;
+      case 24:df=25*C.filter(function(x){return x.s==="B"}).length;break;
+      case 25:if(R.chain>=1)mx=1.5;break;
+      case 26:dm=2*Object.keys(sv).length;break;
+      case 28:df=20*spc;break;
+      case 29:if(nT>=3)dd=2;break;
+    }
+    if(!(df||dm||dd)&&mx===1)return;
+    f+=df;m+=dm;m*=mx;den+=dd;
+    tx=(df?"+"+df+" fiches":"")+(dm?(tx?" ":"")+"+"+rgM(dm)+" molt.":"")+(mx!==1?"×"+rgM(mx)+" molt.":"")+(dd?"+"+dd+" denari":"");
+    steps.push({t:"pf",k:k,slot:slot,lab:RGPF[k-1].n,tx:tx,f:f,m:m});
+  });
+  return {pts:Math.round(f*m),f:f,m:m,den:den,draw:t.draw,smo:t.smo,lab:lab,C:C,ex:ex,sel:sel,scopa:scopa,nT:nT,glass:C.filter(function(x){return x.fx==="vetro"}),rest:rest,steps:steps};
 }
 function rgCaps(R,c,val,full){
   var ms=rgMasks(R,c,val),T=R.table;
   return ms.map(function(m){var sel=rgIdx(m,T.length);var o={m:m,idx:sel};if(full)o.r=rgCalc(R,c,val,sel.map(function(i){return T[i]}),true);return o});
 }
 function rgValOf(c){return c.fx==="matta"?RG.mv:c.v}
+function rgBusy(){return RG.pop&&RG.pop.k==="cap"&&!RG.pop.end}
 function rgSelect(i){
-  var R=RGR.R;if(!R||R.done)return;
+  var R=RGR.R;if(!R||R.done||rgBusy())return;
   if(RG.hs===i){RG.hs=-1;RG.ts=[];RG.mv=0}
   else{RG.hs=i;RG.ts=[];RG.mv=0;var c=R.hand[i];if(c&&c.fx==="matta")RG.mv=rgMattaBest(R,c);rgPre()}
   render();
@@ -6155,7 +6180,7 @@ function rgPre(){
 }
 function rgSameSel(a,b){return a.length===b.length&&a.slice().sort().join()===b.slice().sort().join()}
 function rgPlay(){
-  var R=RGR.R;if(!R||R.done||RG.hs<0)return;
+  var R=RGR.R;if(!R||R.done||RG.hs<0||rgBusy())return;
   var c=R.hand[RG.hs],val=rgValOf(c);if(!val){toast("Scegli il valore della Matta");return}
   var caps=rgCaps(R,c,val,false),sel=RG.ts.slice().sort(function(a,b){return a-b});
   if(sel.length===0){
@@ -6177,7 +6202,7 @@ function rgPlay(){
     if(r.draw&&R.draw.length)R.hand.push(R.draw.pop());
     if(r.pts>RGR.st.best.pts)RGR.st.best={pts:r.pts,lab:r.lab==="Presa"?rgCn(c):r.lab.replace("!",""),tav:RGR.tav};
     R.lf=r.f;R.lm=r.m;
-    pop={k:"cap",t:r.lab,p:r.pts,f:r.f,m:r.m,den:r.den,br:r.broke||0,x:r.draw?1:0};
+    pop={k:"cap",t:r.lab,p:r.pts,f:r.f,m:r.m,den:r.den,br:r.broke||0,x:r.draw?1:0,steps:r.steps,i:0,end:0};
     R.last="";
   }
   R.mv--;R.n++;
@@ -6190,11 +6215,21 @@ function rgPlay(){
   if(R.table.length>=8)rgEnd("Il tavolo è pieno");
   else if(R.mv<=0)rgEnd("Mosse finite");
   else if(!R.hand.length)rgEnd("Carte finite");
-  rgSave();render();rgPopT();
+  rgSave();render();if(pop&&pop.k==="cap")rgAnim(pop);else rgPopT();
 }
+function rgAnim(p){
+  var n=p.steps.length;
+  function go(){
+    if(RG.pop!==p||p.end)return;
+    if(p.i<n-1){p.i++;if(/^scg/.test(U.screen))render();setTimeout(go,p.steps[p.i].t==="pf"?420:340)}
+    else{p.end=1;if(/^scg/.test(U.screen))render();setTimeout(function(){if(RG.pop===p){RG.pop=null;if(/^scg/.test(U.screen))render()}},650)}
+  }
+  p.go=go;if(/^scg/.test(U.screen))render();setTimeout(go,420);
+}
+function rgSkip(){var p=RG.pop;if(!p||p.k!=="cap"||p.end)return;p.i=p.steps.length-1;p.end=1;render();setTimeout(function(){if(RG.pop===p){RG.pop=null;if(/^scg/.test(U.screen))render()}},350)}
 function rgPopT(){var p=RG.pop;if(!p)return;setTimeout(function(){if(RG.pop===p){RG.pop=null;if(/^scg/.test(U.screen))render()}},1500)}
 function rgDiscard(){
-  var R=RGR.R;if(!R||R.done||RG.hs<0)return;
+  var R=RGR.R;if(!R||R.done||RG.hs<0||rgBusy())return;
   var free=R.fd>0;if(!free&&R.dc<=0){toast("Non hai più scarti");return}
   if(free)R.fd=0;else R.dc--;
   var c=R.hand.splice(RG.hs,1)[0];R.draw.length&&R.hand.push(R.draw.pop());
@@ -6328,7 +6363,10 @@ function rgHdr(t,s,r){return '<div class="sch"><div><div class="scht">'+t+'</div
 function rgSlotsRow(sellable){
   var h="";
   for(var i=0;i<5;i++){
-    if(i<RGR.pf.length)h+='<button class="scsl on" data-a="sc_info" data-v="'+RGR.pf[i]+'">'+rgPfImg(RGR.pf[i],54)+'</button>';
+    if(i<RGR.pf.length){
+      var pp=RG.pop,sp=pp&&pp.k==="cap"?pp.steps[pp.i]:null,bz=sp&&sp.t==="pf"&&sp.slot===i;
+      h+='<button class="scsl on'+(bz?' buzz':'')+'" data-a="sc_info" data-v="'+RGR.pf[i]+'">'+rgPfImg(RGR.pf[i],54)+(bz?'<i class="scfb">'+sp.tx+'</i>':'')+'</button>';
+    }
     else h+='<div class="scsl"><span>+</span></div>';
   }
   return '<div class="scsr">'+h+'</div>';
@@ -6353,13 +6391,14 @@ function rgSheet(){
   }else if(/^pf/.test(s)){
     var k=+s.slice(2),it=RGPF[k-1];
     h='<div class="scinf">'+rgPfImg(k,110)+'<div><div class="sctag r'+it.r+'">'+RGRAR[it.r].toUpperCase()+'</div><div class="scnm">'+it.n+'</div><div class="scds">'+it.d+'</div></div></div>'+
-    (RGR.phase==="shop"?'<button class="btn" data-a="sc_sell" data-v="'+k+'">Vendi · +'+Math.floor(it.p/2)+' denari</button>':'')+'<button class="btn o" data-a="sc_close">Chiudi</button>';
+    (RGR.pf.length>1?'<div class="scbt"><button class="btn o" data-a="sc_mvl" data-v="'+k+'"'+(RGR.pf.indexOf(k)===0?' disabled':'')+'>◀ Sposta a sinistra</button><button class="btn o" data-a="sc_mvr" data-v="'+k+'"'+(RGR.pf.indexOf(k)===RGR.pf.length-1?' disabled':'')+'>Sposta a destra ▶</button></div>':'')+(RGR.phase==="shop"?'<button class="btn" data-a="sc_sell" data-v="'+k+'">Vendi · +'+Math.floor(it.p/2)+' denari</button>':'')+'<button class="btn o" data-a="sc_close">Chiudi</button>';
   }
   return '<div class="scov" data-a="sc_close"></div><div class="scsh">'+h+'</div>';
 }
 function rgPopup(){
   var p=RG.pop;if(!p)return "";
   if(p.k==="place")return '<div class="scpl">'+p.t+'<small>'+p.c+'</small></div>';
+  if(p.k==='cap')return '';
   return '<div class="scpop"><div class="scpt">'+p.t+'</div><div class="scpp">+'+rgN(p.p)+'</div><div class="scpx"><span class="f">'+rgN(p.f)+'</span>×<span class="m">'+rgM(p.m)+'</span></div>'+
   (p.den?'<div class="scpd">+'+p.den+' denari</div>':'')+(p.x?'<div class="scpd">Hai pescato una carta</div>':'')+(p.br?'<div class="scpd bad">Una carta di vetro si è rotta</div>':'')+'</div>';
 }
@@ -6390,10 +6429,14 @@ function vSCRound(){
     mrow='<div class="scmr"><span>Valore Matta</span>';for(i=1;i<=10;i++)mrow+='<button data-a="sc_mv" data-v="'+i+'" class="'+(RG.mv===i?"on":"")+'">'+i+'</button>';mrow+='</div>';
   }
   var disc=R.dc>0||R.fd>0,canP=RG.hs>=0&&!(R.hand[RG.hs]&&R.hand[RG.hs].fx==="matta"&&!RG.mv);
-  var pct=Math.min(100,Math.round(R.score/R.t*100));
+  var pp=RG.pop,an=pp&&pp.k==="cap"?pp:null,stp=an?an.steps[an.i]:null,bt=0,shown;(R.bonus||[]).forEach(function(b){bt+=b[1]});shown=R.score-(an&&!an.end?an.p+bt:0);
+  var pct=Math.min(100,Math.round(shown/R.t*100));
+  var dF=stp?stp.f:(R.lf||0),dM=stp?stp.m:(R.lm||1);
+  var cap=an?(an.end?'+'+rgN(an.p)+' punti'+(an.den?' · +'+an.den+' denari':'')+(an.x?' · pescata':'')+(an.br?' · vetro rotto':''):(stp.t==="pf"?stp.lab+': '+stp.tx:(stp.t==="base"&&an.steps.length>1?'Carte':stp.lab))):'PUNTI / OBIETTIVO';
   var title='Tavolo '+RGR.tav+' · '+rgChName(RGR.tav,RGR.sf);
   var modal="";
-  if(R.done===1){
+  if(an&&!an.end){}
+  else if(R.done===1){
     var w=R.rew,bn="";(R.bonus||[]).forEach(function(b){bn+='<div class="scpr"><span>'+b[0]+'</span><b>+'+rgN(b[1])+' punti</b></div>'});
     modal='<div class="scov"></div><div class="scmd"><div class="scmt">Sfida superata!</div><div class="sub">Hai fatto '+rgN(R.score)+' punti su '+rgN(R.t)+' ('+R.why.toLowerCase()+')</div><div class="scbar"><i style="width:100%"></i></div>'+
     (bn?'<div class="scsep"></div>'+bn:'')+'<div class="scsep"></div><div class="scpr"><span>Premio della sfida</span><b>+'+w.pz+' denari</b></div>'+(w.adv?'<div class="scpr"><span>Mosse avanzate ('+R.mv+')</span><b>+'+w.adv+' denari</b></div>':'')+'<div class="scpr"><span>Interessi</span><b>+'+w.it+' denari</b></div>'+(w.mo?'<div class="scpr"><span>Moneta nella fontana</span><b>+'+w.mo+' denari</b></div>':'')+
@@ -6404,7 +6447,7 @@ function vSCRound(){
   }
   return '<div class="scr">'+rgHdr(title,'Sfida '+(RGR.sf+1)+' di 3','<button class="scpill" data-a="sc_menu">Menu</button>')+
   rgSlotsRow()+
-  '<div class="scpn"><div class="scrw"><span class="lb">PUNTI / OBIETTIVO</span><b class="scpts">'+rgN(R.score)+' <small>/ '+rgN(R.t)+'</small></b></div><div class="scbar"><i style="width:'+pct+'%"></i></div><div class="scfm"><span class="f">'+rgN(R.lf||0)+'</span>×<span class="m">'+rgM(R.lm||1)+'</span></div></div>'+
+  '<div class="scpn" '+(an&&!an.end?'data-a="sc_skip"':'')+'><div class="scrw"><span class="lb'+(an?' gd':'')+'">'+cap+'</span><b class="scpts">'+rgN(shown)+' <small>/ '+rgN(R.t)+'</small></b></div><div class="scbar"><i style="width:'+pct+'%"></i></div><div class="scfm"><span class="f'+(an&&stp&&!an.end?' bump':'')+'">'+rgN(dF)+'</span>×<span class="m'+(an&&stp&&!an.end?' bump':'')+'">'+rgM(dM)+'</span>'+((R.score>=R.t&&!R.done&&!an)?'<button class="scpill gold scfin" data-a="sc_fin">Concludi</button>':'')+'</div></div>'+
   '<div class="sccn"><div><small>MOSSE</small><b>'+R.mv+' / '+R.mvMax+'</b></div><div><small>SCARTI</small><b>'+R.dc+' / '+R.dcMax+(R.fd?'<i>+1 gratis</i>':'')+'</b></div><div><small>DENARI</small><b class="gd">'+RGR.money+'</b></div><div><small>MAZZO</small><b>'+R.draw.length+'</b></div></div>'+
   rgSmRow()+
   (R.bst?'<button class="scbn" data-a="sc_boss"><i class="ti '+RGBOSS[R.bst].i+'"></i> '+RGBOSS[R.bst].n+': '+RGBOSS[R.bst].d+'</button>':'')+
@@ -6526,6 +6569,8 @@ document.addEventListener("click",function(e){
     case "sc_boss":RG.sheet="boss";render();break;
     case "sc_info":RG.sheet="pf"+v;render();break;
     case "sc_sell":rgSell(+v);break;
+    case "sc_mvl":case "sc_mvr":{var ix=RGR.pf.indexOf(+v),jx=ix+(a==="sc_mvl"?-1:1);if(ix>=0&&jx>=0&&jx<RGR.pf.length){var tq=RGR.pf[ix];RGR.pf[ix]=RGR.pf[jx];RGR.pf[jx]=tq;rgSave();render()}break}
+    case "sc_skip":rgSkip();break;
     case "sc_fin":RG.sheet=null;rgFinish();break;
     case "sc_quitq":RG.sheet="quit";render();break;
     case "sc_quit":ls("gdp_scr","");RGR=null;RG.sheet=null;U.screen="sch";render();break;
