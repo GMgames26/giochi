@@ -105,6 +105,7 @@ html:has(#app.sc),html:has(#app.sc) body{background:#0d3a2e}
 .fx-calamita{box-shadow:0 0 0 2px #f87171,0 0 12px rgba(248,113,113,.6)}
 .ed-lucida{box-shadow:0 0 0 2px #e5e7eb,0 0 14px rgba(255,255,255,.55)}.ed-lucida::before{background:linear-gradient(115deg,transparent 28%,rgba(255,255,255,.75) 46%,transparent 62%)}
 .ed-brillante{box-shadow:0 0 0 2px #fde68a,0 0 18px rgba(253,230,138,.8)}.ed-brillante::before{background:radial-gradient(circle at 25% 20%,rgba(255,255,255,.85),transparent 40%),radial-gradient(circle at 80% 75%,rgba(255,255,255,.5),transparent 30%)}
+.ed-imperiale{box-shadow:0 0 0 2px #f59e0b,0 0 20px rgba(239,68,68,.85)}.ed-imperiale::before{background:linear-gradient(135deg,rgba(239,68,68,.4),rgba(250,204,21,.5),rgba(239,68,68,.4))}
 .ed-policroma{box-shadow:0 0 0 2px #f0abfc,0 0 18px rgba(240,171,252,.75)}.ed-policroma::before{background:linear-gradient(135deg,rgba(255,60,60,.4),rgba(255,200,40,.4),rgba(60,220,120,.4),rgba(60,140,255,.4),rgba(190,80,255,.4))}
 .scc.sel{box-shadow:0 0 0 3px #7ee2a8,0 0 14px rgba(126,226,168,.7);transform:translateY(-4px)}
 .scc.hsel{box-shadow:0 0 0 3px var(--ac),0 6px 14px rgba(0,0,0,.5);transform:translateY(-14px);z-index:2}
@@ -6136,10 +6137,10 @@ var RGPF=[
  {k:99,img:"portafortuna/99_sole_napoli.png",n:"Sole di Napoli",r:3,d:"Settebello ×15, scopa ×8, napoli ×15 (si moltiplicano).",e:"🌋",p:15+(98%3)},
  {k:100,img:"portafortuna/100_ouroboros.png",n:"Ouroboros",r:3,d:"×3 per ogni portafortuna che si è attivato prima di lui.",e:"♾️",p:15+(99%3)}
 ];
-var RGSM={17:{n:"La disgrazia",d:"Distrugge una carta del mazzo.",t:"deck"},13:{n:"Sant’Antonio",d:"Duplica una carta del mazzo.",t:"deck"},33:{n:"Gli anni di Cristo",d:"+1 scarto per questa sfida.",t:"round"},90:{n:"La paura",d:"Ripristina la mossa precedente.",t:"round"},1:{n:"L’Italia",d:"Rende dorata una carta del mazzo.",t:"deck"},22:{n:"Il pazzo",d:"Rende matta una carta del mazzo.",t:"deck"},47:{n:"Il morto",d:"Rende pesante una carta del mazzo.",t:"deck"},77:{n:"Le gambe",d:"Rende fortunata una carta del mazzo.",t:"deck"}};
+var RGSM={20:{n:"La festa",d:"Una carta del mazzo diventa Lucida: +50 fiches quando la giochi o la prendi.",t:"deck",ap:"ed",v:"lucida"},70:{n:"Il palazzo",d:"Una carta del mazzo diventa Imperiale: ×2 quando la giochi o la prendi.",t:"deck",ap:"ed",v:"imperiale"},52:{n:"La mamma",d:"Una carta del mazzo diventa Brillante: +4 al moltiplicatore.",t:"deck",ap:"ed",v:"brillante"},75:{n:"Pulcinella",d:"Una volta su due una carta del mazzo diventa Policroma (×1,5).",t:"deck",ap:"wheel"},3:{n:"La gatta",d:"Una carta del mazzo riceve il sigillo rosso: ripete il suo effetto.",t:"deck",ap:"seal",v:"rosso"},84:{n:"La chiesa",d:"Una carta del mazzo riceve il sigillo blu: se resta in mano a fine round dà punti.",t:"deck",ap:"seal",v:"blu"},63:{n:"La sposa",d:"Una carta del mazzo riceve il sigillo dorato: 3 denari quando viene presa.",t:"deck",ap:"seal",v:"dorato"},4:{n:"Il maiale",d:"Distrugge una carta del mazzo e ti dà 6 denari.",t:"deck",ap:"pig"},46:{n:"I soldi",d:"Raddoppia i tuoi denari (al massimo +20).",t:"now"},25:{n:"Natale",d:"Regala un portafortuna comune a caso (serve un posto libero).",t:"now"},7:{n:"Il vaso",d:"Ottieni denari pari al valore di vendita dei tuoi portafortuna (max 25).",t:"now"},8:{n:"La Madonna",d:"+2 mosse per questa sfida.",t:"round"},17:{n:"La disgrazia",d:"Distrugge una carta del mazzo.",t:"deck"},13:{n:"Sant’Antonio",d:"Duplica una carta del mazzo.",t:"deck"},33:{n:"Gli anni di Cristo",d:"+1 scarto per questa sfida.",t:"round"},90:{n:"La paura",d:"Ripristina la mossa precedente.",t:"round"},1:{n:"L’Italia",d:"Rende dorata una carta del mazzo.",t:"deck"},22:{n:"Il pazzo",d:"Rende matta una carta del mazzo.",t:"deck"},47:{n:"Il morto",d:"Rende pesante una carta del mazzo.",t:"deck"},77:{n:"Le gambe",d:"Rende fortunata una carta del mazzo.",t:"deck"}};
 var RGFX={dorata:{n:"Dorata",d:"Quando viene presa, guadagni 2 denari.",p:3},fortunata:{n:"Fortunata",d:"+2 al moltiplicatore se la prendi.",p:4},pesante:{n:"Pesante",d:"Una carta di pietra: +40 fiches.",p:4},vetro:{n:"Di vetro",d:"Moltiplicatore ×2, ma può rompersi.",p:5},matta:{n:"Matta",d:"Scegli tu il valore (1–10) quando la giochi.",p:5},calamita:{n:"Calamita",d:"Prende una carta extra dal tavolo.",p:5}};
 var RGSE={rosso:{n:"Sigillo rosso",d:"Ripete l’effetto della carta.",p:4,g:"↻"},blu:{n:"Sigillo blu",d:"Se resta in mano a fine round dà punti.",p:4,g:"⚑"},viola:{n:"Sigillo viola",d:"Se viene presa, crea un numero della Smorfia.",p:5,g:"+"},dorato:{n:"Sigillo dorato",d:"Quando viene presa dà 3 denari.",p:4,g:"●"}};
-var RGED={lucida:{n:"Lucida",d:"Edizione rara: +50 fiches.",p:7},brillante:{n:"Brillante",d:"Edizione rara: +4 al moltiplicatore.",p:8},policroma:{n:"Policroma",d:"Edizione leggendaria: ×1,5.",p:9}};
+var RGED={lucida:{n:"Lucida",d:"Edizione rara: +50 fiches.",p:7},brillante:{n:"Brillante",d:"Edizione rara: +4 al moltiplicatore.",p:8},policroma:{n:"Policroma",d:"Edizione leggendaria: ×1,5.",p:9},imperiale:{n:"Imperiale",d:"Edizione leggendaria: ×2.",p:12}};
 var RGR=null,RG={v:"map",hs:-1,ts:[],mv:0,pop:null,sheet:null,dt:"D",du:0,pick:0,shopMsg:""},RGSNAP=null;
 function rgN(n){n=Math.round(n);var s=String(Math.abs(n)),o="";while(s.length>3){o="."+s.slice(-3)+o;s=s.slice(0,-3)}return (n<0?"-":"")+s+o}
 function rgM(m){return Math.abs(m-Math.round(m))<0.01?String(Math.round(m)):String(Math.round(m*10)/10).replace(".",",")}
@@ -6195,13 +6196,13 @@ function rgEff(x,t,boss){
   var noF=boss==="oste"&&x.s==="C";
   if(x.s==="D")t.den+=1;else if(x.s==="C"){if(!noF)t.f+=5}else if(x.s==="S")t.m+=1;else t.draw=1;
   if(x.fx==="dorata")t.den+=2;else if(x.fx==="fortunata")t.m+=2;else if(x.fx==="pesante")t.f+=40;else if(x.fx==="vetro")t.glass++;
-  if(x.ed==="lucida")t.f+=50;else if(x.ed==="brillante")t.m+=4;else if(x.ed==="policroma")t.poly++;
+  if(x.ed==="lucida")t.f+=50;else if(x.ed==="brillante")t.m+=4;else if(x.ed==="policroma")t.poly++;else if(x.ed==="imperiale")t.imp++;
   if(x.seal==="dorato")t.den+=3;else if(x.seal==="viola")t.smo++;
 }
 function rgCalc(R,c,val,sel,prev){
   var rest=R.table.filter(function(t){return sel.indexOf(t)<0}),all=[c].concat(sel),ex=[];
   if(all.some(function(x){return x.fx==="calamita"})&&rest.length){rest=rest.slice().sort(function(a,b){return rgTv(b)-rgTv(a)});ex=[rest[0]]}
-  var C=all.concat(ex),boss=R.bst,t={f:0,m:1,den:0,draw:0,smo:0,glass:0,poly:0},nT=sel.length,lab="Presa",x,v,steps=[];
+  var C=all.concat(ex),boss=R.bst,t={f:0,m:1,den:0,draw:0,smo:0,glass:0,poly:0,imp:0},nT=sel.length,lab="Presa",x,v,steps=[];
   C.forEach(function(x){
     v=x===c?val:rgTv(x);
     if(!(boss==="oste"&&x.s==="C"))t.f+=v;
@@ -6222,7 +6223,7 @@ function rgCalc(R,c,val,sel,prev){
   if(lab==="Presa"&&nT>=3)lab="Presa a "+(nT+1)+" carte!";
   if(t.f!==cf||t.m!==cm)steps.push({t:"combo",lab:lab==="Presa"?"Presa":lab,f:t.f,m:t.m});
   var f=t.f,m=t.m,den=t.den;
-  var xm=Math.pow(2,t.glass)*Math.pow(1.5,t.poly);
+  var xm=Math.pow(2,t.glass)*Math.pow(1.5,t.poly)*Math.pow(2,t.imp);
   if(xm!==1){m*=xm;steps.push({t:"fx",lab:"Carte speciali",x:xm,f:f,m:m})}
   /* portafortuna, da sinistra a destra: l'ordine conta */
   var spc=C.filter(function(x){return x.fx||x.seal||x.ed}).length,sv={};C.forEach(function(x){sv[x.s]=1});
@@ -6497,8 +6498,19 @@ function rgUse(n){
     if(RGR.phase==="round"){toast("Si usa nel negozio o fra le sfide");return}
     RG.v="deck";RG.pick=n;RG.du=0;RG.sheet=null;render();return;
   }
+  if(d.t==="now"){
+    if(n===46){var g=Math.min(20,RGR.money);if(g<1){toast("Non hai denari da raddoppiare");return}RGR.money+=g;toast("+"+g+" denari")}
+    else if(n===7){var s2=0;RGR.pf.forEach(function(k){s2+=Math.floor(RGPF[k-1].p/2)});s2=Math.min(25,s2);if(s2<1){toast("Non hai portafortuna");return}RGR.money+=s2;toast("+"+s2+" denari")}
+    else if(n===25){
+      if(RGR.pf.length>=5){toast("Posti portafortuna pieni");return}
+      var pl=RGPF.filter(function(x){return x.r===0&&RGR.pf.indexOf(x.k)<0});if(!pl.length){toast("Niente da regalare");return}
+      var gp=pl[rgRi(pl.length)];RGR.pf.push(gp.k);toast("Portafortuna: "+gp.n)
+    }
+    RGR.sm.splice(RGR.sm.indexOf(n),1);rgSave();render();return;
+  }
   var R=RGR.R;if(!R||R.done){toast("Si usa durante un round");return}
-  if(n===33){R.dc++;RGR.sm.splice(RGR.sm.indexOf(33),1);toast("+1 scarto")}
+  if(n===8){R.mv+=2;R.mvMax+=2;RGR.sm.splice(RGR.sm.indexOf(8),1);toast("+2 mosse")}
+  else if(n===33){R.dc++;RGR.sm.splice(RGR.sm.indexOf(33),1);toast("+1 scarto")}
   else if(n===90){
     if(!RGSNAP){toast("Non c’è niente da ripristinare");return}
     var s=JSON.parse(RGSNAP);RGR.R=s.R;RGR.money=s.money;RGR.deck=s.deck;RGR.st=s.st;RGR.rs=s.rs;RGR.un=s.un;RGR.total=s.total;RGR.sm=s.sm;RGR.sm.splice(RGR.sm.indexOf(90),1);RGSNAP=null;RG.hs=-1;RG.ts=[];RG.pop=null;toast("Mossa ripristinata");
@@ -6509,6 +6521,10 @@ function rgApplyPick(){
   var n=RG.pick,c=RGR.deck.find(function(x){return x.u===RG.du});if(!c){toast("Scegli una carta");return}
   if(n===17){RGR.deck.splice(RGR.deck.indexOf(c),1)}
   else if(n===13){var d=rgCp(c);RGR.un++;d.u=RGR.un;RGR.deck.push(d)}
+  else if(RGSM[n].ap==="ed")c.ed=RGSM[n].v;
+  else if(RGSM[n].ap==="seal")c.seal=RGSM[n].v;
+  else if(RGSM[n].ap==="wheel"){if(Math.random()<0.5){c.ed="policroma";toast("Policroma!")}else toast("Questa volta niente")}
+  else if(RGSM[n].ap==="pig"){RGR.deck.splice(RGR.deck.indexOf(c),1);RGR.money+=6;toast("+6 denari")}
   else{c.fx=n===1?"dorata":(n===22?"matta":(n===47?"pesante":"fortunata"))}
   RGR.sm.splice(RGR.sm.indexOf(n),1);RG.pick=0;RG.du=0;RG.v=RGR.phase==="shop"?"shop":"map";rgSave();render();
 }
@@ -6752,7 +6768,7 @@ function vSCHome(){
   '<button class="btn" data-a="sc_new">Nuova partita</button>'+
   (has?'<div class="scpn row"><div><div class="lb">PARTITA IN CORSO</div><div class="scnm">Tavolo '+dd.tav+' · Sfida '+(dd.sf+1)+'</div></div><button class="scpill gold" data-a="sc_cont">Continua</button></div>':'')+
   '<div class="lb">MAZZO DI PARTENZA</div><div class="scdks">'+decks+'</div><div class="lb">LIVELLO DI SFIDA</div><div class="sclvs">'+lvs+'</div><div class="scfl"></div>'+
-  '<div class="scft"><span>Record: tavolo '+(p.best||0)+'</span><span>Miglior totale: '+rgN(p.bestPts||0)+'</span></div><div class="scft" style="justify-content:center;opacity:.5;font-size:10px">versione 16/12 · 17:10</div>';
+  '<div class="scft"><span>Record: tavolo '+(p.best||0)+'</span><span>Miglior totale: '+rgN(p.bestPts||0)+'</span></div><div class="scft" style="justify-content:center;opacity:.5;font-size:10px">versione 16/12 · 17:30</div>';
 }
 function vSCRules(){
   return topbar(back("go",RG&&RG.back==="scg"?"scg":"sch"),"")+'<h2>Scopa Roguelike</h2><p class="sub">Supera 8 tavoli da 3 sfide: piccola, media e boss.</p><div class="scrul">'+
