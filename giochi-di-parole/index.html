@@ -570,7 +570,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="16/12 · 20:35";
+var APPV="16/12 · 21:05";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -837,7 +837,7 @@ function vNew(){
   function stp(k,l){return '<div class="st"><button data-a="stp" data-k="'+k+'" data-v="-1" aria-label="Meno">&#8722;</button><span class="big">'+cfg[k]+'</span><button data-a="stp" data-k="'+k+'" data-v="1" aria-label="Più">+</button></div>'}
   function sw(k,l,s){return '<div class="tgl"><div><p class="lbl">'+l+'</p><p class="hint">'+s+'</p></div><button class="sw'+(cfg[k]?' on':'')+'" data-a="tog" data-k="'+k+'" aria-label="'+l+'"><i></i></button></div>'}
   return topbar(back("go","imp"),"")+'<h2>Nuova partita</h2>'+
-  '<div class="row"><p class="lbl">Numero di giocatori</p><p class="hint">Da 3 a 15</p>'+stp("max")+'</div>'+
+  '<div class="row"><p class="lbl">Numero di giocatori</p><p class="hint">Da 3 a 20</p>'+stp("max")+'</div>'+
   '<div class="row"><p class="lbl">Numero di impostori</p><p class="hint">Da 1 a 3</p><div class="seg">'+im+'</div></div>'+
   '<div class="row"><p class="lbl">Numero di turni</p><p class="hint">Quante volte parla ognuno in ogni round, da 1 a 4</p>'+stp("turns")+'</div>'+'<div class="row"><p class="lbl">Numero di round</p><p class="hint">Da 1 a 10</p>'+stp("rounds")+'</div>'+
   '<div class="row">'+sw("cat","L’impostore sa la categoria",cfg.cat?"Vede il tema, ma non la parola":"Non sa nulla, né tema né parola")+'</div>'+
@@ -988,7 +988,7 @@ document.addEventListener("click",function(e){
   var a=b.dataset.a,v=b.dataset.v,k=b.dataset.k;
   switch(a){
     case "go":U.screen=v;U.err="";render();break;
-    case "stp":var lim={max:[3,15],turns:[1,4],rounds:[1,10]}[k];cfg[k]=Math.min(lim[1],Math.max(lim[0],cfg[k]+(+v)));ls("gdp_cfg",JSON.stringify(cfg));render();break;
+    case "stp":var lim={max:[3,20],turns:[1,4],rounds:[1,10]}[k];cfg[k]=Math.min(lim[1],Math.max(lim[0],cfg[k]+(+v)));ls("gdp_cfg",JSON.stringify(cfg));render();break;
     case "set":cfg[k]=+v;ls("gdp_cfg",JSON.stringify(cfg));render();break;
     case "tog":cfg[k]=!cfg[k];ls("gdp_cfg",JSON.stringify(cfg));render();break;
     case "create":createGame();break;
@@ -1275,7 +1275,7 @@ function vNNew(){
   var md='<div class="row"><p class="lbl">Versione</p><p class="hint">'+(ncfg.mode==="s"?'Le categorie le scrivete voi, prima di iniziare':'Categorie classiche scelte dall’host')+'</p><div class="seg"><button data-a="nmode" data-v="c" class="'+(ncfg.mode==="c"?'on':'')+'">Classica</button><button data-a="nmode" data-v="s" class="'+(ncfg.mode==="s"?'on':'')+'">Categorie a sorpresa</button></div></div>';
   var cr=ncfg.mode==="s"?'<div class="row"><p class="lbl">Categorie</p><p class="hint">Le scrivono i giocatori in lobby: almeno 3 in tutto, massimo 10, senza doppioni</p></div>':'<div class="row"><p class="lbl">Categorie</p><p class="hint">Da 3 a 8 ('+ncfg.cats.length+' scelte)</p><div class="cbs">'+cs+'</div></div>';
   return topbar(back("go","ncc"),"")+'<h2>Nuova partita</h2>'+md+
-  '<div class="row"><p class="lbl">Numero di giocatori</p><p class="hint">Da 2 a 16</p>'+stp("max")+'</div>'+
+  '<div class="row"><p class="lbl">Numero di giocatori</p><p class="hint">Da 2 a 20</p>'+stp("max")+'</div>'+
   '<div class="row"><p class="lbl">Numero di round</p><p class="hint">Da 1 a 10, una lettera diversa per round</p>'+stp("rounds")+'</div>'+
   cr+
   '<div class="row"><p class="lbl">Tempo massimo per round</p><p class="hint">Si può chiudere prima con Stop</p><div class="seg">'+tm+'</div></div>'+
@@ -1348,7 +1348,7 @@ document.addEventListener("click",function(e){
   var b=e.target.closest("[data-a]");if(!b)return;
   var a=b.dataset.a,v=b.dataset.v,k=b.dataset.k;
   switch(a){
-    case "nstp":var lim={max:[2,16],rounds:[1,10]}[k];ncfg[k]=Math.min(lim[1],Math.max(lim[0],ncfg[k]+(+v)));nsave();render();break;
+    case "nstp":var lim={max:[2,20],rounds:[1,10]}[k];ncfg[k]=Math.min(lim[1],Math.max(lim[0],ncfg[k]+(+v)));nsave();render();break;
     case "nset":ncfg[k]=+v;nsave();render();break;
     case "ntog":ncfg[k]=!ncfg[k];nsave();render();break;
     case "ncat":var ci=+v,ix=ncfg.cats.indexOf(ci);
@@ -1678,7 +1678,7 @@ function vTNew(){
   var sk=tcfg.skipOn?'<div class="seg">'+[0,1,2,3,4,5].map(function(v){return '<button data-a="tset" data-k="skipN" data-v="'+v+'" class="'+(tcfg.skipN===v?'on':'')+'">'+(v?v:'∞')+'</button>'}).join("")+'</div>':'';
   var ss=!tcfg.skipOn?'Non consentito':(tcfg.skipN?'Consentito, massimo '+tcfg.skipN+' per turno':'Consentito, senza limite');
   return topbar(back("go","tab"),"")+'<h2>Nuova partita</h2>'+
-  '<div class="row"><p class="lbl">Numero di giocatori</p><p class="hint">Da 4 a 16, sempre a coppie</p>'+stp("max",2)+'<p class="hint mid" style="margin-top:6px">'+(tcfg.max/2)+' coppie</p></div>'+
+  '<div class="row"><p class="lbl">Numero di giocatori</p><p class="hint">Da 4 a 20, sempre a coppie</p>'+stp("max",2)+'<p class="hint mid" style="margin-top:6px">'+(tcfg.max/2)+' coppie</p></div>'+
   '<div class="row"><p class="lbl">Numero di round</p><p class="hint">Ogni giocatore descrive una volta per round</p>'+stp("rounds",1)+'</div>'+
   '<div class="row"><p class="lbl">Durata del turno</p><p class="hint">In secondi</p>'+seg("dur",[30,60,90,120],function(v){return v})+'</div>'+
   '<div class="row"><p class="lbl">Parole tabù per carta</p><p class="hint">Più sono, più è difficile</p>'+seg("tabu",[3,4,5],function(v){return v})+'</div>'+
@@ -1756,7 +1756,7 @@ document.addEventListener("click",function(e){
   var b=e.target.closest("[data-a]");if(!b)return;
   var a=b.dataset.a,v=b.dataset.v,k=b.dataset.k;
   switch(a){
-    case "tstp":var lim={max:[4,16],rounds:[1,10]}[k];tcfg[k]=Math.min(lim[1],Math.max(lim[0],tcfg[k]+(+v)));tsave();render();break;
+    case "tstp":var lim={max:[4,20],rounds:[1,10]}[k];tcfg[k]=Math.min(lim[1],Math.max(lim[0],tcfg[k]+(+v)));tsave();render();break;
     case "tset":tcfg[k]=+v;tsave();render();break;
     case "ttog":tcfg.skipOn=!tcfg.skipOn;tsave();render();break;
     case "tcreate":createT();break;
@@ -2635,7 +2635,7 @@ function vWNew(){
   return topbar(back("go","wor"),"")+'<h2>Nuova partita</h2>'+
   '<div class="row"><p class="lbl">Lunghezza della parola</p><p class="hint">Numero di lettere</p><div class="seg">'+ln+'</div></div>'+
   '<div class="row"><p class="lbl">Tentativi</p><p class="hint">Da 4 a 10</p><div class="st"><button data-a="wr_stp" data-k="tries" data-v="-1" aria-label="Meno">&#8722;</button><span class="big">'+WRC.tries+'</span><button data-a="wr_stp" data-k="tries" data-v="1" aria-label="Più">+</button></div></div>'+
-  '<div class="row"><p class="lbl">Numero di giocatori</p><p class="hint">Da 1 a 8</p><div class="st"><button data-a="wr_stp" data-k="max" data-v="-1" aria-label="Meno">&#8722;</button><span class="big">'+WRC.max+'</span><button data-a="wr_stp" data-k="max" data-v="1" aria-label="Più">+</button></div></div>'+
+  '<div class="row"><p class="lbl">Numero di giocatori</p><p class="hint">Da 1 a 20</p><div class="st"><button data-a="wr_stp" data-k="max" data-v="-1" aria-label="Meno">&#8722;</button><span class="big">'+WRC.max+'</span><button data-a="wr_stp" data-k="max" data-v="1" aria-label="Più">+</button></div></div>'+
   '<button class="btn" data-a="wr_create">Crea stanza</button>';
 }
 function vWJoin(){
@@ -2736,7 +2736,7 @@ document.addEventListener("click",function(e){
   switch(a){
     case "wr_new":if(!ME.name){U.err="Scrivi il tuo nome";render();break}U.err="";U.screen="wor-new";render();break;
     case "wr_set":WRC[b.dataset.k]=+v;wrsave();render();break;
-    case "wr_stp":var k=b.dataset.k,lim=k==="tries"?[4,10]:[1,8];WRC[k]=Math.min(lim[1],Math.max(lim[0],WRC[k]+(+v)));wrsave();render();break;
+    case "wr_stp":var k=b.dataset.k,lim=k==="tries"?[4,10]:[1,20];WRC[k]=Math.min(lim[1],Math.max(lim[0],WRC[k]+(+v)));wrsave();render();break;
     case "wr_create":createW();break;
     case "wr_join":joinW();break;
     case "wr_leave":
@@ -4232,7 +4232,7 @@ document.addEventListener("click",function(e){
   switch(a){
     case "sd_new":if(!ME.name){U.err="Scrivi il tuo nome";render();break}U.err="";U.screen="sdn";render();break;
     case "sd_set":SDC[b.dataset.k]=+v;sdsave();render();break;
-    case "sd_stp":SDC.max=Math.min(8,Math.max(2,SDC.max+(+v)));sdsave();render();break;
+    case "sd_stp":SDC.max=Math.min(20,Math.max(2,SDC.max+(+v)));sdsave();render();break;
     case "sd_create":createS();break;
     case "sd_join":joinS();break;
     case "sd_leave":
@@ -4685,7 +4685,7 @@ async function createI(){if(!OWN)return;
   var code=newCode("idv-");U.code=code;U.err="";ID=null;skew=0;U.screen="idg";U.idw="";render();
   net=await openNet(code,"idv-");idBind();
   IDH={words:{},botAt:0,bq:{}};
-  ID={game:"i",v:1,t:Date.now(),code:code,hostId:ME.id,cfg:{src:IDC.src,kind:IDC.kind,max:IDC.max,cats:IDC.cats.slice(),limit:IDC.limit,pm:8},players:[{id:ME.id,name:ME.name}],phase:"lobby",sub:{},sec:{},done:{},qs:{},turn:0,tn:0,msg:""};
+  ID={game:"i",v:1,t:Date.now(),code:code,hostId:ME.id,cfg:{src:IDC.src,kind:IDC.kind,max:IDC.max,cats:IDC.cats.slice(),limit:IDC.limit,pm:20},players:[{id:ME.id,name:ME.name}],phase:"lobby",sub:{},sec:{},done:{},qs:{},turn:0,tn:0,msg:""};
   clearInterval(idb);idb=setInterval(function(){if(isHostI())idBroadcast()},2000);render();
 }
 async function joinI(){
@@ -4883,7 +4883,7 @@ async function createL(){if(!OWN)return;
   var code=newCode("ldd-");U.code=code;U.err="";LD=null;skew=0;U.screen="ldg";U.ldtn=0;render();
   net=await openNet(code,"ldd-");ldBind();
   LDH={botAt:0,revAt:0};
-  LD={game:"l",v:1,t:Date.now(),code:code,hostId:ME.id,cfg:{dice:LDC.dice,wild:LDC.wild,calza:LDC.calza,pal:LDC.pal,pm:6},players:[{id:ME.id,name:ME.name}],phase:"lobby",n:{},dice:{},turn:0,tn:0,rn:0,bid:null,pr:false,npr:false,nstart:0,pu:{},out:[],rev:null,log:[],win:null};
+  LD={game:"l",v:1,t:Date.now(),code:code,hostId:ME.id,cfg:{dice:LDC.dice,wild:LDC.wild,calza:LDC.calza,pal:LDC.pal,pm:20},players:[{id:ME.id,name:ME.name}],phase:"lobby",n:{},dice:{},turn:0,tn:0,rn:0,bid:null,pr:false,npr:false,nstart:0,pu:{},out:[],rev:null,log:[],win:null};
   clearInterval(ldb);ldb=setInterval(function(){if(isHostL())ldBroadcast()},2000);render();
 }
 async function joinL(){
@@ -5275,7 +5275,7 @@ var MMTH={
  classico:{n:"Classico",dir:"memoria/",t:MMT},
  magia:{n:"Magia",dir:"memoria/magia/",t:[["01_bacchetta","🪄"],["02_libro","📕"],["03_calderone","🍲"],["04_drago","🐉"],["05_candela","🕯️"],["06_rospo","🐸"],["07_fenice","🔥"],["08_unicorno","🦄"],["09_pozione","⚗️"],["10_scopa","🧹"],["11_serpente","🐍"],["12_ragno","🕷️"],["13_gufo","🦉"],["14_albero","🌳"],["15_auto_volante","🚗"],["16_chiave","🗝️"],["17_cristallo","🔮"],["18_clessidra","⏳"],["19_pergamena","📜"],["20_lanterna","🏮"],["21_gatto_nero","🐈‍⬛"],["22_cappello","🎩"],["23_moto","🏍️"],["24_uovo_oro","🥚"]]}};
 function mmTh(S){return MMTH[(S&&S.cfg&&S.cfg.theme)||"classico"]||MMTH.classico}
-var MM=mkRoom({k:"mm",g:"m",pfx:"mem-",pm:6,min:2,icon:"ti-brain",title:"Memory",sub:"Trova le coppie, a turno, con gli amici",cfg0:{pairs:8,theme:"classico"},
+var MM=mkRoom({k:"mm",g:"m",pfx:"mem-",pm:20,min:2,icon:"ti-brain",title:"Memory",sub:"Trova le coppie, a turno, con gli amici",cfg0:{pairs:8,theme:"classico"},
   newH:function(){return {botAt:0,seen:{}}},
   newS:function(){return {cards:[],up:[],own:{},turn:0,tn:0,sc:{},res:null,win:[]}},
   chips:function(S){return '<span class="chip">'+S.cfg.pairs+' coppie</span> <span class="chip">'+mmTh(S).n+'</span>'},
@@ -5326,8 +5326,8 @@ function mmView(R,host){
   var ban=my?'<div class="idban me">Tocca a te: gira due carte</div>':'<div class="idban">Tocca a <b>'+esc(cur.name)+'</b></div>';
   return '<div class="mmg">'+R.hdr('Memory · '+S.cfg.pairs+' coppie')+'<div class="mmps">'+rows+'</div>'+ban+'<div class="mmgrid c'+cols+'" style="--cols:'+cols+'">'+cells+'</div></div>';
 }
-var MMCOL=["#7c8cff","#ff8a65","#4fd1a1","#f4b860","#e76fb4","#5ec9f5"];
-function mmCol(S,id){for(var i=0;i<S.players.length;i++)if(S.players[i].id===id)return MMCOL[i%6];return "#888"}
+var MMCOL=["#7c8cff","#ff8a65","#4fd1a1","#f4b860","#e76fb4","#5ec9f5","#a3e635","#c084fc","#fb7185","#2dd4bf","#fde047","#94a3b8","#f97316","#38bdf8","#34d399","#e879f9","#facc15","#60a5fa","#f87171","#86efac"];
+function mmCol(S,id){for(var i=0;i<S.players.length;i++)if(S.players[i].id===id)return MMCOL[i%MMCOL.length];return "#888"}
 function mmBot(R,p){
   var S=R.S,H=R.H,n=S.cards.length,i,free=[],known=[];
   for(i=0;i<n;i++)if(S.own[i]===undefined&&S.up.indexOf(i)<0){free.push(i);if(H.seen[i]!==undefined)known.push(i)}
@@ -5374,7 +5374,7 @@ var HGW={"Animali":["GIRAFFA","ELEFANTE","COCCODRILLO","PINGUINO","DELFINO","CAV
 "Natura":["MONTAGNA","VULCANO","ARCOBALENO","FORESTA","TEMPORALE","CASCATA","DESERTO","GHIACCIAIO","TRAMONTO","SCOGLIERA","PRATERIA","SORGENTE","ISOLA","VALLE","NEBBIA","FULMINE"]};
 var HGALL=[];Object.keys(HGW).forEach(function(c){HGW[c].forEach(function(w){HGALL.push({w:w,c:c})})});
 var HGFREQ="EAIONLRTSCDUPMVGHFBQZWYKXJ";
-var HG=mkRoom({k:"hg",g:"h",pfx:"hgm-",pm:8,min:2,icon:"ti-skull",title:"Impiccato",sub:"Uno sceglie la parola, gli altri la indovinano",cfg0:{errs:7,rounds:0},
+var HG=mkRoom({k:"hg",g:"h",pfx:"hgm-",pm:20,min:2,icon:"ti-skull",title:"Impiccato",sub:"Uno sceglie la parola, gli altri la indovinano",cfg0:{errs:7,rounds:0},
   newH:function(){return {botAt:0,word:"",revAt:0}},
   newS:function(){return {setter:"",shown:[],hint:"",guessed:[],wrong:0,turn:0,gl:[],sc:{},rn:0,total:0,rev:null,tn:0,log:""}},
   chips:function(S){return '<span class="chip">'+S.cfg.errs+' errori</span> <span class="chip">'+(S.cfg.rounds?S.cfg.rounds+' round':'un round a testa')+'</span>'},
@@ -5515,7 +5515,7 @@ document.addEventListener("input",function(e){var t=e.target;if(!t)return;if(t.i
 /* ===== CHI È PIÙ PROBABILE ===== */
 var PBQ=["dimentichi il compleanno di un amico","vinca un reality show","finisca in prigione per una multa non pagata","si perda con il navigatore acceso","pianga durante un film Disney","diventi milionario","si addormenti a una festa","mandi un messaggio all’ex alle 3 di notte","arrivi in ritardo al proprio matrimonio","si trasferisca all’estero senza dire niente a nessuno","mangi un’intera pizza da solo","litighi con un arbitro","diventi famoso su internet","rompa il telefono nel modo più stupido","salti la fila al supermercato","faccia amicizia con uno sconosciuto in treno","si dimentichi dove ha parcheggiato","partecipi a un programma di cucina","si presenti a una cena senza avvisare","cambi lavoro cinque volte in un anno","resti chiuso fuori casa in pigiama","adotti dieci gatti","scriva un libro","scappi da un ragno gigante urlando","si lasci convincere a fare bungee jumping","dica una bugia e si faccia scoprire subito","vinca alla lotteria e lo dica a tutti","finisca in ospedale per una cosa assurda","si metta a ballare in mezzo alla strada","si dimentichi il portafoglio a casa","non risponda mai ai messaggi","risponda ai messaggi dopo tre giorni","organizzi una festa a sorpresa","si perda in una città che conosce benissimo","metta l’ananas sulla pizza e ne vada fiero","guardi una serie intera in un weekend","faccia un tatuaggio di cui si pentirà","si innamori di una persona incontrata in vacanza","apra un’attività strana","diventi un influencer","si iscriva in palestra e non ci vada mai","faccia il giro del mondo","si addormenti al cinema","si metta a cantare al karaoke senza essere invitato","sbagli strada anche con il navigatore","resti senza benzina","parli da solo in pubblico","mangi qualcosa scaduto da mesi","faccia una figuraccia davanti a tutti","arrivi puntuale a un appuntamento","si ricordi tutti i compleanni","prenda un aereo senza controllare la data","si addormenti su un mezzo pubblico e salti la fermata","cucini una cena disastrosa","si faccia ritirare la patente","faccia un regalo orribile e dica che è bellissimo","diventi un cuoco stellato","si lasci scappare un segreto","rovini una sorpresa","dimentichi il nome di una persona appena conosciuta","pianga a un matrimonio","faccia la spesa e torni senza la cosa principale","si presenti in ritardo al proprio compleanno","vinca una gara di mangiate","si metta a litigare per una cosa di nessuna importanza","faccia amicizia con tutto il quartiere","viva fino a 100 anni","diventi sindaco","faccia il bagno di notte in pieno inverno","dica “arrivo tra cinque minuti” e ci metta un’ora","prenda in giro il capo senza accorgersi che è dietro","lasci una recensione pessima per un motivo ridicolo","si faccia truffare da un finto principe","perda le chiavi tutti i giorni","sia il primo a sapere ogni pettegolezzo","si metta a dieta il lunedì e la lasci il martedì","faccia una scommessa assurda e la perda","faccia il pigiama party a 50 anni","scambi il sale con lo zucchero","dica di sì a tutto","si dimentichi di spegnere il forno","faccia un discorso commovente a un matrimonio","diventi vegano per una settimana","porti sfortuna a tutti","vinca un Oscar","riceva una multa dal vigile mentre è in bagno","impazzisca al primo saldo del black friday","usi male un congiuntivo a un esame","sopravviva a un film horror da solo al buio","cambi idea dopo aver ordinato al ristorante","si metta a ridere nel momento sbagliato","resti incastrato in un ascensore","faccia colazione a mezzanotte","ricordi a memoria una canzone dimenticata","si trasformi in un genitore apprensivo","vada a vivere in montagna","si perda a un festival","non sappia dire di no a un cucciolo","abbia sempre il telefono scarico","si faccia male giocando a un videogioco","ordini tre dolci a fine cena","dimentichi di scaricare la bici","organizzi il viaggio più bello del gruppo"];
 function pbQ(i){return "Chi è più probabile che "+PBQ[i]+"?"}
-var PB=mkRoom({k:"pb",g:"p",pfx:"pro-",pm:12,min:3,icon:"ti-users-group",title:"Chi è più probabile?",sub:"Una domanda, tutti votano un amico",cfg0:{rounds:10,anon:true},
+var PB=mkRoom({k:"pb",g:"p",pfx:"pro-",pm:20,min:3,icon:"ti-users-group",title:"Chi è più probabile?",sub:"Una domanda, tutti votano un amico",cfg0:{rounds:10,anon:true},
   newH:function(){return {votes:{},botAt:0,used:[]}},
   newS:function(){return {rn:0,total:10,qi:-1,voted:{},res:null,sc:{},tot:{}}},
   chips:function(S){return '<span class="chip">'+S.cfg.rounds+' domande</span> <span class="chip">voti '+(S.cfg.anon?'anonimi':'pubblici')+'</span>'},
@@ -5594,7 +5594,7 @@ PB.click=function(a,b){
 
 /* ===== MEGLIO O PEGGIO ===== */
 var MPQ=[["Mangiare solo pizza per un anno","Mangiare solo pasta per un anno"],["Non usare mai più il telefono","Non guardare mai più la TV"],["Parlare sempre in rima","Parlare sempre sussurrando"],["Vivere al mare tutto l’anno","Vivere in montagna tutto l’anno"],["Sapere quando morirai","Sapere come morirai"],["Avere sempre i piedi bagnati","Avere sempre le mani appiccicose"],["Rinunciare al caffè per sempre","Rinunciare al gelato per sempre"],["Essere sempre in anticipo di un’ora","Essere sempre in ritardo di un’ora"],["Poter volare ma solo a un metro da terra","Essere invisibile ma solo quando nessuno ti guarda"],["Una vacanza di lusso da solo","Una vacanza in tenda con tutti gli amici"],["Cantare ogni volta che sei nervoso","Ballare ogni volta che sei nervoso"],["Non poter mai tagliare i capelli","Non poter mai tagliare le unghie"],["Avere il Wi-Fi velocissimo ma niente aria condizionata","Avere l’aria condizionata ma il Wi-Fi lentissimo"],["Leggere nel pensiero ma sentire tutto","Sentirti dire sempre la verità da tutti"],["Mangiare un limone intero","Bere un bicchiere di aceto"],["Vivere nel passato per un giorno","Vivere nel futuro per un giorno"],["Perdere sempre le chiavi","Perdere sempre il telefono"],["Avere un cane che parla","Avere un gatto che ti giudica ad alta voce"],["Fare la doccia sempre fredda","Fare la doccia sempre bollente"],["Non dormire mai più ma senza stanchezza","Dormire il doppio ma con sogni bellissimi"],["Rivedere sempre lo stesso film","Ascoltare sempre la stessa canzone"],["Una cena stellata in silenzio","Una cena al sacco con musica a palla"],["Dover dire sempre la verità","Poter mentire ma farti scoprire sempre"],["Avere un’ora in più ogni giorno","Avere 1000 euro in più ogni mese"],["Mangiare solo dolce per sempre","Mangiare solo salato per sempre"],["Scrivere a mano ogni messaggio","Mandare solo vocali per sempre"],["Essere il più bravo di tutti in uno sport","Essere il più simpatico di tutti in ogni festa"],["Perdere il senso dell’olfatto","Perdere il senso del gusto"],["Un amico sempre sincero","Un amico sempre allegro"],["Nuotare con gli squali","Saltare con il paracadute"],["Fare il turno di notte per sempre","Fare il turno di mattina presto per sempre"],["Una casa enorme lontana da tutto","Una casa piccola in pieno centro"],["Vivere senza musica","Vivere senza film e serie"],["Camminare sempre a piedi nudi","Indossare sempre le scarpe da sci"],["Avere un pappagallo che ripete i tuoi segreti","Avere un microfono sempre acceso"],["Dimenticare tutti i nomi delle persone","Dimenticare tutte le facce delle persone"],["Fare un viaggio nello spazio","Fare un viaggio nel fondo dell’oceano"],["Giocare solo a giochi da tavolo","Giocare solo ai videogiochi"],["Cucinare tutti i giorni","Lavare i piatti tutti i giorni"],["Una settimana senza internet","Una settimana senza bere caffè o tè"],["Essere famoso ma senza privacy","Essere sconosciuto ma felice"],["Parlare tutte le lingue ma con accento terribile","Parlarne una sola ma perfettamente"],["Trovare 50 euro per terra ogni giorno","Vincere un viaggio ogni anno"],["Avere sempre il singhiozzo","Avere sempre il solletico"],["Dormire su un’amaca per sempre","Dormire su un materasso durissimo per sempre"],["Fare colazione con la pizza","Cenare con i biscotti"],["Una vita senza stress ma noiosa","Una vita piena di avventure ma imprevedibile"],["Dover ridere a ogni notizia triste","Dover piangere a ogni barzelletta"],["Mangiare con le bacchette per sempre","Mangiare solo con le mani per sempre"],["Essere sempre il primo a parlare","Essere sempre l’ultimo a parlare"],["Un estate infinita","Un inverno infinito"],["Non poter mai dire di no","Non poter mai dire di sì"],["Suonare benissimo uno strumento","Cantare benissimo"],["Avere una memoria perfetta","Avere un’immaginazione senza limiti"],["Vincere una gara di mangiate","Vincere una gara di ballo"],["Perdere il bagaglio all’andata","Perdere il bagaglio al ritorno"],["Vivere dieci anni in più ma senza amici","Vivere come adesso con tutti gli amici"],["Fare un viaggio in treno di dodici ore","Fare un viaggio in aereo con tre scali"],["Cambiare sempre vestiti tre volte al giorno","Portare sempre lo stesso vestito per un mese"],["Avere il super olfatto","Avere la super vista"],["Sapere sempre che ore sono","Sapere sempre che tempo farà"],["Un tuffo in piscina gelata a Capodanno","Una grigliata sotto la pioggia a Ferragosto"],["Dover spiegare tutto con i gesti","Dover spiegare tutto con i disegni"],["Mangiare l’ananas sulla pizza ogni volta","Mangiare la pizza senza mozzarella ogni volta"],["Vivere in un film horror","Vivere in una commedia imbarazzante"],["Avere dieci fratelli","Non avere nessun amico"],["Salire sempre le scale","Prendere sempre l’ascensore pieno di gente"],["Fare un regalo sbagliato a tutti","Non fare mai regali a nessuno"],["Suonare il clacson a ogni semaforo","Fischiare a ogni persona che incontri"],["Perdere il telefono in vacanza","Perdere il portafoglio in vacanza"],["Avere un maggiordomo che sbaglia tutto","Fare tutto da solo ma bene"],["Mangiare piccante a ogni pasto","Mangiare sempre senza sale"],["Un’auto velocissima senza freni","Una bici bellissima senza ruote"],["Ricevere un abbraccio da uno sconosciuto ogni giorno","Ricevere un complimento da un amico ogni giorno"],["Svegliarsi sempre con la sveglia alle 5","Addormentarsi sempre alle 9 di sera"],["Un bacio sulla guancia da tutti","Una stretta di mano a tutti"],["Essere sempre troppo vestito","Essere sempre troppo poco vestito"],["Dover raccontare tutti i tuoi sogni","Dover raccontare tutti i tuoi pensieri a cena"],["Una torta gigante da solo","Dieci torte piccole con gli amici"],["Poter teletrasportarti ma solo nei posti già visti","Volare ma solo di notte"],["Camminare per un’ora sotto la pioggia","Stare un’ora al sole a mezzogiorno d’agosto"],["Non poter più usare il forno","Non poter più usare il frigorifero"],["Vivere in una città rumorosa","Vivere in un paese dove non succede mai nulla"],["Dover imitare un animale ogni mattina","Dover cantare una canzone a ogni pasto"],["Una vita da gatto","Una vita da cane"],["Mangiare sempre al ristorante","Mangiare sempre a casa di mamma"],["Svegliarti con i capelli blu","Svegliarti con le sopracciglia sparite"],["Partecipare a un reality","Presentare un telegiornale in diretta"],["Giocare a nascondino in un museo di notte","Giocare a nascondino in una casa stregata"]];
-var MP=mkRoom({k:"mp",g:"q",pfx:"mop-",pm:12,min:3,icon:"ti-arrows-split-2",title:"Meglio o peggio?",sub:"Un dilemma: scegli e indovina cosa sceglie la maggioranza",cfg0:{rounds:10,anon:true},
+var MP=mkRoom({k:"mp",g:"q",pfx:"mop-",pm:20,min:3,icon:"ti-arrows-split-2",title:"Meglio o peggio?",sub:"Un dilemma: scegli e indovina cosa sceglie la maggioranza",cfg0:{rounds:10,anon:true},
   newH:function(){return {votes:{},botAt:0,used:[]}},
   newS:function(){return {rn:0,total:10,qi:-1,voted:{},res:null,sc:{}}},
   chips:function(S){return '<span class="chip">'+S.cfg.rounds+' dilemmi</span> <span class="chip">scelte '+(S.cfg.anon?'anonime':'pubbliche')+'</span>'},
@@ -5682,12 +5682,12 @@ var LPR={lupo:{n:"Lupo",e:"🐺",d:"Ogni notte i lupi scelgono chi sbranare. Di 
   guardia:{n:"Guardia",e:"🛡️",d:"Ogni notte scegli un giocatore da proteggere dai lupi (anche te stesso). Non puoi proteggere la stessa persona due notti di fila."},
   medium:{n:"Medium",e:"👻",d:"Ogni notte scopri se l’ultima persona eliminata dal voto era un lupo. Lo vedi qui, quando vieni chiamato."},
   cacciatore:{n:"Cacciatore",e:"🏹",d:"Se vieni eliminato, di notte o di giorno, porti con te un altro giocatore a tua scelta."}};
-function lpWolves(n,c){return c.wolves||(n<=8?1:(n<=12?2:3))}
-var LP=mkRoom({k:"lp",g:"l",pfx:"lup-",pm:15,min:5,icon:"ti-moon-stars",title:"Lupi",sub:"Il villaggio contro i lupi: scopri chi è il nemico",cfg0:{wolves:0,hunter:false,medium:false,narr:true,nsec:15,day:180,reveal:true},
+function lpWolves(n,c){return c.wolves||(n<=8?1:(n<=12?2:(n<=16?3:4)))}
+var LP=mkRoom({k:"lp",g:"l",pfx:"lup-",pm:20,min:5,icon:"ti-moon-stars",title:"Lupi",sub:"Il villaggio contro i lupi: scopri chi è il nemico",cfg0:{wolves:0,hunter:false,medium:false,narr:true,nsec:15,day:180,reveal:true},
   newH:function(){return {roles:{},night:{},votes:{},seen:[],lastGuard:"",botAt:0,hres:null}},
   newS:function(){return {rn:0,alive:{},dead:[],ready:{},acted:{},voted:{},nAt:0,endsAt:0,dawn:null,vres:null,hunter:"",after:"",win:"",roles:null,hmsg:""}},
   chips:function(S){return '<span class="chip">'+(S.cfg.wolves?S.cfg.wolves:'lupi auto')+(S.cfg.wolves?' lupi':'')+'</span> '+(S.cfg.hunter?'<span class="chip">cacciatore</span> ':'')+(S.cfg.medium?'<span class="chip">medium</span> ':'')+'<span class="chip">notte '+(S.cfg.narr?'narrata':'rapida')+'</span> '+'<span class="chip">giorno '+Math.round(S.cfg.day/60)+' min</span>'},
-  newView:function(R){return '<div class="row"><p class="lbl">Numero di lupi</p><p class="hint">Automatico: 1 fino a 8 giocatori, 2 fino a 12, poi 3</p>'+R.seg("wolves",[0,1,2,3],function(v){return v?v:"Auto"})+'</div>'+
+  newView:function(R){return '<div class="row"><p class="lbl">Numero di lupi</p><p class="hint">Automatico: 1 fino a 8 giocatori, 2 fino a 12, 3 fino a 16, poi 4</p>'+R.seg("wolves",[0,1,2,3,4],function(v){return v?v:"Auto"})+'</div>'+
     '<div class="row"><p class="lbl">Cacciatore</p><p class="hint">Ruolo in più: quando muore porta con sé qualcuno</p>'+R.seg("hunter",[false,true],function(v){return v?"Sì":"No"})+'</div>'+
     '<div class="row"><p class="lbl">Medium</p><p class="hint">Ruolo in più: scopre se l’ultimo eliminato dal voto era un lupo</p>'+R.seg("medium",[false,true],function(v){return v?"Sì":"No"})+'</div>'+
     '<div class="row"><p class="lbl">Notte</p><p class="hint">Narrata: il telefono dell’host fa da narratore con voce e suoni, tutti chiudono gli occhi e ogni ruolo si sveglia a turno. Rapida: tutti toccano insieme sul telefono.</p>'+R.seg("narr",[true,false],function(v){return v?"Narrata":"Rapida"})+'</div>'+
