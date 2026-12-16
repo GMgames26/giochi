@@ -556,6 +556,27 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+var APPV="16/12 · 18:40";
+/* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
+(function(){
+  var busy=0;
+  function chk(){
+    if(busy||!window.fetch)return;busy=1;
+    fetch(location.pathname+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
+      busy=0;var m=t.match(/var APPV="([^"]+)"/);if(!m)return;if(m[1]===APPV){try{sessionStorage.setItem("apprl",0)}catch(e){}return}
+      var nv=m[1];
+      var go=function(){var n=+(sessionStorage.getItem("apprl")||0);if(n>2)return;sessionStorage.setItem("apprl",n+1);var q=new URLSearchParams(location.search);q.set("v",nv);location.replace(location.pathname+"?"+q.toString()+location.hash)};
+      if(typeof U!=="undefined"&&(U.screen==="hub"||U.screen==="sch")){go();return}
+      var b=document.getElementById("updbar");if(b)return;
+      b=document.createElement("button");b.id="updbar";b.textContent="Nuova versione disponibile · tocca per aggiornare";
+      b.style.cssText="position:fixed;left:50%;top:calc(6px + env(safe-area-inset-top));transform:translateX(-50%);z-index:99;background:#e6b04a;color:#0b2019;border:0;border-radius:18px;padding:8px 16px;font:700 13px system-ui;box-shadow:0 4px 14px rgba(0,0,0,.5)";
+      b.onclick=go;document.body.appendChild(b);
+    }).catch(function(){busy=0});
+  }
+  setTimeout(chk,1500);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});
+  setInterval(chk,120000);
+})();
 var CATS=[
 ["Cibo","Pizza,Lasagna,Gelato,Tiramisù,Sushi,Hamburger,Risotto,Cornetto,Spaghetti,Pane,Formaggio,Cioccolato,Frittata,Panino"],
 ["Animali","Cane,Gatto,Elefante,Giraffa,Delfino,Pinguino,Leone,Coniglio,Aquila,Tartaruga,Cavallo,Scimmia,Squalo,Pipistrello"],
@@ -6812,7 +6833,7 @@ function vSCHome(){
   '<button class="btn" data-a="sc_new">Nuova partita</button>'+
   (has?'<div class="scpn row"><div><div class="lb">PARTITA IN CORSO</div><div class="scnm">Tavolo '+dd.tav+' · Sfida '+(dd.sf+1)+'</div></div><button class="scpill gold" data-a="sc_cont">Continua</button></div>':'')+
   '<div class="lb">MAZZO DI PARTENZA</div><div class="scdks">'+decks+'</div><div class="lb">LIVELLO DI SFIDA</div><div class="sclvs">'+lvs+'</div><div class="scfl"></div>'+
-  '<div class="scft"><span>Record: tavolo '+(p.best||0)+'</span><span>Miglior totale: '+rgN(p.bestPts||0)+'</span></div><div class="scft" style="justify-content:center;opacity:.5;font-size:10px">versione 16/12 · 18:15</div>';
+  '<div class="scft"><span>Record: tavolo '+(p.best||0)+'</span><span>Miglior totale: '+rgN(p.bestPts||0)+'</span></div><div class="scft" style="justify-content:center;opacity:.5;font-size:10px">versione '+APPV+'</div>';
 }
 function vSCRules(){
   return topbar(back("go",RG&&RG.back==="scg"?"scg":"sch"),"")+'<h2>Scopa Roguelike</h2><p class="sub">Supera 8 tavoli da 3 sfide: piccola, media e boss.</p><div class="scrul">'+
