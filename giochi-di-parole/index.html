@@ -565,7 +565,9 @@ button.pl{cursor:pointer;color:var(--tx);font:inherit;font-weight:600}
 .wk.wg{background:#22c55e;color:#04210f}.wk.wy{background:#f97316;color:#2b1100}.wk.wx{background:#000;color:#6b6b78}
 .wend{display:flex;flex-direction:column;gap:6px;flex:none}.wtl{text-align:center;line-height:1.9}
 .gm.gold{border-color:#3a2f17}.gm.gold i{color:#fbbf24}
-.kc{display:block;width:100%;height:auto;border-radius:5px;background:#fff;pointer-events:none}
+.kc{display:block;width:100%;height:auto;border-radius:6px;pointer-events:none}
+.kf{width:100%;aspect-ratio:100/140;border-radius:6px;background:url(carte/back.webp) center/100% 100% no-repeat}
+.kf.pick{outline:2px solid var(--ac)}
 .kb{width:100%;aspect-ratio:200/290;border-radius:6px;background:#7a1f2b;border:1px solid #4d1019;box-shadow:inset 0 0 0 3px #7a1f2b,inset 0 0 0 4px #e9b93a}
 .kb.pick,.kc.pick{outline:2px solid var(--ac)}
 .kbd{display:flex;justify-content:center;gap:18px;margin:10px 0 4px}
@@ -609,7 +611,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="17/12 · 11:55";
+var APPV="17/12 · 12:08";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -968,7 +970,7 @@ function preDeck(k){
   if(PRE[k])return;PRE[k]=1;
   var urls=[],i,s,r;
   if(k==="n"){for(s=0;s<4;s++)for(r=1;r<=10;r++)urls.push(bsrc(BSU.charAt(s)+r))}
-  else{var seen={};newDeck().forEach(function(id){var f=cFile(id);if(!seen[f]){seen[f]=1;urls.push("carte/"+f+".webp")}})}
+  else{var seen={};urls.push("carte/back.webp");newDeck().forEach(function(id){var f=cFile(id);if(!seen[f]){seen[f]=1;urls.push("carte/"+f+".webp")}})}
   var j=0,next=function(){
     if(j>=urls.length)return;
     var im=new Image();PRE.keep.push(im);
@@ -2225,6 +2227,7 @@ function tickK(){
 
 function kcard(id,cls,extra){return '<img class="kc '+(cls||'')+'" src="carte/'+cFile(id)+'.webp" alt="" '+(extra||'')+' draggable="false">'}
 function kback(cls){return '<div class="kb '+(cls||'')+'"></div>'}
+function fback(cls){return '<div class="kf '+(cls||'')+'"></div>'}
 function vKHome(){
   return topbar(back("go","car"),"")+'<div class="mid" style="margin-top:6px"><i class="ti ti-stairs-up" style="font-size:44px;color:var(--ac)"></i></div><h1>Scala 40</h1><p class="sub">Combina le carte e chiudi per primo</p>'+
   '<p class="hint" style="margin-top:8px">Il tuo nome</p><input class="inp" id="nm" maxlength="12" placeholder="Come ti chiami?" value="'+esc(ME.name)+'">'+
@@ -2286,8 +2289,8 @@ function vKGame(){
     var tbl='';
     smelds.forEach(function(m,i){tbl+=kMeldHtml(m,i,i>=K.melds.length||false)});
     var canDraw=mine&&K.step==="draw";
-    var board='<div class="kbd"><button class="kpile" data-a="kdraw" data-v="stock"'+(canDraw?'':' disabled')+'>'+kback(canDraw?'pick':'')+'<small>Mazzo '+K.stockN+'</small></button>'+
-      '<button class="kpile" data-a="kdraw" data-v="disc"'+(canDraw&&K.dtop?'':' disabled')+'>'+(K.dtop?kcard(K.dtop,canDraw?'pick':''):'<div class="kb" style="opacity:.2"></div>')+'<small>Scarto '+K.discN+'</small></button></div>';
+    var board='<div class="kbd"><button class="kpile" data-a="kdraw" data-v="stock"'+(canDraw?'':' disabled')+'>'+fback(canDraw?'pick':'')+'<small>Mazzo '+K.stockN+'</small></button>'+
+      '<button class="kpile" data-a="kdraw" data-v="disc"'+(canDraw&&K.dtop?'':' disabled')+'>'+(K.dtop?kcard(K.dtop,canDraw?'pick':''):'<div class="kf" style="opacity:.2"></div>')+'<small>Scarto '+K.discN+'</small></button></div>';
     var info=mine?(K.step==="draw"?'Tocca a te: pesca dal mazzo o prendi lo scarto':'Tocca a te: cala, attacca e scarta'):'Tocca a '+esc(kname(cur));
     var h='',sm=U.ksort||"n",oh=kOrd(shand,sm);
     oh.forEach(function(c,i){h+='<button class="kh'+(sel.indexOf(c)>=0?' sel':'')+(c===K.drawn&&mine?' nw':'')+'" style="--i:'+i+'" data-a="ksel" data-v="'+c+'">'+kcard(c)+'</button>'});
@@ -2329,7 +2332,7 @@ function vCarList(){
   '<button class="gm gold" data-a="go" data-v="s40"><i class="ti ti-stairs-up"></i><div><b>Scala 40</b><span>2–4 giocatori, doppio mazzo</span></div></button>'+
   '<button class="gm gold" data-a="go" data-v="bri"><i class="ti ti-crown"></i><div><b>Briscola</b><span>2–4 giocatori, carte napoletane</span></div></button>'+
   ["sco","scp","tre","set"].map(function(k){var x=CGK[k];return '<button class="gm gold" data-a="cg_open" data-v="'+k+'"><i class="ti '+x.icon+'"></i><div><b>'+x.name+'</b><span>'+x.sub+'</span></div></button>'}).join("")+
-  '<p class="hint mid" style="margin-top:10px">Mazzo vettoriale di Byron Knoll, pubblico dominio.</p>';
+  '';
 }
 
 function kPlayStage(op){
