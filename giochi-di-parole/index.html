@@ -199,6 +199,33 @@ html:has(#app.sc),html:has(#app.sc) body{background:#0d3a2e}
 #app.mp{--bg:#0e1b22;--sf:#16282f;--bd:#2c4651;--tx:#e8f6f8;--mu:#93b7c0;--ac:#2dd4bf;--on:#02221e}
 #app.sy{--bg:#12163a;--sf:#1d2350;--bd:#3b4590;--tx:#ecefff;--mu:#a9b3ec;--ac:#818cf8;--on:#0c1038}
 #app.sy .seg{flex-wrap:wrap}
+#app.pk{--bg:#1b6a4c;--sf:#14573d;--bd:#2f8a66;--tx:#f3f8f4;--mu:#a6d4c0;--ac:#f2c14e;--on:#2a1d00;background:#1b6a4c;height:100dvh;min-height:0;overflow:hidden;padding:calc(34px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom))}
+html:has(#app.pk),html:has(#app.pk) body{background:#1b6a4c}
+.pkr{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0}
+.pkh{display:flex;align-items:center;justify-content:space-between;gap:8px}.pkht{font-weight:700;font-size:15px;text-align:center;flex:1}
+.pkpill{background:var(--sf);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:6px 12px;font-weight:600;font-size:13px}.pkpill.gold{color:var(--ac);border-color:var(--ac)}.pkpill.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
+.pkp2{background:var(--sf);border-radius:14px;padding:8px 12px}.pkrow{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mu)}.pkrow b{color:var(--tx);font-size:15px}.pkrow .pktg,.pkrow b.pktg{font-size:26px;color:var(--ac)}.pkrow.tot{border-top:1px solid var(--bd);margin-top:4px;padding-top:5px}.pkrow.tot b{color:var(--ac)}
+.pkbar{height:8px;border-radius:4px;background:#0e4230;margin:5px 0}.pkbar i{display:block;height:100%;border-radius:4px;background:var(--ac)}
+.pkbs{background:#0e4230;border-radius:10px;padding:6px 10px;font-size:12px;color:#ffb4a2;text-align:center}.pkbs b{color:#ffd3c7}
+.pkam{display:flex;gap:5px}.pkas{flex:1;min-width:0;height:46px;border-radius:9px;border:1.5px dashed var(--bd);background:none;padding:2px;display:flex;align-items:center;justify-content:center;color:var(--tx);font-size:10px;line-height:1.15;text-align:center}.pkas.f{border:1.5px solid var(--ac);background:var(--sf)}.pkas.hit{background:var(--ac);color:var(--on)}.pkas b{font-weight:600;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pkcn{display:flex;gap:6px}.pkcn>div{flex:1;background:var(--sf);border-radius:10px;padding:4px 2px;text-align:center}.pkcn b{display:block;font-size:17px}.pkcn small{font-size:10px;color:var(--mu)}
+.pkdk{position:absolute;left:2px;bottom:4px;width:46px;text-align:center;font-size:10px;color:var(--mu)}.pkdk img{width:100%;display:block;border-radius:5px;margin-bottom:2px}
+.pktb{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.pkro{text-align:center;min-height:62px}.pkhn{font-weight:700;font-size:15px}.pkhn.sm{font-size:12px;font-weight:500;color:var(--mu);min-height:16px}.pkcm{font-size:24px;font-weight:700;margin:2px 0}.pkcm .c1{color:#8fd3ff}.pkcm .c2{color:#ff9a86}.pkcm b{color:var(--ac)}
+.pkpr{display:flex;gap:6px;justify-content:center;min-height:80px}
+.pkc{position:relative;flex:none}.pkc img,.pkcd img{width:100%;display:block;border-radius:6px;aspect-ratio:5/7}.pkc.hit{transform:translateY(-10px)}.pkc.hit img{box-shadow:0 0 0 2.5px var(--ac)}.pkc.dbf img,.pkcd.dbf img{filter:grayscale(1) brightness(.6)}
+.pkfl{position:absolute;left:50%;top:-18px;transform:translateX(-50%);background:var(--ac);color:var(--on);border-radius:8px;font-size:11px;font-weight:700;padding:1px 6px;white-space:nowrap}
+.pkbd{position:absolute;top:-5px;right:-5px;min-width:17px;height:17px;border-radius:9px;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;color:#fff;border:1.5px solid #fff;box-sizing:border-box}.pkbd.b{background:#2c6fbb}.pkbd.m{background:#c0392b}.pkbd.g{background:#d9a520;color:#2a1d00}.pkbd.f{background:#2e9e5b}.pkbd.w{background:#7b4bb7}
+.pkhd{position:relative;flex:none}.pkcd{position:absolute;bottom:0;padding:0;border:0;background:none;transition:transform .1s}.pkcd.sel{transform:translateY(-18px)}.pkcd.sel img{box-shadow:0 0 0 2.5px var(--ac)}
+.pkbt{display:flex;gap:8px}.pkbt .pkbtn,.pkr2 .pkbtn{flex:1}.pkbtn{flex:none;min-height:46px;border-radius:14px;border:0;background:var(--ac);color:var(--on);font-weight:700;font-size:15px;width:100%;margin-top:0}.pkbtn.o{background:var(--sf);color:var(--tx);border:1px solid var(--bd)}.pkbtn:disabled{opacity:.45}
+.pkso{display:flex;gap:6px;align-items:center;justify-content:center;font-size:12px;color:var(--mu)}.pkso .pkpill{padding:4px 10px;font-size:12px}
+.pkbl{display:flex;flex-direction:column;gap:8px;flex:1;overflow:auto}.pkb{background:var(--sf);border-radius:14px;padding:10px 12px}.pkb.dn{opacity:.5}.pkb.cur{box-shadow:inset 0 0 0 1.5px var(--ac)}.pkbr{display:flex;justify-content:space-between;font-size:15px}.pkbr span{font-size:12px;color:var(--ac)}.pks{font-size:12px;color:var(--mu);margin-top:2px}.pkrl{margin-top:6px;background:#0e4230;border-radius:8px;padding:6px 8px;font-size:12px;color:#ffb4a2}.pkr2{display:flex;gap:8px;margin-top:8px}.pkr2 .pkbtn{min-height:42px;font-size:14px}
+.pkshp{flex:1;overflow:auto;display:flex;flex-direction:column;gap:7px}.pksi{display:flex;align-items:center;gap:10px;background:var(--sf);border-radius:12px;padding:9px 10px}.pksi>div{flex:1;min-width:0}.pksi b{display:block;font-size:14px}.pksi span{display:block;font-size:12px;color:var(--mu);margin-top:1px}.pksi.sold{opacity:.45}.pksi em{font-style:normal;font-size:12px;color:var(--mu)}.pkbuy{min-width:54px;min-height:40px;border-radius:10px;border:0;background:var(--ac);color:var(--on);font-weight:700;font-size:14px}.pkbuy.no{background:#0e4230;color:var(--mu)}
+.pkcen{flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px}.pkbig{font-size:44px;font-weight:800;line-height:1;text-align:center}.pkbig.sm{font-size:30px}.pksub{text-align:center;font-size:13px;letter-spacing:.3em;color:var(--ac);text-transform:uppercase;font-weight:700;margin-top:4px}.pkp{text-align:center;color:var(--mu);font-size:14px;margin:0}
+.pkfan{display:flex;justify-content:center;margin:18px 0 12px}.pkfn{width:64px;border-radius:6px;display:block}.pkttl{margin-bottom:10px}.pkgrow{flex:1}.pkft{text-align:center;font-size:12px;color:var(--mu);margin-top:6px}
+.pkpicks{display:flex;gap:10px;justify-content:center}.pkpk{background:none;border:0;padding:0}
+.pkru{overflow:auto;font-size:14px;line-height:1.45}.pkru h4{margin:12px 0 3px;color:var(--ac);font-size:13px}.pkru p{margin:0;color:var(--tx)}
+.pkbk{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30}.pksh{position:fixed;left:0;right:0;bottom:0;max-width:460px;margin:0 auto;background:#14573d;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));z-index:31;display:flex;flex-direction:column;gap:8px;max-height:80dvh;overflow:auto}.pksh h3{margin:0;font-size:18px}.pksh p{margin:0;color:var(--mu);font-size:14px}.pkphs{display:flex;flex-direction:column;gap:3px}.pkphr{display:flex;justify-content:space-between;font-size:14px;padding:5px 0;border-bottom:1px solid var(--bd)}.pkphr small{color:var(--mu)}
 #app.yg{--bg:#0f2a24;--sf:#18403a;--bd:#2f7a6c;--tx:#eafff9;--mu:#9fd8c9;--ac:#5eead4;--on:#052e27}#app.yg .seg{flex-wrap:wrap}
 .ygl{text-align:center;font-size:14px;color:var(--mu);margin:8px 0}.ygl b{color:var(--tx)}
 .ygme{margin:8px 0}.ygc{background:var(--bg);border:1.5px solid var(--ac);border-radius:12px;padding:10px 12px;margin:6px 0;font-weight:700;font-size:17px;text-align:center}.ygc.sm{font-size:14px;padding:7px 10px;border-color:var(--bd)}
@@ -632,7 +659,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="17/12 · 13:20";
+var APPV="18/12 · 00:30";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -883,6 +910,7 @@ function vHub(){
   '<button class="gm pink" data-a="go" data-v="cph"><i class="ti ti-cake"></i><div><b>Cupcake Time</b><span>Carte caotiche e minigiochi dal vivo: arriva a 10!</span></div></button>'+
   '<button class="gm coral" data-a="go" data-v="hgh"><i class="ti ti-skull"></i><div><b>Impiccato</b><span>Uno sceglie la parola, gli altri la indovinano</span></div></button>'+
   '<button class="gm sky" data-a="go" data-v="suh"><i class="ti ti-numbers"></i><div><b>Sudoku</b><span>3 livelli, appunti, massimo 3 errori</span></div></button>'+
+  '<button class="gm gold" data-a="go" data-v="pkh"><i class="ti ti-spade"></i><div><b>Poker Roguelike</b><span>Da solo: mani di poker, amuleti, boss, 8 tavoli</span></div></button>'+
   '<button class="gm gold" data-a="go" data-v="sch"><i class="ti ti-cards"></i><div><b>Scopa Roguelike</b><span>Da solo: prese, portafortuna, boss, 8 tavoli</span></div></button>'+
   '<button class="gm pink" data-a="go" data-v="tav"><i class="ti ti-users"></i><div><b>In coppia</b><span>Scacchi, Dama, Forza 4, Tris, Gobblet, Battaglia navale</span></div></button>'+
   '<p class="mid" style="margin:14px 0 4px"><button class="btn o sm" style="width:auto;padding:0 16px;margin:0" data-a="gt_lock">Blocca app su questo telefono</button></p>';
@@ -1006,11 +1034,11 @@ setTimeout(function(){preDeck("n")},600);
 function render(){
   if(typeof wri!=="undefined"&&document.activeElement===wri&&(U.screen!=="wor-game"||!WR||WR.phase!=="play")){wri.blur()}
   if(U.screen.indexOf("wor")===0)wrLoad(WR&&WR.cfg?WR.cfg.len:WRC.len);
-  if(U.screen==="car"){preDeck("n");preDeck("f")}else if(U.screen.indexOf("bri")===0)preDeck("n");else if(U.screen.indexOf("s40")===0||/^(bu|mv)[hnjrg]$/.test(U.screen))preDeck("f");
+  if(U.screen==="car"){preDeck("n");preDeck("f")}else if(U.screen.indexOf("bri")===0)preDeck("n");else if(U.screen.indexOf("s40")===0||/^(bu|mv)[hnjrg]$/.test(U.screen)||/^pk[hgr]$/.test(U.screen))preDeck("f");
   if(!OWN&&!GATE_OK.test(U.screen))U.screen=U.err?"gsj":"gst";
   var app=$("#app");app.className=U.screen==="hub"?"":(U.screen.indexOf("ncc")===0?"ncc":(U.screen.indexOf("tab")===0?"tab":((U.screen.indexOf("car")===0||U.screen.indexOf("s40")===0||U.screen.indexOf("bri")===0||U.screen.indexOf("cg")===0)?"car":(U.screen.indexOf("wor")===0?"wor":(U.screen==="tav"||/^tv/.test(U.screen)?"tav":"imp")))));
-  if(U.screen.indexOf("sd")===0)app.className="sd";else if(/^sk[hnjrg]$/.test(U.screen))app.className="sk";if(/^id[hnjrg]$/.test(U.screen))app.className="idv";if(/^ld[hnjrg]$/.test(U.screen))app.className="ld";if(/^mm[hnjrg]$/.test(U.screen))app.className="mm";if(/^hg[hnjrg]$/.test(U.screen))app.className="hg";if(/^pb[hnjrg]$/.test(U.screen))app.className="pb";if(/^mp[hnjrg]$/.test(U.screen))app.className="mp";if(/^sy[hnjrg]$/.test(U.screen))app.className="sy";if(/^(bu|mv)[hnjrg]$/.test(U.screen))app.className="car";if(/^yg[hnjrg]$/.test(U.screen))app.className="yg";if(/^cp[hnjrg]$/.test(U.screen))app.className="cp";if(/^lp[hnjrg]$/.test(U.screen))app.className="lp";if(/^sc[hgra]$/.test(U.screen))app.className="sc";
-  try{var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute("content",app.className==="sc"?"#0d3a2e":"#1f2a44")}catch(e){}if(/^su[hg]$/.test(U.screen))app.className="su"+(SUC.theme==="chiaro"?" sul":"");if(U.screen==="gst"||U.screen==="gsj")app.className="";if(/^sk/.test(U.screen))skLoad();
+  if(U.screen.indexOf("sd")===0)app.className="sd";else if(/^sk[hnjrg]$/.test(U.screen))app.className="sk";if(/^id[hnjrg]$/.test(U.screen))app.className="idv";if(/^ld[hnjrg]$/.test(U.screen))app.className="ld";if(/^mm[hnjrg]$/.test(U.screen))app.className="mm";if(/^hg[hnjrg]$/.test(U.screen))app.className="hg";if(/^pb[hnjrg]$/.test(U.screen))app.className="pb";if(/^mp[hnjrg]$/.test(U.screen))app.className="mp";if(/^sy[hnjrg]$/.test(U.screen))app.className="sy";if(/^(bu|mv)[hnjrg]$/.test(U.screen))app.className="car";if(/^yg[hnjrg]$/.test(U.screen))app.className="yg";if(/^cp[hnjrg]$/.test(U.screen))app.className="cp";if(/^lp[hnjrg]$/.test(U.screen))app.className="lp";if(/^sc[hgra]$/.test(U.screen))app.className="sc";if(/^pk[hgr]$/.test(U.screen))app.className="pk";
+  try{var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute("content",app.className==="sc"?"#0d3a2e":(app.className==="pk"?"#1b6a4c":"#1f2a44"))}catch(e){}if(/^su[hg]$/.test(U.screen))app.className="su"+(SUC.theme==="chiaro"?" sul":"");if(U.screen==="gst"||U.screen==="gsj")app.className="";if(/^sk/.test(U.screen))skLoad();
   var h="";
   switch(U.screen){
     case "gst":h=vGate();break;case "gsj":h=vGuest();break;
@@ -1027,7 +1055,7 @@ function render(){
     case "buh":h=BU.vHome();break;case "bun":h=BU.vNew();break;case "buj":h=BU.vJoin();break;case "bur":h=BU.vRules();break;case "bug":h=BU.vGame();break;case "mvh":h=MV.vHome();break;case "mvn":h=MV.vNew();break;case "mvj":h=MV.vJoin();break;case "mvr":h=MV.vRules();break;case "mvg":h=MV.vGame();break;case "ygh":h=YG.vHome();break;case "ygn":h=YG.vNew();break;case "ygj":h=YG.vJoin();break;case "ygr":h=YG.vRules();break;case "ygg":h=YG.vGame();break;case "syh":h=SY.vHome();break;case "syn":h=SY.vNew();break;case "syj":h=SY.vJoin();break;case "syr":h=SY.vRules();break;case "syg":h=SY.vGame();break;case "mph":h=MP.vHome();break;case "mpn":h=MP.vNew();break;case "mpj":h=MP.vJoin();break;case "mpr":h=MP.vRules();break;case "mpg":h=MP.vGame();break;
     case "cph":h=CP.vHome();break;case "cpn":h=CP.vNew();break;case "cpj":h=CP.vJoin();break;case "cpr":h=CP.vRules();break;case "cpg":h=CP.vGame();break;
     case "pbh":h=PB.vHome();break;case "pbn":h=PB.vNew();break;case "pbj":h=PB.vJoin();break;case "pbr":h=PB.vRules();break;case "pbg":h=PB.vGame();break;
-    case "suh":h=vSUHome();break;case "sug":h=vSUGame();break;case "sch":h=vSCHome();break;case "scg":h=vSCGame();break;case "scr":h=vSCRules();break;case "sca":h=vSCAch();break;
+    case "pkh":h=vPKHome();break;case "pkg":h=vPKGame();break;case "pkr":h=vPKRules();break;case "suh":h=vSUHome();break;case "sug":h=vSUGame();break;case "sch":h=vSCHome();break;case "scg":h=vSCGame();break;case "scr":h=vSCRules();break;case "sca":h=vSCAch();break;
     case "ldh":h=vLDHome();break;case "ldn":h=vLDNew();break;case "ldj":h=vLDJoin();break;case "ldr":h=vLDRules();break;case "ldg":h=vLDGame();break;
     case "skh":h=vSKHome();break;case "skn":h=vSKNew();break;case "skj":h=vSKJoin();break;case "skr":h=vSKRules();break;case "skg":h=vSKGame();break;
     case "sdh":h=vSDHome();break;case "sdn":h=vSDNew();break;case "sdj":h=vSDJoin();break;case "sdr":h=vSDRules();break;case "sdg":h=vSDGame();break;
@@ -7203,6 +7231,464 @@ function tickYG(){
     if(tg.length&&u.h.length)R.reduce({type:"play",id:u.m[0],ci:u.h[0],to:tg[Math.floor(Math.random()*tg.length)],tn:S.tn});
   }
 }
+
+/* ===== POKER ROGUELIKE ===== */
+var PKT=["high","pair","twopair","three","straight","flush","full","four","sflush","five"];
+var PKN={high:"Carta alta",pair:"Coppia",twopair:"Doppia coppia",three:"Tris",straight:"Scala",flush:"Colore",full:"Full",four:"Poker",sflush:"Scala colore",five:"Cinquina"};
+var PKB={high:[5,1,10,1],pair:[10,2,15,1],twopair:[20,2,20,1],three:[30,3,20,2],straight:[30,4,30,3],flush:[35,4,15,2],full:[40,4,25,2],four:[60,7,30,3],sflush:[100,8,40,4],five:[120,12,35,3]};
+var PKCT={pair:["pair","twopair","three","full","four","five"],three:["three","full","four","five"],twopair:["twopair","full"],four:["four","five"],flush:["flush","sflush"],straight:["straight","sflush"],full:["full"]};
+var PKBASE=[200,500,1200,3000,7000,15000,30000,55000],PKBM=[1,1.5,2],PKREW=[3,4,5],PKBN=["Sfida piccola","Sfida grande","Boss"];
+var PKSL={b:["Bonus","+30 fiches quando la carta segna"],m:["Moltiplicatore","+4 molt. quando la carta segna"],g:["Oro","+€3 se la carta resta in mano a fine sfida"],f:["Fortuna","20% di probabilità di +15 molt. quando segna"],w:["Jolly","La carta conta come qualsiasi carta"]};
+var PKBOSS=[
+ {k:"nebbia",n:"La Nebbia",d:"Le figure (J, Q, K) non danno fiches né effetti"},
+ {k:"ladro",n:"Il Ladro",d:"Hai una mano in meno"},
+ {k:"avaro",n:"L’Avaro",d:"Non puoi scartare"},
+ {k:"sentinella",n:"La Sentinella",d:"Un seme a caso non dà fiches né effetti"},
+ {k:"barbiere",n:"Il Barbiere",d:"Hai 2 carte in meno in mano"},
+ {k:"pugno",n:"Il Pugno",d:"Puoi giocare al massimo 4 carte"},
+ {k:"gabelliere",n:"Il Gabelliere",d:"Perdi €1 per ogni mano giocata"},
+ {k:"cerimoniere",n:"Il Cerimoniere",d:"Ogni combinazione si può giocare una volta sola"},
+ {k:"eclissi",n:"L’Eclissi",d:"Le carte rosse (o nere) non danno fiches né effetti"}
+];
+var PKSY={S:"♠",H:"♥",D:"♦",C:"♣"};
+var AMU=[
+ {id:"cu",n:"Cuore forte",d:"+3 molt. per ogni cuori che segna",c:5,k:"s",s:"H",m:3},
+ {id:"fi",n:"Fiori pesanti",d:"+3 molt. per ogni fiori che segna",c:5,k:"s",s:"C",m:3},
+ {id:"qu",n:"Quadri lucenti",d:"+20 fiches per ogni quadri che segna",c:4,k:"s",s:"D",ch:20},
+ {id:"pi",n:"Picche acute",d:"+20 fiches per ogni picche che segna",c:4,k:"s",s:"S",ch:20},
+ {id:"co",n:"Corte reale",d:"+3 molt. per ogni J, Q o K che segna",c:5,k:"r",f:"face",m:3},
+ {id:"as",n:"Asso nella manica",d:"+4 molt. e €1 per ogni asso che segna",c:6,k:"r",f:"ace",m:4,$:1},
+ {id:"pa",n:"Pari bravi",d:"+2 molt. per ogni carta pari (2, 4, 6, 8, 10) che segna",c:4,k:"r",f:"even",m:2},
+ {id:"dp",n:"Dispari svelti",d:"+25 fiches per ogni carta dispari (A, 3, 5, 7, 9) che segna",c:4,k:"r",f:"odd",ch:25},
+ {id:"ba",n:"Basso profilo",d:"+3 molt. per ogni carta da 2 a 5 che segna",c:4,k:"r",f:"low",m:3},
+ {id:"ge",n:"Gemelli",d:"+6 molt. se la mano contiene una coppia",c:4,k:"h",h:"pair",m:6},
+ {id:"tr",n:"Trio",d:"+12 molt. se la mano contiene un tris",c:5,k:"h",h:"three",m:12},
+ {id:"dc",n:"Doppio gioco",d:"+10 molt. se la mano contiene una doppia coppia",c:5,k:"h",h:"twopair",m:10},
+ {id:"sc",n:"Corsa",d:"+60 fiches se la mano contiene una scala",c:5,k:"h",h:"straight",ch:60},
+ {id:"ti",n:"Tinta unita",d:"+8 molt. se la mano contiene un colore",c:5,k:"h",h:"flush",m:8},
+ {id:"ta",n:"Tavola imbandita",d:"×2 se la mano è un full",c:7,k:"h",h:"full",x:2},
+ {id:"pf",n:"Poker fortunato",d:"×3 se la mano è un poker",c:7,k:"h",h:"four",x:3},
+ {id:"ma",n:"Cappello a cilindro",d:"+4 molt. sempre",c:4,k:"g",m:4},
+ {id:"sa",n:"Sacco di fiches",d:"+30 fiches sempre",c:4,k:"g",ch:30},
+ {id:"sm",n:"Scommessa",d:"×1,5 sempre",c:8,k:"g",x:1.5},
+ {id:"ul",n:"Ultimo respiro",d:"+15 molt. all’ultima mano della sfida",c:6,k:"last",m:15},
+ {id:"pr",n:"Primo colpo",d:"+100 fiches alla prima mano della sfida",c:5,k:"first",ch:100},
+ {id:"me",n:"Meno è meglio",d:"+15 molt. se giochi 3 carte o meno",c:5,k:"few",m:15},
+ {id:"dg",n:"Digiuno",d:"×2 se non ti restano scarti",c:6,k:"zero",x:2},
+ {id:"sl",n:"Spazio libero",d:"+5 molt. per ogni slot amuleti vuoto",c:5,k:"empty",m:5},
+ {id:"va",n:"Valanga",d:"+1 molt. per ogni mano giocata in questa partita",c:6,k:"grow"},
+ {id:"tp",n:"Tasca piena",d:"+1 molt. ogni €4 che possiedi",c:5,k:"purse"},
+ {id:"sv",n:"Salvadanaio",d:"+€3 a fine sfida",c:5,k:"eco",$:3},
+ {id:"bn",n:"Banchiere",d:"Gli interessi arrivano fino a €10",c:6,k:"bank"},
+ {id:"mp",n:"Mano in più",d:"+1 mano per ogni sfida",c:7,k:"pass",hands:1},
+ {id:"se",n:"Scarto in più",d:"+1 scarto per ogni sfida",c:5,k:"pass",disc:1},
+ {id:"ml",n:"Mano larga",d:"+1 carta in mano",c:6,k:"pass",hs:1}
+];
+function pkAm(id){for(var i=0;i<AMU.length;i++)if(AMU[i].id===id)return AMU[i]}
+function pkLab(r){return r===14?"A":r===13?"K":r===12?"Q":r===11?"J":String(r)}
+function pkFile(c){if(c.s==="J")return c.id==="J1"?"Joker1":"Joker2";return pkLab(c.r)+c.s}
+function pkMkDeck(){var d=[];"SHDC".split("").forEach(function(s){for(var r=2;r<=14;r++)d.push({id:pkLab(r)+s,r:r,s:s,e:""})});d.push({id:"J1",r:0,s:"J",e:""},{id:"J2",r:0,s:"J",e:""});return d}
+function pkC(P,id){if(!P._m||P._mn!==P.deck.length){P._m={};P.deck.forEach(function(c){P._m[c.id]=c});P._mn=P.deck.length}return P._m[id]}
+function pkWild(c){return c.s==="J"||c.e==="w"}
+function pkCh(c){return c.s==="J"?15:(c.r===14?11:(c.r>=11?10:c.r))}
+function pkNat(cs){
+  var n=cs.length,cnt={};cs.forEach(function(c){cnt[c.r]=(cnt[c.r]||0)+1});
+  var g=Object.keys(cnt).map(function(r){return {r:+r,n:cnt[r]}}).sort(function(a,b){return b.n-a.n||b.r-a.r});
+  var fl=n===5&&cs.every(function(c){return c.s===cs[0].s}),st=false;
+  if(n===5&&g.length===5){var rs=cs.map(function(c){return c.r}).sort(function(a,b){return a-b});st=rs[4]-rs[0]===4||(rs[4]===14&&rs[0]===2&&rs[3]===5)}
+  var t;
+  if(g[0].n===5)t="five";else if(fl&&st)t="sflush";else if(g[0].n===4)t="four";
+  else if(g[0].n===3&&g.length>1&&g[1].n===2)t="full";else if(fl)t="flush";else if(st)t="straight";
+  else if(g[0].n===3)t="three";else if(g[0].n===2&&g.length>1&&g[1].n===2)t="twopair";else if(g[0].n===2)t="pair";else t="high";
+  var sc=[],i;
+  if(t==="high"){var bi=0;cs.forEach(function(c,i){if(c.r>cs[bi].r)bi=i});sc=[bi]}
+  else if(t==="pair"||t==="twopair"||t==="three"||t==="four"){cs.forEach(function(c,i){if(cnt[c.r]>=2)sc.push(i)})}
+  else cs.forEach(function(c,i){sc.push(i)});
+  var sum=0;cs.forEach(function(c){sum+=c.r});
+  return {t:t,sc:sc,v:PKT.indexOf(t)*1000+sum};
+}
+var PKALL=(function(){var a=[];for(var r=2;r<=14;r++)"SHDC".split("").forEach(function(s){a.push({r:r,s:s})});return a})();
+function pkEval(cards){
+  var n=cards.length;if(!n)return null;
+  var wi=[],i;cards.forEach(function(c,i){if(pkWild(c))wi.push(i)});
+  if(!wi.length){var x=pkNat(cards);return {t:x.t,sc:x.sc}}
+  var best=null,base=cards.map(function(c){return {r:c.r,s:c.s}});
+  function rec(k){
+    if(k===wi.length){var x=pkNat(base);if(!best||x.v>best.v)best=x;return}
+    for(var j=0;j<PKALL.length;j++){base[wi[k]]={r:PKALL[j].r,s:PKALL[j].s};rec(k+1)}
+  }
+  rec(0);
+  var sc=best.sc.slice();wi.forEach(function(w){if(sc.indexOf(w)<0)sc.push(w)});sc.sort(function(a,b){return a-b});
+  return {t:best.t,sc:sc};
+}
+function pkLv(P,t){return P.lv[t]||1}
+function pkBaseVal(P,t){var b=PKB[t],l=pkLv(P,t)-1;return [b[0]+b[2]*l,b[1]+b[3]*l]}
+function pkBoss(P){return P.bl===2&&P.boss?P.boss[P.ante-1]:null}
+function pkDeb(P,c){
+  var b=pkBoss(P);if(!b||P.phase!=="play")return false;
+  if(b.k==="nebbia")return c.s!=="J"&&c.r>=11&&c.r<=13;
+  if(b.k==="sentinella")return c.s===b.x;
+  if(b.k==="eclissi")return b.x==="R"?(c.s==="H"||c.s==="D"):(c.s==="S"||c.s==="C");
+  return false;
+}
+function pkRk(f,c){
+  if(c.s==="J")return false;var r=c.r;
+  if(f==="face")return r>=11&&r<=13;if(f==="ace")return r===14;
+  if(f==="even")return r<=10&&r%2===0;if(f==="odd")return r===14||(r<=9&&r%2===1);
+  if(f==="low")return r<=5;return false;
+}
+function pkSuitOk(c,s){return pkWild(c)||c.s===s}
+function pkLim(P){
+  var h=4,d=3,hs=8,b=pkBoss(P);
+  P.am.forEach(function(a){var m=pkAm(a.id);if(m.k==="pass"){h+=m.hands||0;d+=m.disc||0;hs+=m.hs||0}});
+  if(b){if(b.k==="ladro")h--;if(b.k==="avaro")d=0;if(b.k==="barbiere")hs-=2}
+  return {hands:Math.max(1,h),disc:d,hs:hs,max:b&&b.k==="pugno"?4:5};
+}
+function pkTarget(P){return Math.round(PKBASE[P.ante-1]*PKBM[P.bl])}
+function pkScore(P,cards,rnd){
+  rnd=rnd||Math.random;
+  var ev=pkEval(cards),t=ev.t,bv=pkBaseVal(P,t),chips=bv[0],mult=bv[1],steps=[],money=0;
+  steps.push({k:"base",ch:chips,mu:mult,c:chips,m:mult,tx:PKN[t]+" · liv. "+pkLv(P,t)});
+  function add(st){steps.push(st)}
+  ev.sc.forEach(function(ci){
+    var c=cards[ci];
+    if(pkDeb(P,c)){add({k:"card",i:ci,c:chips,m:mult,tx:"Bloccata",deb:1});return}
+    var ch=pkCh(c);chips+=ch;add({k:"card",i:ci,c:chips,m:mult,tx:"+"+ch});
+    if(c.e==="b"){chips+=30;add({k:"card",i:ci,c:chips,m:mult,tx:"+30"})}
+    if(c.e==="m"){mult+=4;add({k:"card",i:ci,c:chips,m:mult,tx:"+4 molt."})}
+    if(c.e==="f"&&rnd()<0.2){mult+=15;add({k:"card",i:ci,c:chips,m:mult,tx:"+15 molt."})}
+    P.am.forEach(function(a,ai){
+      var m=pkAm(a.id),hit=false;
+      if(m.k==="s"&&pkSuitOk(c,m.s))hit=true;
+      if(m.k==="r"&&pkRk(m.f,c))hit=true;
+      if(!hit)return;
+      var tx=[];
+      if(m.ch){chips+=m.ch;tx.push("+"+m.ch)}
+      if(m.m){mult+=m.m;tx.push("+"+m.m+" molt.")}
+      if(m.$){money+=m.$;tx.push("+€"+m.$)}
+      add({k:"am",ai:ai,i:ci,c:chips,m:mult,tx:tx.join(" ")});
+    });
+  });
+  
+  P.am.forEach(function(a,ai){
+    var m=pkAm(a.id),tx=null,x=1,ch=0,mu=0;
+    switch(m.k){
+      case "h":var ok=(m.x!==undefined)?(t===m.h):(t===m.h||(PKCT[m.h]&&PKCT[m.h].indexOf(t)>=0));if(ok){ch=m.ch||0;mu=m.m||0;x=m.x||1;tx=1}break;
+      case "g":ch=m.ch||0;mu=m.m||0;x=m.x||1;tx=1;break;
+      case "last":if(P.hands===1){mu=m.m;tx=1}break;
+      case "first":if(P.nh===0){ch=m.ch;tx=1}break;
+      case "few":if(cards.length<=3){mu=m.m;tx=1}break;
+      case "zero":if(P.disc===0){x=m.x;tx=1}break;
+      case "empty":var em=5-P.am.length;if(em>0){mu=m.m*em;tx=1}break;
+      case "grow":if(P.nplay>0){mu=P.nplay;tx=1}break;
+      case "purse":var q=Math.floor(P.money/4);if(q>0){mu=q;tx=1}break;
+    }
+    if(!tx)return;
+    var s=[];
+    if(ch){chips+=ch;s.push("+"+ch)}
+    if(mu){mult+=mu;s.push("+"+mu+" molt.")}
+    if(x!==1){mult=mult*x;s.push("×"+String(x).replace(".",","))}
+    add({k:"am",ai:ai,i:-1,c:chips,m:mult,tx:s.join(" ")});
+  });
+  return {t:t,sc:ev.sc,steps:steps,chips:chips,mult:mult,total:Math.floor(chips*mult),money:money};
+}
+function pkNewRun(){
+  var bs=shuffle(PKBOSS.slice()).slice(0,8).map(function(b){var o={k:b.k};if(b.k==="sentinella")o.x="SHDC"[Math.floor(Math.random()*4)];if(b.k==="eclissi")o.x=Math.random()<.5?"R":"B";return o});
+  return {ante:1,bl:0,phase:"select",money:4,deck:pkMkDeck(),am:[],lv:{},boss:bs,nplay:0,draw:[],hand:[],pile:[],score:0,hands:0,disc:0,nh:0,used:{},shop:null,pay:null,pick:null,sk:0};
+}
+function pkBossText(b){
+  var d=PKBOSS.filter(function(x){return x.k===b.k})[0];
+  var tx=d.d;
+  if(b.k==="sentinella")tx="Le carte di "+PKSY[b.x]+" non danno fiches né effetti";
+  if(b.k==="eclissi")tx=b.x==="R"?"Le carte rosse non danno fiches né effetti":"Le carte nere non danno fiches né effetti";
+  return {n:d.n,d:tx};
+}
+function pkDraw(P,n){
+  while(n-->0&&P.draw.length)P.hand.push(P.draw.pop());
+}
+function pkStartBlind(P){
+  var lim=pkLim(P);
+  P.phase="play";P.score=0;P.hands=lim.hands;P.disc=lim.disc;P.nh=0;P.used={};
+  P.draw=shuffle(P.deck.map(function(c){return c.id}));P.hand=[];P.pile=[];
+  pkDraw(P,lim.hs);
+}
+function pkRefill(P){var lim=pkLim(P);if(P.hand.length<lim.hs)pkDraw(P,lim.hs-P.hand.length)}
+function pkInterest(P){
+  var cap=P.am.some(function(a){return a.id==="bn"})?10:5;
+  return Math.min(cap,Math.floor(Math.max(0,P.money)/5));
+}
+function pkPayout(P){
+  var rew=PKREW[P.bl],hl=P.hands,eco=0,gold=0;
+  P.am.forEach(function(a){var m=pkAm(a.id);if(m.k==="eco")eco+=m.$});
+  P.hand.forEach(function(id){if(pkC(P,id).e==="g")gold+=3});
+  var it=pkInterest(P);
+  return {rew:rew,hl:hl,eco:eco,gold:gold,it:it,tot:rew+hl+eco+gold+it};
+}
+function pkRand(a){return a[Math.floor(Math.random()*a.length)]}
+function pkShopGen(P){
+  var owned=P.am.map(function(a){return a.id}),pool=AMU.filter(function(a){return owned.indexOf(a.id)<0}),it=[],k;
+  for(k=0;k<2&&pool.length;k++){
+    var tot=0,w=pool.map(function(a){var x=a.c<=5?5:(a.c<=6?3:1.5);tot+=x;return x}),r=Math.random()*tot,j=0;
+    while(j<pool.length-1&&r>w[j]){r-=w[j];j++}
+    it.push({t:"a",id:pool[j].id,c:pool[j].c});pool.splice(j,1);
+  }
+  it.push({t:"l",h:pkRand(PKT.slice(1,9)),c:3});
+  it.push({t:"s",k:pkRand(["b","m","g","f","w"]),c:4});
+  it.push({t:"p",c:2});
+  return it;
+}
+
+function pkOrd(P,ids){return P.hand.filter(function(id){return ids.indexOf(id)>=0})}
+function pkCanPlay(P,ids){
+  var lim=pkLim(P);if(!ids.length)return "Scegli almeno una carta";
+  if(ids.length>lim.max)return "Puoi giocare al massimo "+lim.max+" carte";
+  var b=pkBoss(P);
+  if(b&&b.k==="cerimoniere"){var ev=pkEval(ids.map(function(id){return pkC(P,id)}));if(P.used[ev.t])return "Hai già giocato: "+PKN[ev.t]}
+  return "";
+}
+function pkCommitPlay(P,ids,res){
+  P.hand=P.hand.filter(function(id){return ids.indexOf(id)<0});
+  ids.forEach(function(id){P.pile.push(id)});
+  P.hands--;P.nh++;P.nplay++;P.score+=res.total;P.money+=res.money;P.used[res.t]=1;
+  var b=pkBoss(P);if(b&&b.k==="gabelliere")P.money=Math.max(0,P.money-1);
+}
+function pkDiscard(P,ids){
+  P.hand=P.hand.filter(function(id){return ids.indexOf(id)<0});
+  ids.forEach(function(id){P.pile.push(id)});P.disc--;pkRefill(P);
+}
+function pkCheck(P){
+  if(P.score>=pkTarget(P))return "win";
+  if(P.hands<=0)return "lose";
+  return "";
+}
+function pkClear(P){P.pay=pkPayout(P);P.money+=P.pay.tot;P.phase="payout"}
+function pkAfterPay(P){
+  if(P.bl===2&&P.ante>=8){P.phase="win";return}
+  P.shop=pkShopGen(P);P.rr=0;P.phase="shop";
+}
+function pkNextBlind(P){P.bl++;if(P.bl>2){P.bl=0;P.ante++}P.phase="select";P.shop=null;P.pick=null}
+function pkSkip(P){if(P.bl>=2)return;P.money+=5;P.sk++;pkNextBlind(P)}
+function pkSell(P,i){var a=P.am[i];if(!a)return;P.money+=Math.max(1,Math.floor(pkAm(a.id).c/2));P.am.splice(i,1)}
+function pkReroll(P){var c=3+P.rr;if(P.money<c)return "Servono €"+c;P.money-=c;P.rr++;P.shop=pkShopGen(P);return ""}
+function pkBuy(P,i){
+  var it=P.shop[i];if(!it||it.sold)return "";
+  if(P.money<it.c)return "Ti mancano €"+(it.c-P.money);
+  if(it.t==="a"){
+    if(P.am.length>=5)return "Hai già 5 amuleti: vendine uno";
+    P.money-=it.c;P.am.push({id:it.id});it.sold=1;return "";
+  }
+  if(it.t==="l"){P.money-=it.c;P.lv[it.h]=pkLv(P,it.h)+1;it.sold=1;return ""}
+  var pool=P.deck.filter(function(c){return it.t==="p"||(!c.e)});
+  if(it.t==="p"&&P.deck.length<=20)return "Il mazzo non può scendere sotto 20 carte";
+  if(!pool.length)return "Non ci sono carte a cui applicarlo";
+  P.money-=it.c;it.sold=1;
+  P.pick={mode:it.t,k:it.k||"",cards:shuffle(pool.slice()).slice(0,3).map(function(c){return c.id})};
+  return "";
+}
+function pkPickDo(P,id){
+  var pk=P.pick;if(!pk||pk.cards.indexOf(id)<0)return;
+  var c=pkC(P,id);
+  if(pk.mode==="s")c.e=pk.k;
+  else{P.deck=P.deck.filter(function(x){return x.id!==id});P._m=null}
+  P.pick=null;
+}
+function pkSortHand(P,mode){
+  var v=function(id){var c=pkC(P,id);return c.s==="J"?15:c.r},so={S:0,H:1,C:2,D:3,J:-1};
+  P.hand.sort(function(a,b){var ca=pkC(P,a),cb=pkC(P,b);
+    if(mode==="s"){var d=so[ca.s]-so[cb.s];if(d)return d}
+    return v(b)-v(a)});
+}
+
+var PK={P:null,sel:[],sort:"r",sheet:null,A:null,tm:null};
+function pkSave(){var P=PK.P;if(!P)return;try{if(P.phase==="over"||P.phase==="win")ls("gdp_pkr","");else ls("gdp_pkr",JSON.stringify(P,function(k,v){return(k==="_m"||k==="_mn")?undefined:v}))}catch(e){}}
+function pkLoad(){try{var d=JSON.parse(ls("gdp_pkr")||"null");if(d&&d.deck&&d.phase&&d.phase!=="over"&&d.phase!=="win"){PK.P=d;return true}}catch(e){}return false}
+function pkRec(){var P=PK.P,b={};try{b=JSON.parse(ls("gdp_pkb")||"{}")||{}}catch(e){}var sc=(P.ante-1)*3+P.bl+(P.phase==="win"?3:0);if(!b.sc||sc>b.sc){b.sc=sc;b.ante=P.ante;b.bl=P.bl}if(P.phase==="win")b.w=(b.w||0)+1;try{ls("gdp_pkb",JSON.stringify(b))}catch(e){}}
+function pkFinish(){pkRec();pkSave()}
+function pkImg(c,w){return '<img src="carte/'+pkFile(c)+'.webp" alt="" draggable="false"'+(w?' style="width:'+w+'px"':'')+'>'}
+function pkBd(c){return c.e?'<span class="pkbd '+c.e+'">'+{b:"+",m:"×",g:"€",f:"F",w:"J"}[c.e]+'</span>':''}
+function pkCard(P,c,o){
+  o=o||{};var deb=P.phase==="play"&&pkDeb(P,c);
+  return '<div class="pkc'+(deb?' dbf':'')+(o.hit?' hit':'')+'" style="width:'+(o.w||54)+'px">'+pkImg(c)+pkBd(c)+(o.tx?'<span class="pkfl">'+esc(o.tx)+'</span>':'')+'</div>';
+}
+function pkAmRow(P,hitAi){
+  var h='';for(var i=0;i<5;i++){var a=P.am[i];
+    if(a){var m=pkAm(a.id);h+='<button class="pkas f'+(hitAi===i?' hit':'')+'" data-a="pk_am" data-v="'+i+'"><b>'+esc(m.n)+'</b></button>'}
+    else h+='<div class="pkas"></div>';}
+  return '<div class="pkam">'+h+'</div>';
+}
+function pkHdr(P,mid){
+  return '<div class="pkh"><button class="pkpill" data-a="pk_menu">Menu</button><div class="pkht">'+mid+'</div><div class="pkpill gold">€'+P.money+'</div></div>';
+}
+function pkSheet(P){
+  var s=PK.sheet;if(!s)return '';var h='';
+  if(s.k==="am"){var a=P.am[s.i];if(!a){PK.sheet=null;return ''}var m=pkAm(a.id);
+    h='<h3>'+esc(m.n)+'</h3><p>'+esc(m.d)+'</p><button class="pkbtn o" data-a="pk_sell" data-v="'+s.i+'">Vendi per €'+Math.max(1,Math.floor(m.c/2))+'</button><button class="pkbtn" data-a="pk_close">Chiudi</button>';
+    if(P.phase==="play"&&PK.A)h='<h3>'+esc(m.n)+'</h3><p>'+esc(m.d)+'</p><button class="pkbtn" data-a="pk_close">Chiudi</button>';
+  }else if(s.k==="menu"){
+    h='<h3>Menu</h3><button class="pkbtn o" data-a="pk_ph">Combinazioni e livelli</button><button class="pkbtn o" data-a="pk_rulesv">Regole</button><button class="pkbtn o" data-a="pk_quitq">Abbandona la partita</button><button class="pkbtn" data-a="pk_close">Chiudi</button>';
+  }else if(s.k==="ph"){
+    h='<h3>Combinazioni</h3><div class="pkphs">'+PKT.slice().reverse().map(function(t){var v=pkBaseVal(P,t);return '<div class="pkphr"><span>'+PKN[t]+' <small>liv. '+pkLv(P,t)+'</small></span><b>'+v[0]+' × '+v[1]+'</b></div>'}).join("")+'</div><button class="pkbtn" data-a="pk_close">Chiudi</button>';
+  }else if(s.k==="quit"){
+    h='<h3>Abbandonare la partita?</h3><p>Perdi i progressi di questa partita.</p><button class="pkbtn o" data-a="pk_quit">Sì, abbandona</button><button class="pkbtn" data-a="pk_close">Continua a giocare</button>';
+  }
+  return '<div class="pkbk" data-a="pk_close"></div><div class="pksh">'+h+'</div>';
+}
+function pkCards(P,ids,w,act){return ids.map(function(id){var c=pkC(P,id);return act?'<button class="pkpk" data-a="'+act+'" data-v="'+id+'">'+pkCard(P,c,{w:w})+'</button>':pkCard(P,c,{w:w})}).join("")}
+function vPKHome(){
+  var has=false,d=null;try{d=JSON.parse(ls("gdp_pkr")||"null");has=!!(d&&d.deck&&d.phase!=="over"&&d.phase!=="win")}catch(e){}
+  var b={};try{b=JSON.parse(ls("gdp_pkb")||"{}")||{}}catch(e){}
+  var fan="";[["10S",-24],["JS",-12],["QS",0],["KS",12],["AS",24]].forEach(function(a,i){fan+='<img class="pkfn" src="carte/'+a[0]+'.webp" alt="" style="transform:rotate('+a[1]+'deg);margin-left:'+(i?-34:0)+'px">'});
+  return topbar(back("go","hub"),'<button class="pkpill" data-a="pk_rulesv">Regole</button>')+'<div class="pkfan">'+fan+'</div><div class="pkttl"><div class="pkbig">Poker</div><div class="pksub">Roguelike</div></div>'+
+  '<p class="pkp">Costruisci mani di poker, compra amuleti e supera 8 tavoli da 3 sfide.</p>'+
+  '<button class="pkbtn" data-a="pk_new">Nuova partita</button>'+
+  (has?'<button class="pkbtn o" data-a="pk_cont">Continua · tavolo '+d.ante+', '+PKBN[d.bl].toLowerCase()+'</button>':'')+
+  '<div class="pkgrow"></div><div class="pkft">'+(b.sc?'Record: tavolo '+b.ante+', '+PKBN[b.bl].toLowerCase():'Nessun record')+(b.w?' · vittorie '+b.w:'')+'</div><div class="pkft" style="opacity:.5">versione '+APPV+'</div>';
+}
+function vPKRules(){
+  return topbar(back("go",PK.P?"pkg":"pkh"),"")+'<h2>Poker Roguelike</h2><div class="pkru">'+
+  '<h4>Come si gioca</h4><p>Superare un tavolo significa vincere 3 sfide: piccola, grande e boss. In ogni sfida devi raggiungere un punteggio entro un numero limitato di mani.</p>'+
+  '<h4>Una mano</h4><p>Hai 8 carte. Ne scegli fino a 5 e le giochi: formano una combinazione di poker (coppia, tris, scala, colore…). Il punteggio è fiches × moltiplicatore. Ogni combinazione ha valori base, e solo le carte che formano la combinazione danno le loro fiches.</p>'+
+  '<h4>Scarti</h4><p>Puoi scartare fino a 5 carte per pescarne di nuove. Gli scarti sono limitati.</p>'+
+  '<h4>Jolly</h4><p>I due jolly del mazzo valgono come qualsiasi carta.</p>'+
+  '<h4>Negozio</h4><p>Dopo ogni sfida vinta spendi i soldi in amuleti (5 posti), allenamenti che fanno salire di livello una combinazione, sigilli che potenziano una carta e potature che tolgono una carta dal mazzo. Ogni €5 che tieni ti dà €1 di interesse, fino a €5.</p>'+
+  '<h4>Boss</h4><p>Ogni boss ha una regola cattiva. La vedi già quando scegli la sfida.</p>'+
+  '<h4>Saltare</h4><p>Puoi saltare la sfida piccola o la grande per prendere €5, ma salti anche il negozio.</p></div>';
+}
+function vPKSel(P){
+  var h=pkHdr(P,'Tavolo '+P.ante+' di 8')+pkAmRow(P);
+  h+='<div class="pkbl">';
+  for(var i=0;i<3;i++){
+    var st=i<P.bl?"dn":(i===P.bl?"cur":"up"),tg=Math.round(PKBASE[P.ante-1]*PKBM[i]);
+    var b=i===2?pkBossText(P.boss[P.ante-1]):null;
+    h+='<div class="pkb '+st+'"><div class="pkbr"><b>'+(i===2?'Boss: '+esc(b.n):PKBN[i])+'</b><span>'+(st==="dn"?"superata":(st==="cur"?"tocca a te":""))+'</span></div><div class="pks">Punteggio '+tg+' · premio €'+PKREW[i]+'</div>'+(b?'<div class="pkrl">'+esc(b.d)+'</div>':'')+
+    (st==="cur"?'<div class="pkr2"><button class="pkbtn" data-a="pk_start">Gioca</button>'+(i<2?'<button class="pkbtn o" data-a="pk_skip">Salta e prendi €5</button>':'')+'</div>':'')+'</div>';
+  }
+  return h+'</div>';
+}
+function vPKPlay(P){
+  var A=PK.A,lim=pkLim(P),tg=pkTarget(P),b=pkBoss(P),st=A&&A.i>=0&&A.i<A.res.steps.length?A.res.steps[A.i]:null;
+  var shown=P.score-(A?A.res.total:0)+(A&&A.done?A.res.total:0);
+  var h=pkHdr(P,'Tavolo '+P.ante+' · '+(P.bl===2?'Boss':PKBN[P.bl]));
+  h+='<div class="pkp2"><div class="pkrow"><span>Da battere</span><b class="pktg">'+tg+'</b></div><div class="pkbar"><i style="width:'+Math.min(100,Math.round(shown/tg*100))+'%"></i></div><div class="pkrow"><span>Adesso</span><b>'+shown+'</b></div></div>';
+  if(b){var bt=pkBossText(b);h+='<div class="pkbs"><b>'+esc(bt.n)+'</b>: '+esc(bt.d)+'</div>'}
+  h+=pkAmRow(P,st&&st.k==="am"?st.ai:-1);
+  h+='<div class="pkcn"><div><b>'+P.hands+'</b><small>Mani</small></div><div><b>'+P.disc+'</b><small>Scarti</small></div><div><b>'+P.draw.length+'</b><small>Mazzo</small></div></div>';
+  /* tavolo */
+  var ro='',pl='';
+  if(A){
+    var ev=A.res;
+    ro='<div class="pkro"><div class="pkhn">'+PKN[ev.t]+' · liv. '+pkLv(P,ev.t)+'</div><div class="pkcm"><span class="c1">'+(A.ch||0)+'</span> × <span class="c2">'+(A.mu||0)+'</span>'+(A.done?' = <b>'+ev.total+'</b>':'')+'</div><div class="pkhn sm">'+(st&&st.k==="am"?esc(pkAm(P.am[st.ai].id).n)+': '+esc(st.tx):(st&&st.k==="card"?esc(st.tx):'&nbsp;'))+'</div></div>';
+    pl=A.cards.map(function(c,i){var hit=st&&st.k!=="base"&&st.i===i,sc=ev.sc.indexOf(i)>=0;return pkCard(P,c,{w:56,hit:hit,tx:hit?st.tx:""})}).join("");
+  }else{
+    var ids=pkOrd(P,PK.sel);
+    if(ids.length){var e=pkEval(ids.map(function(id){return pkC(P,id)})),bv=pkBaseVal(P,e.t);ro='<div class="pkro"><div class="pkhn">'+PKN[e.t]+' · liv. '+pkLv(P,e.t)+'</div><div class="pkcm"><span class="c1">'+bv[0]+'</span> × <span class="c2">'+bv[1]+'</span></div><div class="pkhn sm">&nbsp;</div></div>'}
+    else ro='<div class="pkro"><div class="pkhn sm">Scegli fino a '+lim.max+' carte da giocare</div></div>';
+  }
+  h+='<div class="pktb"><div class="pkdk"><img src="carte/back.webp" alt="">'+P.draw.length+'</div>'+ro+'<div class="pkpr">'+pl+'</div></div>';
+  /* mano */
+  var n=P.hand.length,W=Math.min(460,window.innerWidth)-28,w=Math.min(60,Math.floor(W/(1+0.66*Math.max(0,n-1)))),step=n>1?Math.min((W-w)/(n-1),w*0.74):0,tw=w+step*(n-1),x0=(W-tw)/2;
+  var hh='';P.hand.forEach(function(id,i){var c=pkC(P,id),sel=PK.sel.indexOf(id)>=0,deb=pkDeb(P,c);hh+='<button class="pkcd'+(sel?' sel':'')+(deb?' dbf':'')+'" data-a="pk_c" data-v="'+id+'" style="left:'+Math.round(x0+i*step)+'px;width:'+w+'px">'+pkImg(c)+pkBd(c)+'</button>'});
+  h+='<div class="pkhd" style="height:'+Math.round(w*1.4+20)+'px">'+hh+'</div>';
+  var dis=!!A;
+  h+='<div class="pkbt"><button class="pkbtn" data-a="pk_play"'+(dis?' disabled':'')+'>Gioca'+(PK.sel.length?' '+PK.sel.length+(PK.sel.length===1?' carta':' carte'):'')+'</button><button class="pkbtn o" data-a="pk_disc"'+(dis||P.disc<1?' disabled':'')+'>Scarta</button></div>';
+  h+='<div class="pkso"><span>Ordina</span><button class="pkpill'+(PK.sort==="r"?' on':'')+'" data-a="pk_sort" data-v="r">Numero</button><button class="pkpill'+(PK.sort==="s"?' on':'')+'" data-a="pk_sort" data-v="s">Seme</button></div>';
+  return h;
+}
+function vPKPay(P){
+  var y=P.pay;
+  var rows=[['Sfida superata',y.rew],['Mani non usate ('+y.hl+')',y.hl]];
+  if(y.eco)rows.push(['Amuleti',y.eco]);if(y.gold)rows.push(['Carte oro in mano',y.gold]);rows.push(['Interessi',y.it]);
+  return pkHdr(P,'Sfida superata')+'<div class="pkcen"><div class="pkbig sm">'+(P.bl===2?'Tavolo '+P.ante+' superato':PKBN[P.bl]+' superata')+'</div><p class="pkp">Punteggio '+P.score+'</p><div class="pkp2">'+rows.map(function(r){return '<div class="pkrow"><span>'+r[0]+'</span><b>+€'+r[1]+'</b></div>'}).join("")+'<div class="pkrow tot"><span>Totale</span><b>€'+y.tot+'</b></div></div></div><button class="pkbtn" data-a="pk_pay">'+(P.bl===2&&P.ante>=8?'Continua':'Vai al negozio')+'</button>';
+}
+function vPKShop(P){
+  var h=pkHdr(P,'Negozio')+pkAmRow(P)+'<div class="pkshp">';
+  P.shop.forEach(function(it,i){
+    var t,d;
+    if(it.t==="a"){var m=pkAm(it.id);t=m.n;d=m.d}
+    else if(it.t==="l"){var v=pkBaseVal(P,it.h),b=PKB[it.h];t='Allenamento: '+PKN[it.h];d='Sale al livello '+(pkLv(P,it.h)+1)+': '+(v[0]+b[2])+' × '+(v[1]+b[3])}
+    else if(it.t==="s"){t='Sigillo '+PKSL[it.k][0];d=PKSL[it.k][1]+'. Lo applichi a una carta (ne scegli una su 3).'}
+    else{t='Potatura';d='Togli una carta dal mazzo (ne scegli una su 3). Mazzo: '+P.deck.length+' carte.'}
+    h+='<div class="pksi'+(it.sold?' sold':'')+'"><div><b>'+esc(t)+'</b><span>'+esc(d)+'</span></div>'+(it.sold?'<em>Preso</em>':'<button class="pkbuy'+(P.money<it.c?' no':'')+'" data-a="pk_buy" data-v="'+i+'">€'+it.c+'</button>')+'</div>';
+  });
+  h+='</div><div class="pkbt"><button class="pkbtn o" data-a="pk_rr">Ricarica €'+(3+P.rr)+'</button><button class="pkbtn" data-a="pk_next">Prossima sfida</button></div>';
+  return h;
+}
+function vPKPick(P){
+  var pk=P.pick,tx=pk.mode==="s"?'Scegli la carta da potenziare':'Scegli la carta da togliere';
+  return pkHdr(P,pk.mode==="s"?'Sigillo '+PKSL[pk.k][0]:'Potatura')+'<div class="pkcen"><p class="pkp">'+tx+'</p><div class="pkpicks">'+pkCards(P,pk.cards,78,"pk_pick")+'</div></div>';
+}
+function vPKEnd(P,win){
+  return topbar('','')+'<div class="pkcen"><div class="pkbig sm">'+(win?'Hai vinto!':'Partita finita')+'</div><p class="pkp">'+(win?'Hai superato tutti e 8 i tavoli.':'Ti sei fermato al tavolo '+P.ante+', '+PKBN[P.bl].toLowerCase()+' (punteggio '+P.score+' su '+pkTarget(P)+').')+'</p></div><button class="pkbtn" data-a="pk_new">Nuova partita</button><button class="pkbtn o" data-a="pk_home">Torna al menu</button>';
+}
+function vPKGame(){
+  var P=PK.P;if(!P){U.screen="pkh";return vPKHome()}
+  if(P.phase==="play"&&!PK.A)pkResolve();
+  var h;
+  if(P.pick)h=vPKPick(P);
+  else switch(P.phase){case "select":h=vPKSel(P);break;case "play":h=vPKPlay(P);break;case "payout":h=vPKPay(P);break;case "shop":h=vPKShop(P);break;case "win":h=vPKEnd(P,true);break;default:h=vPKEnd(P,false)}
+  return '<div class="pkr">'+h+'</div>'+pkSheet(P);
+}
+function pkResolve(){
+  var P=PK.P;if(!P||P.phase!=="play")return;
+  var ck=pkCheck(P);
+  if(ck==="win"){pkClear(P)}
+  else if(ck==="lose"){P.phase="over";pkFinish();return}
+  else{pkRefill(P);pkSortHand(P,PK.sort)}
+  pkSave();
+}
+function pkStep(){
+  var A=PK.A;if(!A)return;
+  A.i++;
+  if(A.i>=A.res.steps.length){A.done=true;render();PK.tm=setTimeout(function(){PK.A=null;pkResolve();render()},1000);return}
+  var st=A.res.steps[A.i];A.ch=st.c;A.mu=st.m;render();
+  PK.tm=setTimeout(pkStep,st.k==="base"?550:(A.res.steps.length>16?210:340));
+}
+function pkDoPlay(){
+  var P=PK.P,ids=pkOrd(P,PK.sel),er=pkCanPlay(P,ids);
+  if(er){toast(er);return}
+  var cs=ids.map(function(id){return pkC(P,id)}),res=pkScore(P,cs);
+  PK.A={cards:cs.map(function(c){return {id:c.id,r:c.r,s:c.s,e:c.e}}),res:res,i:-1,ch:0,mu:0,done:false};
+  PK.sel=[];pkCommitPlay(P,ids,res);pkSave();render();
+  PK.tm=setTimeout(pkStep,300);
+}
+function pkClick(a,v){
+  var P=PK.P;
+  switch(a){
+    case "pk_new":clearTimeout(PK.tm);PK.A=null;PK.P=pkNewRun();PK.sel=[];PK.sheet=null;pkSave();U.screen="pkg";render();return;
+    case "pk_cont":if(pkLoad()){PK.A=null;PK.sel=[];PK.sheet=null;U.screen="pkg";render()}return;
+    case "pk_home":PK.P=null;U.screen="pkh";render();return;
+    case "pk_rulesv":PK.sheet=null;U.screen="pkr";render();return;
+  }
+  if(!P)return;
+  switch(a){
+    case "pk_menu":PK.sheet={k:"menu"};render();return;
+    case "pk_close":PK.sheet=null;render();return;
+    case "pk_ph":PK.sheet={k:"ph"};render();return;
+    case "pk_quitq":PK.sheet={k:"quit"};render();return;
+    case "pk_quit":clearTimeout(PK.tm);PK.A=null;PK.P=null;ls("gdp_pkr","");PK.sheet=null;U.screen="pkh";render();return;
+    case "pk_am":PK.sheet={k:"am",i:+v};render();return;
+    case "pk_sell":pkSell(P,+v);PK.sheet=null;pkSave();render();return;
+    case "pk_start":pkStartBlind(P);PK.sel=[];pkSortHand(P,PK.sort);pkSave();render();return;
+    case "pk_skip":pkSkip(P);pkSave();render();return;
+    case "pk_c":if(PK.A)return;var ix=PK.sel.indexOf(v);if(ix>=0)PK.sel.splice(ix,1);else if(PK.sel.length<5)PK.sel.push(v);else toast("Massimo 5 carte");render();return;
+    case "pk_sort":PK.sort=v;pkSortHand(P,v);render();return;
+    case "pk_play":if(!PK.A)pkDoPlay();return;
+    case "pk_disc":
+      if(PK.A)return;if(!PK.sel.length){toast("Scegli le carte da scartare");return}
+      if(P.disc<1){toast("Niente più scarti");return}
+      pkDiscard(P,PK.sel.slice());PK.sel=[];pkSortHand(P,PK.sort);pkSave();render();return;
+    case "pk_pay":pkAfterPay(P);pkSave();if(P.phase==="win")pkFinish();render();return;
+    case "pk_buy":var m=pkBuy(P,+v);if(m)toast(m);pkSave();render();return;
+    case "pk_rr":var m2=pkReroll(P);if(m2)toast(m2);pkSave();render();return;
+    case "pk_pick":pkPickDo(P,v);pkSave();render();return;
+    case "pk_next":pkNextBlind(P);pkSave();render();return;
+  }
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-a]");if(!b||b.disabled)return;
+  var a=b.dataset.a;if(a.indexOf("pk_")!==0)return;
+  pkClick(a,b.dataset.v);
+});
 
 /* ===== LUPI ===== */
 var LPR={lupo:{n:"Lupo",e:"🐺",d:"Ogni notte i lupi scelgono chi sbranare. Di giorno fingi di essere un abitante. Vinci quando i lupi sono tanti quanti gli altri."},
