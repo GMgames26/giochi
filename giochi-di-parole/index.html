@@ -587,7 +587,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="17/12 · 09:58";
+var APPV="17/12 · 10:12";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -1546,8 +1546,93 @@ Gelateria|Cono,Gusti,Freddo,Estate,Coppetta
 Pasticceria|Dolci,Cornetto,Torte,Paste,Bar
 Ristorante|Tavolo,Cameriere,Menù,Mangiare,Cena
 Hotel|Camera,Dormire,Receptionist,Vacanza,Prenotare`.split("\n").map(function(l){var p=l.split("|");return {w:p[0],t:p[1].split(",")}});
+var TCARDS18=`Preliminari|baci,coccole,letto,prima,eccitare
+Lingerie|intimo,pizzo,sexy,reggiseno,mutandine
+Spogliarello|ballare,vestiti,togliere,nudo,palo
+Preservativo|protezione,gravidanza,gomma,sicuro,farmacia
+Orgasmo|piacere,finire,climax,urlare,culmine
+Sexting|messaggi,foto,hot,telefono,nudi
+Amante|tradire,segreto,relazione,doppia vita,corna
+Una botta e via|sconosciuto,notte,sesso,mattina,rivedersi
+Massaggio|olio,mani,schiena,relax,finale
+Manette|polsi,polizia,letto,legare,giochi
+Stuzzicare|provocare,flirtare,eccitare,sguardi,giocare
+Camera da letto|dormire,letto,matrimoniale,notte,coppia
+Fantasia erotica|sogno,segreta,sesso,immaginare,desiderio
+Flirtare|provarci,occhiolino,sedurre,corteggiare,complimenti
+Vibratore|giocattolo,batterie,piacere,solitario,negozio
+Reggiseno|seno,taglia,ferretto,intimo,slacciare
+Notte di passione|letto,amore,sesso,caldo,lenzuola
+Gelosia|ex,partner,controllare,sospetto,scenata
+Posizione del Kamasutra|libro,sesso,indiana,acrobatica,coppia
+Hotel a ore|stanza,notte,sesso,pagare,nascosto
+Doccia insieme|acqua,bagno,nudi,sapone,coppia
+Scambista|coppie,scambio,club,sesso,swinger
+Doppio senso|battuta,malizia,frase,ridere,volgare
+Primo appuntamento|cena,cinema,conoscersi,emozione,bacio
+Ex|fidanzato,lasciare,passato,relazione,storia
+Cotta|piacere,innamorato,adolescente,scuola,simpatia
+Infermiera sexy|costume,camice,travestimento,ospedale,gioco
+Strip poker|carte,vestiti,perdere,gioco,togliersi
+Occhi dolci|sguardo,provocare,flirt,seduzione,ciglia
+Appuntamento al buio|sconosciuto,incontro,amici,cena,sorpresa
+Dopo-sbornia|mal di testa,mattina,ieri,bere,ricordare
+Bacio sul collo|labbra,pelle,brividi,sussurrare,orecchio
+Tacchi a spillo|scarpe,alti,sexy,donna,camminare
+Cameriera sexy|costume,grembiule,travestimento,gioco,pizzo
+Letto matrimoniale|dormire,due,coppia,materasso,piazze
+Sedurre|conquistare,ammaliare,provocare,fascino,corteggiare
+Scollatura|seno,vestito,profonda,sexy,decolleté
+Boxer|mutande,uomo,intimo,pantaloncini,cotone
+Perizoma|intimo,filo,sedere,mutandine,sexy
+Tanga|costume,mare,intimo,filo,mutandine
+Candele|cena,romantico,cera,fiamma,atmosfera
+Cioccolato fondente|dolce,cacao,amaro,afrodisiaco,tavoletta
+Afrodisiaco|cibo,eccitare,ostriche,desiderio,effetto
+Ostriche|mare,limone,mollusco,cena,afrodisiaco
+Frusta|cavallo,cuoio,colpire,gioco,sadomaso
+Benda sugli occhi|buio,vedere,fiducia,gioco,sorpresa
+Gioco di ruolo|travestirsi,finto,fantasia,personaggi,coppia
+Pizzo|tessuto,intimo,merletto,bianco,sposa
+Pettorali|palestra,petto,muscoli,allenamento,uomo
+Addominali|pancia,palestra,scolpiti,tartaruga,muscoli
+Culo|sedere,dietro,sedile,pantaloni,fondoschiena
+Occhiolino|strizzare,ammiccare,flirt,complicità,occhio
+Mano sulla coscia|toccare,gamba,sotto il tavolo,provocare,cena
+Bagno caldo|vasca,schiuma,acqua,relax,candele
+Schiuma|bagno,sapone,vasca,bolle,shampoo
+Corteggiamento|fiori,cena,complimenti,conquista,uscire
+Sussurrare|voce bassa,orecchio,segreto,piano,parlare
+Rossetto rosso|labbra,trucco,sexy,seduzione,baci
+Profumo seducente|odore,collo,fragranza,fascino,spruzzare
+Camicia sbottonata|petto,aperta,bottoni,uomo,sexy
+Vestito aderente|attillato,corpo,sera,fasciare,sexy
+Lap dance|ballare,ginocchia,spogliarello,locale,provocare
+Cubista|discoteca,ballare,pedana,locale,spettacolo
+Night club|locale,ballare,notte,spogliarelliste,discoteca
+Corsetto|stringere,vita,intimo,lacci,busto
+Calze a rete|gambe,nere,intimo,sexy,collant
+Notte di nozze|sposi,matrimonio,letto,primo,albergo
+Luna di miele|viaggio,sposi,romantico,dopo,vacanza
+Convivenza|casa,vivere insieme,coppia,spese,trasloco
+Tradimento|corna,partner,scoperto,bugia,infedele
+Vicino rumoroso|muro,notte,sentire,gemiti,condominio
+Videochiamata hot|schermo,lontano,nudo,webcam,telefono
+Chat piccante|messaggi,whatsapp,foto,flirtare,nascosta
+Foto osé|scatto,nudo,inviare,selfie,privata
+Appuntamento sull’app|incontri,match,tinder,sconosciuto,profilo
+Match|app,incontri,scorrere,profilo,coppia
+Tette|seno,reggiseno,donna,coppa,scollatura
+Cazzo|uomo,pene,esclamazione,volgare,insulto
+Slip|mutande,intimo,uomo,costume,cotone
+Durello|eccitato,uomo,erezione,mattina,pantaloni
+Playboy|seduttore,donnaiolo,conquiste,rivista,donne
+Sgualdrina|donna,facile,insulto,provocante,volgare
+Prostituta|strada,soldi,sesso,marciapiede,pagare
+Escort|accompagnatrice,compagnia,pagare,lusso,annunci
+Vecchietto arrapato|anziano,nonno,provarci,donne,bavoso`.split("\n").map(function(l){var p=l.split("|");return {w:p[0],t:p[1].split(",")}});
 
-var tcfg={max:6,rounds:2,dur:60,tabu:5,skipOn:true,skipN:3};
+var tcfg={max:6,rounds:2,dur:60,tabu:5,skipOn:true,skipN:3,hot:0};
 try{var tsv=JSON.parse(ls("gdp_tcfg")||"null");if(tsv)for(var tk in tcfg)if(tk in tsv)tcfg[tk]=tsv[tk]}catch(e){}
 var T=null,TH=null,thb=null;
 function tsave(){ls("gdp_tcfg",JSON.stringify(tcfg))}
@@ -1576,7 +1661,7 @@ async function createT(){if(!OWN)return;
   var code=newCode("tab-");U.code=code;U.err="";U.screen="tab-game";T=null;skew=0;render();
   net=await openNet(code,"tab-");bindT();
   TH={deck:null,di:0,botNext:0,readyAt:0};
-  T={game:"t",v:1,t:Date.now(),code:code,cfg:{max:tcfg.max,rounds:tcfg.rounds,dur:tcfg.dur,tabu:tcfg.tabu,skip:tcfg.skipOn?tcfg.skipN:-1},hostId:ME.id,players:[{id:ME.id,name:ME.name}],phase:"lobby",round:0,order:[],ti:0,scores:{},tp:0,sk:0,cn:0,log:[],lastPair:-1};
+  T={game:"t",v:1,t:Date.now(),code:code,cfg:{max:tcfg.max,rounds:tcfg.rounds,dur:tcfg.dur,tabu:tcfg.tabu,hot:tcfg.hot?1:0,skip:tcfg.skipOn?tcfg.skipN:-1},hostId:ME.id,players:[{id:ME.id,name:ME.name}],phase:"lobby",round:0,order:[],ti:0,scores:{},tp:0,sk:0,cn:0,log:[],lastPair:-1};
   clearInterval(thb);thb=setInterval(function(){if(isHostT())tbroadcast()},2000);render();
 }
 async function joinT(){
@@ -1607,8 +1692,9 @@ function tStartRound(){
   T.round++;tOrder();T.ti=0;T.phase="ready";TH.readyAt=0;T.log=[];T.tp=0;tbump();
 }
 function tDraw(){
-  if(!TH.deck||TH.di>=TH.deck.length){TH.deck=shuffle(TCARDS.map(function(c,i){return i}));TH.di=0}
-  var c=TCARDS[TH.deck[TH.di++]];
+  var TC=T.cfg.hot?TCARDS18:TCARDS;
+  if(!TH.deck||TH.hotK!==!!T.cfg.hot||TH.di>=TH.deck.length){TH.hotK=!!T.cfg.hot;TH.deck=shuffle(TC.map(function(c,i){return i}));TH.di=0}
+  var c=TC[TH.deck[TH.di++]];
   T.card={w:c.w,t:c.t.slice(0,T.cfg.tabu)};T.cn++;
 }
 function tGoTurn(){
@@ -1700,6 +1786,7 @@ function vTNew(){
   '<div class="row"><p class="lbl">Numero di giocatori</p><p class="hint">Da 4 a 20, sempre a coppie</p>'+stp("max",2)+'<p class="hint mid" style="margin-top:6px">'+(tcfg.max/2)+' coppie</p></div>'+
   '<div class="row"><p class="lbl">Numero di round</p><p class="hint">Ogni giocatore descrive una volta per round</p>'+stp("rounds",1)+'</div>'+
   '<div class="row"><p class="lbl">Durata del turno</p><p class="hint">In secondi</p>'+seg("dur",[30,60,90,120],function(v){return v})+'</div>'+
+  '<div class="row"><p class="lbl">Mazzo di carte</p><p class="hint">Il mazzo 18+ ha parole per soli adulti</p>'+seg("hot",[0,1],function(v){return v?"18+ 🌶️":"Classico"})+'</div>'+
   '<div class="row"><p class="lbl">Parole tabù per carta</p><p class="hint">Più sono, più è difficile</p>'+seg("tabu",[3,4,5],function(v){return v})+'</div>'+
   '<div class="row"><div class="tgl"><div><p class="lbl">Salto delle carte</p><p class="hint">'+ss+'</p></div><button class="sw'+(tcfg.skipOn?' on':'')+'" data-a="ttog" aria-label="Salto delle carte"><i></i></button></div>'+sk+'</div>'+
   '<button class="btn" data-a="tcreate">Crea stanza</button>';
