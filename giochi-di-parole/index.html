@@ -199,6 +199,12 @@ html:has(#app.sc),html:has(#app.sc) body{background:#0d3a2e}
 #app.mp{--bg:#0e1b22;--sf:#16282f;--bd:#2c4651;--tx:#e8f6f8;--mu:#93b7c0;--ac:#2dd4bf;--on:#02221e}
 #app.sy{--bg:#12163a;--sf:#1d2350;--bd:#3b4590;--tx:#ecefff;--mu:#a9b3ec;--ac:#818cf8;--on:#0c1038}
 #app.sy .seg{flex-wrap:wrap}
+#app.yg{--bg:#0f2a24;--sf:#18403a;--bd:#2f7a6c;--tx:#eafff9;--mu:#9fd8c9;--ac:#5eead4;--on:#052e27}#app.yg .seg{flex-wrap:wrap}
+.ygl{text-align:center;font-size:14px;color:var(--mu);margin:8px 0}.ygl b{color:var(--tx)}
+.ygme{margin:8px 0}.ygc{background:var(--bg);border:1.5px solid var(--ac);border-radius:12px;padding:10px 12px;margin:6px 0;font-weight:700;font-size:17px;text-align:center}.ygc.sm{font-size:14px;padding:7px 10px;border-color:var(--bd)}
+.ygh{display:block;width:100%;background:var(--sf);border:1.5px solid var(--bd);color:var(--tx);border-radius:14px;padding:14px 12px;margin-bottom:7px;font-weight:700;font-size:16px}.ygh.sel{border-color:var(--ac);box-shadow:inset 0 0 0 2px var(--ac)}
+.ygu{background:var(--sf);border:1.5px solid var(--bd);border-radius:14px;margin-bottom:7px}.ygu.cur{border-color:var(--ac)}.ygu.lpd{opacity:.45}.ygu.lpd .ygt span{text-decoration:line-through}
+.ygt{display:flex;justify-content:space-between;align-items:center;width:100%;background:none;border:0;color:var(--tx);padding:11px 12px;font-weight:600;text-align:left}.ygt small{color:var(--mu);font-weight:500}.ygd{padding:0 12px 10px}
 .syq{width:100%;text-align:left;border:2px solid var(--bd);background:var(--sf);color:var(--tx);border-radius:16px;padding:14px;font:inherit;font-weight:700;font-size:17px;line-height:1.3;cursor:pointer;margin-bottom:8px}
 .syq:active{border-color:var(--ac)}
 .syqb{background:var(--sf);border:2px solid var(--ac);border-radius:16px;padding:12px 14px;font-weight:800;font-size:18px;line-height:1.3;text-align:center}
@@ -626,7 +632,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="17/12 · 13:05";
+var APPV="17/12 · 13:20";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -672,7 +678,7 @@ function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionSt
 var LOGO8='<svg class="logo8" viewBox="0 0 170 170" role="img" aria-label="Sal8"><rect width="170" height="170" rx="36" fill="#1f2a44"/><text x="28" y="62" font-size="44" fill="#fdf6e6" font-weight="700" style="font-family:Quicksand,sans-serif">Sal</text><g transform="rotate(-8 124 46)"><rect x="102" y="24" width="44" height="44" rx="10" fill="#fdf6e6"/><text x="124" y="62" text-anchor="middle" font-size="44" fill="#1f2a44" font-weight="700" style="font-family:Quicksand,sans-serif">8</text></g><rect x="30" y="86" width="110" height="62" rx="16" fill="#d98e2c"/><rect x="38" y="91" width="45" height="32" rx="11" fill="#f4b860"/><rect x="87" y="91" width="45" height="32" rx="11" fill="#f4b860"/><rect x="30" y="118" width="53" height="22" rx="8" fill="#f9c97a"/><rect x="87" y="118" width="53" height="22" rx="8" fill="#f9c97a"/><rect x="24" y="136" width="122" height="12" rx="6" fill="#c07a22"/><rect x="14" y="98" width="28" height="48" rx="13" fill="#e8a23c"/><rect x="128" y="98" width="28" height="48" rx="13" fill="#e8a23c"/><rect x="18" y="101" width="20" height="9" rx="4.5" fill="#f4b860"/><rect x="132" y="101" width="20" height="9" rx="4.5" fill="#f4b860"/><rect x="30" y="148" width="9" height="11" rx="2.5" fill="#c07a22"/><rect x="131" y="148" width="9" height="11" rx="2.5" fill="#c07a22"/></svg>';
 var OWN_SALT="sal8-v1",OWN_HASH="2c9b49469ce2be91f0a0a25765eebc6bd8b309ff4fed16f71ff2fdb0b4db7051";
 var OWN=false;try{OWN=localStorage.getItem("gdp_own")===OWN_HASH}catch(e){}
-var GCL={"bur-":"4","mac-":"5","imp-":"A","ncc-":"B","tab-":"C","s40-":"D","bri-":"E","wor-":"F","sca-":"G","dam-":"H","for-":"J","tri-":"K","nav-":"L","gob-":"M","sap-":"N","skb-":"P","idv-":"Q","ldd-":"R","sco-":"S","tre-":"T","set-":"U","mem-":"V","hgm-":"W","lup-":"X","pro-":"Y","mop-":"Z","cup-":"2","say-":"3"};
+var GCL={"bur-":"4","mac-":"5","imp-":"A","ncc-":"B","tab-":"C","s40-":"D","bri-":"E","wor-":"F","sca-":"G","dam-":"H","for-":"J","tri-":"K","nav-":"L","gob-":"M","sap-":"N","skb-":"P","idv-":"Q","ldd-":"R","sco-":"S","tre-":"T","set-":"U","mem-":"V","hgm-":"W","lup-":"X","pro-":"Y","mop-":"Z","cup-":"2","say-":"3","yog-":"6"};
 var ME={id:ss("gdp_id")||rid(),name:(ls("gdp_name")||"").slice(0,12)};
 ss("gdp_id",ME.id);
 var cfg={max:6,imp:1,turns:2,rounds:3,cat:true,timer:3,last:true};
@@ -873,6 +879,7 @@ function vHub(){
   '<button class="gm pink" data-a="go" data-v="pbh"><i class="ti ti-users-group"></i><div><b>Chi è più probabile?</b><span>Una domanda, tutti votano un amico</span></div></button>'+
   '<button class="gm mint" data-a="go" data-v="mph"><i class="ti ti-arrows-split-2"></i><div><b>Preferiresti…?</b><span>Dilemmi: scegli e indovina la maggioranza</span></div></button>'+
   '<button class="gm viol" data-a="go" data-v="syh"><i class="ti ti-message-circle-question"></i><div><b>Say Anything</b><span>Risposte strane: il Giudice sceglie, gli altri indovinano</span></div></button>'+
+  '<button class="gm coral" data-a="go" data-v="ygh"><i class="ti ti-yoga"></i><div><b>Yogi</b><span>Sfide con il corpo: l’ultimo che resiste vince</span></div></button>'+
   '<button class="gm pink" data-a="go" data-v="cph"><i class="ti ti-cake"></i><div><b>Cupcake Time</b><span>Carte caotiche e minigiochi dal vivo: arriva a 10!</span></div></button>'+
   '<button class="gm coral" data-a="go" data-v="hgh"><i class="ti ti-skull"></i><div><b>Impiccato</b><span>Uno sceglie la parola, gli altri la indovinano</span></div></button>'+
   '<button class="gm sky" data-a="go" data-v="suh"><i class="ti ti-numbers"></i><div><b>Sudoku</b><span>3 livelli, appunti, massimo 3 errori</span></div></button>'+
@@ -1002,7 +1009,7 @@ function render(){
   if(U.screen==="car"){preDeck("n");preDeck("f")}else if(U.screen.indexOf("bri")===0)preDeck("n");else if(U.screen.indexOf("s40")===0||/^(bu|mv)[hnjrg]$/.test(U.screen))preDeck("f");
   if(!OWN&&!GATE_OK.test(U.screen))U.screen=U.err?"gsj":"gst";
   var app=$("#app");app.className=U.screen==="hub"?"":(U.screen.indexOf("ncc")===0?"ncc":(U.screen.indexOf("tab")===0?"tab":((U.screen.indexOf("car")===0||U.screen.indexOf("s40")===0||U.screen.indexOf("bri")===0||U.screen.indexOf("cg")===0)?"car":(U.screen.indexOf("wor")===0?"wor":(U.screen==="tav"||/^tv/.test(U.screen)?"tav":"imp")))));
-  if(U.screen.indexOf("sd")===0)app.className="sd";else if(/^sk[hnjrg]$/.test(U.screen))app.className="sk";if(/^id[hnjrg]$/.test(U.screen))app.className="idv";if(/^ld[hnjrg]$/.test(U.screen))app.className="ld";if(/^mm[hnjrg]$/.test(U.screen))app.className="mm";if(/^hg[hnjrg]$/.test(U.screen))app.className="hg";if(/^pb[hnjrg]$/.test(U.screen))app.className="pb";if(/^mp[hnjrg]$/.test(U.screen))app.className="mp";if(/^sy[hnjrg]$/.test(U.screen))app.className="sy";if(/^(bu|mv)[hnjrg]$/.test(U.screen))app.className="car";if(/^cp[hnjrg]$/.test(U.screen))app.className="cp";if(/^lp[hnjrg]$/.test(U.screen))app.className="lp";if(/^sc[hgra]$/.test(U.screen))app.className="sc";
+  if(U.screen.indexOf("sd")===0)app.className="sd";else if(/^sk[hnjrg]$/.test(U.screen))app.className="sk";if(/^id[hnjrg]$/.test(U.screen))app.className="idv";if(/^ld[hnjrg]$/.test(U.screen))app.className="ld";if(/^mm[hnjrg]$/.test(U.screen))app.className="mm";if(/^hg[hnjrg]$/.test(U.screen))app.className="hg";if(/^pb[hnjrg]$/.test(U.screen))app.className="pb";if(/^mp[hnjrg]$/.test(U.screen))app.className="mp";if(/^sy[hnjrg]$/.test(U.screen))app.className="sy";if(/^(bu|mv)[hnjrg]$/.test(U.screen))app.className="car";if(/^yg[hnjrg]$/.test(U.screen))app.className="yg";if(/^cp[hnjrg]$/.test(U.screen))app.className="cp";if(/^lp[hnjrg]$/.test(U.screen))app.className="lp";if(/^sc[hgra]$/.test(U.screen))app.className="sc";
   try{var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute("content",app.className==="sc"?"#0d3a2e":"#1f2a44")}catch(e){}if(/^su[hg]$/.test(U.screen))app.className="su"+(SUC.theme==="chiaro"?" sul":"");if(U.screen==="gst"||U.screen==="gsj")app.className="";if(/^sk/.test(U.screen))skLoad();
   var h="";
   switch(U.screen){
@@ -1017,7 +1024,7 @@ function render(){
     case "mmh":h=MM.vHome();break;case "mmn":h=MM.vNew();break;case "mmj":h=MM.vJoin();break;case "mmr":h=MM.vRules();break;case "mmg":h=MM.vGame();break;
     case "hgh":h=HG.vHome();break;case "hgn":h=HG.vNew();break;case "hgj":h=HG.vJoin();break;case "hgr":h=HG.vRules();break;case "hgg":h=HG.vGame();break;
     case "lph":h=LP.vHome();break;case "lpn":h=LP.vNew();break;case "lpj":h=LP.vJoin();break;case "lpr":h=LP.vRules();break;case "lpg":h=LP.vGame();break;
-    case "buh":h=BU.vHome();break;case "bun":h=BU.vNew();break;case "buj":h=BU.vJoin();break;case "bur":h=BU.vRules();break;case "bug":h=BU.vGame();break;case "mvh":h=MV.vHome();break;case "mvn":h=MV.vNew();break;case "mvj":h=MV.vJoin();break;case "mvr":h=MV.vRules();break;case "mvg":h=MV.vGame();break;case "syh":h=SY.vHome();break;case "syn":h=SY.vNew();break;case "syj":h=SY.vJoin();break;case "syr":h=SY.vRules();break;case "syg":h=SY.vGame();break;case "mph":h=MP.vHome();break;case "mpn":h=MP.vNew();break;case "mpj":h=MP.vJoin();break;case "mpr":h=MP.vRules();break;case "mpg":h=MP.vGame();break;
+    case "buh":h=BU.vHome();break;case "bun":h=BU.vNew();break;case "buj":h=BU.vJoin();break;case "bur":h=BU.vRules();break;case "bug":h=BU.vGame();break;case "mvh":h=MV.vHome();break;case "mvn":h=MV.vNew();break;case "mvj":h=MV.vJoin();break;case "mvr":h=MV.vRules();break;case "mvg":h=MV.vGame();break;case "ygh":h=YG.vHome();break;case "ygn":h=YG.vNew();break;case "ygj":h=YG.vJoin();break;case "ygr":h=YG.vRules();break;case "ygg":h=YG.vGame();break;case "syh":h=SY.vHome();break;case "syn":h=SY.vNew();break;case "syj":h=SY.vJoin();break;case "syr":h=SY.vRules();break;case "syg":h=SY.vGame();break;case "mph":h=MP.vHome();break;case "mpn":h=MP.vNew();break;case "mpj":h=MP.vJoin();break;case "mpr":h=MP.vRules();break;case "mpg":h=MP.vGame();break;
     case "cph":h=CP.vHome();break;case "cpn":h=CP.vNew();break;case "cpj":h=CP.vJoin();break;case "cpr":h=CP.vRules();break;case "cpg":h=CP.vGame();break;
     case "pbh":h=PB.vHome();break;case "pbn":h=PB.vNew();break;case "pbj":h=PB.vJoin();break;case "pbr":h=PB.vRules();break;case "pbg":h=PB.vGame();break;
     case "suh":h=vSUHome();break;case "sug":h=vSUGame();break;case "sch":h=vSCHome();break;case "scg":h=vSCGame();break;case "scr":h=vSCRules();break;case "sca":h=vSCAch();break;
@@ -1033,7 +1040,7 @@ function render(){
   if(fk!==null){var ne=document.querySelector('.crin[data-ri="'+fk+'"]');if(ne){ne.focus();try{ne.setSelectionRange(fp,fp)}catch(er){}}}
 }
 function tick(){
-  tickN();tickT();tickK();tickB();tickW();tickG();tickC();tickS();tickSK();tickI();tickL();tickMM();tickHG();tickLP();tickPB();tickMP();tickSY();tickMV();tickBU();tickCP();tickSU();
+  tickN();tickT();tickK();tickB();tickW();tickG();tickC();tickS();tickSK();tickI();tickL();tickMM();tickHG();tickLP();tickPB();tickMP();tickSY();tickYG();tickMV();tickBU();tickCP();tickSU();
   if(!G||G.phase!=="discuss")return;
   var left=Math.max(0,Math.round((G.endsAt+skew-Date.now())/1000));
   var e=$("#tm");if(e)e.textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");
@@ -7054,6 +7061,149 @@ BU.click=function(a,b){
 };
 
 [BU,MV].forEach(function(R){var f=R.vHome;R.vHome=function(){return f().replace('data-v="hub"','data-v="car"')}});
+/* ===== YOGI ===== */
+var YGC=["Pollice destro verso il basso","Pollice sinistro verso l’alto","Mignolo destro ben alzato","Indice sinistro puntato in avanti","Mano destra aperta, palmo verso l’alto","Mano sinistra chiusa a pugno","Due dita a V con la mano destra","Mano destra sul ginocchio destro","Mano sinistra sul ginocchio destro","Mano destra sulla spalla sinistra","Mano sinistra sulla nuca","Mano destra sul fianco","Mano sinistra sulla pancia","Mano destra sull’orecchio sinistro","Una mano sul mento","Una mano sulla fronte","Le due mani si toccano palmo contro palmo","Dita delle due mani intrecciate","Polsi incrociati","Braccia incrociate sul petto","Braccio destro teso in avanti","Braccio sinistro alzato sopra la testa","Mano destra sul gomito sinistro","Pollici delle due mani che si toccano","Palmo destro appoggiato sulla guancia destra","Testa inclinata verso la spalla destra","Orecchio sinistro verso la spalla sinistra","Testa all’indietro: guardi il soffitto","Mento appoggiato al petto","Occhio destro chiuso","Sopracciglio sinistro alzato","Lingua fuori","Bocca aperta a “O”","Naso arricciato","Guance gonfie","Labbra in avanti come per un bacio","Occhi incrociati","Sorriso forzato con tutti i denti in vista","Testa girata a sinistra","Gli occhi guardano sempre a destra","Un dito appoggiato sul naso","Un dito sulle labbra: silenzio","Piede destro sollevato da terra","Caviglie incrociate","Gamba destra incrociata sopra la sinistra","Punte dei piedi sollevate","Talloni sollevati","Ginocchia unite","Piedi larghi più delle spalle","Schiena dritta, staccata dallo schienale","Spalle alzate fino alle orecchie","Spalla destra abbassata","Busto inclinato in avanti","Busto ruotato verso sinistra","Una gamba tesa in avanti","Un solo piede appoggiato a terra","Pancia in dentro","Petto in fuori","Mento alzato","Gomiti larghi","Gomiti stretti ai fianchi","Piedi a papera, con le punte verso l’interno","Siediti sulla mano destra","Mano destra sul naso e mano sinistra sul mento","Saluta con la mano destra senza mai fermarti","Dondola piano il piede sinistro","Annuisci lentamente, di continuo","Una mano fa il saluto militare","Le mani formano un cuore","Mani a binocolo davanti agli occhi","Una mano a coppa dietro l’orecchio","Mani in preghiera","Un braccio dietro la schiena","Tutte e due le mani dietro la schiena","Due dita sulle labbra","Un pugno sotto il mento, come il pensatore","Una mano stringe il polso dell’altra","Un dito per parte sulle tempie","Entrambe le mani sulle ginocchia","Mani sulle cosce con i palmi verso l’alto","Mano destra ferma sulla coscia sinistra","Mani sulle orecchie","Mani appoggiate sulla testa","Mano sul cuore","Mano sinistra sulla guancia sinistra","Un braccio piegato a L","Braccia aperte come ali","Una mano sul collo","Gomito destro appoggiato sul ginocchio destro","Pollice e indice a cerchio con entrambe le mani","Mano destra sul ginocchio sinistro e mano sinistra sul ginocchio destro","Mano sinistra sul fianco destro","Mordi il labbro inferiore","Occhio sinistro chiuso e sopracciglio destro alzato","Pugno destro appoggiato sul petto"];
+function ygU(S,id){for(var i=0;i<S.units.length;i++)if(S.units[i].m.indexOf(id)>=0)return i;return -1}
+function ygAlive(S){return S.units.map(function(u,i){return u.out?-1:i}).filter(function(i){return i>=0})}
+function ygNext(S,from){var n=S.units.length,i;for(i=1;i<=n;i++){var j=(from+i)%n;if(!S.units[j].out)return j}return -1}
+function ygOut(R,ui,why){
+  var S=R.S,u=S.units[ui];if(!u||u.out)return;
+  u.out=1;u.c=[];u.h=[];S.last={k:"out",u:ui,w:why||""};
+}
+function ygTurn(R,ui){
+  /* assegna il turno a ui; chi non può giocare è eliminato */
+  var S=R.S,H=R.H,guard=0;
+  while(guard++<60){
+    var al=ygAlive(S);
+    if(al.length<=1){S.phase="over";S.win=al.length?al[0]:-1;R.bump();return}
+    if(S.units[ui].out)ui=ygNext(S,ui);
+    var u=S.units[ui];
+    if(S.cfg.mode==="cl"?!H.deck.length:!u.h.length){ygOut(R,ui,"nodeck");ui=ygNext(S,ui);continue}
+    break;
+  }
+  S.cur=ui;S.tn++;S.dn=H.deck.length;H.botAt=Date.now()+1200+Math.random()*1500;R.bump();
+}
+function ygUname(S,i){return S.units[i]?S.units[i].n:"?"}
+var YG=mkRoom({k:"yg",g:"yg",pfx:"yog-",pm:20,min:3,icon:"ti-yoga",title:"Yogi",sub:"Sfide da fare col corpo: ognuna dura fino alla fine",cfg0:{mode:"cl",teams:1},
+  newH:function(){return {deck:[],botAt:0}},
+  newS:function(){return {units:[],cur:0,tn:0,last:null,win:-1}},
+  chips:function(S){var c=S.cfg;return '<span class="chip">'+(c.mode==="cl"?'Classica':'Cattiva')+'</span> <span class="chip">'+(c.teams>1?'Squadre da '+c.teams:'Tutti contro tutti')+'</span>'},
+  newView:function(R){
+    return '<div class="row"><p class="lbl">Modalità</p><p class="hint keep">Classica: peschi una sfida a turno. Cattiva: hai 2 carte in mano e le dai agli altri.</p>'+R.seg("mode",["cl","sad"],function(v){return v==="cl"?"Classica":"Cattiva"})+'</div>'+
+    '<div class="row"><p class="lbl">Squadre</p><p class="hint keep">Se giocate in squadra, ogni squadra conta come un solo giocatore: basta che almeno uno di voi faccia ogni sfida.</p>'+R.seg("teams",[1,2,3],function(v){return v===1?"Nessuna":"Da "+v})+'</div>'},
+  rules:['Ogni sfida è una posizione del corpo (per esempio “pollice destro verso il basso”). Quando la ricevi, devi mantenerla fino alla fine della partita, anche mentre ne arrivano altre.','Modalità classica: a turno il giocatore pesca una sfida dal mazzo e la legge ad alta voce. Poi tocca al prossimo.','Modalità cattiva: ognuno ha 2 carte in mano. Al tuo turno ne scegli una e la dai a un altro giocatore, che deve rispettarla. Poi ne peschi una nuova. Il turno passa a chi ha ricevuto la carta.','Se smetti di rispettare anche solo una sfida, anche per un attimo, sei fuori. Dillo da solo: se qualcuno ti becca, chiunque può toccare il tuo nome e segnalarti. Se non c’è più una carta da pescare al tuo turno, sei fuori anche tu.','Squadre: ogni squadra conta come un giocatore. Chiunque della squadra può giocare, ma almeno uno di voi deve eseguire ogni sfida attiva, e potete darvi il cambio.','Vince l’ultimo giocatore (o squadra) rimasto.'],
+  start:function(R){
+    var S=R.S,H=R.H,c=S.cfg,ps=S.players.slice(),t=c.teams||1,k=Math.floor(ps.length/t),us=[];
+    if(t>1&&k>=2){
+      shuffle(ps);for(var i=0;i<k;i++)us.push({m:[],c:[],h:[],out:0});
+      ps.forEach(function(p,i){us[i%k].m.push(p.id)});
+    }else{ps.forEach(function(p){us.push({m:[p.id],c:[],h:[],out:0})})}
+    us.forEach(function(u){u.n=u.m.map(function(id){return R.name(id)}).join(" + ");u.bot=u.m.every(function(id){return R.pl(id).bot})?1:0});
+    S.units=us;S.win=-1;S.last=null;S.tn=0;
+    H.deck=shuffle(YGC.map(function(x,i){return i}));
+    if(c.mode==="sad")us.forEach(function(u){u.h=[H.deck.pop(),H.deck.pop()].filter(function(x){return x!==undefined})});
+    S.phase="play";
+    ygTurn(R,Math.floor(Math.random()*us.length));
+  },
+  act:function(R,a,host){
+    var S=R.S,H=R.H;if(S.phase!=="play")return;
+    var me=ygU(S,a.id);
+    if(a.type==="draw"){
+      if(S.cfg.mode!=="cl"||me!==S.cur||a.tn!==S.tn||!H.deck.length)return;
+      var ci=H.deck.pop(),u=S.units[me];u.c.push(ci);S.last={k:"got",u:me,c:ci};
+      ygTurn(R,ygNext(S,me));
+    }else if(a.type==="play"){
+      if(S.cfg.mode!=="sad"||me!==S.cur||a.tn!==S.tn)return;
+      var u2=S.units[me],to=+a.to,ix=u2.h.indexOf(+a.ci);
+      if(ix<0||!S.units[to]||S.units[to].out||to===me)return;
+      var cc=u2.h.splice(ix,1)[0];S.units[to].c.push(cc);
+      if(H.deck.length)u2.h.push(H.deck.pop());
+      S.last={k:"give",u:me,to:to,c:cc};
+      ygTurn(R,to);
+    }else if(a.type==="out"){
+      var tu=+a.u;if(!S.units[tu]||S.units[tu].out)return;
+      var wasCur=tu===S.cur;ygOut(R,tu,"foul");
+      if(ygAlive(S).length<=1||wasCur)ygTurn(R,wasCur?ygNext(S,tu):S.cur);else R.bump();
+    }
+  },
+  view:function(R,host){return ygView(R,host)},
+  reset:function(){U.ygx=-1;U.ygc=-1;U.ygh=-1}
+});
+function ygLast(S){
+  var l=S.last;if(!l)return "";
+  var t=function(c){return '“'+esc(YGC[c])+'”'};
+  if(l.k==="got")return '<b>'+esc(ygUname(S,l.u))+'</b> pesca: '+t(l.c);
+  if(l.k==="give")return '<b>'+esc(ygUname(S,l.u))+'</b> dà a <b>'+esc(ygUname(S,l.to))+'</b>: '+t(l.c);
+  return '<b>'+esc(ygUname(S,l.u))+'</b> è fuori'+(l.w==="nodeck"?' (niente da giocare)':'');
+}
+function ygView(R,host){
+  var S=R.S,mi=ygU(S,ME.id),mu=S.units[mi],sad=S.cfg.mode==="sad";
+  if(S.phase==="over"){
+    var w=S.units[S.win];
+    return R.hdr("Yogi")+'<div class="mid" style="margin-top:10px"><i class="ti ti-trophy" style="font-size:48px;color:var(--ac)"></i></div><h2>'+(w?esc(w.n)+(w.m.length>1?' vincono!':' vince!'):'Nessun vincitore')+'</h2><p class="sub">L’ultimo rimasto è il vero yogi.</p>'+
+    S.units.map(function(u,i){return '<div class="pl'+(i===S.win?' on':'')+'"><span>'+esc(u.n)+'</span><span>'+(i===S.win?'<small>in piedi</small>':'<small>fuori</small>')+'</span></div>'}).join("")+
+    '<div class="grow"></div>'+(host?'<button class="btn" data-a="yg_rematch">Nuova partita</button>':'<p class="sub">In attesa dell’host…</p>')+'<button class="btn o" data-a="yg_leave">Torna alla home</button>';
+  }
+  var cur=S.units[S.cur],mine=mi===S.cur&&!mu.out,h='';
+  h+=R.hdr("Yogi · "+ygAlive(S).length+" in gioco");
+  h+=mine?'<div class="idban me">'+(sad?'Tocca a te: scegli una carta e a chi darla':'Tocca a te: pesca una sfida')+'</div>':'<div class="idban">Tocca a <b>'+esc(cur.n)+'</b></div>';
+  if(S.last)h+='<p class="ygl">'+ygLast(S)+'</p>';
+  /* le mie sfide */
+  if(mi>=0){
+    if(mu.out)h+='<div class="card ygme"><p class="mpt">Sei fuori</p><p class="t mid" style="margin:0">Guarda gli altri e segnala chi sbaglia.</p></div>';
+    else{
+      h+='<div class="card ygme"><p class="mpt">'+(mu.m.length>1?'Le sfide della tua squadra':'Le tue sfide')+' ('+mu.c.length+')</p>'+
+      (mu.c.length?mu.c.map(function(c){return '<div class="ygc">'+esc(YGC[c])+'</div>'}).join(""):'<p class="hint mid" style="margin:0">Nessuna sfida per ora.</p>')+
+      '<button class="btn o sm" data-a="yg_o" data-v="'+mi+'">'+(U.ygc===mi?'Confermi? Sono fuori':'Ho sbagliato: sono fuori')+'</button></div>';
+    }
+  }
+  /* azione */
+  if(mine){
+    if(!sad)h+='<button class="btn" data-a="yg_draw">Pesca una sfida</button><p class="hint mid">Carte nel mazzo: '+S.dn+'</p>';
+    else{
+      h+='<p class="mpt">Le tue carte</p>'+mu.h.map(function(c){return '<button class="ygh'+(U.ygh===c?' sel':'')+'" data-a="yg_h" data-v="'+c+'">'+esc(YGC[c])+'</button>'}).join("");
+      h+='<p class="mpt" style="margin-top:10px">'+(U.ygh>=0?'Dai la carta a…':'Scegli prima una carta')+'</p>';
+      h+=S.units.map(function(u,i){return (i===mi||u.out)?'':'<button class="pl" data-a="yg_to" data-v="'+i+'"'+(U.ygh>=0?'':' disabled')+'><span>'+esc(u.n)+'</span><span><small>'+u.c.length+' sfide</small></span></button>'}).join("");
+    }
+  }
+  /* giocatori */
+  h+='<p class="mpt" style="margin-top:12px">Giocatori</p>';
+  h+=S.units.map(function(u,i){
+    var open=U.ygx===i;
+    return '<div class="ygu'+(u.out?' lpd':'')+(i===S.cur&&!u.out?' cur':'')+'"><button class="ygt" data-a="yg_x" data-v="'+i+'"><span>'+esc(u.n)+(i===mi?' (tu)':'')+'</span><small>'+(u.out?'fuori':u.c.length+(u.c.length===1?' sfida':' sfide'))+'</small></button>'+
+    (open&&!u.out?'<div class="ygd">'+(u.c.length?u.c.map(function(c){return '<div class="ygc sm">'+esc(YGC[c])+'</div>'}).join(""):'<p class="hint" style="margin:0">Nessuna sfida.</p>')+(i!==mi?'<button class="btn o sm" data-a="yg_o" data-v="'+i+'">'+(U.ygc===i?'Confermi? Ha sbagliato':'Segnala: ha sbagliato')+'</button>':'')+'</div>':'')+'</div>';
+  }).join("");
+  if(host)h+='<p class="hint mid" style="margin-top:8px">Se qualcuno è bloccato o disconnesso, toccalo e segnalalo.</p>';
+  return '<div class="ygg">'+h+'</div>';
+}
+YG.click_=YG.click;
+YG.click=function(a,b){
+  var v=b.dataset.v,S=YG.S;
+  if(YG.click_(a,b))return true;
+  if(!S||S.phase!=="play"){return false}
+  switch(a){
+    case "yg_draw":YG.send("draw",{tn:S.tn});return true;
+    case "yg_h":U.ygh=(U.ygh===+v?-1:+v);render();return true;
+    case "yg_to":if(U.ygh>=0){var c=U.ygh;U.ygh=-1;YG.send("play",{ci:c,to:+v,tn:S.tn})}return true;
+    case "yg_x":U.ygx=(U.ygx===+v?-1:+v);U.ygc=-1;render();return true;
+    case "yg_o":
+      if(U.ygc===+v){U.ygc=-1;YG.send("out",{u:+v})}else{U.ygc=+v;render()}
+      return true;
+  }
+  return false;
+};
+function tickYG(){
+  var R=YG,S=R.S;if(!S||!R.isHost()||S.phase!=="play")return;
+  var now=Date.now(),H=R.H;if(now<H.botAt)return;
+  var u=S.units[S.cur];if(!u||!u.bot)return;
+  H.botAt=now+1500;
+  if(S.cfg.mode==="cl")R.reduce({type:"draw",id:u.m[0],tn:S.tn});
+  else{
+    var tg=ygAlive(S).filter(function(i){return i!==S.cur});
+    if(tg.length&&u.h.length)R.reduce({type:"play",id:u.m[0],ci:u.h[0],to:tg[Math.floor(Math.random()*tg.length)],tn:S.tn});
+  }
+}
+
 /* ===== LUPI ===== */
 var LPR={lupo:{n:"Lupo",e:"🐺",d:"Ogni notte i lupi scelgono chi sbranare. Di giorno fingi di essere un abitante. Vinci quando i lupi sono tanti quanti gli altri."},
   contadino:{n:"Contadino",e:"🧑‍🌾",d:"Non hai poteri. Ascolta, ragiona e vota per scoprire i lupi."},
@@ -8444,7 +8594,7 @@ function ownHash(pw){
     return crypto.subtle.deriveBits({name:"PBKDF2",salt:enc.encode(OWN_SALT),iterations:200000,hash:"SHA-256"},k,256)}).then(function(b){
     return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")});
 }
-var GATE_OK=/^(gst|gsj|game|ncc-game|tab-game|s40-game|bri-game|wor-game|tvg|cgg|sdg|skg|idg|ldg|mmg|hgg|lpg|pbg|mpg|cpg|syg|bug|mvg)$/;
+var GATE_OK=/^(gst|gsj|game|ncc-game|tab-game|s40-game|bri-game|wor-game|tvg|cgg|sdg|skg|idg|ldg|mmg|hgg|lpg|pbg|mpg|cpg|syg|bug|mvg|ygg)$/;
 function vGate(){
   return '<div style="height:12px"></div><h1 style="margin:0;text-align:center">'+LOGO8+'</h1><p class="sub" style="text-align:center">Giochi da fare con gli amici, ognuno dal proprio telefono</p>'+
   '<p class="hint" style="margin-top:14px">Sei il creatore?</p><input class="inp" id="ac" type="password" placeholder="Codice di accesso" value="'+esc(U.ac||"")+'" autocomplete="off" autocapitalize="off">'+
@@ -8466,7 +8616,7 @@ function gJoin(){
   U.code=code;U.err="";
   Object.keys(GBK).forEach(function(k){if(GBK[k].pfx===pfx)U.tg=k});
   Object.keys(CGK).forEach(function(k){if(CGK[k].pfx===pfx)U.cg=k});
-  var J={"imp-":joinGame,"ncc-":joinN,"tab-":joinT,"s40-":joinK,"bri-":joinB,"wor-":joinW,"sap-":joinS,"skb-":joinSK,"idv-":joinI,"ldd-":joinL,"mem-":function(){MM.join()},"hgm-":function(){HG.join()},"lup-":function(){LP.join()},"pro-":function(){PB.join()},"mop-":function(){MP.join()},"cup-":function(){CP.join()},"say-":function(){SY.join()},"bur-":function(){BU.join()},"mac-":function(){MV.join()}};
+  var J={"imp-":joinGame,"ncc-":joinN,"tab-":joinT,"s40-":joinK,"bri-":joinB,"wor-":joinW,"sap-":joinS,"skb-":joinSK,"idv-":joinI,"ldd-":joinL,"mem-":function(){MM.join()},"hgm-":function(){HG.join()},"lup-":function(){LP.join()},"pro-":function(){PB.join()},"mop-":function(){MP.join()},"cup-":function(){CP.join()},"say-":function(){SY.join()},"bur-":function(){BU.join()},"mac-":function(){MV.join()},"yog-":function(){YG.join()}};
   var f=J[pfx]||(GBK&&Object.keys(GBK).some(function(k){return GBK[k].pfx===pfx})?joinG:joinC);
   f();
 }
