@@ -196,9 +196,25 @@ html:has(#app.sc),html:has(#app.sc) body{background:#0d3a2e}
 .mmf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .mmc.ok .mmf{box-shadow:inset 0 0 0 4px var(--oc);filter:saturate(.85) brightness(.92)}
 #app.mp{--bg:#0e1b22;--sf:#16282f;--bd:#2c4651;--tx:#e8f6f8;--mu:#93b7c0;--ac:#2dd4bf;--on:#02221e}
+#app.cp{--bg:#241017;--sf:#331a24;--bd:#5c2f43;--tx:#ffeef4;--mu:#e0a9bd;--ac:#ff7eb6;--on:#3a0620}
+.ckp{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.cki{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--mu);margin:2px 0 6px}.cki .on{color:var(--ac);font-weight:800}
+.ckl{background:var(--sf);border:1.5px solid var(--bd);border-radius:12px;padding:6px 10px;margin-bottom:8px;min-height:44px}.ckl p{margin:2px 0;font-size:13px;color:var(--tx)}.ckl p:last-child{font-weight:700;color:var(--ac)}
+.ckm{background:var(--sf);border:2px solid var(--bd);border-radius:16px;padding:10px 12px;margin-bottom:8px}.ckm small{display:block;color:var(--mu);font-weight:800;letter-spacing:.05em;text-transform:uppercase;font-size:11px}.ckm h2{margin:4px 0 8px;font-size:19px;line-height:1.25}
+.cks{border-left:5px solid #888;background:var(--bg);border-radius:10px;padding:6px 10px;margin-top:6px}.cks b{display:block;font-size:14px}.cks span{display:block;font-size:13px;color:var(--mu)}
+.cks.a{border-color:#38bdf8}.cks.t{border-color:#fb923c}.cks.c{border-color:#4ade80}.cks.m{border-color:#c084fc}
+.ckg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
+.ckg2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}.ckg2 .btn{margin:0}
+.ckc{text-align:left;background:var(--sf);color:var(--tx);border:2px solid var(--bd);border-left-width:6px;border-radius:12px;padding:8px 9px;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.ckc small{font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;opacity:.8}.ckc b{font-size:14px;line-height:1.2}.ckc span{font-size:12px;line-height:1.3;color:var(--mu)}
+.ckc.a{border-left-color:#38bdf8}.ckc.t{border-left-color:#fb923c}.ckc.c{border-left-color:#4ade80}.ckc.m{border-left-color:#c084fc}
+.ckc.sel{border-color:var(--ac);box-shadow:inset 0 0 0 2px var(--ac)}.ckc:disabled{opacity:.9}
+.ckb{position:sticky;bottom:0;background:var(--bg);padding:8px 0 4px;margin-top:6px}
+.ckt{width:100%;height:150px;border-radius:22px;border:0;font-family:inherit;font-weight:900;font-size:30px;cursor:pointer;margin:6px 0}
+.ckt.wait{background:#5a4a50;color:#cbb}.ckt.go{background:#4ade80;color:#052e16}.ckt.done{background:var(--bd);color:var(--mu)}
 #app.pb{--bg:#1c1022;--sf:#2a1a33;--bd:#4d3160;--tx:#f8eaff;--mu:#c9a6dc;--ac:#e879f9;--on:#2a0636}
 #app.lp{--bg:#0b0f1a;--sf:#151c2e;--bd:#2a3550;--tx:#e8edf8;--mu:#93a1c4;--ac:#fbbf24;--on:#201500}
-#app.pb:has(.grow),#app.lp:has(.grow),#app.mp:has(.grow){height:100dvh;min-height:0;overflow:auto}
+#app.pb:has(.grow),#app.lp:has(.grow),#app.mp:has(.grow),#app.cp:has(.grow){height:100dvh;min-height:0;overflow:auto}
 .mpo small{display:block;font-size:12px;letter-spacing:.1em;margin-bottom:4px;opacity:.8}
 .mpo{border-radius:18px;padding:16px 14px;font-weight:800;font-size:19px;line-height:1.25;text-align:center;border:2px solid var(--bd);background:var(--sf);color:var(--tx);font-family:inherit;cursor:pointer;width:100%}
 .mpo.a{border-color:#7a2f3c}.mpo.b{border-color:#1f5470}
@@ -570,7 +586,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="16/12 · 21:05";
+var APPV="17/12 · 02:10";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -616,7 +632,7 @@ function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionSt
 var LOGO8='<svg class="logo8" viewBox="0 0 170 170" role="img" aria-label="Sal8"><rect width="170" height="170" rx="36" fill="#1f2a44"/><text x="28" y="62" font-size="44" fill="#fdf6e6" font-weight="700" style="font-family:Quicksand,sans-serif">Sal</text><g transform="rotate(-8 124 46)"><rect x="102" y="24" width="44" height="44" rx="10" fill="#fdf6e6"/><text x="124" y="62" text-anchor="middle" font-size="44" fill="#1f2a44" font-weight="700" style="font-family:Quicksand,sans-serif">8</text></g><rect x="30" y="86" width="110" height="62" rx="16" fill="#d98e2c"/><rect x="38" y="91" width="45" height="32" rx="11" fill="#f4b860"/><rect x="87" y="91" width="45" height="32" rx="11" fill="#f4b860"/><rect x="30" y="118" width="53" height="22" rx="8" fill="#f9c97a"/><rect x="87" y="118" width="53" height="22" rx="8" fill="#f9c97a"/><rect x="24" y="136" width="122" height="12" rx="6" fill="#c07a22"/><rect x="14" y="98" width="28" height="48" rx="13" fill="#e8a23c"/><rect x="128" y="98" width="28" height="48" rx="13" fill="#e8a23c"/><rect x="18" y="101" width="20" height="9" rx="4.5" fill="#f4b860"/><rect x="132" y="101" width="20" height="9" rx="4.5" fill="#f4b860"/><rect x="30" y="148" width="9" height="11" rx="2.5" fill="#c07a22"/><rect x="131" y="148" width="9" height="11" rx="2.5" fill="#c07a22"/></svg>';
 var OWN_SALT="sal8-v1",OWN_HASH="2c9b49469ce2be91f0a0a25765eebc6bd8b309ff4fed16f71ff2fdb0b4db7051";
 var OWN=false;try{OWN=localStorage.getItem("gdp_own")===OWN_HASH}catch(e){}
-var GCL={"imp-":"A","ncc-":"B","tab-":"C","s40-":"D","bri-":"E","wor-":"F","sca-":"G","dam-":"H","for-":"J","tri-":"K","nav-":"L","gob-":"M","sap-":"N","skb-":"P","idv-":"Q","ldd-":"R","sco-":"S","tre-":"T","set-":"U","mem-":"V","hgm-":"W","lup-":"X","pro-":"Y","mop-":"Z"};
+var GCL={"imp-":"A","ncc-":"B","tab-":"C","s40-":"D","bri-":"E","wor-":"F","sca-":"G","dam-":"H","for-":"J","tri-":"K","nav-":"L","gob-":"M","sap-":"N","skb-":"P","idv-":"Q","ldd-":"R","sco-":"S","tre-":"T","set-":"U","mem-":"V","hgm-":"W","lup-":"X","pro-":"Y","mop-":"Z","cup-":"2"};
 var ME={id:ss("gdp_id")||rid(),name:(ls("gdp_name")||"").slice(0,12)};
 ss("gdp_id",ME.id);
 var cfg={max:6,imp:1,turns:2,rounds:3,cat:true,timer:3,last:true};
@@ -816,6 +832,7 @@ function vHub(){
   '<button class="gm viol" data-a="go" data-v="lph"><i class="ti ti-moon-stars"></i><div><b>Lupi</b><span>Il villaggio contro i lupi: scopri chi mente</span></div></button>'+
   '<button class="gm pink" data-a="go" data-v="pbh"><i class="ti ti-users-group"></i><div><b>Chi è più probabile?</b><span>Una domanda, tutti votano un amico</span></div></button>'+
   '<button class="gm mint" data-a="go" data-v="mph"><i class="ti ti-arrows-split-2"></i><div><b>Meglio o peggio?</b><span>Dilemmi: scegli e indovina la maggioranza</span></div></button>'+
+  '<button class="gm pink" data-a="go" data-v="cph"><i class="ti ti-cake"></i><div><b>Cupcake Time</b><span>Carte caotiche e minigiochi dal vivo: arriva a 10!</span></div></button>'+
   '<button class="gm coral" data-a="go" data-v="hgh"><i class="ti ti-skull"></i><div><b>Impiccato</b><span>Uno sceglie la parola, gli altri la indovinano</span></div></button>'+
   '<button class="gm sky" data-a="go" data-v="suh"><i class="ti ti-numbers"></i><div><b>Sudoku</b><span>3 livelli, appunti, massimo 3 errori</span></div></button>'+
   '<button class="gm gold" data-a="go" data-v="sch"><i class="ti ti-cards"></i><div><b>Scopa Roguelike</b><span>Da solo: prese, portafortuna, boss, 8 tavoli</span></div></button>'+
@@ -944,7 +961,7 @@ function render(){
   if(U.screen==="car"){preDeck("n");preDeck("f")}else if(U.screen.indexOf("bri")===0)preDeck("n");else if(U.screen.indexOf("s40")===0)preDeck("f");
   if(!OWN&&!GATE_OK.test(U.screen))U.screen=U.err?"gsj":"gst";
   var app=$("#app");app.className=U.screen==="hub"?"":(U.screen.indexOf("ncc")===0?"ncc":(U.screen.indexOf("tab")===0?"tab":((U.screen.indexOf("car")===0||U.screen.indexOf("s40")===0||U.screen.indexOf("bri")===0||U.screen.indexOf("cg")===0)?"car":(U.screen.indexOf("wor")===0?"wor":(U.screen==="tav"||/^tv/.test(U.screen)?"tav":"imp")))));
-  if(U.screen.indexOf("sd")===0)app.className="sd";else if(/^sk[hnjrg]$/.test(U.screen))app.className="sk";if(/^id[hnjrg]$/.test(U.screen))app.className="idv";if(/^ld[hnjrg]$/.test(U.screen))app.className="ld";if(/^mm[hnjrg]$/.test(U.screen))app.className="mm";if(/^hg[hnjrg]$/.test(U.screen))app.className="hg";if(/^pb[hnjrg]$/.test(U.screen))app.className="pb";if(/^mp[hnjrg]$/.test(U.screen))app.className="mp";if(/^lp[hnjrg]$/.test(U.screen))app.className="lp";if(/^sc[hgra]$/.test(U.screen))app.className="sc";
+  if(U.screen.indexOf("sd")===0)app.className="sd";else if(/^sk[hnjrg]$/.test(U.screen))app.className="sk";if(/^id[hnjrg]$/.test(U.screen))app.className="idv";if(/^ld[hnjrg]$/.test(U.screen))app.className="ld";if(/^mm[hnjrg]$/.test(U.screen))app.className="mm";if(/^hg[hnjrg]$/.test(U.screen))app.className="hg";if(/^pb[hnjrg]$/.test(U.screen))app.className="pb";if(/^mp[hnjrg]$/.test(U.screen))app.className="mp";if(/^cp[hnjrg]$/.test(U.screen))app.className="cp";if(/^lp[hnjrg]$/.test(U.screen))app.className="lp";if(/^sc[hgra]$/.test(U.screen))app.className="sc";
   try{var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute("content",app.className==="sc"?"#0d3a2e":"#1f2a44")}catch(e){}if(/^su[hg]$/.test(U.screen))app.className="su"+(SUC.theme==="chiaro"?" sul":"");if(U.screen==="gst"||U.screen==="gsj")app.className="";if(/^sk/.test(U.screen))skLoad();
   var h="";
   switch(U.screen){
@@ -960,6 +977,7 @@ function render(){
     case "hgh":h=HG.vHome();break;case "hgn":h=HG.vNew();break;case "hgj":h=HG.vJoin();break;case "hgr":h=HG.vRules();break;case "hgg":h=HG.vGame();break;
     case "lph":h=LP.vHome();break;case "lpn":h=LP.vNew();break;case "lpj":h=LP.vJoin();break;case "lpr":h=LP.vRules();break;case "lpg":h=LP.vGame();break;
     case "mph":h=MP.vHome();break;case "mpn":h=MP.vNew();break;case "mpj":h=MP.vJoin();break;case "mpr":h=MP.vRules();break;case "mpg":h=MP.vGame();break;
+    case "cph":h=CP.vHome();break;case "cpn":h=CP.vNew();break;case "cpj":h=CP.vJoin();break;case "cpr":h=CP.vRules();break;case "cpg":h=CP.vGame();break;
     case "pbh":h=PB.vHome();break;case "pbn":h=PB.vNew();break;case "pbj":h=PB.vJoin();break;case "pbr":h=PB.vRules();break;case "pbg":h=PB.vGame();break;
     case "suh":h=vSUHome();break;case "sug":h=vSUGame();break;case "sch":h=vSCHome();break;case "scg":h=vSCGame();break;case "scr":h=vSCRules();break;case "sca":h=vSCAch();break;
     case "ldh":h=vLDHome();break;case "ldn":h=vLDNew();break;case "ldj":h=vLDJoin();break;case "ldr":h=vLDRules();break;case "ldg":h=vLDGame();break;
@@ -974,7 +992,7 @@ function render(){
   if(fk!==null){var ne=document.querySelector('.crin[data-ri="'+fk+'"]');if(ne){ne.focus();try{ne.setSelectionRange(fp,fp)}catch(er){}}}
 }
 function tick(){
-  tickN();tickT();tickK();tickB();tickW();tickG();tickC();tickS();tickSK();tickI();tickL();tickMM();tickHG();tickLP();tickPB();tickMP();tickSU();
+  tickN();tickT();tickK();tickB();tickW();tickG();tickC();tickS();tickSK();tickI();tickL();tickMM();tickHG();tickLP();tickPB();tickMP();tickCP();tickSU();
   if(!G||G.phase!=="discuss")return;
   var left=Math.max(0,Math.round((G.endsAt+skew-Date.now())/1000));
   var e=$("#tm");if(e)e.textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");
@@ -5675,6 +5693,530 @@ MP.click=function(a,b){
   return false;
 };
 
+/* ===== CUPCAKE TIME ===== */
+var CPC=[];
+function cpA(n,x,fx,c,tg){CPC.push({y:"A",n:n,x:x,fx:fx,c:c,tg:tg||""})}
+function cpT(n,tr,x,fx,c){CPC.push({y:"T",n:n,tr:tr,x:x,fx:fx,c:c})}
+function cpK(n,x,ct,fx,c,o){CPC.push(Object.assign({y:"C",n:n,x:x,ct:ct,fx:fx,c:c},o||{}))}
+function cpM(n,x,mg,c,tg){CPC.push({y:"M",n:n,x:x,mg:Object.assign({nm:n},mg),c:c,tg:tg||""})}
+/* azioni */
+cpA("Pesca e dona","Pesca 2 carte, poi dai 1 carta a tua scelta a un giocatore.",[["dr",2],["give",1]],3,"p");
+cpA("Scambio di glassa","Scambia la tua mano con quella di un altro giocatore.",[["swap"]],1,"p");
+cpA("Ladro di panna","Ruba 1 carta a caso dalla mano di un giocatore.",[["st",1]],4,"p");
+cpA("Doppio furto","Ruba 2 carte a caso dalla mano di un giocatore.",[["st",2]],2,"p");
+cpA("Occhiata furtiva","Guarda la mano di un giocatore (solo tu la vedi).",[["peek"]],3,"p");
+cpA("Giro di teglie","Tutti passano 1 carta a scelta al giocatore dopo di loro.",[["pass",1]],2);
+cpA("Marcia indietro","Inverti il senso di gioco.",[["rev"]],3);
+cpA("Fuori dal forno","Un giocatore salta il suo prossimo turno.",[["skip"]],4,"p");
+cpA("Secondo giro","Dopo questa carta fai subito un’altra azione (pesca o gioca).",[["again"]],2);
+cpA("Teglia piena","Pesca 3 carte.",[["dr",3]],3);
+cpA("Pioggia di zucchero","Tutti pescano 1 carta.",[["dra",1]],3);
+cpA("Dieta forzata","Tutti gli altri scartano 1 carta a scelta.",[["aoc",1]],3);
+cpA("Taglio netto","Un giocatore scarta 2 carte a sua scelta.",[["dc",2]],3,"p");
+cpA("Spazzatura","Un giocatore scarta 1 carta a caso.",[["tdr",1]],4,"p");
+cpA("Frullatore","Mescola tutte le mani e ridistribuiscile: ognuno tiene lo stesso numero di carte.",[["shuf"]],2);
+cpA("Recupero dal cestino","Prendi 2 carte a caso dalla pila degli scarti.",[["rec",2]],3);
+cpA("Disinfestazione","Distruggi tutte le trappole davanti a un giocatore.",[["dtrap"]],3,"p");
+cpA("Pulizia generale","Distruggi tutte le trappole di tutti.",[["dtrapa"]],2);
+cpA("Livella","I giocatori con più carte di te scartano a caso fino ad averne quante te.",[["eqd"]],2);
+cpA("Moneta fortunata","Testa: pesca 3 carte. Croce: scarta 2 carte a tua scelta.",[["chance",.5,[["dr",3]],[["dd",2]]]],3);
+cpA("Regalo avvelenato","Dai 2 carte a tua scelta a un giocatore, poi pesca 3 carte.",[["give",2],["dr",3]],2,"p");
+cpA("Mano tesa","Un giocatore ti dà 1 carta a sua scelta.",[["tgv",1]],3,"p");
+cpA("Rapina collettiva","Ruba 1 carta a caso a ogni altro giocatore.",[["sta"]],1);
+cpA("Panettone","Pesca fino ad avere 7 carte in mano.",[["fill",7]],2);
+cpA("Vassoio vuoto","Tutti, tu compreso, scartano 2 carte a scelta.",[["adc",2]],1);
+cpA("Baratto","Scambia 1 carta a caso con un giocatore.",[["trade"]],3,"p");
+cpA("Giostra a sinistra","Tutte le mani passano al giocatore dopo.",[["rotl"]],2);
+cpA("Giostra a destra","Tutte le mani passano al giocatore prima.",[["rotr"]],2);
+cpA("Glassa doppia","Per 2 giri, chi pesca una carta ne pesca 2.",[["rule","dbl",2]],2);
+cpA("Silenzio forno","Per 2 giri nessuno può giocare carte Contro.",[["rule","nct",2]],2);
+cpA("Pensione anticipata","Un giocatore salta il prossimo turno e pesca 1 carta.",[["skip"],["dro",1]],2,"p");
+cpA("Cuoco ladro","Ruba 1 carta a caso a un giocatore, poi scarta 1 carta a tua scelta.",[["st",1],["dd",1]],3,"p");
+cpA("Vendetta golosa","Un giocatore pesca 2 carte, poi gli rubi 1 carta a caso.",[["dro",2],["st",1]],2,"p");
+cpA("Cassetto segreto","Pesca 1 carta e fai subito un’altra azione.",[["dr",1],["again"]],2);
+cpA("Punto e a capo","Tutti scartano tutta la mano e pescano lo stesso numero di carte.",[["redo"]],1);
+cpA("Numero giusto","Porta la tua mano a esattamente 10 carte: pesca o scarta a caso.",[["to",10]],1);
+cpA("Scasso","Distruggi le trappole di un giocatore e ruba 1 carta a caso dalla sua mano.",[["dtrap"],["st",1]],2,"p");
+cpA("Sorpresa!","Testa: ruba 2 carte a un giocatore. Croce: lui ne ruba 1 a te.",[["chance",.5,[["st",2]],[["rst",1]]]],2,"p");
+cpA("Goloso pentito","Scarta 2 carte a tua scelta e pesca 4 carte.",[["dd",2],["dr",4]],2);
+cpA("Carte in saldo","Tu e un altro giocatore pescate 2 carte ciascuno.",[["dr",2],["dro",2]],2,"p");
+/* trappole */
+cpT("Trappola della fame","draw","Quando un altro giocatore pesca una carta, scarta 1 carta a sua scelta.",[["dc",1]],3);
+cpT("Dazio","draw","Quando un altro giocatore pesca una carta, ti dà 1 carta a sua scelta.",[["tgv",1]],2);
+cpT("Troppa fretta","act","Quando un altro giocatore gioca un’azione, scarta 1 carta a caso.",[["tdr",1]],3);
+cpT("Guastafeste","ctr","Quando un altro giocatore gioca un Contro, scarta 2 carte a sua scelta.",[["dc",2]],2);
+cpT("Trappola della trappola","trap","Quando un altro giocatore posa una trappola, scarta 1 carta a sua scelta.",[["dc",1]],2);
+cpT("Antipatia da palco","mini","Quando un altro giocatore lancia un minigioco, scarta 1 carta a caso e tu peschi 1 carta.",[["tdr",1],["dr",1]],2);
+cpT("Boccone amaro","cup","Quando un altro giocatore grida «Cupcake Time!», pesca 2 carte.",[["dro",2]],3);
+cpT("Vassoio traboccante","big","Alla fine del turno di un altro giocatore con 8 o più carte, scarta 2 carte a caso.",[["tdr",2]],2);
+cpT("Piatto vuoto","small","Alla fine del turno di un altro giocatore con 2 o meno carte, gli rubi 1 carta a caso.",[["st",1]],2);
+cpT("Parola proibita: ciao","man","Scatta quando un altro giocatore dice «ciao» o «salve»: scarta 1 carta a sua scelta.",[["dc",1]],2);
+cpT("Trappola del sorriso","man","Scatta quando un altro giocatore ride: scarta 1 carta a caso.",[["tdr",1]],2);
+cpT("Parola proibita: scusa","man","Scatta quando un altro giocatore dice «scusa» o «scusate»: scarta 1 carta a sua scelta.",[["dc",1]],2);
+cpT("Trappola del dolce","man","Scatta quando un altro giocatore nomina un dolce: scarta 1 carta a sua scelta e tu ne pesci 1.",[["dc",1],["dr",1]],2);
+cpT("Controllo dell’ora","man","Scatta quando un altro giocatore guarda l’orologio: scarta 1 carta a caso.",[["tdr",1]],2);
+cpT("Parola proibita: no","man","Scatta quando un altro giocatore dice «no»: scarta 1 carta a sua scelta.",[["dc",1]],2);
+cpT("Trappola del nome","man","Scatta quando un altro giocatore dice il tuo nome: gli rubi 1 carta a caso.",[["st",1]],2);
+cpT("Braccia conserte","man","Scatta quando un altro giocatore incrocia le braccia: scarta 2 carte a caso.",[["tdr",2]],2);
+cpT("Il dito pigro","man","Scatta quando un altro giocatore si tocca la faccia: scarta 1 carta a sua scelta.",[["dc",1]],2);
+/* contro */
+cpK("Niente da fare","Annulla una carta Azione o Trappola.",["A","T"],[],6);
+cpK("Forno spento","Annulla qualsiasi carta: Azione, Trappola o Contro.",["A","T","C"],[],3);
+cpK("Scudo di zucchero","Annulla una carta Azione o Trappola che ti ha come bersaglio.",["A","T"],[],3,{me:1});
+cpK("Specchio magico","Annulla una carta con un bersaglio e la rimanda contro chi l’ha giocata.",["A","T"],[],2,{refl:1});
+cpK("Contro del contro","Annulla un altro Contro.",["C"],[],3);
+cpK("Ladro di destini","Annulla una carta Azione o Trappola e mettila nella tua mano.",["A","T"],[],2,{take:1});
+cpK("Rimpiazzo","Annulla una carta Azione o Trappola e pesca 1 carta.",["A","T"],[["dr",1]],3);
+cpK("Dolce rifiuto","Annulla una carta Azione o Trappola: chi l’ha giocata scarta 1 carta a caso.",["A","T"],[["tdr",1]],3);
+/* minigiochi */
+cpM("Mani sul tavolo!","Tutti premono il tasto: l’ultimo scarta 2 carte a sua scelta. Dal vivo: mano sul tavolo!",{k:"tap",mode:"last",n:2,text:"Mettete la mano sul tavolo e premete subito il tasto!"},3);
+cpM("Naso sul display","Tutti premono il tasto usando solo il naso. L’ultimo scarta 2 carte.",{k:"tap",mode:"last",n:2,text:"Premete il tasto usando solo il naso!"},2);
+cpM("Tutti in piedi!","Tutti si alzano in piedi e poi premono il tasto. L’ultimo scarta 1 carta.",{k:"tap",mode:"last",n:1,text:"Alzatevi in piedi e poi premete il tasto!"},2);
+cpM("Dito in cielo","Tutti alzano un dito e premono il tasto con l’altra mano. L’ultimo scarta 2 carte.",{k:"tap",mode:"last",n:2,text:"Alzate un dito al cielo e premete il tasto con l’altra mano!"},2);
+cpM("Verde! Premi!","Quando il tasto diventa verde, premilo. L’ultimo scarta 2 carte. Chi anticipa scarta 2 carte.",{k:"tap",mode:"last",n:2,delay:1,text:"Aspettate il verde… poi premete!"},3);
+cpM("Il più veloce","Il primo a premere dopo il verde pesca 2 carte. Chi anticipa scarta 1 carta.",{k:"tap",mode:"first",n:2,delay:1,text:"Aspettate il verde… e siate i più veloci!"},2);
+cpM("Il primo vince","Il primo a premere il tasto pesca 2 carte.",{k:"tap",mode:"first",n:2,text:"Premete il tasto prima di tutti!"},2);
+cpM("Voce da bambino","Per 45 secondi tutti parlano con voce da bambino. Chi sbaglia (lo segnalano gli altri) scarta 2 carte.",{k:"voice",sec:45,n:2,text:"Parlate con voce da bambino!"},3);
+cpM("Solo in rima","Per 45 secondi si parla solo in rima. Chi sbaglia scarta 2 carte.",{k:"voice",sec:45,n:2,text:"Parlate solo in rima!"},2);
+cpM("Vietato sì e no","Per 45 secondi non si può dire «sì» né «no». Chi sbaglia scarta 2 carte.",{k:"voice",sec:45,n:2,text:"Non dite mai «sì» né «no»!"},2);
+cpM("Come i pirati","Per 45 secondi si parla come pirati. Chi sbaglia scarta 2 carte.",{k:"voice",sec:45,n:2,text:"Parlate come pirati!"},2);
+cpM("Sussurri","Per 40 secondi si può solo sussurrare. Chi alza la voce scarta 2 carte.",{k:"voice",sec:40,n:2,text:"Sussurrate, niente voce alta!"},2);
+cpM("Voce da robot","Per 45 secondi si parla come robot. Chi sbaglia scarta 2 carte.",{k:"voice",sec:45,n:2,text:"Parlate come dei robot!"},2);
+cpM("Vietato ridere","Per 40 secondi nessuno deve ridere o sorridere. Chi lo fa scarta 2 carte.",{k:"voice",sec:40,n:2,text:"Nessuno deve ridere o sorridere!"},2);
+cpM("Solo domande","Per 40 secondi si può parlare solo facendo domande. Chi sbaglia scarta 2 carte.",{k:"voice",sec:40,n:2,text:"Potete parlare solo facendo domande!"},2);
+cpM("Zitti!","Per 30 secondi silenzio assoluto. Chi parla o ride scarta 1 carta.",{k:"voice",sec:30,n:1,text:"Silenzio assoluto: non parlate!"},2);
+cpM("Telecronaca","Per 45 secondi tutti commentano ogni cosa come telecronisti. Chi sbaglia scarta 2 carte.",{k:"voice",sec:45,n:2,text:"Commentate tutto come telecronisti sportivi!"},2);
+cpM("Versi d’animale","Per 40 secondi si risponde solo con versi d’animale. Chi sbaglia scarta 2 carte.",{k:"voice",sec:40,n:2,text:"Rispondete solo con versi d’animale!"},2);
+cpM("Senza nomi","Per 45 secondi nessuno può dire nomi di persona. Chi sbaglia scarta 2 carte.",{k:"voice",sec:45,n:2,text:"Non dite nessun nome di persona!"},2);
+cpM("Accento inventato","Per 45 secondi tutti parlano con un accento straniero inventato. Chi sbaglia scarta 2 carte.",{k:"voice",sec:45,n:2,text:"Parlate con un accento straniero inventato!"},2);
+cpM("Occhi chiusi","Per 30 secondi si parla solo a occhi chiusi. Chi li apre scarta 2 carte.",{k:"voice",sec:30,n:2,text:"Tenete gli occhi chiusi mentre parlate!"},2);
+cpM("Mani in alto","Per 40 secondi si tengono le mani sopra la testa. Chi le abbassa scarta 2 carte.",{k:"voice",sec:40,n:2,text:"Tenete le mani sopra la testa!"},2);
+cpM("Cantate!","Per 40 secondi si parla solo cantando. Chi parla normalmente scarta 2 carte.",{k:"voice",sec:40,n:2,text:"Parlate solo cantando!"},2);
+cpM("Il più pigro","Tutti votano chi è il più pigro: il più votato scarta 2 carte.",{k:"vote",n:2,text:"Chi è il più pigro del gruppo? Votate!"},1);
+cpM("Il più goloso","Tutti votano chi è il più goloso: il più votato scarta 2 carte.",{k:"vote",n:2,text:"Chi è il più goloso del gruppo? Votate!"},1);
+cpM("Il più rumoroso","Tutti votano chi è il più rumoroso: il più votato scarta 2 carte.",{k:"vote",n:2,text:"Chi è il più rumoroso del gruppo? Votate!"},1);
+cpM("Il più vanitoso","Tutti votano chi è il più vanitoso: il più votato scarta 2 carte.",{k:"vote",n:2,text:"Chi è il più vanitoso del gruppo? Votate!"},1);
+cpM("Il più ritardatario","Tutti votano chi arriva più spesso in ritardo: il più votato scarta 2 carte.",{k:"vote",n:2,text:"Chi arriva sempre in ritardo? Votate!"},2);
+cpM("Il più bugiardo","Tutti votano chi è il più bugiardo: il più votato scarta 2 carte.",{k:"vote",n:2,text:"Chi è il più bugiardo del gruppo? Votate!"},2);
+cpM("Gara di sguardi","Scegli un giocatore: fissatevi negli occhi. Il primo che ride o distoglie lo sguardo scarta 2 carte.",{k:"duel",n:2,text:"Fissatevi negli occhi: il primo che ride o distoglie lo sguardo perde!"},3,"p");
+cpM("Trattieni il respiro","Scegli un giocatore: chi molla per primo il respiro scarta 2 carte.",{k:"duel",n:2,text:"Trattenete il respiro: chi respira per primo perde!"},2,"p");
+cpM("Statue","Scegli un giocatore: restate immobili. Chi si muove per primo scarta 2 carte.",{k:"duel",n:2,text:"Restate immobili come statue: chi si muove per primo perde!"},2,"p");
+cpM("Pollice contro pollice","Scegli un giocatore: sfida di pollici. Chi perde scarta 2 carte.",{k:"duel",n:2,text:"Sfida di pollici: chi viene bloccato perde!"},2,"p");
+cpM("Sasso, carta, forbice","Scegli un giocatore: chi perde scarta 2 carte.",{k:"rps",n:2,text:"Sasso, carta o forbice? Scegliete in segreto!"},4,"p");
+function cpD(id){return CPC[parseInt(id,10)]}
+function cpTy(y){return {A:"Azione",T:"Trappola",C:"Contro",M:"Minigioco"}[y]}
+var CP=mkRoom({k:"cp",g:"u",pfx:"cup-",pm:20,min:2,icon:"ti-cake",title:"Cupcake Time",sub:"Carte caotiche e sfide dal vivo: arriva a 10 carte!",cfg0:{goal:10,win:7},
+  newH:function(){return {deck:[],disc:[],botAt:0,bw:{},mgt:{},mgv:{},mgc:{},mgb:{},mgrest:null}},
+  newS:function(){return {h:{},tr:{},sk:{},dir:1,idx:0,ts:{main:0,trap:0,fin:0},ending:false,again:0,stack:null,win:null,pend:null,mg:null,tq:[],ru:{},cup:"",lg:[],dk:0,dd:0,top:"",peek:null,wid:""}},
+  chips:function(S){return '<span class="chip">obiettivo '+S.cfg.goal+' carte</span> <span class="chip">contro: '+S.cfg.win+' s</span>'},
+  newView:function(R){return '<div class="row"><p class="lbl">Carte per vincere</p><p class="hint">Chi ha esattamente questo numero di carte all’inizio del suo turno, dopo aver gridato Cupcake Time, vince.</p>'+R.seg("goal",[8,10,12],function(v){return v})+'</div>'+
+    '<div class="row"><p class="lbl">Tempo per giocare un Contro</p><p class="hint">Secondi a disposizione quando qualcuno gioca una carta e hai un Contro.</p>'+R.seg("win",[5,7,10],function(v){return v+" s"})+'</div>'},
+  rules:['Ognuno parte con 3 carte. Obiettivo: avere esattamente 10 carte in mano (le trappole davanti a te non contano).','Nel tuo turno puoi prima posare una trappola coperta (massimo 3 davanti a te). Poi fai una sola cosa: pesca una carta, oppure gioca una carta Azione o un Minigioco.','Azioni: effetti caotici (rubare, scambiare, far scartare, cambiare le regole…). Trappole: restano coperte e scattano quando un altro giocatore fa quella cosa. Alcune scattano da sole, altre le fai scattare tu toccando «Scatta!» quando senti o vedi l’azione dal vivo.','Contro: si giocano in qualsiasi momento, anche fuori turno, subito dopo che qualcuno gioca una carta, per annullarla. Hai pochi secondi per farlo. I Minigiochi non si possono controbattere.','Minigiochi dal vivo: gare di velocità, voci strane da tenere per qualche secondo, votazioni, sfide di sguardi e sasso-carta-forbice. Chi perde scarta carte.','Quando hai esattamente 10 carte tocca «È Cupcake Time!». Se all’inizio del tuo prossimo turno ne hai ancora 10, hai vinto. Dopo aver gridato diventi il bersaglio di tutti!'],
+  start:function(R){
+    var S=R.S,H=R.H;H.deck=[];H.disc=[];H.mgrest=null;
+    CPC.forEach(function(d,i){for(var j=0;j<d.c;j++)H.deck.push(i+"-"+j)});
+    H.deck=shuffle(H.deck);
+    S.h={};S.tr={};S.sk={};S.ru={};S.lg=[];S.tq=[];S.stack=null;S.win=null;S.pend=null;S.mg=null;S.cup="";S.peek=null;S.dir=1;S.wid="";S.ending=false;S.again=0;
+    S.players.forEach(function(p){S.h[p.id]=[];S.tr[p.id]=[];cpDraw(R,p.id,3)});
+    S.idx=Math.floor(Math.random()*S.players.length);S.phase="turn";
+    cpLog(R,"Si parte! Chi arriva a "+S.cfg.goal+" carte e resiste vince.");
+    cpStartTurn(R);
+  },
+  act:function(R,a,host){cpAct(R,a,host)},
+  view:function(R,host){return cpView(R,host)},
+  reset:function(){U.cps="";U.cpp=[];U.cpsp="";U.cpgo=""}
+});
+function cpBump(R){var S=R.S,H=R.H;S.dk=H.deck.length;S.dd=H.disc.length;S.top=H.disc.length?H.disc[H.disc.length-1]:"";R.bump()}
+function cpLog(R,t){var S=R.S;S.lg.push(t);if(S.lg.length>4)S.lg.shift()}
+function cpRem(S,id,c){var h=S.h[id],i=h.indexOf(c);if(i<0)return false;h.splice(i,1);return true}
+function cpDraw(R,id,n){var S=R.S,H=R.H,h=S.h[id],d=0;if(!h)return 0;
+  for(var i=0;i<n;i++){if(!H.deck.length&&H.disc.length){H.deck=shuffle(H.disc);H.disc=[]}if(!H.deck.length)break;h.push(H.deck.pop());d++}
+  return d}
+function cpRandDisc(R,id,n){var S=R.S,H=R.H,h=S.h[id],d=0;while(d<n&&h.length){H.disc.push(h.splice(Math.floor(Math.random()*h.length),1)[0]);d++}return d}
+function cpSteal(R,from,to,n){var S=R.S,d=0;while(d<n&&S.h[from].length){S.h[to].push(S.h[from].splice(Math.floor(Math.random()*S.h[from].length),1)[0]);d++}return d}
+function cpNeed(S,ids,n){var o={};ids.forEach(function(id){var k=Math.min(n,(S.h[id]||[]).length);if(k>0)o[id]=k});return o}
+function cpPend(R,k,need,to,rest){var S=R.S,H=R.H;if(!Object.keys(need).length)return false;S.pend={k:k,need:need,got:{},to:to,rest:rest};H.botAt=Date.now()+900;cpBump(R);return true}
+function cpRun(R,items){
+  for(var i=0;i<items.length;i++){if(cpOp(R,items[i][0],items[i][1],items.slice(i+1)))return}
+  cpPump(R);
+}
+function cpOp(R,o,x,rest){
+  var S=R.S,H=R.H,k=o[0],n=o[1],c=x.c,t=x.t,N=function(id){return R.name(id)},m,ids;
+  switch(k){
+    case "dr":m=cpDraw(R,c,n);cpLog(R,N(c)+" pesca "+m+(m===1?" carta":" carte"));break;
+    case "dro":if(t){m=cpDraw(R,t,n);cpLog(R,N(t)+" pesca "+m+(m===1?" carta":" carte"))}break;
+    case "dra":S.players.forEach(function(p){cpDraw(R,p.id,n)});cpLog(R,"Tutti pescano "+n+(n===1?" carta":" carte"));break;
+    case "tdr":if(t){m=cpRandDisc(R,t,n);cpLog(R,N(t)+" scarta "+m+" a caso")}break;
+    case "dd":return cpPend(R,"disc",cpNeed(S,[c],n),null,rest);
+    case "dc":return t?cpPend(R,"disc",cpNeed(S,[t],n),null,rest):false;
+    case "adc":return cpPend(R,"disc",cpNeed(S,S.players.map(function(p){return p.id}),n),null,rest);
+    case "aoc":return cpPend(R,"disc",cpNeed(S,S.players.filter(function(p){return p.id!==c}).map(function(p){return p.id}),n),null,rest);
+    case "st":if(t){m=cpSteal(R,t,c,n);cpLog(R,N(c)+" ruba "+m+" a "+N(t))}break;
+    case "rst":if(t){m=cpSteal(R,c,t,n);cpLog(R,N(t)+" ruba "+m+" a "+N(c))}break;
+    case "sta":S.players.forEach(function(p){if(p.id!==c)cpSteal(R,p.id,c,1)});cpLog(R,N(c)+" ruba una carta a tutti");break;
+    case "give":return t?cpPend(R,"give",cpNeed(S,[c],n),t,rest):false;
+    case "tgv":return t?cpPend(R,"give",cpNeed(S,[t],n),c,rest):false;
+    case "pass":return cpPend(R,"pass",cpNeed(S,S.players.map(function(p){return p.id}),n),null,rest);
+    case "swap":if(t){var a1=S.h[c];S.h[c]=S.h[t];S.h[t]=a1;cpLog(R,N(c)+" e "+N(t)+" scambiano le mani")}break;
+    case "trade":if(t&&S.h[c].length&&S.h[t].length){var i1=Math.floor(Math.random()*S.h[c].length),i2=Math.floor(Math.random()*S.h[t].length),z=S.h[c][i1];S.h[c][i1]=S.h[t][i2];S.h[t][i2]=z;cpLog(R,N(c)+" e "+N(t)+" si scambiano una carta")}break;
+    case "rotl":case "rotr":ids=S.players.map(function(p){return p.id});var old=ids.map(function(id){return S.h[id]}),d=k==="rotl"?1:-1;ids.forEach(function(id,i){S.h[ids[(i+d+ids.length)%ids.length]]=old[i]});cpLog(R,"Le mani passano "+(k==="rotl"?"a sinistra":"a destra"));break;
+    case "shuf":ids=S.players.map(function(p){return p.id});var cnt=ids.map(function(id){return S.h[id].length}),pool=[];ids.forEach(function(id){pool=pool.concat(S.h[id])});pool=shuffle(pool);ids.forEach(function(id,i){S.h[id]=pool.splice(0,cnt[i])});cpLog(R,"Le mani vengono mescolate!");break;
+    case "skip":if(t){S.sk[t]=(S.sk[t]||0)+1;cpLog(R,N(t)+" salterà il prossimo turno")}break;
+    case "again":S.again++;break;
+    case "rev":S.dir=-S.dir;cpLog(R,"Il senso di gioco si inverte!");break;
+    case "peek":if(t){S.peek={by:c,to:t,ends:Date.now()+9000};cpLog(R,N(c)+" guarda la mano di "+N(t))}break;
+    case "dtrap":if(t){S.tr[t].forEach(function(cc){H.disc.push(cc)});if(S.tr[t].length)cpLog(R,"Le trappole di "+N(t)+" sono distrutte");S.tr[t]=[]}break;
+    case "dtrapa":S.players.forEach(function(p){S.tr[p.id].forEach(function(cc){H.disc.push(cc)});S.tr[p.id]=[]});cpLog(R,"Tutte le trappole sono distrutte");break;
+    case "rec":m=0;while(m<n&&H.disc.length){S.h[c].push(H.disc.splice(Math.floor(Math.random()*H.disc.length),1)[0]);m++}cpLog(R,N(c)+" recupera "+m+" dagli scarti");break;
+    case "eqd":var cl=S.h[c].length;S.players.forEach(function(p){var e=S.h[p.id].length-cl;if(p.id!==c&&e>0)cpRandDisc(R,p.id,e)});cpLog(R,"Tutti scendono a "+cl+" carte");break;
+    case "fill":m=Math.max(0,n-S.h[c].length);cpDraw(R,c,m);cpLog(R,N(c)+" pesca "+m+" carte");break;
+    case "to":var g=n;if(S.h[c].length<g)cpDraw(R,c,g-S.h[c].length);else cpRandDisc(R,c,S.h[c].length-g);cpLog(R,N(c)+" ha ora "+S.h[c].length+" carte");break;
+    case "redo":S.players.forEach(function(p){var q=S.h[p.id].length;S.h[p.id].forEach(function(cc){H.disc.push(cc)});S.h[p.id]=[];cpDraw(R,p.id,q)});cpLog(R,"Tutti rifanno la mano da zero");break;
+    case "rule":S.ru[n]=o[2]*S.players.length;cpLog(R,n==="dbl"?"Glassa doppia: chi pesca ne pesca 2!":"Silenzio forno: niente Contro!");break;
+    case "chance":var win=Math.random()<n,ch=win?o[2]:o[3];cpLog(R,win?"Testa!":"Croce!");return cpRun(R,ch.map(function(op){return [op,x]}).concat(rest)),true;
+    case "mg":cpMgStart(R,n,x,rest);return true;
+  }
+  return false;
+}
+function cpPump(R){
+  var S=R.S,H=R.H;
+  if(S.phase!=="turn")return;
+  if(S.pend||S.mg||S.stack){cpBump(R);return}
+  if(S.tq.length){var q=S.tq.shift();cpTrapGo(R,q);return}
+  if(S.ending){
+    if(S.again>0){S.again--;S.ending=false;S.ts.main=0;S.ts.trap=1;H.botAt=Date.now()+1000;cpBump(R);return}
+    if(!S.ts.fin){S.ts.fin=1;var id=S.players[S.idx].id,n=S.h[id].length;if(n>=8)cpEvent(R,"big",id);if(n<=2)cpEvent(R,"small",id);if(S.tq.length){cpPump(R);return}}
+    S.ending=false;cpNextTurn(R);return;
+  }
+  cpBump(R);
+}
+function cpEvent(R,ev,pid){var S=R.S;S.players.forEach(function(p){if(p.id===pid)return;S.tr[p.id].slice().forEach(function(cid){var d=cpD(cid);if(d.tr===ev){S.tr[p.id].splice(S.tr[p.id].indexOf(cid),1);S.tq.push({o:p.id,v:pid,c:cid})}})})}
+function cpTrapGo(R,q){var S=R.S;S.stack=[{c:q.c,by:q.o,t:q.v}];cpLog(R,"La trappola «"+cpD(q.c).n+"» di "+R.name(q.o)+" scatta su "+R.name(q.v)+"!");cpWindow(R)}
+function cpNextTurn(R){var S=R.S,n=S.players.length;S.idx=(S.idx+S.dir+n)%n;cpStartTurn(R)}
+function cpStartTurn(R){
+  var S=R.S,H=R.H,id=S.players[S.idx].id,g=S.cfg.goal;
+  if(S.cup===id){
+    if(S.h[id].length===g){S.phase="over";S.wid=id;S.cup="";cpBump(R);return}
+    S.cup="";cpLog(R,R.name(id)+" non ha più "+g+" carte: Cupcake Time fallito!");
+  }
+  S.ts={main:0,trap:0,fin:0};S.ending=false;S.again=0;S.peek=null;H.botAt=Date.now()+1500+Math.random()*1200;
+  Object.keys(S.ru).forEach(function(k){S.ru[k]--;if(S.ru[k]<=0)delete S.ru[k]});
+  if(S.sk[id]>0){S.sk[id]--;cpLog(R,R.name(id)+" salta il turno");cpNextTurn(R);return}
+  cpBump(R);
+}
+function cpCan(S,pid,cid){var d=cpD(cid);if(d.y!=="C"||S.ru.nct||!S.stack)return false;var top=S.stack[S.stack.length-1],ty=cpD(top.c).y;if(d.ct.indexOf(ty)<0)return false;if(d.me&&top.t!==pid)return false;return true}
+function cpWindow(R){
+  var S=R.S,H=R.H,el=[];
+  S.players.forEach(function(p){if(S.h[p.id].some(function(c){return cpCan(S,p.id,c)}))el.push(p.id)});
+  if(!el.length){cpResolve(R);return}
+  S.win={ends:Date.now()+S.cfg.win*1000,pass:{},el:el};
+  H.bw={};S.players.forEach(function(p){if(p.bot&&el.indexOf(p.id)>=0)H.bw[p.id]=Date.now()+900+Math.random()*2500});
+  cpBump(R);
+}
+function cpResolve(R){
+  var S=R.S,H=R.H,st=S.stack,can=[],items=[],i,N=function(id){return R.name(id)};
+  for(i=st.length-1;i>=0;i--){if(can[i])continue;if(cpD(st[i].c).y==="C"&&i>0)can[i-1]=true}
+  for(i=st.length-1;i>=0;i--){
+    var e=st[i],d=cpD(e.c),nx=st[i+1],by=(nx&&!can[i+1]&&cpD(nx.c).y==="C")?nx:null;
+    if(can[i]){
+      if(by&&cpD(by.c).take){S.h[by.by].push(e.c);cpLog(R,N(by.by)+" prende «"+d.n+"» con «"+cpD(by.c).n+"»")}
+      else{H.disc.push(e.c);cpLog(R,"«"+d.n+"» è annullata da «"+(by?cpD(by.c).n:"un Contro")+"»")}
+      if(by&&cpD(by.c).refl&&d.y!=="C"&&(d.tg==="p"||d.y==="T")&&e.by!==by.by){d.fx.forEach(function(op){items.push([op,{c:by.by,t:e.by}])});cpLog(R,"…e torna indietro contro "+N(e.by)+"!")}
+      continue;
+    }
+    H.disc.push(e.c);
+    if(d.y==="C"){var pv=st[i-1];d.fx.forEach(function(op){items.push([op,{c:e.by,t:pv?pv.by:null}])})}
+    else d.fx.forEach(function(op){items.push([op,{c:e.by,t:e.t}])});
+  }
+  S.stack=null;S.win=null;cpRun(R,items);
+}
+/* minigiochi */
+function cpMgStart(R,spec,x,rest){
+  var S=R.S,H=R.H,now=Date.now(),m=Object.assign({id:rid(),by:x.c,t:x.t||null,start:now,res:null,acc:{},ac:{},vt:{},tp:{},pk:{},rd:0},spec);
+  H.mgrest=rest;H.mgt={};H.mgv={};H.mgc={};H.mgb={};
+  if(m.k==="tap"){m.go=m.delay?now+2500+Math.random()*3500:now;m.ends=m.go+9000;S.players.forEach(function(p){if(p.bot){var early=m.delay&&Math.random()<.08;H.mgb[p.id]=early?m.go-400:m.go+500+Math.random()*3500}})}
+  else if(m.k==="voice")m.ends=now+m.sec*1000;
+  else if(m.k==="vote"){m.ends=now+30000;S.players.forEach(function(p){if(p.bot)H.mgb[p.id]=now+1500+Math.random()*5000})}
+  else if(m.k==="duel")m.ends=now+60000;
+  else if(m.k==="rps"){m.ends=now+40000;[x.c,x.t].forEach(function(id){var p=R.pl(id);if(p&&p.bot)H.mgb[id]=now+1500+Math.random()*3000})}
+  S.mg=m;cpLog(R,R.name(x.c)+" lancia il minigioco «"+m.nm+"»!");cpBump(R);
+}
+function cpMgEnd(R,lose,win,ln,wd,ch){var S=R.S,m=S.mg;if(!m||m.res)return;m.res={lose:lose,win:win,ln:ln,wd:wd||0,ch:ch||null};m.resEnds=Date.now()+3500;cpBump(R)}
+function cpMgDone(R){
+  var S=R.S,H=R.H,m=S.mg,rs=m.res,rest=H.mgrest||[],need={};
+  rs.win.forEach(function(id){if(rs.wd)cpDraw(R,id,rs.wd)});
+  rs.lose.forEach(function(id){var k=Math.min(rs.ln,S.h[id].length);if(k>0)need[id]=k});
+  S.mg=null;H.mgrest=null;
+  if(cpPend(R,"disc",need,null,rest))return;
+  cpRun(R,rest);
+}
+function cpMgCheck(R){
+  var S=R.S,H=R.H,m=S.mg,now=Date.now(),ids=S.players.map(function(p){return p.id});
+  if(m.res){if(now>=m.resEnds)cpMgDone(R);return}
+  if(m.k==="tap"){
+    Object.keys(H.mgb).forEach(function(id){if(H.mgt[id]===undefined&&now>=H.mgb[id]){H.mgt[id]=H.mgb[id];m.tp[id]=1}});
+    var all=ids.every(function(id){return H.mgt[id]!==undefined});
+    if(all||now>=m.ends){
+      var early=[],ok=[];ids.forEach(function(id){var t=H.mgt[id];if(t===undefined)return;if(m.delay&&t<m.go)early.push(id);else ok.push(id)});
+      ok.sort(function(a,b){return H.mgt[a]-H.mgt[b]});
+      if(m.mode==="last"){var lose=early.concat(ids.filter(function(id){return H.mgt[id]===undefined}));if(!lose.length&&ok.length>1)lose=[ok[ok.length-1]];cpMgEnd(R,lose,[],m.n,0)}
+      else cpMgEnd(R,early,ok.length?[ok[0]]:[],1,m.n);
+    }
+  }else if(m.k==="voice"){if(now>=m.ends)cpMgEnd(R,Object.keys(m.acc),[],m.n,0)}
+  else if(m.k==="vote"){
+    Object.keys(H.mgb).forEach(function(id){if(!H.mgv[id]&&now>=H.mgb[id]){var oth=ids.filter(function(x){return x!==id});H.mgv[id]=oth[Math.floor(Math.random()*oth.length)];m.vt[id]=1}});
+    if(ids.every(function(id){return H.mgv[id]})||now>=m.ends){
+      var cn={},mx=0;Object.keys(H.mgv).forEach(function(v){var t=H.mgv[v];cn[t]=(cn[t]||0)+1;mx=Math.max(mx,cn[t])});
+      cpMgEnd(R,mx?Object.keys(cn).filter(function(k){return cn[k]===mx}):[],[],m.n,0,cn);
+    }
+  }else if(m.k==="duel"){if(now>=m.ends)cpMgEnd(R,[],[],0,0)}
+  else if(m.k==="rps"){
+    Object.keys(H.mgb).forEach(function(id){if(!H.mgc[id]&&now>=H.mgb[id]){H.mgc[id]="SCF"[Math.floor(Math.random()*3)];m.pk[id]=1}});
+    cpRps(R);
+    if(S.mg&&!S.mg.res&&now>=m.ends)cpMgEnd(R,[],[],0,0);
+  }
+}
+function cpRps(R){
+  var S=R.S,H=R.H,m=S.mg,a=m.by,b=m.t;if(!H.mgc[a]||!H.mgc[b])return;
+  var x=H.mgc[a],y=H.mgc[b];
+  if(x===y){H.mgc={};m.pk={};m.rd++;cpLog(R,"Pareggio! Si rifà.");H.mgb={};[a,b].forEach(function(id){var p=R.pl(id);if(p&&p.bot)H.mgb[id]=Date.now()+1200+Math.random()*1500});cpBump(R);return}
+  var win=({SF:1,CS:1,FC:1})[x+y]?a:b,lose=win===a?b:a;
+  cpMgEnd(R,[lose],[win],m.n,0,{[a]:x,[b]:y});
+}
+/* azioni dei giocatori */
+function cpAct(R,a,host){
+  var S=R.S,H=R.H,id=a.id,idle,d,cur;
+  if(!S||S.phase!=="turn"||!R.pl(id))return;
+  idle=!S.stack&&!S.pend&&!S.mg;cur=S.players[S.idx].id;
+  switch(a.type){
+    case "draw":
+      if(!idle||cur!==id||S.ts.main)return;
+      S.ts.main=1;S.ending=true;var n=S.ru.dbl?2:1,m=cpDraw(R,id,n);cpLog(R,R.name(id)+" pesca "+m+(m===1?" carta":" carte"));cpEvent(R,"draw",id);cpPump(R);return;
+    case "play":
+      if(!idle||cur!==id)return;
+      d=cpD(a.cid);if(!d||S.h[id].indexOf(a.cid)<0||d.y==="C")return;
+      if(d.y==="T"){
+        if(S.ts.main||S.ts.trap||S.tr[id].length>=3)return;
+        cpRem(S,id,a.cid);S.tr[id].push(a.cid);S.ts.trap=1;cpLog(R,R.name(id)+" posa una trappola");cpEvent(R,"trap",id);cpPump(R);return;
+      }
+      if(S.ts.main)return;
+      if(d.tg==="p"&&(!a.t||a.t===id||!R.pl(a.t)))return;
+      S.ts.main=1;S.ending=true;cpRem(S,id,a.cid);
+      if(d.y==="M"){H.disc.push(a.cid);cpEvent(R,"mini",id);cpRun(R,[[["mg",d.mg],{c:id,t:a.t||null}]]);return}
+      S.stack=[{c:a.cid,by:id,t:a.t||null}];
+      cpLog(R,R.name(id)+" gioca «"+d.n+"»"+(a.t?" su "+R.name(a.t):""));cpEvent(R,"act",id);cpWindow(R);return;
+    case "counter":
+      if(!S.stack||!S.win||S.h[id].indexOf(a.cid)<0||!cpCan(S,id,a.cid))return;
+      cpRem(S,id,a.cid);S.stack.push({c:a.cid,by:id,t:null});cpLog(R,R.name(id)+" risponde con «"+cpD(a.cid).n+"»");cpEvent(R,"ctr",id);cpWindow(R);return;
+    case "passw":
+      if(!S.win)return;S.win.pass[id]=1;
+      if(S.win.el.every(function(e){return S.win.pass[e]}))cpResolve(R);else cpBump(R);return;
+    case "pick":cpPick(R,id,a.cids);return;
+    case "cup":
+      if(S.cup||S.h[id].length!==S.cfg.goal)return;
+      S.cup=id;cpLog(R,R.name(id)+" grida «Cupcake Time!»");cpEvent(R,"cup",id);cpPump(R);return;
+    case "spring":
+      if(!idle||S.tr[id].indexOf(a.cid)<0||cpD(a.cid).tr!=="man"||!a.v||a.v===id||!R.pl(a.v))return;
+      S.tr[id].splice(S.tr[id].indexOf(a.cid),1);S.tq.push({o:id,v:a.v,c:a.cid});cpPump(R);return;
+    case "force":
+      if(!host||!idle)return;cpLog(R,"L’host salta il turno di "+R.name(cur));S.ending=false;cpNextTurn(R);return;
+    case "tap":
+      if(!S.mg||S.mg.k!=="tap"||S.mg.res||H.mgt[id]!==undefined)return;H.mgt[id]=Date.now();S.mg.tp[id]=1;cpMgCheck(R);cpBump(R);return;
+    case "acc":
+      var mg=S.mg;if(!mg||mg.k!=="voice"||mg.res||!a.t||a.t===id||!R.pl(a.t)||mg.acc[a.t]||(mg.ac[id]||0)>=2)return;
+      mg.acc[a.t]=id;mg.ac[id]=(mg.ac[id]||0)+1;cpLog(R,R.name(id)+" segnala "+R.name(a.t));cpBump(R);return;
+    case "mstop":
+      if(!S.mg||S.mg.k!=="voice"||S.mg.res||!(host||id===S.mg.by))return;cpMgEnd(R,Object.keys(S.mg.acc),[],S.mg.n,0);return;
+    case "mvote":
+      if(!S.mg||S.mg.k!=="vote"||S.mg.res||H.mgv[id]||!a.t||a.t===id||!R.pl(a.t))return;H.mgv[id]=a.t;S.mg.vt[id]=1;cpMgCheck(R);if(S.mg&&!S.mg.res)cpBump(R);return;
+    case "lost":
+      if(!S.mg||S.mg.k!=="duel"||S.mg.res||(a.t!==S.mg.by&&a.t!==S.mg.t))return;cpMgEnd(R,[a.t],[a.t===S.mg.by?S.mg.t:S.mg.by],S.mg.n,0);return;
+    case "rps":
+      if(!S.mg||S.mg.k!=="rps"||S.mg.res||(id!==S.mg.by&&id!==S.mg.t)||H.mgc[id]||"SCF".indexOf(a.c)<0)return;H.mgc[id]=a.c;S.mg.pk[id]=1;cpRps(R);if(S.mg&&!S.mg.res)cpBump(R);return;
+  }
+}
+function cpPick(R,id,cids){
+  var S=R.S,H=R.H,p=S.pend;if(!p||!p.need[id]||p.got[id]||!Array.isArray(cids)||cids.length!==p.need[id])return;
+  var seen={};for(var i=0;i<cids.length;i++){if(seen[cids[i]]||S.h[id].indexOf(cids[i])<0)return;seen[cids[i]]=1}
+  p.got[id]=cids.slice();
+  if(Object.keys(p.need).every(function(k){return p.got[k]}))cpPendDone(R);else cpBump(R);
+}
+function cpPendDone(R){
+  var S=R.S,H=R.H,p=S.pend,ids=Object.keys(p.need),order=S.players.map(function(x){return x.id});
+  ids.forEach(function(id){p.got[id].forEach(function(c){cpRem(S,id,c);if(p.k==="disc")H.disc.push(c);else if(p.k==="give")S.h[p.to].push(c);else S.h[order[(order.indexOf(id)+1)%order.length]].push(c)})});
+  cpLog(R,p.k==="disc"?"Scartate carte: "+ids.map(function(id){return R.name(id)}).join(", "):(p.k==="give"?"Carte date a "+R.name(p.to):"Le carte passano al giocatore dopo"));
+  var rest=p.rest;S.pend=null;cpRun(R,rest);
+}
+/* host: bot e timer */
+function tickCP(){
+  var R=CP,S=R.S;if(!S)return;
+  var now=Date.now();
+  if(S.mg&&S.mg.k==="tap"&&S.mg.delay&&U.cpgo!==S.mg.id&&now>=S.mg.go+skew&&!S.mg.res){U.cpgo=S.mg.id;render()}
+  var el=$("#cpt");if(el){var en=S.win?S.win.ends:(S.mg?S.mg.ends:0);if(en)el.textContent=Math.max(0,Math.ceil((en+skew-now)/1000))}
+  if(!R.isHost()||S.phase!=="turn")return;
+  var H=R.H;
+  if(S.peek&&now>S.peek.ends){S.peek=null;cpBump(R);return}
+  if(S.win&&S.stack){
+    var bots=S.players.filter(function(p){return p.bot&&S.win.el.indexOf(p.id)>=0&&!S.win.pass[p.id]&&H.bw[p.id]&&now>=H.bw[p.id]});
+    if(bots.length){var b=bots[0],opts=S.h[b.id].filter(function(c){return cpCan(S,b.id,c)});
+      if(opts.length&&Math.random()<.5)R.reduce({type:"counter",id:b.id,cid:opts[Math.floor(Math.random()*opts.length)]});else R.reduce({type:"passw",id:b.id});return}
+    if(S.win&&now>=S.win.ends){cpResolve(R);return}
+    return;
+  }
+  if(S.pend){
+    if(now>=H.botAt){var bb=Object.keys(S.pend.need).filter(function(k){var p=R.pl(k);return p&&p.bot&&!S.pend.got[k]})[0];
+      if(bb){var hh=S.h[bb].slice(),pk=[];while(pk.length<S.pend.need[bb])pk.push(hh.splice(Math.floor(Math.random()*hh.length),1)[0]);H.botAt=now+500;R.reduce({type:"pick",id:bb,cids:pk})}}
+    return;
+  }
+  if(S.mg){cpMgCheck(R);return}
+  if(S.stack)return;
+  S.players.forEach(function(p){if(p.bot&&!S.cup&&S.h[p.id].length===S.cfg.goal)R.reduce({type:"cup",id:p.id})});
+  var cp=S.players[S.idx];
+  if(cp&&cp.bot&&now>=H.botAt&&!S.ending){
+    H.botAt=now+1600+Math.random()*1200;var h=S.h[cp.id],pick=function(a){return a[Math.floor(Math.random()*a.length)]};
+    if(!S.ts.trap&&!S.ts.main&&S.tr[cp.id].length<3){var tc=h.filter(function(c){var d=cpD(c);return d.y==="T"&&d.tr!=="man"});if(tc.length&&Math.random()<.5){R.reduce({type:"play",id:cp.id,cid:pick(tc)});return}}
+    if(!S.ts.main){
+      var pl=h.filter(function(c){var y=cpD(c).y;return y==="A"||y==="M"});
+      if(pl.length&&Math.random()<.65){var cc=pick(pl),dd=cpD(cc),ot=S.players.filter(function(q){return q.id!==cp.id});R.reduce({type:"play",id:cp.id,cid:cc,t:dd.tg?pick(ot).id:undefined})}
+      else R.reduce({type:"draw",id:cp.id});
+    }
+  }
+}
+/* viste */
+function cpTile(cid,o){
+  var d=cpD(cid);o=o||{};
+  return '<button class="ckc '+d.y.toLowerCase()+(o.sel?' sel':'')+'"'+(o.a?' data-a="'+o.a+'" data-v="'+cid+'"':'')+(o.dis?' disabled':'')+'><small>'+cpTy(d.y)+'</small><b>'+esc(d.n)+'</b><span>'+esc(d.x)+'</span></button>';
+}
+function cpNm(R,id){return esc(R.name(id))}
+function cpView(R,host){
+  var S=R.S,me=ME.id,hand=S.h[me]||[],cur=S.players[S.idx].id,mine=cur===me,g=S.cfg.goal,N=function(id){return cpNm(R,id)};
+  var top=R.hdr("Cupcake Time");
+  if(S.phase==="over"){
+    var rk=S.players.slice().sort(function(a,b){return S.h[b.id].length-S.h[a.id].length});
+    return top+'<h2>'+N(S.wid)+' vince!</h2><p class="sub">Ha resistito con '+g+' carte dopo aver gridato Cupcake Time</p>'+
+    rk.map(function(p){return '<div class="pl'+(p.id===S.wid?' on':'')+'"><span>'+esc(p.name)+(p.id===me?' (tu)':'')+'</span><span>'+S.h[p.id].length+' carte</span></div>'}).join("")+
+    (host?'<button class="btn" data-a="cp_rematch">Nuova partita</button>':'<p class="sub">In attesa dell’host…</p>')+'<button class="btn o" data-a="cp_leave">Torna alla home</button>';
+  }
+  var idle=!S.stack&&!S.pend&&!S.mg,h=top;
+  h+='<div class="ckp">'+S.players.map(function(p){return '<span class="chip'+(p.id===cur?' ac':'')+'">'+esc(p.name)+' · '+S.h[p.id].length+(S.tr[p.id].length?' · 🪤'+S.tr[p.id].length:'')+(S.cup===p.id?' 🧁':'')+'</span>'}).join("")+'</div>';
+  h+='<div class="cki"><span>Mazzo '+S.dk+'</span><span>Scarti '+S.dd+'</span><span>'+(S.dir>0?'↻ orario':'↺ antiorario')+'</span>'+(S.ru.dbl?'<span class="on">Glassa doppia</span>':'')+(S.ru.nct?'<span class="on">Niente Contro</span>':'')+'</div>';
+  h+='<div class="ckl">'+S.lg.map(function(t){return '<p>'+esc(t)+'</p>'}).join("")+'</div>';
+  if(S.peek)h+=S.peek.by===me?'<div class="ckm"><small>La mano di '+N(S.peek.to)+'</small><div class="ckg">'+S.h[S.peek.to].map(function(c){return cpTile(c,{dis:1})}).join("")+'</div></div>':'<div class="idban">'+N(S.peek.by)+' sta guardando la mano di '+N(S.peek.to)+'</div>';
+  var pickMode=false;
+  if(S.mg)h+=cpMgView(R,S.mg,host);
+  else if(S.pend){
+    var p=S.pend,mn=p.need[me];
+    if(mn&&!p.got[me]){pickMode=true;
+      var what=p.k==="disc"?'da scartare':(p.k==="give"?'da dare a '+N(p.to):'da passare al giocatore dopo');
+      h+='<div class="ckm"><small>Tocca a te</small><h2>Scegli '+mn+' '+(mn===1?'carta':'carte')+' '+what+'</h2><p class="sub" style="margin:0">'+(U.cpp||[]).length+'/'+mn+' scelte</p></div>';
+    }else{
+      var wt=Object.keys(p.need).filter(function(k){return !p.got[k]}).map(function(k){return cpNm(R,k)}).join(", ");
+      h+='<div class="idban">In attesa di: '+wt+'</div>';
+    }
+  }
+  else if(S.stack){
+    h+='<div class="ckm"><small>Carte in gioco</small>'+S.stack.map(function(e){var d=cpD(e.c);return '<div class="cks '+d.y.toLowerCase()+'"><b>'+N(e.by)+': «'+esc(d.n)+'»'+(e.t&&d.y!=="C"?' → '+N(e.t):'')+'</b><span>'+esc(d.x)+'</span></div>'}).join("")+'</div>';
+    if(S.win){
+      var mineEl=S.win.el.indexOf(me)>=0&&!S.win.pass[me];
+      h+='<div class="idban'+(mineEl?' me':'')+'">'+(mineEl?'Hai un Contro! Hai ancora <b id="cpt">'+S.cfg.win+'</b> secondi':'Si attendono eventuali Contro… <b id="cpt">'+S.cfg.win+'</b>')+'</div>';
+      if(mineEl){
+        var ops=hand.filter(function(c){return cpCan(S,me,c)});
+        h+='<div class="ckg">'+ops.map(function(c){return cpTile(c,{a:"cp_ctr"})}).join("")+'</div><button class="btn o" data-a="cp_pass">Passo</button>';
+      }
+    }
+  }
+  else h+=mine?'<div class="idban me">Tocca a te: posa una trappola (facoltativo), poi pesca o gioca una carta</div>':'<div class="idban">Tocca a <b>'+N(cur)+'</b></div>';
+  /* le mie trappole */
+  if(S.tr[me].length){
+    h+='<div class="ckm"><small>Le tue trappole (coperte)</small>'+S.tr[me].map(function(c){var d=cpD(c);return '<div class="cks t"><b>«'+esc(d.n)+'»</b><span>'+esc(d.x)+'</span>'+(d.tr==="man"?'<button class="btn o sm" style="margin:6px 0 0" data-a="cp_sp" data-v="'+c+'">Scatta!</button>':'')+'</div>'+(U.cpsp===c?'<div class="ckg2">'+S.players.filter(function(p){return p.id!==me}).map(function(p){return '<button class="btn sm" data-a="cp_spv" data-v="'+c+'" data-t="'+p.id+'">'+esc(p.name)+'</button>'}).join("")+'</div>':'')}).join("")+'</div>';
+  }
+  /* mano */
+  if(pickMode){
+    h+='<div class="ckg">'+hand.map(function(c){return cpTile(c,{a:"cp_pk",sel:(U.cpp||[]).indexOf(c)>=0})}).join("")+'</div><button class="btn" data-a="cp_ok"'+((U.cpp||[]).length===S.pend.need[me]?'':' disabled')+'>Conferma</button>';
+  }else{
+    var sel=hand.indexOf(U.cps)>=0?U.cps:"";
+    h+='<p class="lbl" style="margin:8px 0 2px">La tua mano ('+hand.length+')</p><div class="ckg">'+hand.map(function(c){return cpTile(c,{a:"cp_sel",sel:c===sel})}).join("")+'</div>';
+    var bar='';
+    if(hand.length===g&&!S.cup)bar+='<button class="btn" style="background:#ff7eb6;color:#3a0620" data-a="cp_cup">🧁 È Cupcake Time!</button>';
+    if(mine&&idle&&!S.ts.main)bar+='<button class="btn o" data-a="cp_draw">Pesca '+(S.ru.dbl?'2 carte':'una carta')+'</button>';
+    if(sel){
+      var d=cpD(sel);
+      if(mine&&idle&&d.y!=="C"){
+        if(d.y==="T"){if(!S.ts.main&&!S.ts.trap&&S.tr[me].length<3)bar+='<button class="btn" data-a="cp_play" data-v="'+sel+'">Posa «'+esc(d.n)+'»</button>';else bar+='<p class="hint mid">Non puoi posare questa trappola ora</p>'}
+        else if(!S.ts.main){
+          if(d.tg==="p")bar+='<p class="lbl" style="margin:6px 0 2px">Gioca «'+esc(d.n)+'» su…</p><div class="ckg2">'+S.players.filter(function(p){return p.id!==me}).map(function(p){return '<button class="btn sm" data-a="cp_play" data-v="'+sel+'" data-t="'+p.id+'">'+esc(p.name)+'</button>'}).join("")+'</div>';
+          else bar+='<button class="btn" data-a="cp_play" data-v="'+sel+'">Gioca «'+esc(d.n)+'»</button>';
+        }
+      }else if(d.y==="C")bar+='<p class="hint mid">I Contro si giocano quando qualcuno gioca una carta</p>';
+    }
+    if(bar)h+='<div class="ckb">'+bar+'</div>';
+  }
+  if(host&&!mine&&idle)h+='<button class="btn o sm" style="margin-top:8px" data-a="cp_force">Salta il turno di '+N(cur)+'</button>';
+  return h;
+}
+function cpMgView(R,m,host){
+  var S=R.S,me=ME.id,N=function(id){return cpNm(R,id)},h='<div class="ckm"><small>MINIGIOCO · '+esc(m.nm)+'</small><h2>'+esc(m.text)+'</h2>';
+  var oth=S.players.filter(function(p){return p.id!==me});
+  if(m.res){
+    var rs=m.res,t='';
+    if(m.k==="rps"&&rs.ch){var em={S:"✊",C:"✋",F:"✌️"};t+='<p class="sub">'+N(m.by)+' '+em[rs.ch[m.by]]+' contro '+N(m.t)+' '+em[rs.ch[m.t]]+'</p>'}
+    if(rs.win.length&&rs.wd)t+='<p><b>'+rs.win.map(N).join(", ")+'</b> pesca '+rs.wd+(rs.wd===1?' carta':' carte')+'!</p>';
+    else if(rs.win.length&&m.k==="rps"||m.k==="duel"&&rs.win.length)t+='<p><b>'+rs.win.map(N).join(", ")+'</b> vince!</p>';
+    t+=rs.lose.length?'<p><b>'+rs.lose.map(N).join(", ")+'</b> scarta '+rs.ln+(rs.ln===1?' carta':' carte')+'</p>':'<p>Nessuno scarta!</p>';
+    return h+t+'</div>';
+  }
+  if(m.k==="tap"){
+    var ready=!m.delay||Date.now()>=m.go+skew,tapped=m.tp[me];
+    h+='<button class="ckt '+(tapped?'done':(ready?'go':'wait'))+'" data-a="cp_tap"'+(tapped?' disabled':'')+'>'+(tapped?'Fatto!':(ready?'TOCCA!':'Aspetta il verde…'))+'</button>';
+    h+='<p class="hint mid">'+(m.mode==="last"?'L’ultimo scarta '+m.n:'Il primo pesca '+m.n)+(m.delay?' · chi anticipa perde':'')+'</p>';
+    h+='<div class="ckp">'+S.players.map(function(p){return '<span class="chip'+(m.tp[p.id]?' ac':'')+'">'+esc(p.name)+(m.tp[p.id]?' ✓':'')+'</span>'}).join("")+'</div>';
+  }else if(m.k==="voice"){
+    h+='<p class="sub" style="margin:0">Tempo: <b id="cpt">'+m.sec+'</b> s · tocca il nome di chi sbaglia (max 2 segnalazioni a testa)</p><div class="ckg2">'+
+    oth.map(function(p){var ac=m.acc[p.id];return '<button class="btn sm'+(ac?' o':'')+'" data-a="cp_acc" data-v="'+p.id+'"'+(ac||(m.ac[me]||0)>=2?' disabled':'')+'>'+esc(p.name)+(ac?' ✔ scarta '+m.n:'')+'</button>'}).join("")+'</div>';
+    if(m.acc[me])h+='<p class="hint mid">Ti hanno segnalato: scarterai '+m.n+' '+(m.n===1?'carta':'carte')+'</p>';
+    if(host||m.by===me)h+='<button class="btn o sm" data-a="cp_stop">Fine gioco</button>';
+  }else if(m.k==="vote"){
+    var voted=m.vt[me];
+    h+='<p class="sub" style="margin:0">'+(voted?'Hai votato. Aspetta gli altri…':'Tocca la persona che scegli')+' <b id="cpt"></b></p><div class="ckg2">'+oth.map(function(p){return '<button class="btn sm" data-a="cp_mv" data-v="'+p.id+'"'+(voted?' disabled':'')+'>'+esc(p.name)+'</button>'}).join("")+'</div>';
+    h+='<p class="hint mid">'+Object.keys(m.vt).length+'/'+S.players.length+' hanno votato</p>';
+  }else if(m.k==="duel"){
+    h+='<p class="sub" style="margin:0"><b>'+N(m.by)+'</b> contro <b>'+N(m.t)+'</b></p><p class="hint mid">Chi ha perso? Toccate il nome del perdente (vale la prima segnalazione)</p><div class="ckg2">'+
+    [m.by,m.t].map(function(id){return '<button class="btn sm" data-a="cp_lost" data-v="'+id+'">Ha perso '+esc(R.name(id))+'</button>'}).join("")+'</div>';
+  }else if(m.k==="rps"){
+    var inD=me===m.by||me===m.t,pk=m.pk[me];
+    h+='<p class="sub" style="margin:0"><b>'+N(m.by)+'</b> contro <b>'+N(m.t)+'</b></p>';
+    if(inD)h+='<div class="ckg2" style="grid-template-columns:repeat(3,1fr)">'+[["S","✊","Sasso"],["C","✋","Carta"],["F","✌️","Forbice"]].map(function(x){return '<button class="btn" style="font-size:15px" data-a="cp_rps" data-v="'+x[0]+'"'+(pk?' disabled':'')+'>'+x[1]+'<br>'+x[2]+'</button>'}).join("")+'</div>'+(pk?'<p class="hint mid">Scelta fatta, aspetta l’altro…</p>':'');
+    else h+='<p class="hint mid">Stanno scegliendo… '+Object.keys(m.pk).length+'/2</p>';
+    if(m.rd)h+='<p class="hint mid">Pareggi: '+m.rd+'</p>';
+  }
+  return h+'</div>';
+}
+CP.click_=CP.click;
+CP.click=function(a,b){
+  if(CP.click_(a,b))return true;
+  var S=CP.S,v=b.dataset.v,t=b.dataset.t;
+  switch(a){
+    case "cp_sel":U.cps=(U.cps===v?"":v);render();return true;
+    case "cp_play":U.cps="";CP.send("play",{cid:v,t:t});return true;
+    case "cp_draw":CP.send("draw");return true;
+    case "cp_cup":CP.send("cup");return true;
+    case "cp_ctr":CP.send("counter",{cid:v});return true;
+    case "cp_pass":CP.send("passw");return true;
+    case "cp_pk":var A=(U.cpp||[]).slice(),i=A.indexOf(v),need=S&&S.pend&&S.pend.need[ME.id]||0;if(i>=0)A.splice(i,1);else if(A.length<need)A.push(v);U.cpp=A;render();return true;
+    case "cp_ok":if(S&&S.pend){var cc=(U.cpp||[]).slice();U.cpp=[];CP.send("pick",{cids:cc})}return true;
+    case "cp_sp":U.cpsp=(U.cpsp===v?"":v);render();return true;
+    case "cp_spv":U.cpsp="";CP.send("spring",{cid:v,v:t});return true;
+    case "cp_force":CP.send("force");return true;
+    case "cp_tap":CP.send("tap");return true;
+    case "cp_acc":CP.send("acc",{t:v});return true;
+    case "cp_stop":CP.send("mstop");return true;
+    case "cp_mv":CP.send("mvote",{t:v});return true;
+    case "cp_lost":CP.send("lost",{t:v});return true;
+    case "cp_rps":CP.send("rps",{c:v});return true;
+  }
+  return false;
+};
+
 /* ===== LUPI ===== */
 var LPR={lupo:{n:"Lupo",e:"🐺",d:"Ogni notte i lupi scelgono chi sbranare. Di giorno fingi di essere un abitante. Vinci quando i lupi sono tanti quanti gli altri."},
   contadino:{n:"Contadino",e:"🧑‍🌾",d:"Non hai poteri. Ascolta, ragiona e vota per scoprire i lupi."},
@@ -7065,7 +7607,7 @@ function ownHash(pw){
     return crypto.subtle.deriveBits({name:"PBKDF2",salt:enc.encode(OWN_SALT),iterations:200000,hash:"SHA-256"},k,256)}).then(function(b){
     return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")});
 }
-var GATE_OK=/^(gst|gsj|game|ncc-game|tab-game|s40-game|bri-game|wor-game|tvg|cgg|sdg|skg|idg|ldg|mmg|hgg|lpg|pbg|mpg)$/;
+var GATE_OK=/^(gst|gsj|game|ncc-game|tab-game|s40-game|bri-game|wor-game|tvg|cgg|sdg|skg|idg|ldg|mmg|hgg|lpg|pbg|mpg|cpg)$/;
 function vGate(){
   return '<div style="height:12px"></div><h1 style="margin:0;text-align:center">'+LOGO8+'</h1><p class="sub" style="text-align:center">Giochi da fare con gli amici, ognuno dal proprio telefono</p>'+
   '<p class="hint" style="margin-top:14px">Sei il creatore?</p><input class="inp" id="ac" type="password" placeholder="Codice di accesso" value="'+esc(U.ac||"")+'" autocomplete="off" autocapitalize="off">'+
@@ -7087,7 +7629,7 @@ function gJoin(){
   U.code=code;U.err="";
   Object.keys(GBK).forEach(function(k){if(GBK[k].pfx===pfx)U.tg=k});
   Object.keys(CGK).forEach(function(k){if(CGK[k].pfx===pfx)U.cg=k});
-  var J={"imp-":joinGame,"ncc-":joinN,"tab-":joinT,"s40-":joinK,"bri-":joinB,"wor-":joinW,"sap-":joinS,"skb-":joinSK,"idv-":joinI,"ldd-":joinL,"mem-":function(){MM.join()},"hgm-":function(){HG.join()},"lup-":function(){LP.join()},"pro-":function(){PB.join()},"mop-":function(){MP.join()}};
+  var J={"imp-":joinGame,"ncc-":joinN,"tab-":joinT,"s40-":joinK,"bri-":joinB,"wor-":joinW,"sap-":joinS,"skb-":joinSK,"idv-":joinI,"ldd-":joinL,"mem-":function(){MM.join()},"hgm-":function(){HG.join()},"lup-":function(){LP.join()},"pro-":function(){PB.join()},"mop-":function(){MP.join()},"cup-":function(){CP.join()}};
   var f=J[pfx]||(GBK&&Object.keys(GBK).some(function(k){return GBK[k].pfx===pfx})?joinG:joinC);
   f();
 }
