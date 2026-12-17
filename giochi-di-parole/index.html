@@ -47,7 +47,7 @@ h2{font-size:20px;font-weight:700;margin:0 0 6px;text-align:center}
 .seg button{flex:1;height:42px;border-radius:12px;border:1.5px solid var(--bd);background:var(--sf);font-weight:600}
 .seg button.on{background:var(--ac);border-color:var(--ac);color:var(--on)}
 .tgl{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.ngr{position:fixed;left:50%;top:calc(6px + env(safe-area-inset-top));transform:translateX(-50%);width:min(430px,calc(100% - 20px));background:#2a0f12;border:2px solid #ff6b6b;border-radius:14px;padding:6px 14px 6px;display:grid;grid-template-columns:1fr auto;column-gap:10px;align-items:center;text-align:left;z-index:50;box-shadow:0 4px 14px #0008}.ngr .bar{grid-column:1/3}
+.idhint{display:block;color:var(--ac);margin-top:2px}.ngr{position:fixed;left:50%;top:calc(6px + env(safe-area-inset-top));transform:translateX(-50%);width:min(430px,calc(100% - 20px));background:#2a0f12;border:2px solid #ff6b6b;border-radius:14px;padding:6px 14px 6px;display:grid;grid-template-columns:1fr auto;column-gap:10px;align-items:center;text-align:left;z-index:50;box-shadow:0 4px 14px #0008}.ngr .bar{grid-column:1/3}
 .ngt{font-weight:700;font-size:14px;color:#ffb4b4}.ngs{font-size:12px;color:var(--mu)}
 .ngn{grid-row:1/3;grid-column:2;font-size:34px;font-weight:800;line-height:1;color:#ff6b6b;margin:0}
 .ngr .bar{margin:4px 0 0;height:6px}.ngr .bar div{background:#ff6b6b}
@@ -659,7 +659,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="18/12 · 00:55";
+var APPV="18/12 · 01:15";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -4871,17 +4871,17 @@ function idBind(){
 }
 async function createI(){if(!OWN)return;
   if(!ME.name){U.err="Scrivi il tuo nome";render();return}
-  var code=newCode("idv-");U.code=code;U.err="";ID=null;skew=0;U.screen="idg";U.idw="";render();
+  var code=newCode("idv-");U.code=code;U.err="";ID=null;skew=0;U.screen="idg";U.idw="";U.idh="";render();
   net=await openNet(code,"idv-");idBind();
-  IDH={words:{},botAt:0,bq:{}};
-  ID={game:"i",v:1,t:Date.now(),code:code,hostId:ME.id,cfg:{src:IDC.src,kind:IDC.kind,max:IDC.max,cats:IDC.cats.slice(),limit:IDC.limit,pm:20},players:[{id:ME.id,name:ME.name}],phase:"lobby",sub:{},sec:{},done:{},qs:{},turn:0,tn:0,msg:""};
+  IDH={words:{},hints:{},botAt:0,bq:{}};
+  ID={game:"i",v:1,t:Date.now(),code:code,hostId:ME.id,cfg:{src:IDC.src,kind:IDC.kind,max:IDC.max,cats:IDC.cats.slice(),limit:IDC.limit,pm:20},players:[{id:ME.id,name:ME.name}],phase:"lobby",sub:{},sec:{},hint:{},done:{},qs:{},turn:0,tn:0,msg:""};
   clearInterval(idb);idb=setInterval(function(){if(isHostI())idBroadcast()},2000);render();
 }
 async function joinI(){
   var code=(U.code||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
   if(!ME.name){U.err="Scrivi il tuo nome";render();return}
   if(code.length!==4){U.err="Il codice ha 4 caratteri";render();return}
-  U.code=code;U.err="";ID=null;skew=0;U.screen="idg";U.idw="";render();
+  U.code=code;U.err="";ID=null;skew=0;U.screen="idg";U.idw="";U.idh="";render();
   net=await openNet(code,"idv-");idBind();
   var tries=0,hi=function(){net.emit("hello",{id:ME.id,name:ME.name})};
   hi();
@@ -4906,16 +4906,17 @@ function idBegin(){
 function idStart(){
   var ids=ID.players.map(function(p){return p.id}),pool=idPool();
   if(ID.cfg.src==="w"){
-    ID.phase="write";ID.sub={};IDH.words={};ID.sec={};
-    ID.players.forEach(function(p){if(p.bot){IDH.words[p.id]=pool[Math.floor(Math.random()*pool.length)];ID.sub[p.id]=1}});
+    ID.phase="write";ID.sub={};IDH.words={};IDH.hints={};ID.sec={};ID.hint={};
+    var HN={it:"Un italiano",wd:"Un personaggio del mondo",ct:"Cartoni o film",sp:"Sport"};
+    ID.players.forEach(function(p){if(p.bot){var w=pool[Math.floor(Math.random()*pool.length)],hc="Di prova";ID.cfg.cats.forEach(function(c){if((IDP[c]||[]).indexOf(w)>=0)hc=HN[c]||hc});IDH.words[p.id]=w;IDH.hints[p.id]=hc;ID.sub[p.id]=1}});
     idBump();return;
   }
-  ID.sec={};var used=[];ids.forEach(function(id){var s=idRandomSecret(pool,used);used.push(s);ID.sec[id]=s});
+  ID.sec={};ID.hint={};var used=[];ids.forEach(function(id){var s=idRandomSecret(pool,used);used.push(s);ID.sec[id]=s});
   idBegin();
 }
 function idAssign(){
   var perm=shuffle(ID.players.map(function(p){return p.id})),n=perm.length;ID.sec={};
-  for(var i=0;i<n;i++)ID.sec[perm[i]]=IDH.words[perm[(i+1)%n]];
+  ID.hint={};for(var i=0;i<n;i++){ID.sec[perm[i]]=IDH.words[perm[(i+1)%n]];ID.hint[perm[i]]=IDH.hints[perm[(i+1)%n]]||""}
   ID.sub={};idBegin();
 }
 function idAdvance(){
@@ -4937,7 +4938,7 @@ function idReduce(a){
     case "rmbot":if(host&&ID.phase==="lobby"){ID.players=ID.players.filter(function(p){return p.id!==a.bid});idBump()}break;
     case "start":if(host&&ID.phase==="lobby"&&ID.players.length>=2)idStart();break;
     case "word":
-      if(ID.phase==="write"&&idPl(a.id)&&!ID.sub[a.id]){var w=String(a.w||"").trim().slice(0,30);if(!w)break;IDH.words[a.id]=w;ID.sub[a.id]=1;
+      if(ID.phase==="write"&&idPl(a.id)&&!ID.sub[a.id]){var w=String(a.w||"").trim().slice(0,30),hh=String(a.h||"").trim().slice(0,40);if(!w||!hh)break;IDH.words[a.id]=w;IDH.hints[a.id]=hh;ID.sub[a.id]=1;
         if(ID.players.every(function(p){return ID.sub[p.id]}))idAssign();else idBump()}break;
     case "ask":
       if(ID.phase==="play"&&a.tn===ID.tn){var c=ID.players[ID.turn].id;ID.qs[c]++;ID.msg="";idAdvance()}break;
@@ -4963,13 +4964,13 @@ function vIDHome(){
   '<div class="err">'+esc(U.err)+'</div>'+
   '<button class="btn" data-a="id_new">+ Nuova partita</button>'+
   '<button class="btn o" data-a="go" data-v="idj">Entra con un codice</button>'+
-  '<button class="btn o" data-a="go" data-v="idr">Regole</button><p class="hint mid" style="margin-top:12px">Versione Indovina 3</p>';
+  '<button class="btn o" data-a="go" data-v="idr">Regole</button><p class="hint mid" style="margin-top:12px">Versione Indovina 4</p>';
 }
 function vIDNew(){
   var seg=function(k,vals,lab){return '<div class="seg">'+vals.map(function(v){return '<button data-a="id_set" data-k="'+k+'" data-v="'+v+'" class="'+(IDC[k]===v?'on':'')+'">'+lab(v)+'</button>'}).join("")+'</div>'};
   var CN={it:"Italiani",wd:"Mondo",ct:"Cartoni e film",sp:"Sport"};
   return topbar(back("go","idh"),"")+'<h2>Nuova partita</h2>'+
-  '<div class="row"><p class="lbl">Chi sceglie i segreti</p><p class="hint">'+(IDC.src==="w"?'Ognuno scrive un segreto, poi l’app li mescola e li assegna a caso (mai il proprio)':'L’app li sceglie a caso')+'</p>'+seg("src",["r","w"],function(v){return v==="r"?"A caso":"Scritti da voi"})+'</div>'+
+  '<div class="row"><p class="lbl">Chi sceglie i segreti</p><p class="hint">'+(IDC.src==="w"?'Ognuno scrive una parola libera con un indizio obbligatorio, poi l’app li assegna a caso (mai il proprio)':'L’app li sceglie a caso')+'</p>'+seg("src",["r","w"],function(v){return v==="r"?"A caso":"Scritti da voi"})+'</div>'+
   (IDC.src==="w"?'':'<div class="row"><p class="lbl">Cosa si indovina</p>'+seg("kind",["n","e","p"],function(v){return v==="n"?"Un numero":(v==="e"?"Un’età":"Un personaggio")})+'</div>'+
   (IDC.kind==="e"?'<div class="row"><p class="lbl">Età da indovinare</p><p class="hint">Un’età da 1 a 100 anni</p></div>':IDC.kind==="n"?'<div class="row"><p class="lbl">Da 1 a…</p>'+seg("max",[100,1000,10000],function(v){return idN(v)})+'</div>':
    '<div class="row"><p class="lbl">Categorie</p><p class="hint">Almeno una</p><div class="cbs">'+Object.keys(CN).map(function(c){return '<button class="cb'+(IDC.cats.indexOf(c)>=0?' on':'')+'" data-a="id_cat" data-v="'+c+'">'+CN[c]+'</button>'}).join("")+'</div></div>'))+
@@ -4982,7 +4983,7 @@ function vIDJoin(){
   '<div class="err">'+esc(U.err)+'</div><button class="btn" data-a="id_join">Entra</button>';
 }
 function vIDRules(){
-  var T=['Ognuno ha un segreto: un numero, un personaggio famoso o quello che avete scritto voi. Sul tuo telefono vedi i segreti di tutti gli altri, ma non il tuo.','A turno chi è di turno fa una sola domanda a voce a un giocatore a sua scelta, a cui si può rispondere sì o no (“sono più grande di 50?”, “sono vivo?”). Poi il turno passa al giocatore dopo: devi ricordarti le risposte!','Invece di una domanda, nel tuo turno puoi tentare di indovinare il segreto. Se è giusto tocca “Indovinato!” e sei fuori dal gioco, se è sbagliato il turno passa lo stesso.','Se scegliete di scrivere voi i segreti, ognuno ne scrive uno; poi l’app li mescola e li assegna a caso, senza dare a nessuno il proprio.','Vince chi indovina con meno turni. Chi non ci riesce entro il limite di turni a testa prende un punto in più del limite.'];
+  var T=['Ognuno ha un segreto: un numero, un personaggio famoso o quello che avete scritto voi. Sul tuo telefono vedi i segreti di tutti gli altri, ma non il tuo.','A turno chi è di turno fa una sola domanda a voce a un giocatore a sua scelta, a cui si può rispondere sì o no (“sono più grande di 50?”, “sono vivo?”). Poi il turno passa al giocatore dopo: devi ricordarti le risposte!','Invece di una domanda, nel tuo turno puoi tentare di indovinare il segreto. Se è giusto tocca “Indovinato!” e sei fuori dal gioco, se è sbagliato il turno passa lo stesso.','Se scegliete di scrivere voi i segreti, ognuno scrive una parola libera (oggetto, numero, personaggio…) più un indizio obbligatorio. L’app li mescola e li assegna a caso, senza dare a nessuno il proprio: chi deve indovinare vede l’indizio fin dal primo turno.','Vince chi indovina con meno turni. Chi non ci riesce entro il limite di turni a testa prende un punto in più del limite.'];
   return topbar(back("go","idh"),"")+'<h2>Regole</h2><div class="card">'+T.map(function(t,i){return '<p class="t"'+(i===T.length-1?' style="margin:0"':'')+'>'+t+'</p>'}).join("")+'</div>';
 }
 function vIDGame(){
@@ -5002,14 +5003,15 @@ function vIDGame(){
   if(ID.phase==="write"){
     var wl=ID.players.map(function(p){return '<div class="pl'+(p.id===ME.id?' on':'')+'"><span>'+idPlName(p)+'</span><span>'+(ID.sub[p.id]?'<i class="ti ti-check" style="color:var(--ac)"></i>':'<small>sta scrivendo…</small>')+'</span></div>'}).join("");
     var mine=!!ID.sub[ME.id];
-    return hdr("Indovina")+'<h2>Scrivi un segreto</h2><p class="sub">Un numero, un personaggio, un oggetto… Verrà dato a un altro giocatore a caso, mai a te.</p>'+
-    (mine?'<p class="hint mid">Inviato. Aspetta gli altri.</p>':'<input class="inp" id="idw" maxlength="30" placeholder="Scrivi qui" value="'+esc(U.idw||"")+'" autocomplete="off"><button class="btn" data-a="id_word">Invia</button>')+wl;
+    return hdr("Indovina")+'<h2>Scrivi un segreto</h2><p class="sub">Una parola qualsiasi: un oggetto, un numero, un personaggio famoso… Verrà dato a un altro giocatore a caso, mai a te.</p>'+
+    (mine?'<p class="hint mid">Inviato. Aspetta gli altri.</p>':'<p class="hint" style="margin-top:6px">Il segreto</p><input class="inp" id="idw" maxlength="30" placeholder="Es. Pizza, 42, Leonardo da Vinci" value="'+esc(U.idw||"")+'" autocomplete="off"><p class="hint" style="margin-top:8px">Indizio obbligatorio (chi indovina lo vede da subito)</p><input class="inp" id="idh" maxlength="40" placeholder="Es. Si mangia, un numero, un artista" value="'+esc(U.idh||"")+'" autocomplete="off"><button class="btn" data-a="id_word">Invia</button>')+wl;
   }
   var cur=ID.players[ID.turn],mineT=cur.id===ME.id;
   var rows=ID.players.slice().sort(function(a,b){return 0}).map(function(p){
     var d=ID.done[p.id],isMe=p.id===ME.id,isCur=ID.phase==="play"&&p.id===cur.id;
+    var hn=(ID.hint&&ID.hint[p.id])?'<small class="idhint">Indizio: '+esc(ID.hint[p.id])+'</small>':'';
     var sec=isMe?'<span class="idq3">?</span>':'<b class="ids">'+esc(idFmt(ID.sec[p.id]))+'</b>';
-    return '<div class="idrow'+(isCur?' cur':'')+(d?' dn':'')+'"><div><span class="idn">'+esc(p.name)+(isMe?' (tu)':'')+'</span><small>'+(d?'indovinato in '+d.q+(d.q===1?' turno':' turni'):'turni '+ID.qs[p.id]+'/'+ID.cfg.limit)+'</small></div>'+sec+'</div>'}).join("");
+    return '<div class="idrow'+(isCur?' cur':'')+(d?' dn':'')+'"><div><span class="idn">'+esc(p.name)+(isMe?' (tu)':'')+'</span><small>'+(d?'indovinato in '+d.q+(d.q===1?' turno':' turni'):'turni '+ID.qs[p.id]+'/'+ID.cfg.limit)+'</small>'+hn+'</div>'+sec+'</div>'}).join("");
   if(ID.phase==="over"){
     var rk=ID.players.slice().sort(function(a,b){return idScore(a.id)-idScore(b.id)}),mn=idScore(rk[0].id),ws=rk.filter(function(p){return idScore(p.id)===mn});
     return hdr("Indovina")+'<h2>'+ws.map(function(p){return esc(p.name)}).join(" e ")+(ws.length>1?' vincono':' vince')+'</h2><p class="sub">Meno turni = meglio</p>'+
@@ -5021,7 +5023,7 @@ function vIDGame(){
     '<button class="btn" style="margin:0" data-a="id_ask" data-v="'+ID.tn+'">Domanda fatta: prossimo</button>'+
     '<button class="btn o" style="margin:0" data-a="id_got" data-v="'+ID.tn+'">'+esc(cur.name)+' ha indovinato!</button></div></div>';
 }
-document.addEventListener("input",function(e){if(e.target&&e.target.id==="idw")U.idw=e.target.value});
+document.addEventListener("input",function(e){if(e.target&&e.target.id==="idw")U.idw=e.target.value;if(e.target&&e.target.id==="idh")U.idh=e.target.value});
 document.addEventListener("click",function(e){
   var b=e.target.closest("[data-a]");if(!b||b.disabled)return;
   var a=b.dataset.a,v=b.dataset.v;
@@ -5041,7 +5043,7 @@ document.addEventListener("click",function(e){
     case "id_rmbot":idSend("rmbot",{bid:v});break;
     case "id_start":idSend("start");break;
     case "id_rematch":idSend("rematch");break;
-    case "id_word":var wi=document.getElementById("idw"),w=(wi?wi.value:U.idw||"").trim();if(!w){toast("Scrivi qualcosa");break}U.idw="";idSend("word",{w:w});break;
+    case "id_word":var wi=document.getElementById("idw"),hi2=document.getElementById("idh"),w=(wi?wi.value:U.idw||"").trim(),hn=(hi2?hi2.value:U.idh||"").trim();if(!w){toast("Scrivi il segreto");break}if(!hn){toast("Scrivi un indizio: è obbligatorio");break}U.idw="";U.idh="";idSend("word",{w:w,h:hn});break;
     case "id_ask":idSend("ask",{tn:+v});break;
     case "id_got":idSend("got",{tn:+v});break;
   }
