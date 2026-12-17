@@ -47,10 +47,10 @@ h2{font-size:20px;font-weight:700;margin:0 0 6px;text-align:center}
 .seg button{flex:1;height:42px;border-radius:12px;border:1.5px solid var(--bd);background:var(--sf);font-weight:600}
 .seg button.on{background:var(--ac);border-color:var(--ac);color:var(--on)}
 .tgl{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.ngr{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(430px,calc(100% - 24px));background:#2a0f12;border:2px solid #ff6b6b;border-radius:18px;padding:10px 16px 8px;text-align:center;z-index:50;box-shadow:0 8px 30px #000a}
-.ngt{font-weight:700;font-size:16px;color:#ffb4b4}.ngs{font-size:12px;color:var(--mu)}
-.ngn{font-size:54px;font-weight:800;line-height:1;color:#ff6b6b;margin:2px 0 6px}
-.ngr .bar{margin:0;height:8px}.ngr .bar div{background:#ff6b6b}
+.ngr{position:fixed;left:50%;top:calc(6px + env(safe-area-inset-top));transform:translateX(-50%);width:min(430px,calc(100% - 20px));background:#2a0f12;border:2px solid #ff6b6b;border-radius:14px;padding:6px 14px 6px;display:grid;grid-template-columns:1fr auto;column-gap:10px;align-items:center;text-align:left;z-index:50;box-shadow:0 4px 14px #0008}.ngr .bar{grid-column:1/3}
+.ngt{font-weight:700;font-size:14px;color:#ffb4b4}.ngs{font-size:12px;color:var(--mu)}
+.ngn{grid-row:1/3;grid-column:2;font-size:34px;font-weight:800;line-height:1;color:#ff6b6b;margin:0}
+.ngr .bar{margin:4px 0 0;height:6px}.ngr .bar div{background:#ff6b6b}
 
 #app.mm{--bg:#0f1226;--sf:#1a1f3d;--bd:#2f3668;--tx:#eef0ff;--mu:#9aa3d6;--ac:#7c8cff;--on:#0b0e24}
 #app.hg{--bg:#1a1410;--sf:#281f17;--bd:#4a3a28;--tx:#f7ecd9;--mu:#c2a888;--ac:#f08a5d;--on:#2a1000}
@@ -659,7 +659,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="18/12 · 00:30";
+var APPV="18/12 · 00:55";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -1138,7 +1138,8 @@ async function createN(){if(!OWN)return;
   var code=newCode("ncc-");U.code=code;U.err="";U.screen="ncc-game";N=null;skew=0;U.ans={};U.nsub=null;U.nplay=null;U.crm=0;U.cr=null;render();
   net=await openNet(code,"ncc-");bindN();
   H={answers:{},cats:{}};
-  N={game:"n",v:1,t:Date.now(),code:code,cfg:{max:ncfg.max,rounds:ncfg.rounds,time:ncfg.time,sole:ncfg.sole,contest:ncfg.contest,mode:ncfg.mode,cats:ncfg.mode==="s"?[]:ncfg.cats.map(function(i){return NCATS[i]})},hostId:ME.id,sub:{},er:{},nc:0,mk:1,players:[{id:ME.id,name:ME.name}],phase:"lobby",round:0,scores:{},usedL:[],cats:[],delta:{},fl:{},cur:{},bad:{},flags:{},ci:0};
+  N={game:"n",v:1,t:Date.now(),code:code,cfg:{max:ncfg.max,rounds:ncfg.rounds,time:ncfg.time,sole:ncfg.sole,contest:ncfg.contest,mode:ncfg.mode,cats:ncfg.mode==="s"?[]:ncfg.cats.map(function(i){return NCATS[i]})},hostId:ME.id,sub:{},er:{},nc:0,mk:1,players:[{id:ME.id,name:ME.name}],phase:"lobby",round:0,scores:{},usedL:[],cats:[],delta:{},fl:{},cur:{},bad:{},flags:{},ci:0,ok:{}};
+  U.crm=N.mk;U.cr=["",""];
   clearInterval(nhb);nhb=setInterval(function(){if(isHostN())nbroadcast()},2000);render();
 }
 async function joinN(){
@@ -1192,7 +1193,8 @@ function nPrep(c){
   var L=N.letter.toLowerCase();
   N.players.forEach(function(p){var t=(H.answers[p.id]||[])[c]||"",z=norm(t);N.cur[p.id]=t;if(!(z.length>=2&&z.charAt(0)===L))N.bad[p.id]=1});
 }
-function nSetCat(c){nPrep(c);N.phase="review";N.revEnds=Date.now()+5000;nbump()}
+function nSetCat(c){nPrep(c);N.phase="review";N.ok={};nbump()}
+function nReadyAll(){return N.players.every(function(p){return p.bot||(N.ok&&N.ok[p.id])})}
 function nScore(){
   var n=N.players.length,ok=[],cnt={};
   N.players.forEach(function(p){
@@ -1248,6 +1250,9 @@ function reduceN(a){
         H.answers[a.id]=(a.a||[]).map(function(x){return String(x||"").slice(0,200)});
         if(N.players.every(function(p){return p.bot||H.answers[p.id]}))nFinishCollect()}break;
     case "flag":nFlag(a);break;
+    case "ready":
+      if(N.phase==="review"&&a.ci===N.ci&&N.players.some(function(p){return p.id===a.id})){N.ok=N.ok||{};N.ok[a.id]=1;if(nReadyAll())nFinalizeCat();else nbump()}break;
+    case "forward":if(host&&N.phase==="review")nFinalizeCat();break;
     case "next":
       if(host&&N.phase==="roundend"){if(N.round>=N.cfg.rounds){N.phase="final";nbump()}else nStartRound()}break;
     case "rematch":
@@ -1345,11 +1350,6 @@ function tickN(){
       var gb=$("#ngb");if(gb)gb.style.width=Math.min(100,Math.max(0,(N.stopEnds+skew-now)/5000*100))+"%";
       if(sl<=0&&isHostN()&&N.phase==="play")nCollect();
     }
-  }else if(N.phase==="review"){
-    var re=N.revEnds+skew,l2=Math.max(0,Math.ceil((re-now)/1000));
-    var t2=$("#nrt");if(t2)t2.textContent=l2;
-    var b2=$("#nrb");if(b2)b2.style.width=Math.min(100,Math.max(0,(re-now)/5000*100))+"%";
-    if(now>=re&&isHostN())nFinalizeCat();
   }
 }
 
@@ -1374,7 +1374,7 @@ function vNNew(){
   cr+
   '<div class="row"><p class="lbl">Tempo massimo per round</p><p class="hint">Si può chiudere prima con Stop</p><div class="seg">'+tm+'</div></div>'+
   '<div class="row">'+sw("sole","Punteggio pieno se sei l’unico",ncfg.sole?"20 punti se solo tu rispondi in una categoria":"10 punti, come ogni risposta unica")+'</div>'+
-  '<div class="row">'+sw("contest","Contestazioni",ncfg.contest?"Bandierina su una parola, 5 secondi per categoria":"Nessuna contestazione, conta il controllo automatico")+'</div>'+
+  '<div class="row">'+sw("contest","Contestazioni",ncfg.contest?"Bandierina su una parola, si va avanti quando tutti premono Avanti":"Nessuna contestazione, conta il controllo automatico")+'</div>'+
   '<button class="btn" data-a="ncreate">Crea stanza</button>';
 }
 function vNJoin(){
@@ -1386,7 +1386,7 @@ function vNRules(){
   return topbar(back("go","ncc"),"")+'<h2>Regole</h2><div class="card">'+
   '<p class="t">A ogni round esce una lettera a caso e una lista di categorie.</p>'+
   '<p class="t">Scrivi in ogni categoria una parola che inizia con quella lettera, più in fretta che puoi. Quando hai compilato tutto puoi premere Stop e tutti si fermano.</p>'+
-  '<p class="t">Poi si guarda una categoria alla volta: nome a sinistra, parola a destra. Hai 5 secondi per toccare la bandierina su una parola che non ti convince. Se la maggioranza degli altri la contesta, vale 0.</p>'+
+  '<p class="t">Poi si guarda una categoria alla volta: nome a sinistra, parola a destra. Tocca la bandierina su una parola che non ti convince, con calma: si passa alla categoria dopo solo quando tutti premono Avanti. Se la maggioranza degli altri la contesta, vale 0.</p>'+
   '<p class="t">Punti per ogni categoria: 10 se la tua parola è valida e diversa dalle altre, 5 se è uguale a quella di un altro, 20 se sei l’unico a rispondere (se attivo), 0 se manca, non inizia con la lettera o è contestata.</p>'+
   '<p class="t">Categorie a sorpresa: prima di partire ogni giocatore scrive le proprie categorie (compilando una riga se ne sblocca un’altra). Una categoria già inserita da un altro non si può ripetere. Restano segrete fino al via e in tutto sono al massimo 10.</p>'+
   '<p class="t" style="margin:0">Dopo l’ultimo round vince chi ha più punti.</p></div>';
@@ -1422,7 +1422,10 @@ function vNGame(){
       var btn=(p.id===ME.id||!t||bad)?'<span style="width:38px;flex:none"></span>':'<button class="fg'+(mine?' on':'')+'" data-a="nflag" data-v="'+p.id+'" aria-label="Contesta"><i class="ti ti-flag"></i>'+(fl.length?'<b>'+fl.length+'</b>':'')+'</button>';
       return '<div class="rw'+(inv?' x':'')+'"><span class="nm">'+esc(p.name)+(p.id===ME.id?' (tu)':'')+'</span><span class="wd">'+(t?esc(t):'—')+'</span>'+btn+'</div>';
     }).join("");
-    return hdr('Categoria '+(N.ci+1)+'/'+N.cats.length+' <span class="chip ac" id="nrt">5</span>')+'<p class="sub" style="margin:0">Lettera '+esc(N.letter)+'</p><h2>'+esc(N.cats[N.ci])+'</h2><div class="bar"><div id="nrb"></div></div>'+rows+'<p class="hint mid">Tocca la bandierina per contestare una parola. Contestazioni rimaste: '+mf+'</p>';
+    var okn=N.players.filter(function(p){return p.bot||(N.ok&&N.ok[p.id])}).length,mineOk=N.ok&&N.ok[ME.id],last=N.ci+1>=N.cats.length;
+    return hdr('Categoria '+(N.ci+1)+'/'+N.cats.length+' <span class="chip ac">'+okn+'/'+n+' pronti</span>')+'<p class="sub" style="margin:0">Lettera '+esc(N.letter)+'</p><h2>'+esc(N.cats[N.ci])+'</h2>'+rows+'<p class="hint mid">Tocca la bandierina per contestare una parola. Contestazioni rimaste: '+mf+'</p><div class="grow"></div>'+
+    (mineOk?'<button class="btn o" disabled>In attesa degli altri ('+okn+'/'+n+')</button>':'<button class="btn" data-a="nready">'+(last?'Avanti: vedi i punti':'Avanti')+'</button>')+
+    (host&&!nReadyAll()?'<button class="btn o sm" data-a="nforward">Vai avanti comunque</button>':'');
   case "roundend":
     var sc=N.players.slice().sort(function(a,b){return (N.delta[b.id]||0)-(N.delta[a.id]||0)});
     var dl=sc.map(function(p){return '<div class="pl'+(p.id===ME.id?' on':'')+'"><span>'+esc(p.name)+(p.id===ME.id?' (tu)':'')+'</span><span><b style="color:var(--ac)">+'+(N.delta[p.id]||0)+'</b> <small>tot. '+(N.scores[p.id]||0)+'</small></span></div>'}).join("");
@@ -1462,6 +1465,8 @@ document.addEventListener("click",function(e){
     case "nstart":nsend("start");break;
     case "nstop":nsend("stop");break;
     case "nflag":nsend("flag",{ci:N.ci,t:v});break;
+    case "nready":nsend("ready",{ci:N.ci});break;
+    case "nforward":nsend("forward");break;
     case "nnext":nsend("next");break;
     case "nrematch":nsend("rematch");break;
   }
@@ -9132,7 +9137,7 @@ document.addEventListener("click",function(e){
   }
 });
 
-(function(){var _r=render;render=function(){var a=document.activeElement,ci=a&&a.classList&&a.classList.contains("ncin")?a.dataset.ci:null,ps=ci!=null?a.selectionStart:0;_r.apply(this,arguments);if(ci!=null){var e=document.querySelector('.ncin[data-ci="'+ci+'"]');if(e){e.focus();try{e.setSelectionRange(ps,ps)}catch(_){}}}}})();
+(function(){var _r=render;render=function(){var a=document.activeElement,ci=a&&a.classList&&a.classList.contains("ncin")?a.dataset.ci:null,ri=a&&a.classList&&a.classList.contains("crin")?a.dataset.ri:null,ps=(ci!=null||ri!=null)?a.selectionStart:0;_r.apply(this,arguments);if(ci!=null){var e=document.querySelector('.ncin[data-ci="'+ci+'"]');if(e){e.focus();try{e.setSelectionRange(ps,ps)}catch(_){}}}if(ri!=null){var e2=document.querySelector('.crin[data-ri="'+ri+'"]');if(e2){e2.focus();try{e2.setSelectionRange(ps,ps)}catch(_){}}}}})();
 (function(){var _r2=render;render=function(){_r2.apply(this,arguments);if(typeof C!=="undefined"&&C&&C.sh){var pc=document.querySelector(".pcd");if(pc){var b=document.querySelector(".cps").getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2;
  var tk=[].slice.call(document.querySelectorAll(".ct.tk"));setTimeout(function(){tk.forEach(function(e){var r=e.getBoundingClientRect();e.style.transform="translate("+(cx-(r.left+r.width/2))+"px,"+(cy-(r.top+r.height/2))+"px) scale(.8)";e.style.opacity="0"})},30)}}}})();
 var fr=document.createElement("link");fr.rel="stylesheet";fr.href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&display=swap";document.head.appendChild(fr);var ti=document.createElement("link");ti.rel="stylesheet";ti.href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css";document.head.appendChild(ti);
