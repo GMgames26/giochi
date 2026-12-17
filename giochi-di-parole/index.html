@@ -205,7 +205,7 @@ html:has(#app.sc),html:has(#app.sc) body{background:#0d3a2e}
 .syin{height:auto;padding:12px 14px;resize:none;line-height:1.35}
 .syl{display:flex;flex-direction:column;gap:5px}
 .syr{background:var(--sf);border:1.5px solid var(--bd);border-radius:12px;padding:7px 10px;cursor:pointer}
-.syr.own{border-color:#6b7280}
+.syr.own{border-color:#34d399;border-left-width:5px}
 .syr.sel{border-color:var(--ac);box-shadow:inset 0 0 0 2px var(--ac)}
 .syr.win{border-color:#fbbf24;box-shadow:inset 0 0 0 2px #fbbf24}
 .syh{display:flex;align-items:center;gap:8px;min-width:0}
@@ -214,7 +214,7 @@ html:has(#app.sc),html:has(#app.sc) body{background:#0d3a2e}
 .syr.open .syt{white-space:normal;overflow:visible;font-weight:600}
 .syr.open .syh{align-items:flex-start}
 .sya{flex:none;font-size:12px;font-weight:800;color:var(--ac);max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.syr em{flex:none;font-size:10px;font-style:normal;font-weight:800;background:#6b7280;color:#fff;border-radius:8px;padding:1px 6px}
+.syr em{flex:none;font-size:11px;font-style:normal;font-weight:800;background:#34d399;color:#052e16;border-radius:8px;padding:2px 7px}
 .syk{flex:none;color:var(--ac);font-size:13px;letter-spacing:1px}
 .syf{margin-top:6px}.sybt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sybt .btn,.syf .btn{margin:0}
 .syb{position:sticky;bottom:calc(-24px - env(safe-area-inset-bottom));background:var(--bg);padding:8px 0 calc(24px + env(safe-area-inset-bottom));margin-top:6px}.idban.syw b{color:var(--on)}
@@ -609,7 +609,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="17/12 · 11:40";
+var APPV="17/12 · 11:55";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -6454,10 +6454,14 @@ function tickSY(){
 function syScore(S){
   return '<div class="sysc">'+S.players.slice().sort(function(a,b){return (S.sc[b.id]||0)-(S.sc[a.id]||0)}).map(function(p){return '<span class="'+(p.id===S.judge&&S.phase!=="over"?'j':'')+'">'+esc(p.name)+' <b>'+(S.sc[p.id]||0)+'</b></span>'}).join("")+'</div>';
 }
+function syOrd(S){
+  if(!U.syo||U.syo.length!==S.ans.length||U.syor!==S.rn){U.syo=shuffle(S.ans.map(function(t,i){return i}));U.syor=S.rn}
+  return U.syo;
+}
 function syRows(S,mode){
   var res=S.res,conf=S.conf[ME.id],isJ=S.judge===ME.id;
-  return '<div class="syl">'+S.ans.map(function(t,i){
-    var open=U.syx===i,own=U.syown&&t===U.syown,tk=U.syb.filter(function(x){return x===i}).length;
+  return '<div class="syl">'+syOrd(S).map(function(i,pos){
+    var t=S.ans[i],open=U.syx===i,own=U.syown&&t===U.syown,tk=U.syb.filter(function(x){return x===i}).length;
     var cls='syr'+(own?' own':'')+(open?' open':'')+((mode==="j"&&U.syj===i)?' sel':'')+((mode==="r"&&res.win===i)?' win':'');
     var dots='',au='';
     if(mode==="b"&&tk)dots='<span class="syk">'+'●'.repeat(tk)+'</span>';
@@ -6465,7 +6469,7 @@ function syRows(S,mode){
       var nb=0;Object.keys(res.bets).forEach(function(id){res.bets[id].forEach(function(x){if(x===i)nb++})});
       au='<span class="sya">'+esc(R_name(res.by[i]))+'</span>';if(nb)dots='<span class="syk">'+'●'.repeat(Math.min(nb,12))+'</span>';
     }
-    var h='<div class="'+cls+'" data-a="sy_x" data-v="'+i+'"><div class="syh"><b class="syn">'+(i+1)+'</b>'+au+'<span class="syt">'+esc(t)+'</span>'+(own?'<em>tua</em>':'')+dots+'</div>';
+    var h='<div class="'+cls+'" data-a="sy_x" data-v="'+i+'"><div class="syh"><b class="syn">'+(pos+1)+'</b>'+au+'<span class="syt">'+esc(t)+'</span>'+(own?'<em>TUA</em>':'')+dots+'</div>';
     if(open){
       h+='<div class="syf">';
       if(mode==="j"){h+='<button class="btn sm'+(U.syj===i?'':' o')+'" data-a="sy_jp" data-v="'+i+'">'+(U.syj===i?'Scelta ✓':'Scelgo questa')+'</button>'}
@@ -6482,7 +6486,7 @@ function syRows(S,mode){
 function R_name(id){return SY.name(id)}
 function syView(R,host){
   var S=R.S;
-  if(U.syk!==S.rn){U.syk=S.rn;U.syt="";U.syx=-1;U.syb=[];U.syj=-1;U.syown=""}
+  if(U.syk!==S.rn){U.syk=S.rn;U.syt="";U.syx=-1;U.syb=[];U.syj=-1;U.syown="";U.syo=null}
   if(S.phase==="over"){
     var rk=S.players.slice().sort(function(a,b){return S.sc[b.id]-S.sc[a.id]}),mx=S.sc[rk[0].id];
     return R.hdr("Say Anything")+'<h2>'+esc(rk.filter(function(p){return S.sc[p.id]===mx}).map(function(p){return p.name}).join(", "))+' vince!</h2><p class="sub">La mente più in sintonia con il gruppo</p>'+
