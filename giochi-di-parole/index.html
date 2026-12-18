@@ -664,7 +664,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="18/12 · 22:35";
+var APPV="18/12 · 22:55";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -915,6 +915,7 @@ function vHub(){
   '<button class="gm pink" data-a="go" data-v="cph"><i class="ti ti-cake"></i><div><b>Cupcake Time</b><span>Carte caotiche e minigiochi dal vivo: arriva a 10!</span></div></button>'+
   '<button class="gm coral" data-a="go" data-v="hgh"><i class="ti ti-skull"></i><div><b>Impiccato</b><span>Uno sceglie la parola, gli altri la indovinano</span></div></button>'+
   '<button class="gm sky" data-a="go" data-v="suh"><i class="ti ti-numbers"></i><div><b>Sudoku</b><span>3 livelli, appunti, massimo 3 errori</span></div></button>'+
+  '<button class="gm viol" data-a="mon_open"><i class="ti ti-ghost-2"></i><div><b>Monarca delle Ombre</b><span>Da solo: gioco a turni, evoca ombre e sali di livello</span></div></button>'+
   '<button class="gm gold" data-a="go" data-v="pkh"><i class="ti ti-spade"></i><div><b>Poker Roguelike</b><span>Da solo: mani di poker, amuleti, boss, 8 tavoli</span></div></button>'+
   '<button class="gm gold" data-a="go" data-v="sch"><i class="ti ti-cards"></i><div><b>Scopa Roguelike</b><span>Da solo: prese, portafortuna, boss, 8 tavoli</span></div></button>'+
   '<button class="gm pink" data-a="go" data-v="tav"><i class="ti ti-users"></i><div><b>In coppia</b><span>Scacchi, Dama, Forza 4, Tris, Gobblet, Battaglia navale</span></div></button>'+
@@ -1087,6 +1088,7 @@ document.addEventListener("click",function(e){
   var a=b.dataset.a,v=b.dataset.v,k=b.dataset.k;
   switch(a){
     case "go":U.screen=v;U.err="";render();break;
+    case "mon_open":monOpen();break;case "mon_close":monClose();break;
     case "stp":var lim={max:[3,20],turns:[1,4],rounds:[1,10]}[k];cfg[k]=Math.min(lim[1],Math.max(lim[0],cfg[k]+(+v)));ls("gdp_cfg",JSON.stringify(cfg));render();break;
     case "set":cfg[k]=+v;ls("gdp_cfg",JSON.stringify(cfg));render();break;
     case "tog":cfg[k]=!cfg[k];ls("gdp_cfg",JSON.stringify(cfg));render();break;
@@ -9337,6 +9339,8 @@ function ownHash(pw){
     return crypto.subtle.deriveBits({name:"PBKDF2",salt:enc.encode(OWN_SALT),iterations:200000,hash:"SHA-256"},k,256)}).then(function(b){
     return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")});
 }
+function monOpen(){if(!OWN)return;monClose();var d=document.createElement("div");d.id="monov";d.style.cssText="position:fixed;inset:0;z-index:99999;background:#070912;display:flex;flex-direction:column";d.innerHTML='<div style="flex:none;padding:max(8px,env(safe-area-inset-top,0px)) 12px 6px;display:flex;align-items:center;background:#070912;border-bottom:1px solid #26356f"><button data-a="mon_close" style="background:none;border:1px solid #26356f;color:#e2e8ff;border-radius:10px;padding:6px 12px;font:600 14px system-ui">← Sal8</button></div><iframe src="monarca/index.html" style="flex:1;width:100%;border:0;background:#070912"></iframe>';document.body.appendChild(d)}
+function monClose(){var d=document.getElementById("monov");if(d)d.remove()}
 var GATE_OK=/^(gst|gsj|game|ncc-game|tab-game|s40-game|bri-game|wor-game|tvg|cgg|sdg|skg|idg|ldg|mmg|hgg|lpg|pbg|mpg|cpg|syg|bug|mvg|ygg)$/;
 function vGate(){
   return '<div style="height:12px"></div><h1 style="margin:0;text-align:center">'+LOGO8+'</h1><p class="sub" style="text-align:center">Giochi da fare con gli amici, ognuno dal proprio telefono</p>'+
