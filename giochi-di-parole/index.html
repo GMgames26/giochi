@@ -743,12 +743,19 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 .rkp{display:flex;align-items:center;gap:8px;padding:5px 2px;font-size:14px}.rkp>span:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rkp b{color:var(--ac);min-width:34px;text-align:right}
 .rkch{display:flex;gap:4px;flex:none}.rkch u{text-decoration:none;width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;background:var(--sf);color:var(--mu)}
 .rkch u.x{background:#2f8f5b;color:#fff}.rkch u.y{background:#b98a1f;color:#fff}
+#app.qz{--bg:#0f1a2e;--sf:#192a47;--bd:#2e4a78;--tx:#eaf1ff;--mu:#9db4d8;--ac:#4fc3f7;--on:#04202e}
+.qzc{text-align:center;color:var(--ac);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+.qzq{text-align:center;font-size:21px;line-height:1.25;margin:6px 0 10px}
+.qzt{position:relative;height:30px;border-radius:15px;background:var(--sf);overflow:hidden;margin-bottom:10px}
+#qzbar{position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--ac);border-radius:15px}
+.qzt span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--on);mix-blend-mode:normal}
+.qzr{margin-top:6px}.qzrw{display:flex;align-items:center;gap:8px;padding:4px 2px;font-size:14px}.qzrw span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.qzrw small{color:var(--mu)}.qzrw b{min-width:34px;text-align:right;color:var(--mu)}.qzrw b.p{color:#4fd18b}.qzrw b.m{color:#ff7a70}
 </style>
 <div id="app"></div>
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="19/12 · 01:40";
+var APPV="19/12 · 02:15";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -794,7 +801,7 @@ function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionSt
 var LOGO8='<svg class="logo8" viewBox="0 0 170 170" role="img" aria-label="Sal8"><rect width="170" height="170" rx="36" fill="#1f2a44"/><text x="28" y="62" font-size="44" fill="#fdf6e6" font-weight="700" style="font-family:Quicksand,sans-serif">Sal</text><g transform="rotate(-8 124 46)"><rect x="102" y="24" width="44" height="44" rx="10" fill="#fdf6e6"/><text x="124" y="62" text-anchor="middle" font-size="44" fill="#1f2a44" font-weight="700" style="font-family:Quicksand,sans-serif">8</text></g><rect x="30" y="86" width="110" height="62" rx="16" fill="#d98e2c"/><rect x="38" y="91" width="45" height="32" rx="11" fill="#f4b860"/><rect x="87" y="91" width="45" height="32" rx="11" fill="#f4b860"/><rect x="30" y="118" width="53" height="22" rx="8" fill="#f9c97a"/><rect x="87" y="118" width="53" height="22" rx="8" fill="#f9c97a"/><rect x="24" y="136" width="122" height="12" rx="6" fill="#c07a22"/><rect x="14" y="98" width="28" height="48" rx="13" fill="#e8a23c"/><rect x="128" y="98" width="28" height="48" rx="13" fill="#e8a23c"/><rect x="18" y="101" width="20" height="9" rx="4.5" fill="#f4b860"/><rect x="132" y="101" width="20" height="9" rx="4.5" fill="#f4b860"/><rect x="30" y="148" width="9" height="11" rx="2.5" fill="#c07a22"/><rect x="131" y="148" width="9" height="11" rx="2.5" fill="#c07a22"/></svg>';
 var OWN_SALT="sal8-v1",OWN_HASH="2c9b49469ce2be91f0a0a25765eebc6bd8b309ff4fed16f71ff2fdb0b4db7051";
 var OWN=false;try{OWN=localStorage.getItem("gdp_own")===OWN_HASH}catch(e){}
-var GCL={"bur-":"4","mac-":"5","imp-":"A","ncc-":"B","tab-":"C","s40-":"D","bri-":"E","wor-":"F","sca-":"G","dam-":"H","for-":"J","tri-":"K","nav-":"L","gob-":"M","sap-":"N","skb-":"P","idv-":"Q","ldd-":"R","sco-":"S","tre-":"T","set-":"U","mem-":"V","hgm-":"W","lup-":"X","pro-":"Y","mop-":"Z","cup-":"2","say-":"3","yog-":"6","mis-":"7","agt-":"8","wav-":"9","tvb-":"I","rnk-":"O"};
+var GCL={"bur-":"4","mac-":"5","imp-":"A","ncc-":"B","tab-":"C","s40-":"D","bri-":"E","wor-":"F","sca-":"G","dam-":"H","for-":"J","tri-":"K","nav-":"L","gob-":"M","sap-":"N","skb-":"P","idv-":"Q","ldd-":"R","sco-":"S","tre-":"T","set-":"U","mem-":"V","hgm-":"W","lup-":"X","pro-":"Y","mop-":"Z","cup-":"2","say-":"3","yog-":"6","mis-":"7","agt-":"8","wav-":"9","tvb-":"I","rnk-":"O","cer-":"1"};
 var ME={id:ss("gdp_id")||rid(),name:(ls("gdp_name")||"").slice(0,12)};
 ss("gdp_id",ME.id);
 var cfg={max:6,imp:1,turns:2,rounds:3,cat:true,timer:3,last:true};
@@ -1006,6 +1013,7 @@ function vHub(){
   '<button class="gm sky" data-a="go" data-v="wvh"><i class="ti ti-wave-sine"></i><div><b>Sulla stessa onda</b><span>Un indizio, un cursore da 0 a 100: siete sulla stessa lunghezza d’onda? (stile Wavelength)</span></div></button>'+
   '<button class="gm pink" data-a="go" data-v="tlh"><i class="ti ti-masks-theater"></i><div><b>Due verità e una bugia</b><span>Scrivi tre frasi su di te: gli altri trovano quella falsa</span></div></button>'+
   '<button class="gm pink" data-a="go" data-v="rkh"><i class="ti ti-list-numbers"></i><div><b>Ranking</b><span>Metti 5 cose in ordine: gli altri indovinano la tua classifica</span></div></button>'+
+  '<button class="gm pink" data-a="go" data-v="qzh"><i class="ti ti-bolt"></i><div><b>Il Cervellone</b><span>Quiz a risposta rapida: più sei veloce, più punti fai</span></div></button>'+
   '<button class="gm gold" data-a="go" data-v="pkh"><i class="ti ti-spade"></i><div><b>Poker Roguelike</b><span>Da solo: mani di poker, amuleti, boss, 8 tavoli</span></div></button>'+
   '<button class="gm gold" data-a="go" data-v="sch"><i class="ti ti-cards"></i><div><b>Scopa Roguelike</b><span>Da solo: prese, portafortuna, boss, 8 tavoli</span></div></button>'+
   '<button class="gm pink" data-a="go" data-v="tav"><i class="ti ti-users"></i><div><b>In coppia</b><span>Scacchi, Dama, Forza 4, Tris, Gobblet, Battaglia navale</span></div></button>'+
@@ -1133,7 +1141,7 @@ function render(){
   if(U.screen==="car"){preDeck("n");preDeck("f")}else if(U.screen.indexOf("bri")===0)preDeck("n");else if(U.screen.indexOf("s40")===0||/^(bu|mv)[hnjrg]$/.test(U.screen)||/^pk[hgr]$/.test(U.screen))preDeck("f");
   if(!OWN&&!GATE_OK.test(U.screen))U.screen=U.err?"gsj":"gst";
   var app=$("#app");app.className=U.screen==="hub"?"":(U.screen.indexOf("ncc")===0?"ncc":(U.screen.indexOf("tab")===0?"tab":((U.screen.indexOf("car")===0||U.screen.indexOf("s40")===0||U.screen.indexOf("bri")===0||U.screen.indexOf("cg")===0)?"car":(U.screen.indexOf("wor")===0?"wor":(U.screen==="tav"||/^tv/.test(U.screen)?"tav":"imp")))));
-  if(U.screen.indexOf("sd")===0)app.className="sd";else if(/^sk[hnjrg]$/.test(U.screen))app.className="sk";if(/^id[hnjrg]$/.test(U.screen))app.className="idv";if(/^ld[hnjrg]$/.test(U.screen))app.className="ld";if(/^mm[hnjrg]$/.test(U.screen))app.className="mm";if(/^hg[hnjrg]$/.test(U.screen))app.className="hg";if(/^pb[hnjrg]$/.test(U.screen))app.className="pb";if(/^mp[hnjrg]$/.test(U.screen))app.className="mp";if(/^sy[hnjrg]$/.test(U.screen))app.className="sy";if(/^(bu|mv)[hnjrg]$/.test(U.screen))app.className="car";if(/^yg[hnjrg]$/.test(U.screen))app.className="yg";if(/^cp[hnjrg]$/.test(U.screen))app.className="cp";if(/^lp[hnjrg]$/.test(U.screen))app.className="lp";if(/^sc[hgra]$/.test(U.screen))app.className="sc";if(/^pk[hgr]$/.test(U.screen))app.className="pk";if(/^cn[hnjrg]$/.test(U.screen))app.className="cn";if(/^wv[hnjrg]$/.test(U.screen))app.className="wv";if(/^tl[hnjrg]$/.test(U.screen))app.className="tl";if(/^rk[hnjrg]$/.test(U.screen))app.className="rk";if(/^rc[hg]$/.test(U.screen))app.className="rc";if(/^mi[hnjrg]$/.test(U.screen))app.className="mi";
+  if(U.screen.indexOf("sd")===0)app.className="sd";else if(/^sk[hnjrg]$/.test(U.screen))app.className="sk";if(/^id[hnjrg]$/.test(U.screen))app.className="idv";if(/^ld[hnjrg]$/.test(U.screen))app.className="ld";if(/^mm[hnjrg]$/.test(U.screen))app.className="mm";if(/^hg[hnjrg]$/.test(U.screen))app.className="hg";if(/^pb[hnjrg]$/.test(U.screen))app.className="pb";if(/^mp[hnjrg]$/.test(U.screen))app.className="mp";if(/^sy[hnjrg]$/.test(U.screen))app.className="sy";if(/^(bu|mv)[hnjrg]$/.test(U.screen))app.className="car";if(/^yg[hnjrg]$/.test(U.screen))app.className="yg";if(/^cp[hnjrg]$/.test(U.screen))app.className="cp";if(/^lp[hnjrg]$/.test(U.screen))app.className="lp";if(/^sc[hgra]$/.test(U.screen))app.className="sc";if(/^pk[hgr]$/.test(U.screen))app.className="pk";if(/^cn[hnjrg]$/.test(U.screen))app.className="cn";if(/^wv[hnjrg]$/.test(U.screen))app.className="wv";if(/^tl[hnjrg]$/.test(U.screen))app.className="tl";if(/^rk[hnjrg]$/.test(U.screen))app.className="rk";if(/^qz[hnjrg]$/.test(U.screen))app.className="qz";if(/^rc[hg]$/.test(U.screen))app.className="rc";if(/^mi[hnjrg]$/.test(U.screen))app.className="mi";
   try{var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute("content",app.className==="sc"?"#0d3a2e":(app.className==="pk"?"#1b6a4c":"#1f2a44"))}catch(e){}if(/^su[hg]$/.test(U.screen))app.className="su"+(SUC.theme==="chiaro"?" sul":"");if(U.screen==="gst"||U.screen==="gsj")app.className="";if(/^sk/.test(U.screen))skLoad();
   var h="";
   switch(U.screen){
@@ -1157,6 +1165,7 @@ function render(){
     case "wvh":h=WV.vHome();break;case "wvn":h=WV.vNew();break;case "wvj":h=WV.vJoin();break;case "wvr":h=WV.vRules();break;case "wvg":h=WV.vGame();break;
     case "tlh":h=TL.vHome();break;case "tln":h=TL.vNew();break;case "tlj":h=TL.vJoin();break;case "tlr":h=TL.vRules();break;case "tlg":h=TL.vGame();break;
     case "rkh":h=RK.vHome();break;case "rkn":h=RK.vNew();break;case "rkj":h=RK.vJoin();break;case "rkr":h=RK.vRules();break;case "rkg":h=RK.vGame();break;
+    case "qzh":h=QZ.vHome();break;case "qzn":h=QZ.vNew();break;case "qzj":h=QZ.vJoin();break;case "qzr":h=QZ.vRules();break;case "qzg":h=QZ.vGame();break;
     case "pkh":h=vPKHome();break;case "pkg":h=vPKGame();break;case "pkr":h=vPKRules();break;case "suh":h=vSUHome();break;case "sug":h=vSUGame();break;case "sch":h=vSCHome();break;case "scg":h=vSCGame();break;case "scr":h=vSCRules();break;case "sca":h=vSCAch();break;
     case "ldh":h=vLDHome();break;case "ldn":h=vLDNew();break;case "ldj":h=vLDJoin();break;case "ldr":h=vLDRules();break;case "ldg":h=vLDGame();break;
     case "skh":h=vSKHome();break;case "skn":h=vSKNew();break;case "skj":h=vSKJoin();break;case "skr":h=vSKRules();break;case "skg":h=vSKGame();break;
@@ -1170,7 +1179,7 @@ function render(){
   if(fk!==null){var ne=document.querySelector('.crin[data-ri="'+fk+'"]');if(ne){ne.focus();try{ne.setSelectionRange(fp,fp)}catch(er){}}}
 }
 function tick(){
-  tickN();tickT();tickK();tickB();tickW();tickG();tickC();tickS();tickSK();tickI();tickL();tickMM();tickHG();tickLP();tickPB();tickMP();tickSY();tickYG();tickMV();tickBU();tickCP();tickSU();tickMI();tickCN();tickWV();tickTL();tickRK();
+  tickN();tickT();tickK();tickB();tickW();tickG();tickC();tickS();tickSK();tickI();tickL();tickMM();tickHG();tickLP();tickPB();tickMP();tickSY();tickYG();tickMV();tickBU();tickCP();tickSU();tickMI();tickCN();tickWV();tickTL();tickRK();tickQZ();
   if(!G||G.phase!=="discuss")return;
   var left=Math.max(0,Math.round((G.endsAt+skew-Date.now())/1000));
   var e=$("#tm");if(e)e.textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");
@@ -8967,6 +8976,509 @@ RK.click=function(a,b){
   return false;
 };
 
+/* ===== IL CERVELLONE ===== */
+var QZCAT={G:"Geografia",S:"Storia",Z:"Scienza",C:"Cultura generale",M:"Cinema e musica",P:"Sport",F:"Cibo",A:"Animali"};
+var QZD=`
+G|Qual è la capitale dell'Australia?|Canberra|Sydney|Melbourne|Perth
+G|Qual è il fiume più lungo d'Italia?|Po|Tevere|Adige|Arno
+G|Quale oceano è il più grande?|Pacifico|Atlantico|Indiano|Artico
+G|In quale paese si trova Machu Picchu?|Perù|Messico|Bolivia|Cile
+G|Qual è la capitale del Canada?|Ottawa|Toronto|Vancouver|Montréal
+G|Qual è la montagna più alta del mondo?|Everest|K2|Monte Bianco|Kilimangiaro
+G|Quale mare bagna Venezia?|Adriatico|Tirreno|Ionio|Ligure
+G|Qual è la capitale del Giappone?|Tokyo|Kyoto|Osaka|Nagoya
+G|Qual è lo Stato più piccolo del mondo?|Città del Vaticano|Monaco|San Marino|Liechtenstein
+G|Quale fiume attraversa Parigi?|Senna|Loira|Reno|Garonna
+G|Qual è la capitale della Spagna?|Madrid|Barcellona|Siviglia|Valencia
+G|Qual è il deserto caldo più grande del mondo?|Sahara|Gobi|Kalahari|Namib
+G|In quale continente si trova l'Egitto?|Africa|Asia|Europa|Oceania
+G|Qual è la regione italiana più grande per superficie?|Sicilia|Piemonte|Lombardia|Sardegna
+G|Qual è il lago più grande d'Italia?|Garda|Maggiore|Como|Trasimeno
+G|Qual è la capitale della Grecia?|Atene|Salonicco|Sparta|Patrasso
+G|Quale stretto separa la Sicilia dalla Calabria?|Stretto di Messina|Stretto di Gibilterra|Canale di Sicilia|Stretto di Bonifacio
+G|Qual è la capitale del Brasile?|Brasilia|Rio de Janeiro|San Paolo|Salvador
+G|Quale fiume attraversa Roma?|Tevere|Arno|Po|Piave
+G|Qual è il paese più grande del mondo per superficie?|Russia|Canada|Cina|Stati Uniti
+G|Qual è la capitale del Portogallo?|Lisbona|Porto|Faro|Coimbra
+G|Quale catena montuosa separa convenzionalmente Europa e Asia?|Urali|Alpi|Pirenei|Carpazi
+G|Qual è la capitale dell'Argentina?|Buenos Aires|Montevideo|Santiago|Lima
+G|Qual è l'isola più grande del Mediterraneo?|Sicilia|Sardegna|Cipro|Creta
+G|In quale città si trova la Torre Pendente?|Pisa|Firenze|Siena|Lucca
+G|Qual è la capitale dell'Egitto?|Il Cairo|Alessandria|Luxor|Assuan
+G|Di quale paese Vienna è la capitale?|Austria|Svizzera|Ungheria|Germania
+G|Qual è il fiume più lungo d'Europa?|Volga|Danubio|Reno|Dnepr
+G|Quale vulcano seppellì Pompei?|Vesuvio|Etna|Stromboli|Vulcano
+G|In quale città si trova il Colosseo?|Roma|Verona|Napoli|Pozzuoli
+G|Qual è la capitale della Norvegia?|Oslo|Bergen|Stoccolma|Helsinki
+G|Quale paese è famoso per i fiordi?|Norvegia|Spagna|Grecia|Polonia
+G|Qual è la capitale della Turchia?|Ankara|Istanbul|Smirne|Antalya
+G|Su quale fiume sorge Budapest?|Danubio|Vistola|Elba|Oder
+G|Quante regioni ha l'Italia?|20|18|21|22
+G|Qual è la capitale della Svizzera?|Berna|Zurigo|Ginevra|Basilea
+G|Qual è la montagna più alta delle Alpi?|Monte Bianco|Cervino|Monte Rosa|Gran Paradiso
+G|Qual è la capitale del Messico?|Città del Messico|Cancún|Guadalajara|Monterrey
+G|In quale paese si trova il Taj Mahal?|India|Pakistan|Bangladesh|Nepal
+G|Quale specchio d'acqua è famoso perché vi si galleggia senza sforzo?|Mar Morto|Mar Nero|Mar Baltico|Mar Rosso
+G|Qual è la capitale della Polonia?|Varsavia|Cracovia|Danzica|Breslavia
+G|Quale città è soprannominata la "Grande Mela"?|New York|Los Angeles|Chicago|Boston
+G|Qual è il continente più freddo?|Antartide|Asia|Europa|America del Nord
+G|Qual è la capitale della Danimarca?|Copenaghen|Aarhus|Odense|Malmö
+G|In quale paese si trova Marrakech?|Marocco|Tunisia|Algeria|Egitto
+G|Di quale paese sono tipici mulini a vento e tulipani?|Paesi Bassi|Belgio|Danimarca|Svezia
+G|Qual è la capitale della Svezia?|Stoccolma|Göteborg|Malmö|Uppsala
+G|Su quale isola si trovano i nuraghi?|Sardegna|Sicilia|Corsica|Elba
+G|Quale città italiana è chiamata "la Serenissima"?|Venezia|Genova|Trieste|Ravenna
+G|Qual è la capitale della Russia?|Mosca|San Pietroburgo|Kazan|Novosibirsk
+S|In che anno è iniziata la Rivoluzione francese?|1789|1776|1799|1815
+S|Chi fu il primo imperatore romano?|Augusto|Giulio Cesare|Nerone|Traiano
+S|In che anno l'uomo è sbarcato sulla Luna per la prima volta?|1969|1961|1972|1957
+S|Chi raggiunse l'America nel 1492 con tre caravelle?|Cristoforo Colombo|Amerigo Vespucci|Vasco da Gama|Marco Polo
+S|In che anno è finita la Seconda guerra mondiale?|1945|1939|1943|1950
+S|Quale città fu distrutta dal Vesuvio nel 79 d.C. insieme a Pompei?|Ercolano|Capri|Paestum|Cuma
+S|Chi fu il primo re d'Italia?|Vittorio Emanuele II|Umberto I|Carlo Alberto|Vittorio Emanuele III
+S|In che anno fu proclamato il Regno d'Italia?|1861|1848|1870|1915
+S|Chi guidò la spedizione dei Mille?|Giuseppe Garibaldi|Giuseppe Mazzini|Camillo Cavour|Vittorio Emanuele II
+S|In che anno è caduto il Muro di Berlino?|1989|1961|1991|1979
+S|Quale civiltà costruì le piramidi di Giza?|Gli antichi Egizi|I Maya|I Romani|I Babilonesi
+S|Chi fu Cleopatra?|Regina d'Egitto|Imperatrice romana|Sacerdotessa greca|Regina di Persia
+S|Quale impero fu fondato da Gengis Khan?|Impero mongolo|Impero ottomano|Impero persiano|Impero bizantino
+S|In che anno affondò il Titanic?|1912|1905|1920|1898
+S|Quale condottiero cartaginese attraversò le Alpi con gli elefanti?|Annibale|Scipione|Cesare|Spartaco
+S|Quale fu la prima capitale del Regno d'Italia?|Torino|Firenze|Milano|Napoli
+S|Chi fu Napoleone Bonaparte?|Imperatore dei Francesi|Re di Spagna|Zar di Russia|Papa
+S|Quale battaglia del 1815 segnò la sconfitta finale di Napoleone?|Waterloo|Austerlitz|Trafalgar|Lipsia
+S|Quale popolo costruì Machu Picchu?|Gli Inca|Gli Aztechi|I Maya|Gli Olmechi
+S|Come si chiamava la nave ammiraglia di Colombo nel 1492?|Santa Maria|Pinta|Niña|Victoria
+S|In che anno iniziò la Prima guerra mondiale?|1914|1905|1918|1911
+S|Chi fu ucciso alle Idi di marzo del 44 a.C.?|Giulio Cesare|Augusto|Nerone|Pompeo
+S|Quale civiltà costruì la Grande Muraglia?|Quella cinese|Quella mongola|Quella giapponese|Quella coreana
+S|In che anno l'Italia è diventata una Repubblica?|1946|1861|1948|1925
+S|Quale sovrano francese era detto "il Re Sole"?|Luigi XIV|Luigi XVI|Napoleone III|Carlo Magno
+S|Come si chiamava la capitale dell'Impero bizantino?|Costantinopoli|Atene|Alessandria|Antiochia
+S|Quale esploratore italiano partecipò al giro del mondo di Magellano?|Antonio Pigafetta|Amerigo Vespucci|Cristoforo Colombo|Marco Polo
+S|Chi fu il primo presidente degli Stati Uniti?|George Washington|Abraham Lincoln|Thomas Jefferson|Benjamin Franklin
+S|In che anno fu dichiarata l'indipendenza degli Stati Uniti?|1776|1789|1812|1865
+S|Chi introdusse in Europa la stampa a caratteri mobili?|Johannes Gutenberg|Leonardo da Vinci|Galileo Galilei|Guglielmo Marconi
+S|In quale paese nacque il Rinascimento?|Italia|Francia|Spagna|Inghilterra
+S|Chi fu Spartaco?|Un gladiatore ribelle|Un imperatore|Un poeta|Un generale cartaginese
+S|Quale regina regnò sul Regno Unito dal 1952 al 2022?|Elisabetta II|Vittoria|Elisabetta I|Anna
+S|In che anno fu fondata Roma, secondo la tradizione?|753 a.C.|509 a.C.|44 a.C.|27 a.C.
+S|Chi furono Romolo e Remo, secondo la leggenda?|I fondatori di Roma|Due imperatori|Due poeti latini|Due consoli
+S|Quale animale allattò Romolo e Remo, secondo la leggenda?|Una lupa|Una capra|Una cerva|Un'orsa
+S|Quale leader indiano è associato alla non violenza?|Gandhi|Nehru|Buddha|Tagore
+S|Quale periodo storico segue la caduta dell'Impero romano d'Occidente?|Medioevo|Rinascimento|Illuminismo|Età moderna
+S|In che anno cadde l'Impero romano d'Occidente?|476 d.C.|410 d.C.|800 d.C.|1453
+S|Quale popolo mesopotamico inventò la scrittura cuneiforme?|I Sumeri|Gli Egizi|I Fenici|I Greci
+S|Chi fu il primo uomo nello spazio?|Jurij Gagarin|Neil Armstrong|Buzz Aldrin|Alan Shepard
+S|Chi fu il primo uomo a camminare sulla Luna?|Neil Armstrong|Buzz Aldrin|Jurij Gagarin|Michael Collins
+S|Chi fu Carlo Magno?|Imperatore dei Franchi|Re d'Inghilterra|Papa|Imperatore romano
+S|Quale popolo antico viveva in Toscana prima dei Romani?|Gli Etruschi|I Sumeri|I Vichinghi|I Maya
+S|Di quale città era originario Cristoforo Colombo?|Genova|Venezia|Firenze|Napoli
+S|Come si chiama la guerra combattuta tra Nord e Sud degli Stati Uniti nell'Ottocento?|Guerra di secessione|Guerra dei Cent'anni|Guerra fredda|Guerra dei Sette anni
+S|In quale città si svolgevano i giochi olimpici dell'antichità?|Olimpia|Atene|Sparta|Delfi
+S|Quale condottiero macedone conquistò l'Impero persiano?|Alessandro Magno|Leonida|Pericle|Ciro
+S|Chi era Leonida?|Re di Sparta|Filosofo ateniese|Imperatore romano|Poeta greco
+Z|Qual è il pianeta più vicino al Sole?|Mercurio|Venere|Marte|Terra
+Z|Quanti pianeti ha il Sistema solare?|8|9|7|10
+Z|Qual è il simbolo chimico dell'oro?|Au|Ag|Fe|Or
+Z|Qual è il gas più abbondante nell'atmosfera terrestre?|Azoto|Ossigeno|Anidride carbonica|Idrogeno
+Z|Qual è la formula chimica dell'acqua?|H2O|CO2|O2|NaCl
+Z|Quante ossa ha un corpo umano adulto?|206|186|256|300
+Z|Quale organo pompa il sangue nel corpo?|Cuore|Fegato|Polmone|Rene
+Z|Quale pianeta è chiamato "il pianeta rosso"?|Marte|Giove|Venere|Saturno
+Z|A quale temperatura bolle l'acqua a livello del mare?|100 °C|90 °C|110 °C|80 °C
+Z|Qual è il pianeta più grande del Sistema solare?|Giove|Saturno|Nettuno|Urano
+Z|Chi formulò la teoria della relatività?|Albert Einstein|Isaac Newton|Galileo Galilei|Niels Bohr
+Z|Che cosa causa principalmente le maree?|La Luna|Il Sole|Il vento|Le correnti marine
+Z|Come si chiama la stella al centro del Sistema solare?|Sole|Sirio|Stella Polare|Proxima Centauri
+Z|Quale metallo è liquido a temperatura ambiente?|Mercurio|Piombo|Alluminio|Rame
+Z|Quante zampe ha un insetto?|6|8|4|10
+Z|Qual è l'unità di misura della forza?|Newton|Joule|Watt|Pascal
+Z|Quanto vale circa la velocità della luce nel vuoto?|300.000 km/s|30.000 km/s|3.000 km/s|3 milioni di km/s
+Z|Quale vitamina produce la pelle grazie al sole?|Vitamina D|Vitamina C|Vitamina A|Vitamina B12
+Z|Quale parte della cellula contiene il DNA?|Nucleo|Membrana|Ribosoma|Citoplasma
+Z|Che cosa studia la botanica?|Le piante|Gli animali|Le rocce|Le stelle
+Z|Quale gas assorbono le piante con la fotosintesi?|Anidride carbonica|Ossigeno|Azoto|Elio
+Z|Chi scoprì la penicillina?|Alexander Fleming|Louis Pasteur|Robert Koch|Marie Curie
+Z|Qual è il simbolo chimico del sodio?|Na|So|S|Sd
+Z|Qual è l'organo più grande del corpo umano?|La pelle|Il fegato|L'intestino|Il cervello
+Z|Quanti denti ha un adulto, di norma?|32|28|30|36
+Z|Come si chiama il satellite naturale della Terra?|Luna|Fobos|Titano|Europa
+Z|Che cosa misura un termometro?|La temperatura|La pressione|L'umidità|La velocità
+Z|Quale pianeta è famoso per i suoi anelli?|Saturno|Giove|Marte|Mercurio
+Z|Qual è il simbolo chimico del ferro?|Fe|Fr|Fi|Fo
+Z|Quale scienziato è legato alla leggenda della mela che cade?|Isaac Newton|Galileo Galilei|Charles Darwin|Louis Pasteur
+Z|Come si chiama la galassia in cui si trova la Terra?|Via Lattea|Andromeda|Orione|Triangolo
+Z|Quanti cromosomi ha una cellula umana (non sessuale)?|46|23|44|48
+Z|Che cos'è il Sole?|Una stella|Un pianeta|Una cometa|Un satellite
+Z|Chi propose la teoria dell'evoluzione per selezione naturale?|Charles Darwin|Gregor Mendel|Louis Pasteur|Isaac Newton
+Z|Quale elemento ha numero atomico 1?|Idrogeno|Elio|Ossigeno|Carbonio
+Z|Che cosa produce il suono?|Le vibrazioni|La luce|Il magnetismo|Il calore
+Z|In quale stato della materia si trova il ghiaccio?|Solido|Liquido|Gassoso|Plasma
+Z|Come si chiama la scienza che studia i fossili?|Paleontologia|Geologia|Archeologia|Meteorologia
+Z|Quale strumento serve per osservare le stelle lontane?|Telescopio|Microscopio|Periscopio|Stetoscopio
+Z|Quale di questi è il minerale più duro?|Diamante|Quarzo|Talco|Calcite
+Z|Qual è l'organo principale della respirazione?|I polmoni|Lo stomaco|I reni|La milza
+Z|Quale gas rende frizzante l'acqua?|Anidride carbonica|Ossigeno|Azoto|Elio
+Z|Che cosa misura il pH?|L'acidità|La temperatura|La densità|La velocità
+Z|Qual è il simbolo chimico dell'ossigeno?|O|Os|Ox|Og
+Z|Chi inventò la pila elettrica?|Alessandro Volta|Luigi Galvani|Michael Faraday|Thomas Edison
+Z|Qual è la stella più vicina alla Terra?|Il Sole|Proxima Centauri|Sirio|Betelgeuse
+Z|In quante ore la Terra compie un giro su se stessa?|24|12|48|365
+Z|Quale organo produce l'insulina?|Pancreas|Fegato|Stomaco|Milza
+Z|Quale pianeta è il più lontano dal Sole?|Nettuno|Urano|Saturno|Plutone
+Z|Come si chiama l'osso più lungo del corpo umano?|Femore|Tibia|Omero|Perone
+Z|Che cosa sono le Pleiadi?|Un ammasso di stelle|Un pianeta nano|Una cometa|Una galassia
+C|Chi ha scritto la Divina Commedia?|Dante Alighieri|Petrarca|Boccaccio|Ariosto
+C|Chi ha dipinto la Gioconda?|Leonardo da Vinci|Raffaello|Michelangelo|Botticelli
+C|Chi ha affrescato la volta della Cappella Sistina?|Michelangelo|Raffaello|Caravaggio|Giotto
+C|Chi ha scritto "I promessi sposi"?|Alessandro Manzoni|Giacomo Leopardi|Ugo Foscolo|Giovanni Verga
+C|Chi ha scritto "Pinocchio"?|Carlo Collodi|Gianni Rodari|Italo Calvino|Umberto Eco
+C|Quanti giorni ha un anno bisestile?|366|365|364|367
+C|Quanti lati ha un esagono?|6|5|7|8
+C|Quanto fa 7 x 8?|56|54|48|64
+C|Quante lettere ha l'alfabeto italiano?|21|26|22|20
+C|Quanti giorni ha febbraio in un anno non bisestile?|28|29|30|27
+C|Quale numero indica la lettera L nei numeri romani?|50|5|500|100
+C|Quale numero indica la lettera M nei numeri romani?|1000|500|100|50
+C|Chi ha scritto "Il nome della rosa"?|Umberto Eco|Italo Calvino|Alberto Moravia|Primo Levi
+C|Chi ha scritto "Il Piccolo Principe"?|Antoine de Saint-Exupéry|Victor Hugo|Jules Verne|Albert Camus
+C|Chi ha scritto "Romeo e Giulietta"?|William Shakespeare|Charles Dickens|Oscar Wilde|Jane Austen
+C|Quale lingua si parla in Brasile?|Portoghese|Spagnolo|Inglese|Francese
+C|Qual è la moneta del Giappone?|Yen|Won|Yuan|Rupia
+C|Qual è la moneta del Regno Unito?|Sterlina|Euro|Dollaro|Corona
+C|Quale lingua ha più madrelingua al mondo?|Cinese mandarino|Inglese|Spagnolo|Hindi
+C|Come si chiama la torre simbolo di Parigi?|Torre Eiffel|Torre di Pisa|Big Ben|Torre Montparnasse
+C|Come si chiama la grande statua simbolo di New York?|Statua della Libertà|Cristo Redentore|Sfinge|Mount Rushmore
+C|Quale monumento domina Rio de Janeiro?|Cristo Redentore|Colosseo|Taj Mahal|Partenone
+C|Quale famoso tempio si trova ad Atene?|Partenone|Colosseo|Sagrada Família|Alhambra
+C|Quale chiesa di Barcellona fu progettata da Gaudí?|Sagrada Família|Duomo|San Pietro|Notre-Dame
+C|In quale città si trova la cupola del Brunelleschi?|Firenze|Siena|Milano|Pisa
+C|In quale città si trova la Mole Antonelliana?|Torino|Bologna|Genova|Padova
+C|In quale città si trova il Ponte di Rialto?|Venezia|Firenze|Verona|Pisa
+C|In quale città si trova Ponte Vecchio?|Firenze|Venezia|Roma|Bologna
+C|Quale scultura di Michelangelo raffigura un giovane eroe biblico?|David|Pietà|Mosè|Bacco
+C|Chi ha dipinto "La notte stellata"?|Vincent van Gogh|Claude Monet|Pablo Picasso|Edvard Munch
+C|Chi ha dipinto "Guernica"?|Pablo Picasso|Salvador Dalí|Joan Miró|Francisco Goya
+C|Chi ha dipinto "Il bacio" nel 1908?|Gustav Klimt|Egon Schiele|Edvard Munch|Henri Matisse
+C|Chi ha dipinto "L'urlo"?|Edvard Munch|Vincent van Gogh|Gustav Klimt|Claude Monet
+C|Quale scrittore creò Sherlock Holmes?|Arthur Conan Doyle|Agatha Christie|Edgar Allan Poe|Georges Simenon
+C|Chi ha scritto "Il vecchio e il mare"?|Ernest Hemingway|John Steinbeck|Mark Twain|Francis Scott Fitzgerald
+C|Chi ha scritto "1984"?|George Orwell|Aldous Huxley|Ray Bradbury|H. G. Wells
+C|Chi ha scritto i romanzi di Harry Potter?|J. K. Rowling|Agatha Christie|Jane Austen|Virginia Woolf
+C|Quale poeta italiano scrisse "L'infinito"?|Giacomo Leopardi|Giovanni Pascoli|Eugenio Montale|Giosuè Carducci
+C|Quale poeta scrisse il "Canzoniere"?|Francesco Petrarca|Dante Alighieri|Giovanni Boccaccio|Torquato Tasso
+C|Chi scrisse il "Decameron"?|Giovanni Boccaccio|Francesco Petrarca|Dante Alighieri|Niccolò Machiavelli
+C|Chi scrisse "Il Principe"?|Niccolò Machiavelli|Galileo Galilei|Francesco Guicciardini|Ludovico Ariosto
+C|Chi scrisse "Le avventure di Tom Sawyer"?|Mark Twain|Charles Dickens|Jack London|Herman Melville
+C|Chi scrisse "Il giro del mondo in 80 giorni"?|Jules Verne|Alexandre Dumas|Victor Hugo|Émile Zola
+C|Quale filosofo greco fu maestro di Alessandro Magno?|Aristotele|Platone|Socrate|Epicuro
+C|Quale filosofo greco fu maestro di Platone?|Socrate|Aristotele|Talete|Pitagora
+C|Quale scienziato pisano puntò il telescopio verso Giove?|Galileo Galilei|Leonardo da Vinci|Guglielmo Marconi|Enrico Fermi
+C|Quale lingua si parla in Austria?|Tedesco|Italiano|Francese|Ungherese
+M|Chi ha diretto "Il Padrino"?|Francis Ford Coppola|Martin Scorsese|Steven Spielberg|Stanley Kubrick
+M|Chi ha composto "Le quattro stagioni"?|Antonio Vivaldi|Wolfgang Amadeus Mozart|Giuseppe Verdi|Giacomo Puccini
+M|Chi ha composto la "Nona sinfonia" con l'Inno alla gioia?|Ludwig van Beethoven|Wolfgang Amadeus Mozart|Johann Sebastian Bach|Franz Schubert
+M|Quale compositore scrisse "La traviata"?|Giuseppe Verdi|Giacomo Puccini|Gioachino Rossini|Gaetano Donizetti
+M|Chi ha diretto "Titanic" del 1997?|James Cameron|Steven Spielberg|Ridley Scott|Christopher Nolan
+M|Chi ha diretto "La vita è bella"?|Roberto Benigni|Nanni Moretti|Paolo Sorrentino|Giuseppe Tornatore
+M|Quale cantante è soprannominato "il Re del Pop"?|Michael Jackson|Elvis Presley|Prince|Freddie Mercury
+M|Chi era il cantante dei Queen?|Freddie Mercury|David Bowie|Mick Jagger|Elton John
+M|Quanti erano i membri dei Beatles?|4|3|5|6
+M|Chi ha diretto "Pulp Fiction"?|Quentin Tarantino|Martin Scorsese|David Fincher|Guy Ritchie
+M|Quale attore interpretò Jack Dawson in "Titanic"?|Leonardo DiCaprio|Brad Pitt|Tom Hanks|Johnny Depp
+M|In quale città ligure si tiene il Festival della canzone italiana?|Sanremo|Genova|La Spezia|Savona
+M|Quale strumento ha 88 tasti?|Pianoforte|Organo|Fisarmonica|Clavicembalo
+M|Quante corde ha una chitarra classica?|6|4|5|8
+M|Chi ha cantato "Nel blu dipinto di blu"?|Domenico Modugno|Adriano Celentano|Lucio Battisti|Fabrizio De André
+M|Quale tenore scomparso nel 2007 fu uno dei "Tre Tenori"?|Luciano Pavarotti|Plácido Domingo|José Carreras|Andrea Bocelli
+M|Chi ha diretto "2001: Odissea nello spazio"?|Stanley Kubrick|Ridley Scott|George Lucas|Steven Spielberg
+M|Chi ha composto la colonna sonora di "C'era una volta il West"?|Ennio Morricone|Nino Rota|Piero Piccioni|Riz Ortolani
+M|Chi ha diretto "Otto e mezzo"?|Federico Fellini|Luchino Visconti|Vittorio De Sica|Sergio Leone
+M|Chi ha diretto "Il buono, il brutto, il cattivo"?|Sergio Leone|Dario Argento|Pier Paolo Pasolini|Mario Monicelli
+M|Chi ha diretto "La grande bellezza"?|Paolo Sorrentino|Matteo Garrone|Nanni Moretti|Gabriele Salvatores
+M|Chi ha scritto e cantato "Il cielo in una stanza"?|Gino Paoli|Luigi Tenco|Sergio Endrigo|Piero Ciampi
+M|Quale cantautore era soprannominato "Faber"?|Fabrizio De André|Francesco Guccini|Lucio Dalla|Francesco De Gregori
+M|Quale cantautore ha scritto "4 marzo 1943"?|Lucio Dalla|Lucio Battisti|Vasco Rossi|Luciano Ligabue
+M|Chi canta "Albachiara"?|Vasco Rossi|Luciano Ligabue|Jovanotti|Zucchero
+M|In un'ottava del pianoforte, quanti sono i tasti neri?|5|7|12|8
+M|Quale grande compositore divenne sordo negli ultimi anni?|Beethoven|Mozart|Chopin|Rossini
+M|Come si chiama il teatro d'opera più famoso di Milano?|Teatro alla Scala|La Fenice|San Carlo|Teatro Regio
+M|Come si chiama il teatro d'opera di Venezia?|La Fenice|La Scala|San Carlo|Teatro Massimo
+M|Quale attrice italiana vinse l'Oscar nel 1962 per "La ciociara"?|Sophia Loren|Gina Lollobrigida|Claudia Cardinale|Monica Vitti
+M|Quale festival cinematografico assegna il Leone d'oro?|Mostra di Venezia|Festival di Cannes|Festival di Berlino|Festival di Locarno
+M|Quale festival cinematografico assegna la Palma d'oro?|Festival di Cannes|Mostra di Venezia|Sundance|Festival di Berlino
+M|Come si chiama il premio cinematografico americano più famoso?|Oscar|Emmy|Grammy|Tony
+M|Quanti musicisti suonano in un quartetto d'archi?|4|3|5|6
+M|Quale musicista è famoso per la sua chitarra elettrica e per "Purple Haze"?|Jimi Hendrix|Eric Clapton|Carlos Santana|Jimmy Page
+M|Quale gruppo cantava "Bohemian Rhapsody"?|Queen|Led Zeppelin|Pink Floyd|Genesis
+M|Quale cantante è soprannominato "The Boss"?|Bruce Springsteen|Bob Dylan|Elton John|Billy Joel
+M|Chi ha cantato "Like a Rolling Stone"?|Bob Dylan|Neil Young|Leonard Cohen|Tom Waits
+M|Chi ha composto "Il flauto magico"?|Wolfgang Amadeus Mozart|Joseph Haydn|Franz Schubert|Richard Wagner
+M|Quante note ha la scala musicale di base (do, re, mi...)?|7|5|8|12
+M|Chi ha composto "Il barbiere di Siviglia"?|Gioachino Rossini|Giuseppe Verdi|Giacomo Puccini|Gaetano Donizetti
+M|Chi ha composto "Tosca"?|Giacomo Puccini|Giuseppe Verdi|Gioachino Rossini|Vincenzo Bellini
+M|Quale attore interpretò il protagonista di "Forrest Gump"?|Tom Hanks|Tom Cruise|Kevin Costner|Robin Williams
+M|Chi ha diretto "Jurassic Park"?|Steven Spielberg|George Lucas|James Cameron|Tim Burton
+M|Da quale città inglese provengono i Beatles?|Liverpool|Londra|Manchester|Birmingham
+M|Chi ha scritto e cantato "Imagine"?|John Lennon|Paul McCartney|George Harrison|Elton John
+M|Quale cantante è soprannominata "la tigre di Cremona"?|Mina|Patty Pravo|Ornella Vanoni|Iva Zanicchi
+M|Chi ha diretto "Nuovo Cinema Paradiso"?|Giuseppe Tornatore|Gabriele Salvatores|Ettore Scola|Marco Bellocchio
+M|Quale di questi strumenti a fiato usa un'ancia doppia?|Oboe|Flauto traverso|Tromba|Trombone
+M|Quale compositore scrisse l'opera "Aida"?|Giuseppe Verdi|Giacomo Puccini|Gioachino Rossini|Vincenzo Bellini
+M|Quale strumento ha canne e pedali e si suona spesso in chiesa?|Organo|Arpa|Fisarmonica|Clarinetto
+M|Quale strumento suona tipicamente un violoncellista?|Il violoncello|Il violino|Il contrabbasso|La viola
+P|Quanti giocatori di una squadra di calcio scendono in campo?|11|10|9|12
+P|Ogni quanti anni si svolgono i Mondiali di calcio maschili?|4|2|3|5
+P|Quale nazione ha vinto più Mondiali di calcio maschili?|Brasile|Italia|Germania|Argentina
+P|A Wimbledon si gioca a...|Tennis|Badminton|Squash|Ping pong
+P|Quanti cerchi ci sono nel simbolo olimpico?|5|4|6|7
+P|Quanti giocatori di una squadra di pallavolo sono in campo?|6|5|7|9
+P|Quanti giocatori di una squadra di basket sono in campo?|5|6|7|4
+P|Quale sport ha praticato Valentino Rossi?|Motociclismo|Automobilismo|Ciclismo|Sci
+P|Quale città ospitò le Olimpiadi estive del 2000?|Sydney|Atene|Pechino|Atlanta
+P|Quale città italiana ospitò le Olimpiadi invernali del 2006?|Torino|Cortina|Bormio|Sestriere
+P|Quanto è lunga una maratona?|42,195 km|21 km|50 km|35 km
+P|Quale stadio ospita le partite casalinghe di Milan e Inter?|San Siro|Olimpico|Allianz Stadium|Maradona
+P|In quale sport si assegna la Coppa Davis?|Tennis|Golf|Rugby|Vela
+P|Quanti punti vale un canestro da fuori area nel basket?|3|2|4|1
+P|Quanti minuti dura una partita di calcio ai tempi regolamentari?|90|80|100|120
+P|Di che colore è la maglia del leader del Giro d'Italia?|Rosa|Gialla|Azzurra|Rossa
+P|Di che colore è la maglia del leader del Tour de France?|Gialla|Rosa|Verde|Bianca
+P|In quale sport si fa un "birdie"?|Golf|Tennis|Bowling|Rugby
+P|In quale paese è nato il judo?|Giappone|Cina|Corea|Thailandia
+P|Quanti giocatori di una squadra di rugby a 15 sono in campo?|15|11|13|9
+P|In quale città si corre il Gran Premio d'Italia di Formula 1?|Monza|Imola|Mugello|Misano
+P|Quale calciatore guidò l'Argentina alla vittoria nel Mondiale 1986?|Diego Maradona|Lionel Messi|Gabriel Batistuta|Mario Kempes
+P|Quale nazionale vinse i Mondiali di calcio nel 2006?|Italia|Francia|Germania|Brasile
+P|Quanti giocatori ci sono in acqua per squadra nella pallanuoto?|7|6|5|11
+P|Chi detiene il record mondiale dei 100 metri piani maschili?|Usain Bolt|Carl Lewis|Justin Gatlin|Yohan Blake
+P|In quale sport si usa il cartellino giallo?|Calcio|Nuoto|Atletica|Tennis
+P|Quale sport si gioca con volano e racchetta?|Badminton|Tennis|Squash|Padel
+P|Con quale sport è associato Michael Jordan?|Basket|Baseball|Calcio|Golf
+P|Quante buche ha un percorso standard di golf?|18|9|12|24
+P|Come si chiama il torneo di tennis sulla terra rossa a Parigi?|Roland Garros|Wimbledon|US Open|Australian Open
+P|Come si chiama il torneo di tennis sull'erba a Londra?|Wimbledon|Roland Garros|US Open|Masters
+P|In quale città si corre il Palio di Siena?|Siena|Pisa|Arezzo|Firenze
+P|Quale ciclista italiano era detto "il Pirata"?|Marco Pantani|Fausto Coppi|Gino Bartali|Vincenzo Nibali
+P|Quale ciclista era soprannominato "il Campionissimo"?|Fausto Coppi|Gino Bartali|Francesco Moser|Felice Gimondi
+P|Quale squadra ha vinto più scudetti nel calcio italiano?|Juventus|Milan|Inter|Torino
+P|Quale squadra ha vinto più edizioni della Champions League?|Real Madrid|Milan|Liverpool|Bayern Monaco
+P|Quanti set bisogna vincere per aggiudicarsi una partita di pallavolo al meglio dei cinque?|3|2|4|5
+P|Quanti giocatori ci sono in campo in un doppio di tennis?|4|2|3|6
+P|Su quale superficie si praticano judo e karate?|Tatami|Parquet|Erba|Sabbia
+P|Quale sport si pratica su ghiaccio con bastoni e un disco?|Hockey su ghiaccio|Curling|Pattinaggio artistico|Bob
+P|In quale sport si lanciano pesanti pietre su una pista di ghiaccio?|Curling|Hockey|Bob|Slittino
+P|Quale sport si pratica in piscina con una palla e due porte?|Pallanuoto|Nuoto sincronizzato|Tuffi|Canottaggio
+P|Quante prove ha il decathlon?|10|5|7|12
+P|Quale sport si gioca con una palla ovale?|Rugby|Pallavolo|Pallamano|Basket
+P|Quale torneo di tennis si gioca a New York?|US Open|Wimbledon|Roland Garros|Australian Open
+P|In quale paese è nato il calcio moderno?|Inghilterra|Brasile|Italia|Spagna
+P|Quale nazionale di calcio è soprannominata "gli Azzurri"?|Italia|Francia|Argentina|Grecia
+P|In quale sport c'è la "mischia"?|Rugby|Calcio|Basket|Pallavolo
+P|Da quante discipline è composto il triathlon?|3|2|4|5
+F|Quali sono gli ingredienti principali della pizza margherita?|Pomodoro, mozzarella e basilico|Prosciutto e funghi|Tonno e cipolla|Acciughe e olive
+F|Da quale città proviene la pizza?|Napoli|Roma|Palermo|Torino
+F|Quale erba aromatica è l'ingrediente principale del pesto alla genovese?|Basilico|Prezzemolo|Rucola|Menta
+F|Qual è l'ingrediente base del pane?|Farina|Riso|Zucchero|Patate
+F|Di quale paese è tipico il sushi?|Giappone|Cina|Corea|Thailandia
+F|Qual è l'ingrediente principale del guacamole?|Avocado|Pomodoro|Peperone|Cetriolo
+F|Quale formaggio emiliano si grattugia sulla pasta?|Parmigiano Reggiano|Gorgonzola|Mozzarella|Ricotta
+F|Con quale latte si produce la mozzarella di bufala?|Latte di bufala|Latte di capra|Latte di pecora|Latte di mucca
+F|Come si chiama il dolce al mascarpone con caffè e cacao?|Tiramisù|Panna cotta|Cassata|Zabaione
+F|Quale dolce siciliano è fatto con ricotta e cialda croccante?|Cannolo|Babà|Sfogliatella|Zeppola
+F|Quale frutto è giallo e curvo?|Banana|Pera|Limone|Mango
+F|Quale spezia dà il colore giallo al risotto alla milanese?|Zafferano|Curcuma|Paprika|Cannella
+F|Quale pasta ripiena è tipica di Bologna?|Tortellini|Cannelloni|Lasagne|Orecchiette
+F|Quale piatto è tipico di Milano?|Cotoletta alla milanese|Pizza fritta|Arancini|Pasta alla norma
+F|Quale piatto siciliano è una palla di riso fritta e ripiena?|Arancino|Cannolo|Caponata|Cassata
+F|Quali ingredienti ci sono nella vera carbonara?|Guanciale e uova|Panna e prosciutto|Tonno e pomodoro|Pancetta e funghi
+F|Qual è l'ingrediente principale dell'hummus?|Ceci|Lenticchie|Fagioli|Piselli
+F|Di quale paese sono tipiche le crêpe?|Francia|Belgio|Svizzera|Spagna
+F|Di quale paese è tipica la paella?|Spagna|Portogallo|Messico|Italia
+F|Di quale paese è tipico il kebab?|Turchia|Grecia|Libano|Egitto
+F|Da quale pianta si ricava lo zucchero di canna?|Canna da zucchero|Barbabietola|Palma|Agave
+F|Da quale pianta si ricava il cioccolato?|Cacao|Caffè|Vaniglia|Noce moscata
+F|Da quale frutto si ottiene il vino?|Uva|Mela|Orzo|Luppolo
+F|Con quale cereale si produce tradizionalmente la birra?|Orzo|Riso|Avena|Segale
+F|Quale pasta ha la forma di tubi corti rigati?|Rigatoni|Fusilli|Farfalle|Orecchiette
+F|Quale pasta pugliese ha la forma di piccole orecchie?|Orecchiette|Trofie|Strozzapreti|Pici
+F|Quale pasta ligure corta e arrotolata si condisce spesso con il pesto?|Trofie|Tagliatelle|Pappardelle|Bucatini
+F|Da quale frutto si ricava l'olio d'oliva?|Oliva|Girasole|Mais|Arachide
+F|Quale formaggio è famoso per i grandi buchi?|Emmental|Gorgonzola|Parmigiano|Caciocavallo
+F|Quale formaggio erborinato è tipico della Lombardia?|Gorgonzola|Pecorino|Fontina|Asiago
+F|Di quale animale è la carne del prosciutto?|Maiale|Manzo|Pollo|Agnello
+F|Qual è l'ingrediente principale del tofu?|Soia|Riso|Latte|Mais
+F|Qual è il piatto messicano con tortilla ripiena e piegata?|Taco|Falafel|Gyros|Pita
+F|Di quale paese è tipico il kimchi?|Corea|Giappone|Cina|Vietnam
+F|Di quale paese è tipica la moussaka?|Grecia|Turchia|Spagna|Egitto
+F|Con quale frutto si fa il limoncello?|Limone|Arancia|Pompelmo|Mandarino
+F|Con quale frutto si produce il sidro?|Mela|Pera|Uva|Prugna
+F|Quale pesce dalla polpa rosa è molto usato nel sushi?|Salmone|Merluzzo|Sogliola|Branzino
+F|Di quale regione è tipico il pesto?|Liguria|Toscana|Veneto|Sicilia
+F|Di quale regione italiana è tipica la bistecca alla fiorentina?|Toscana|Umbria|Lazio|Emilia-Romagna
+F|Di quale regione sono tipici i canederli?|Trentino-Alto Adige|Sardegna|Calabria|Puglia
+F|Quale piatto è tipico di Roma?|Cacio e pepe|Pasta alla norma|Orecchiette con le cime di rapa|Risotto alla milanese
+F|Quale cereale è la base della polenta?|Mais|Grano|Orzo|Avena
+F|Da che cosa si ottiene il burro?|Panna del latte|Olio|Farina|Uova
+F|Quale frutta secca è alla base del marzapane?|Mandorle|Noci|Nocciole|Pistacchi
+F|Quale spezia si ricava dalla corteccia di un albero?|Cannella|Pepe|Zafferano|Zenzero
+F|Quale dolce natalizio milanese è alto e ha uvetta e canditi?|Panettone|Pandoro|Colomba|Torrone
+F|Quale dolce natalizio veronese ha la forma di una stella a otto punte?|Pandoro|Panettone|Panforte|Struffoli
+F|Quale dolce pasquale ha la forma di un uccello?|Colomba|Pandoro|Pastiera|Cassata
+F|Quale frutto ha il nocciolo, è arancione e cresce in estate?|Albicocca|Mela|Arancia|Kiwi
+F|Quale ortaggio arancione si dice faccia bene alla vista?|Carota|Zucchina|Melanzana|Cavolfiore
+F|Quale ortaggio fa lacrimare quando lo si taglia?|Cipolla|Carota|Zucchina|Peperone
+F|Quale bevanda si ricava dai chicchi tostati di una pianta?|Caffè|Tè|Cioccolata|Orzata
+F|Quale bevanda si ricava dalle foglie di una pianta?|Tè|Caffè|Succo|Birra
+F|Come si chiama il pane sottile e croccante tipico della Sardegna?|Carasau|Piadina|Ciabatta|Focaccia
+F|Come si chiama il pane piatto romagnolo?|Piadina|Carasau|Pita|Naan
+F|Quale città è famosa per la sua focaccia?|Genova|Napoli|Bologna|Torino
+A|Qual è il mammifero più grande del mondo?|Balenottera azzurra|Elefante africano|Giraffa|Orca
+A|Qual è l'animale terrestre più veloce?|Ghepardo|Leone|Cavallo|Antilope
+A|Quanti cuori ha un polpo?|3|1|2|4
+A|Qual è l'animale più alto del mondo?|Giraffa|Elefante|Struzzo|Alce
+A|Qual è il più grande uccello che non vola?|Struzzo|Emù|Pinguino|Kiwi
+A|Quale animale porta i piccoli nel marsupio?|Canguro|Orso|Lupo|Cervo
+A|Di che cosa si nutre principalmente il panda?|Bambù|Eucalipto|Pesce|Frutta
+A|Di che cosa si nutre principalmente il koala?|Eucalipto|Bambù|Insetti|Erba
+A|Quante zampe ha un ragno?|8|6|10|4
+A|Quale animale è chiamato "re della savana"?|Leone|Tigre|Orso|Elefante
+A|Quale insetto produce il miele?|Ape|Vespa|Farfalla|Formica
+A|Come si chiama il piccolo della pecora?|Agnello|Capretto|Puledro|Vitello
+A|Come si chiama il piccolo del cavallo?|Puledro|Vitello|Agnello|Capretto
+A|Come si chiama il piccolo della mucca?|Vitello|Puledro|Agnello|Capretto
+A|Come si chiama il piccolo della rana?|Girino|Larva|Pulcino|Cucciolo
+A|Come si chiama il piccolo della gallina?|Pulcino|Anatroccolo|Aquilotto|Piccione
+A|Quale animale cambia colore per mimetizzarsi?|Camaleonte|Gatto|Delfino|Pappagallo
+A|Quale animale va in letargo d'inverno?|Orso|Leone|Lupo|Cavallo
+A|Quale mammifero sa volare?|Pipistrello|Scoiattolo|Gufo|Colibrì
+A|Quale animale vive in un formicaio?|Formica|Ape|Ragno|Scarafaggio
+A|In che cosa si trasforma il bruco?|Farfalla|Libellula|Cavalletta|Zanzara
+A|Quale animale è soprannominato "la nave del deserto"?|Cammello|Lama|Cavallo|Elefante
+A|Quanti compartimenti ha lo stomaco di una mucca?|4|2|3|1
+A|Qual è il pesce più grande del mondo?|Squalo balena|Squalo bianco|Tonno|Pesce spada
+A|Quale uccello è simbolo di pace?|Colomba|Aquila|Gufo|Cigno
+A|Quale orso vive al Polo Nord?|Orso polare|Orso bruno|Panda|Orso nero
+A|Quale animale vive in Antartide?|Pinguino|Orso polare|Tricheco|Volpe artica
+A|Quale mammifero è famoso per la sua lentezza?|Bradipo|Riccio|Castoro|Tasso
+A|Quale animale costruisce dighe nei fiumi?|Castoro|Lontra|Topo|Scoiattolo
+A|Quale uccello è famoso per la ruota di piume?|Pavone|Fenicottero|Tacchino|Cigno
+A|Di che colore sono le piume del fenicottero?|Rosa|Blu|Verde|Giallo
+A|Quale animale ulula alla luna secondo la tradizione?|Lupo|Cane|Volpe|Sciacallo
+A|Quale animale ha un corno sul naso?|Rinoceronte|Ippopotamo|Elefante|Tapiro
+A|Quale animale ha la proboscide?|Elefante|Rinoceronte|Ippopotamo|Giraffa
+A|Quale rettile ha un guscio duro?|Tartaruga|Lucertola|Coccodrillo|Serpente
+A|Quale uccello notturno è simbolo di saggezza?|Gufo|Aquila|Corvo|Falco
+A|Come si chiama la femmina del cavallo?|Giumenta|Asina|Scrofa|Pecora
+A|Come si chiama la femmina del maiale?|Scrofa|Giumenta|Capra|Cerva
+A|Come si chiama il verso del cavallo?|Nitrire|Ruggire|Belare|Muggire
+A|Come si chiama il verso del leone?|Ruggire|Barrire|Ululare|Gracchiare
+A|Come si chiama il verso dell'elefante?|Barrire|Ruggire|Nitrire|Belare
+A|Come si chiama il verso della pecora?|Belare|Muggire|Nitrire|Grugnire
+A|Come si chiama il verso della mucca?|Muggire|Belare|Ruggire|Gracchiare
+A|Quale animale ha i palchi, cioè corna ramificate?|Cervo|Capra|Toro|Rinoceronte
+A|Quante braccia ha un polpo?|8|6|10|4
+A|Quale mammifero marino comunica con click e fischi ed è molto intelligente?|Delfino|Squalo|Foca|Razza
+A|Quale animale ha il collo più lungo, tra questi?|Giraffa|Cavallo|Elefante|Cammello
+A|Quale insetto è noto per il suo canto estivo?|Cicala|Zanzara|Formica|Coccinella
+A|Quale insetto ha il corpo rosso con puntini neri?|Coccinella|Cavalletta|Libellula|Ape
+A|Quale animale marino ha cinque braccia?|Stella marina|Polpo|Medusa|Riccio di mare
+A|Come si chiama il maschio dell'ape che non produce miele?|Fuco|Regina|Operaia|Calabrone
+`;
+var QZQ=QZD.trim().split("\n").map(function(l){var a=l.split("|");return {c:a[0],q:a[1],a:a.slice(2)}});
+var QZT=15;
+var QZ=mkRoom({k:"qz",g:"qz",pfx:"cer-",pm:20,min:2,icon:"ti-bolt",title:"Il Cervellone",sub:"Rispondi giusto e più veloce degli altri",cfg0:{n:25},
+  newH:function(){return {deck:[],ans:{},seq:0,cor:0,endAt:0,nextAt:0,bt:{}}},
+  newS:function(){return {qi:0,q:null,ph2:"ask",got:{},res:null,sc:{}}},
+  chips:function(S){return '<span class="chip">'+S.cfg.n+' domande</span> <span class="chip">'+QZQ.length+' in archivio</span>'},
+  newView:function(R){return '<div class="row"><p class="lbl">Numero di domande</p>'+R.seg("n",[15,25,40],function(v){return v})+'</div><p class="hint">Più sei veloce a rispondere giusto, più punti fai. Sbagliare per primo costa caro!</p>'},
+  rules:['A ogni domanda compaiono 4 risposte su tutti i telefoni. Hai <b>15 secondi</b>: tocca quella che pensi giusta.','Risposte giuste: <b>10 punti</b> al più veloce, <b>7</b> al secondo, <b>5</b> al terzo, <b>3</b> a tutti gli altri che rispondono giusto.','Risposte sbagliate: <b>−5</b> al primo che sbaglia, <b>−3</b> al secondo, <b>−1</b> al terzo, <b>0</b> agli altri. Chi non risponde fa 0.','Dopo aver risposto la risposta non si cambia. Si passa alla domanda dopo pochi secondi.','Alla fine vince chi ha più punti.'],
+  start:function(R){
+    var S=R.S,H=R.H;S.sc={};S.players.forEach(function(p){S.sc[p.id]=0});
+    var idx=shuffle(QZQ.map(function(_,i){return i}));H.deck=idx;S.qi=0;S.res=null;S.phase="play";qzAsk(R);
+  },
+  act:function(R,a,host){
+    var S=R.S,H=R.H;if(S.phase!=="play")return;
+    if(a.type==="ans"){
+      if(S.ph2!=="ask"||!R.pl(a.id)||H.ans[a.id]||!(a.i>=0&&a.i<4))return;
+      H.ans[a.id]={i:+a.i,ms:Math.max(0,Math.min(QZT*1000,+a.ms||QZT*1000)),n:H.seq++};S.got[a.id]=1;
+      if(S.players.every(function(p){return S.got[p.id]}))qzReveal(R);else R.bump();
+    }else if(a.type==="next"){
+      if(host&&S.ph2==="rev")qzNext(R);
+    }
+  },
+  view:function(R,host){return qzView(R,host)},
+  reset:function(){U.qzk=-1}
+});
+function qzAsk(R){
+  var S=R.S,H=R.H,qq=QZQ[H.deck[S.qi]],ix=shuffle([0,1,2,3]);
+  S.q={t:qq.q,c:QZCAT[qq.c]||"",o:ix.map(function(i){return qq.a[i]})};H.cor=ix.indexOf(0);
+  H.ans={};H.seq=0;S.got={};S.res=null;S.ph2="ask";H.endAt=Date.now()+QZT*1000+1200;H.bt={};
+  S.players.forEach(function(p){if(p.bot)H.bt[p.id]=Date.now()+2000+Math.random()*9000});
+  R.bump();
+}
+function qzReveal(R){
+  var S=R.S,H=R.H,rows=[],ok=[],ko=[];
+  S.players.forEach(function(p){var a=H.ans[p.id];if(a){var r={id:p.id,i:a.i,ms:a.ms,n:a.n,ok:a.i===H.cor,pt:0};rows.push(r);(r.ok?ok:ko).push(r)}});
+  var by=function(a,b){return a.ms-b.ms||a.n-b.n};ok.sort(by);ko.sort(by);
+  var P=[10,7,5],M=[-5,-3,-1];
+  ok.forEach(function(r,k){r.pt=k<3?P[k]:3});ko.forEach(function(r,k){r.pt=k<3?M[k]:0});
+  rows.forEach(function(r){S.sc[r.id]=(S.sc[r.id]||0)+r.pt});
+  var miss=S.players.filter(function(p){return !H.ans[p.id]}).map(function(p){return p.id});
+  S.res={cor:H.cor,rows:rows.sort(function(a,b){return b.pt-a.pt||a.ms-b.ms}),miss:miss};S.ph2="rev";H.nextAt=Date.now()+7000;R.bump();
+}
+function qzNext(R){var S=R.S;S.qi++;if(S.qi>=S.cfg.n||S.qi>=R.H.deck.length){S.phase="over";S.q=null;S.res=null;R.bump()}else qzAsk(R)}
+function tickQZ(){
+  var R=QZ,S=R.S;if(!S||S.phase!=="play"||!R.isHost())return;var now=Date.now(),H=R.H;
+  if(S.ph2==="ask"){
+    var b=S.players.filter(function(p){return p.bot&&!H.ans[p.id]&&H.bt[p.id]&&now>=H.bt[p.id]})[0];
+    if(b){var ok=Math.random()<0.65,i=ok?H.cor:([0,1,2,3].filter(function(x){return x!==H.cor}))[Math.floor(Math.random()*3)];R.reduce({type:"ans",id:b.id,i:i,ms:Math.round(now-(H.endAt-QZT*1000-1200))});return}
+    if(now>=H.endAt)qzReveal(R);
+  }else if(S.ph2==="rev"&&now>=H.nextAt)qzNext(R);
+}
+setInterval(function(){
+  var bar=document.getElementById("qzbar");if(!bar||!U.qzt0)return;
+  var left=Math.max(0,QZT-(performance.now()-U.qzt0)/1000);
+  bar.style.width=(left/QZT*100)+"%";var s=document.getElementById("qzsec");if(s)s.textContent=Math.ceil(left);
+},200);
+function qzView(R,host){
+  var S=R.S,hd=R.hdr("Il Cervellone");
+  var sc='<div class="tlsc">'+S.players.slice().sort(function(a,b){return S.sc[b.id]-S.sc[a.id]}).map(function(p){return '<span>'+esc(p.name)+' <b>'+S.sc[p.id]+'</b></span>'}).join("")+'</div>';
+  if(S.phase==="over"){
+    var rk=S.players.slice().sort(function(a,b){return S.sc[b.id]-S.sc[a.id]}),mx=S.sc[rk[0].id],w=rk.filter(function(p){return S.sc[p.id]===mx});
+    return hd+'<h2 style="text-align:center">'+esc(w.map(function(p){return p.name}).join(", "))+(w.length>1?' sono i Cervelloni!':' è il Cervellone!')+'</h2><p class="sub mid">Dopo '+S.cfg.n+' domande</p>'+
+    rk.map(function(p,i){return '<div class="pl'+(S.sc[p.id]===mx?' on':'')+'"><span>'+(i+1)+'. '+esc(p.name)+(p.id===ME.id?' (tu)':'')+'</span><span>'+S.sc[p.id]+' punti</span></div>'}).join("")+'<div class="grow"></div>'+(host?'<button class="btn" data-a="qz_rematch">Nuova partita</button>':'<p class="sub">In attesa dell’host…</p>')+'<button class="btn o" data-a="qz_leave">Torna alla home</button>';
+  }
+  var top=R.hdr('Domanda '+(S.qi+1)+' / '+S.cfg.n),L=["A","B","C","D"],q=S.q;
+  if(U.qzk!==S.qi){U.qzk=S.qi;U.qzt0=performance.now();U.qzc=-1}
+  var me=S.res?S.res.rows.filter(function(r){return r.id===ME.id})[0]:null;
+  var mine=S.res?(me?me.i:-1):(U.qzc>=0?U.qzc:-1);
+  var opts=q.o.map(function(t,i){
+    var cls='tlo';
+    if(S.res){if(i===S.res.cor)cls+=' tru';else if(i===mine)cls+=' lie'}else if(i===mine)cls+=' sel';
+    return '<button class="'+cls+'" data-a="qz_a" data-v="'+i+'"'+((S.res||U.qzc>=0)?' disabled':'')+'><b>'+L[i]+'</b><span>'+esc(t)+'</span></button>'}).join("");
+  var ng=Object.keys(S.got).length,tot=S.players.length,info;
+  if(!S.res)info=(U.qzc>=0?'<div class="idban">Risposta inviata. Hanno risposto '+ng+' / '+tot+'</div>':'<div class="qzt"><div id="qzbar"></div><span id="qzsec">'+QZT+'</span></div>');
+  else{
+    var m=me?(me.pt>0?'<div class="idban me">'+(me.ok?'Giusto! ':'')+'<b>+'+me.pt+'</b> punti</div>':(me.ok?'<div class="idban me">Giusto, ma troppo tardi per il podio</div>':(me.pt<0?'<div class="idban">Sbagliato! <b>'+me.pt+'</b> punti</div>':'<div class="idban">Sbagliato, per fortuna 0 punti</div>'))):'<div class="idban">Non hai risposto: 0 punti</div>';
+    info=m;
+  }
+  var rows='';
+  if(S.res)rows='<div class="qzr">'+S.res.rows.map(function(r){return '<div class="qzrw"><span>'+(r.ok?'✓':'✗')+' '+esc(R.name(r.id))+(r.id===ME.id?' (tu)':'')+'</span><small>'+(r.ms/1000).toFixed(1)+' s</small><b class="'+(r.pt>0?'p':r.pt<0?'m':'')+'">'+(r.pt>0?'+':'')+r.pt+'</b></div>'}).join("")+'</div>';
+  return '<div class="cng">'+top+'<div class="qzc">'+esc(q.c)+'</div><h2 class="qzq">'+esc(q.t)+'</h2>'+info+opts+rows+'<div class="grow"></div>'+(S.res&&host?'<button class="btn" data-a="qz_next">Avanti</button>':'')+sc+'</div>';
+}
+QZ.click_=QZ.click;
+QZ.click=function(a,b){
+  if(QZ.click_(a,b))return true;
+  var S=QZ.S;
+  switch(a){
+    case "qz_a":if(S&&S.ph2==="ask"&&U.qzc<0){var i=+b.dataset.v,ms=Math.round(performance.now()-U.qzt0);U.qzc=i;QZ.send("ans",{i:i,ms:ms});render()}return true;
+    case "qz_next":QZ.send("next");return true;
+  }
+  return false;
+};
+
 /* ===== LUPI ===== */
 var LPR={lupo:{n:"Lupo",e:"🐺",d:"Ogni notte i lupi scelgono chi sbranare. Di giorno fingi di essere un abitante. Vinci quando i lupi sono tanti quanti gli altri."},
   contadino:{n:"Contadino",e:"🧑‍🌾",d:"Non hai poteri. Ascolta, ragiona e vota per scoprire i lupi."},
@@ -10359,7 +10871,7 @@ function ownHash(pw){
 }
 function monOpen(){if(!OWN)return;monClose();var d=document.createElement("div");d.id="monov";d.style.cssText="position:fixed;inset:0;z-index:99999;background:#070912;display:flex;flex-direction:column";d.innerHTML='<div style="flex:none;padding:max(8px,env(safe-area-inset-top,0px)) 12px 6px;display:flex;align-items:center;background:#070912;border-bottom:1px solid #26356f"><button data-a="mon_close" style="background:none;border:1px solid #26356f;color:#e2e8ff;border-radius:10px;padding:6px 12px;font:600 14px system-ui">← Sal8</button></div><iframe src="monarca/index.html" style="flex:1;width:100%;border:0;background:#070912"></iframe>';document.body.appendChild(d)}
 function monClose(){var d=document.getElementById("monov");if(d)d.remove()}
-var GATE_OK=/^(gst|gsj|game|ncc-game|tab-game|s40-game|bri-game|wor-game|tvg|cgg|sdg|skg|idg|ldg|mmg|hgg|lpg|pbg|mpg|cpg|syg|bug|mvg|ygg|mig|cng|wvg|tlg|rkg)$/;
+var GATE_OK=/^(gst|gsj|game|ncc-game|tab-game|s40-game|bri-game|wor-game|tvg|cgg|sdg|skg|idg|ldg|mmg|hgg|lpg|pbg|mpg|cpg|syg|bug|mvg|ygg|mig|cng|wvg|tlg|rkg|qzg)$/;
 function vGate(){
   return '<div style="height:12px"></div><h1 style="margin:0;text-align:center">'+LOGO8+'</h1><p class="sub" style="text-align:center">Giochi da fare con gli amici, ognuno dal proprio telefono</p>'+
   '<p class="hint" style="margin-top:14px">Sei il creatore?</p><input class="inp" id="ac" type="password" placeholder="Codice di accesso" value="'+esc(U.ac||"")+'" autocomplete="off" autocapitalize="off">'+
@@ -10381,7 +10893,7 @@ function gJoin(){
   U.code=code;U.err="";
   Object.keys(GBK).forEach(function(k){if(GBK[k].pfx===pfx)U.tg=k});
   Object.keys(CGK).forEach(function(k){if(CGK[k].pfx===pfx)U.cg=k});
-  var J={"imp-":joinGame,"ncc-":joinN,"tab-":joinT,"s40-":joinK,"bri-":joinB,"wor-":joinW,"sap-":joinS,"skb-":joinSK,"idv-":joinI,"ldd-":joinL,"mem-":function(){MM.join()},"hgm-":function(){HG.join()},"lup-":function(){LP.join()},"pro-":function(){PB.join()},"mop-":function(){MP.join()},"cup-":function(){CP.join()},"say-":function(){SY.join()},"bur-":function(){BU.join()},"mac-":function(){MV.join()},"yog-":function(){YG.join()},"mis-":function(){MI.join()},"agt-":function(){CN.join()},"wav-":function(){WV.join()},"tvb-":function(){TL.join()},"rnk-":function(){RK.join()}};
+  var J={"imp-":joinGame,"ncc-":joinN,"tab-":joinT,"s40-":joinK,"bri-":joinB,"wor-":joinW,"sap-":joinS,"skb-":joinSK,"idv-":joinI,"ldd-":joinL,"mem-":function(){MM.join()},"hgm-":function(){HG.join()},"lup-":function(){LP.join()},"pro-":function(){PB.join()},"mop-":function(){MP.join()},"cup-":function(){CP.join()},"say-":function(){SY.join()},"bur-":function(){BU.join()},"mac-":function(){MV.join()},"yog-":function(){YG.join()},"mis-":function(){MI.join()},"agt-":function(){CN.join()},"wav-":function(){WV.join()},"tvb-":function(){TL.join()},"rnk-":function(){RK.join()},"cer-":function(){QZ.join()}};
   var f=J[pfx]||(GBK&&Object.keys(GBK).some(function(k){return GBK[k].pfx===pfx})?joinG:joinC);
   f();
 }
