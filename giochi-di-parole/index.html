@@ -697,12 +697,39 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 .mipad{width:min(64vw,250px);aspect-ratio:1;border-radius:50%;margin:14px auto;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;user-select:none;-webkit-user-select:none}
 .mipad span{font-size:60px}.mipad small{font-size:14px;font-weight:600}
 .mipad.cd{background:var(--sf);border:3px solid var(--bd);color:var(--tx)}.mipad.go{background:#4fd18b;color:#04210f}.mipad.go.ok{background:var(--sf);color:var(--tx);border:3px solid #4fd18b}
+#app.cn{--bg:#14171f;--sf:#1f2430;--bd:#343b4d;--tx:#eef1f7;--mu:#9aa4bd;--ac:#f2c14e;--on:#1b1500}
+.cng{display:flex;flex-direction:column;gap:8px;flex:1}
+.cnsc{display:flex;gap:8px}.cnsc span{flex:1;text-align:center;padding:8px;border-radius:12px;font-weight:700;border:2px solid transparent;background:var(--sf)}.cnsc b{font-size:20px;margin-left:6px}
+.cnsc .r{color:#ff8a80}.cnsc .b{color:#8ab4ff}.cnsc .r.on{border-color:#e0524a}.cnsc .b.on{border-color:#3d7be0}
+.cnrole{text-align:center;font-size:13px;margin:0}.cnrole.r{color:#ff8a80}.cnrole.b{color:#8ab4ff}
+.cnb{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.cnc{min-height:60px;border-radius:9px;font-size:min(10.5px,2.8vw);font-weight:800;text-transform:uppercase;padding:2px;overflow-wrap:anywhere;border:2.5px solid #6b6252;background:#e8dfcb;color:#1b1710;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1}
+.cnc:disabled{opacity:1}.cnc.sel{outline:3px solid var(--ac);transform:scale(1.05)}
+.cnc.sR{border-color:#e0524a;box-shadow:inset 0 0 0 2px #e0524a}.cnc.sB{border-color:#3d7be0;box-shadow:inset 0 0 0 2px #3d7be0}.cnc.sN{border-color:#b9ae94}.cnc.sX{border-color:#000;background:#9d9686}
+.cnc.vR{background:#e0524a;color:#fff;border-color:#e0524a}.cnc.vB{background:#3d7be0;color:#fff;border-color:#3d7be0}.cnc.vN{background:#8a8372;color:#d8d2c2;border-color:#8a8372}.cnc.vX{background:#0b0b0b;color:#fff;border-color:#000}
+.cnclue{text-align:center;border-radius:14px;padding:8px;background:var(--sf);border:2px solid var(--bd);display:flex;flex-direction:column}.cnclue b{font-size:26px}.cnclue small{color:var(--mu)}.cnclue.r{border-color:#e0524a}.cnclue.b{border-color:#3d7be0}
+.cnin{background:var(--sf);border:1.5px solid var(--bd);border-radius:16px;padding:10px}.cnin .seg{flex-wrap:wrap}.cnin .seg button{flex:1 1 17%}
+.cnlg{text-align:center;font-size:13px;color:var(--mu);margin:0}
+#app.wv{--bg:#0e1a24;--sf:#172a38;--bd:#2c4457;--tx:#eaf4fb;--mu:#8fb0c6;--ac:#ff7a59;--on:#2a0d00}
+.wvbar{position:relative;height:64px;background:var(--sf);border:1.5px solid var(--bd);border-radius:16px;margin:26px 0 12px;touch-action:none;user-select:none;-webkit-user-select:none}
+.wvbar.drag{border-color:var(--ac);cursor:grab}
+.wvb{position:absolute;top:0;bottom:0;border-radius:0}.wvb.b2{background:#2e6f8e}.wvb.b3{background:#d19a2e}.wvb.b4{background:#4fd18b}
+.wvtg{position:absolute;top:-6px;bottom:-6px;width:3px;margin-left:-1.5px;background:#fff;border-radius:2px}
+.wvgs{position:absolute;top:-6px;bottom:-6px;width:4px;margin-left:-2px;background:var(--ac);border-radius:2px}
+.wvnd{position:absolute;top:-6px;bottom:-6px;width:4px;margin-left:-2px;background:var(--ac);border-radius:2px;will-change:left}
+.wvnd.sm{transition:left .09s linear}
+.wvnd b{position:absolute;top:-24px;left:50%;transform:translateX(-50%);background:var(--ac);color:var(--on);border-radius:10px;padding:2px 9px;font-size:15px;min-width:36px;text-align:center}
+.wvnd::after{content:"";position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--ac);border:3px solid #fff}
+.wvsp{display:flex;justify-content:space-between;font-weight:800;font-size:15px;margin-top:6px}.wvsp span{max-width:48%}.wvsp span:last-child{text-align:right}
+.wvcl{text-align:center;font-size:22px;font-weight:800;padding:12px;background:var(--sf);border-radius:14px;border:2px solid var(--ac);overflow-wrap:anywhere}
+.idban.me b{color:inherit}
+.wvwho{text-align:center;font-size:13px;color:var(--mu);margin:0}.wvwho b.r{color:#ff8a80}.wvwho b.b{color:#8ab4ff}
 </style>
 <div id="app"></div>
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="18/12 · 23:55";
+var APPV="19/12 · 00:50";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -748,7 +775,7 @@ function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionSt
 var LOGO8='<svg class="logo8" viewBox="0 0 170 170" role="img" aria-label="Sal8"><rect width="170" height="170" rx="36" fill="#1f2a44"/><text x="28" y="62" font-size="44" fill="#fdf6e6" font-weight="700" style="font-family:Quicksand,sans-serif">Sal</text><g transform="rotate(-8 124 46)"><rect x="102" y="24" width="44" height="44" rx="10" fill="#fdf6e6"/><text x="124" y="62" text-anchor="middle" font-size="44" fill="#1f2a44" font-weight="700" style="font-family:Quicksand,sans-serif">8</text></g><rect x="30" y="86" width="110" height="62" rx="16" fill="#d98e2c"/><rect x="38" y="91" width="45" height="32" rx="11" fill="#f4b860"/><rect x="87" y="91" width="45" height="32" rx="11" fill="#f4b860"/><rect x="30" y="118" width="53" height="22" rx="8" fill="#f9c97a"/><rect x="87" y="118" width="53" height="22" rx="8" fill="#f9c97a"/><rect x="24" y="136" width="122" height="12" rx="6" fill="#c07a22"/><rect x="14" y="98" width="28" height="48" rx="13" fill="#e8a23c"/><rect x="128" y="98" width="28" height="48" rx="13" fill="#e8a23c"/><rect x="18" y="101" width="20" height="9" rx="4.5" fill="#f4b860"/><rect x="132" y="101" width="20" height="9" rx="4.5" fill="#f4b860"/><rect x="30" y="148" width="9" height="11" rx="2.5" fill="#c07a22"/><rect x="131" y="148" width="9" height="11" rx="2.5" fill="#c07a22"/></svg>';
 var OWN_SALT="sal8-v1",OWN_HASH="2c9b49469ce2be91f0a0a25765eebc6bd8b309ff4fed16f71ff2fdb0b4db7051";
 var OWN=false;try{OWN=localStorage.getItem("gdp_own")===OWN_HASH}catch(e){}
-var GCL={"bur-":"4","mac-":"5","imp-":"A","ncc-":"B","tab-":"C","s40-":"D","bri-":"E","wor-":"F","sca-":"G","dam-":"H","for-":"J","tri-":"K","nav-":"L","gob-":"M","sap-":"N","skb-":"P","idv-":"Q","ldd-":"R","sco-":"S","tre-":"T","set-":"U","mem-":"V","hgm-":"W","lup-":"X","pro-":"Y","mop-":"Z","cup-":"2","say-":"3","yog-":"6","mis-":"7"};
+var GCL={"bur-":"4","mac-":"5","imp-":"A","ncc-":"B","tab-":"C","s40-":"D","bri-":"E","wor-":"F","sca-":"G","dam-":"H","for-":"J","tri-":"K","nav-":"L","gob-":"M","sap-":"N","skb-":"P","idv-":"Q","ldd-":"R","sco-":"S","tre-":"T","set-":"U","mem-":"V","hgm-":"W","lup-":"X","pro-":"Y","mop-":"Z","cup-":"2","say-":"3","yog-":"6","mis-":"7","agt-":"8","wav-":"9"};
 var ME={id:ss("gdp_id")||rid(),name:(ls("gdp_name")||"").slice(0,12)};
 ss("gdp_id",ME.id);
 var cfg={max:6,imp:1,turns:2,rounds:3,cat:true,timer:3,last:true};
@@ -956,6 +983,8 @@ function vHub(){
   '<button class="gm viol" data-a="mon_open"><i class="ti ti-ghost-2"></i><div><b>Monarca delle Ombre</b><span>Da solo: gioco a turni, evoca ombre e sali di livello</span></div></button>'+
   '<button class="gm sky" data-a="go" data-v="rch"><i class="ti ti-puzzle"></i><div><b>Rompicapo</b><span>Da solo: 30 livelli misti di logica, deduzione e gesti</span></div></button>'+
   '<button class="gm coral" data-a="go" data-v="mih"><i class="ti ti-search"></i><div><b>Misteri di gruppo</b><span>Da 3 a 20: nessuno vede tutto, risolvete il caso insieme</span></div></button>'+
+  '<button class="gm viol" data-a="go" data-v="cnh"><i class="ti ti-spy"></i><div><b>Agenti segreti</b><span>Rossi contro Blu: un indizio, tante parole da scoprire (stile Codenames)</span></div></button>'+
+  '<button class="gm sky" data-a="go" data-v="wvh"><i class="ti ti-wave-sine"></i><div><b>Sulla stessa onda</b><span>Un indizio, un cursore da 0 a 100: siete sulla stessa lunghezza d’onda? (stile Wavelength)</span></div></button>'+
   '<button class="gm gold" data-a="go" data-v="pkh"><i class="ti ti-spade"></i><div><b>Poker Roguelike</b><span>Da solo: mani di poker, amuleti, boss, 8 tavoli</span></div></button>'+
   '<button class="gm gold" data-a="go" data-v="sch"><i class="ti ti-cards"></i><div><b>Scopa Roguelike</b><span>Da solo: prese, portafortuna, boss, 8 tavoli</span></div></button>'+
   '<button class="gm pink" data-a="go" data-v="tav"><i class="ti ti-users"></i><div><b>In coppia</b><span>Scacchi, Dama, Forza 4, Tris, Gobblet, Battaglia navale</span></div></button>'+
@@ -1083,7 +1112,7 @@ function render(){
   if(U.screen==="car"){preDeck("n");preDeck("f")}else if(U.screen.indexOf("bri")===0)preDeck("n");else if(U.screen.indexOf("s40")===0||/^(bu|mv)[hnjrg]$/.test(U.screen)||/^pk[hgr]$/.test(U.screen))preDeck("f");
   if(!OWN&&!GATE_OK.test(U.screen))U.screen=U.err?"gsj":"gst";
   var app=$("#app");app.className=U.screen==="hub"?"":(U.screen.indexOf("ncc")===0?"ncc":(U.screen.indexOf("tab")===0?"tab":((U.screen.indexOf("car")===0||U.screen.indexOf("s40")===0||U.screen.indexOf("bri")===0||U.screen.indexOf("cg")===0)?"car":(U.screen.indexOf("wor")===0?"wor":(U.screen==="tav"||/^tv/.test(U.screen)?"tav":"imp")))));
-  if(U.screen.indexOf("sd")===0)app.className="sd";else if(/^sk[hnjrg]$/.test(U.screen))app.className="sk";if(/^id[hnjrg]$/.test(U.screen))app.className="idv";if(/^ld[hnjrg]$/.test(U.screen))app.className="ld";if(/^mm[hnjrg]$/.test(U.screen))app.className="mm";if(/^hg[hnjrg]$/.test(U.screen))app.className="hg";if(/^pb[hnjrg]$/.test(U.screen))app.className="pb";if(/^mp[hnjrg]$/.test(U.screen))app.className="mp";if(/^sy[hnjrg]$/.test(U.screen))app.className="sy";if(/^(bu|mv)[hnjrg]$/.test(U.screen))app.className="car";if(/^yg[hnjrg]$/.test(U.screen))app.className="yg";if(/^cp[hnjrg]$/.test(U.screen))app.className="cp";if(/^lp[hnjrg]$/.test(U.screen))app.className="lp";if(/^sc[hgra]$/.test(U.screen))app.className="sc";if(/^pk[hgr]$/.test(U.screen))app.className="pk";if(/^rc[hg]$/.test(U.screen))app.className="rc";if(/^mi[hnjrg]$/.test(U.screen))app.className="mi";
+  if(U.screen.indexOf("sd")===0)app.className="sd";else if(/^sk[hnjrg]$/.test(U.screen))app.className="sk";if(/^id[hnjrg]$/.test(U.screen))app.className="idv";if(/^ld[hnjrg]$/.test(U.screen))app.className="ld";if(/^mm[hnjrg]$/.test(U.screen))app.className="mm";if(/^hg[hnjrg]$/.test(U.screen))app.className="hg";if(/^pb[hnjrg]$/.test(U.screen))app.className="pb";if(/^mp[hnjrg]$/.test(U.screen))app.className="mp";if(/^sy[hnjrg]$/.test(U.screen))app.className="sy";if(/^(bu|mv)[hnjrg]$/.test(U.screen))app.className="car";if(/^yg[hnjrg]$/.test(U.screen))app.className="yg";if(/^cp[hnjrg]$/.test(U.screen))app.className="cp";if(/^lp[hnjrg]$/.test(U.screen))app.className="lp";if(/^sc[hgra]$/.test(U.screen))app.className="sc";if(/^pk[hgr]$/.test(U.screen))app.className="pk";if(/^cn[hnjrg]$/.test(U.screen))app.className="cn";if(/^wv[hnjrg]$/.test(U.screen))app.className="wv";if(/^rc[hg]$/.test(U.screen))app.className="rc";if(/^mi[hnjrg]$/.test(U.screen))app.className="mi";
   try{var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute("content",app.className==="sc"?"#0d3a2e":(app.className==="pk"?"#1b6a4c":"#1f2a44"))}catch(e){}if(/^su[hg]$/.test(U.screen))app.className="su"+(SUC.theme==="chiaro"?" sul":"");if(U.screen==="gst"||U.screen==="gsj")app.className="";if(/^sk/.test(U.screen))skLoad();
   var h="";
   switch(U.screen){
@@ -1103,6 +1132,8 @@ function render(){
     case "pbh":h=PB.vHome();break;case "pbn":h=PB.vNew();break;case "pbj":h=PB.vJoin();break;case "pbr":h=PB.vRules();break;case "pbg":h=PB.vGame();break;
     case "rch":h=vRCHome();break;case "rcg":h=vRCGame();break;
     case "mih":h=MI.vHome();break;case "min":h=MI.vNew();break;case "mij":h=MI.vJoin();break;case "mir":h=MI.vRules();break;case "mig":h=MI.vGame();break;
+    case "cnh":h=CN.vHome();break;case "cnn":h=CN.vNew();break;case "cnj":h=CN.vJoin();break;case "cnr":h=CN.vRules();break;case "cng":h=CN.vGame();break;
+    case "wvh":h=WV.vHome();break;case "wvn":h=WV.vNew();break;case "wvj":h=WV.vJoin();break;case "wvr":h=WV.vRules();break;case "wvg":h=WV.vGame();break;
     case "pkh":h=vPKHome();break;case "pkg":h=vPKGame();break;case "pkr":h=vPKRules();break;case "suh":h=vSUHome();break;case "sug":h=vSUGame();break;case "sch":h=vSCHome();break;case "scg":h=vSCGame();break;case "scr":h=vSCRules();break;case "sca":h=vSCAch();break;
     case "ldh":h=vLDHome();break;case "ldn":h=vLDNew();break;case "ldj":h=vLDJoin();break;case "ldr":h=vLDRules();break;case "ldg":h=vLDGame();break;
     case "skh":h=vSKHome();break;case "skn":h=vSKNew();break;case "skj":h=vSKJoin();break;case "skr":h=vSKRules();break;case "skg":h=vSKGame();break;
@@ -1116,7 +1147,7 @@ function render(){
   if(fk!==null){var ne=document.querySelector('.crin[data-ri="'+fk+'"]');if(ne){ne.focus();try{ne.setSelectionRange(fp,fp)}catch(er){}}}
 }
 function tick(){
-  tickN();tickT();tickK();tickB();tickW();tickG();tickC();tickS();tickSK();tickI();tickL();tickMM();tickHG();tickLP();tickPB();tickMP();tickSY();tickYG();tickMV();tickBU();tickCP();tickSU();tickMI();
+  tickN();tickT();tickK();tickB();tickW();tickG();tickC();tickS();tickSK();tickI();tickL();tickMM();tickHG();tickLP();tickPB();tickMP();tickSY();tickYG();tickMV();tickBU();tickCP();tickSU();tickMI();tickCN();tickWV();
   if(!G||G.phase!=="discuss")return;
   var left=Math.max(0,Math.round((G.endsAt+skew-Date.now())/1000));
   var e=$("#tm");if(e)e.textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");
@@ -8446,6 +8477,266 @@ MI.click=function(a,b){
   return false;
 };
 
+/* ===== AGENTI SEGRETI (stile Codenames) ===== */
+var CNW="acqua aeroplano albero ago anello angelo ape aquila arancia arco argento armadio asino avvocato bacio bagno balena ballo banca banco barca barile basso bastone battaglia bicchiere biscotto bomba bosco bottiglia bottone braccio bruco buco burro bussola cabina cacao caffè calamita calcio calendario camera camino campana campo cancello candela cane cannone cantina capello cappello capra carbone carta casa castello catena cavallo cavolo cena cenere cervello chiave chiesa chitarra cibo cielo cintura cipolla circo città coda colla collana colore coltello comodino corda corona corpo cortile coro cravatta croce cucchiaio cucina cuore cupola dado dente deserto diamante diavolo dinosauro dito dottore dragone duello elefante elmo fabbrica faccia falce falco fantasma farfalla farina faro fata febbre fiamma fiore fiume foglia fontana forbici foresta forno forchetta fortuna fragola freccia freddo frutta fulmine fumo fuoco gabbia galleria gallo gamba gancio gatto gelato ghiaccio giacca giardino gigante ginocchio giornale giraffa gola gomma gondola gorilla governo gradino grano gru guanto guerra guscio imperatore incendio inchiostro insalata isola ladro lago lama lampada lancia latte lavagna legno lente leone lepre letto libro limone lingua lupo luna macchina maestro mago maiale mano mantello mappa marinaio martello maschera matita medaglia mela miele minatore mirino missile moneta montagna mosca motore mulino muro museo nave nebbia neve nido notte nuvola occhio oceano olio ombra onda orchestra orologio orso ospedale osso ostrica pagina palla palma pane pantalone papera parco parola passaporto pasta pecora pelle penna pepe pesca pesce pettine piano piatto piede pietra pigiama pilota pinguino pioggia pipa pirata pistola pittore pizza polizia polpo ponte porta porto posta pozzo prato presidente principe prigione pugno punta quadro regina re ragno rana razzo regalo remo riccio ring riso ritratto robot roccia rosa rospo ruota sabbia sacco sale salto sangue sarto sasso scacchi scala scarpa scatola schermo sciarpa scimmia scudo scultore sedia seme serpente servizio sigaro sirena sole soldato sombrero sorriso spada spazio specchio spettro spia spiaggia spugna squalo squadra stadio stella stivale strada studente sveglia tamburo tappeto tasca tavolo tazza teatro telefono tempesta tenda tenore terra tesoro tigre timone topo toro torre tovaglia trapano treno tromba tuono uccello uovo uva vaso vela veleno vento verme vetro villaggio vino viola violino volpe vulcano zaino zattera zebra zio zucca zucchero".split(" ");
+var CNT={R:"Rossi",B:"Blu"};
+var CN=mkRoom({k:"cn",g:"cn",pfx:"agt-",pm:20,min:4,icon:"ti-spy",title:"Agenti segreti",sub:"Due squadre, un solo indizio: scoprite le vostre parole",cfg0:{},
+  newH:function(){return {botAt:0}},
+  newS:function(){return {bd:[],team:{},spy:{},turn:"R",ph2:"clue",clue:null,left:0,made:0,rev:[],rem:{R:9,B:8},win:null,why:"",log:""}},
+  chips:function(S){return '<span class="chip">2 squadre</span> <span class="chip">griglia 5×5</span>'},
+  newView:function(R){return '<p class="sub">Le squadre e i due capisquadra (chi dà gli indizi) vengono scelti a caso all’avvio. Servono almeno 4 giocatori.</p>'},
+  rules:['Due squadre, Rossi e Blu. Sulla griglia ci sono 25 parole: 9 appartengono a chi comincia, 8 all’altra squadra, 7 sono neutre e 1 è l’<b>assassino</b>.','Ogni squadra ha un <b>capo</b> che vede quali parole sono sue. Il capo dà un indizio di <b>una sola parola</b> e un numero: quante parole della griglia sono collegate a quell’indizio.','I compagni toccano le parole che pensano siano della loro squadra. Parola giusta: si può continuare. Parola neutra: il turno passa. Parola dell’altra squadra: il turno passa e regali un punto a loro.','Se scopri l’<b>assassino</b>, la tua squadra perde subito.','Vince la prima squadra che scopre tutte le sue parole. Il capo non può dire parole che sono sulla griglia, né dare altri suggerimenti con gesti o espressioni.'],
+  start:function(R){
+    var S=R.S,ws=shuffle(CNW).slice(0,25),first=Math.random()<0.5?"R":"B",oth=first==="R"?"B":"R";
+    var ty=shuffle([].concat(Array(9).fill(first),Array(8).fill(oth),Array(7).fill("N"),["X"]));
+    S.bd=ws.map(function(w,i){return {w:w,t:ty[i]}});S.rev=ws.map(function(){return 0});
+    S.rem={};S.rem[first]=9;S.rem[oth]=8;S.turn=first;S.ph2="clue";S.clue=null;S.left=0;S.made=0;S.win=null;S.why="";S.log="";
+    var hum=shuffle(S.players.filter(function(p){return !p.bot})),bots=shuffle(S.players.filter(function(p){return p.bot})),all=hum.concat(bots);
+    S.team={};S.spy={};all.forEach(function(p,i){S.team[p.id]=i%2?"B":"R"});
+    ["R","B"].forEach(function(t){var m=all.filter(function(p){return S.team[p.id]===t});S.spy[t]=m[0].id});
+    S.phase="play";R.H.botAt=Date.now()+1800;R.bump();
+  },
+  act:function(R,a,host){
+    var S=R.S;if(S.phase!=="play")return;
+    var tm=S.team[a.id];
+    if(a.type==="clue"){
+      if(S.ph2!=="clue"||S.spy[S.turn]!==a.id)return;
+      var w=String(a.w||"").trim().replace(/\s+/g," "),n=Math.max(0,Math.min(9,+a.n||0));
+      if(!w||w.indexOf(" ")>=0||w.length>20)return;
+      S.clue={w:w,n:n};S.ph2="guess";S.left=n===0?99:n+1;S.made=0;S.log="";R.H.botAt=Date.now()+1800;R.bump();
+    }else if(a.type==="pick"){
+      var i=+a.i;
+      if(S.ph2!=="guess"||tm!==S.turn||S.spy[tm]===a.id||!(i>=0&&i<25)||S.rev[i])return;
+      cnReveal(R,i);
+    }else if(a.type==="end"){
+      if(S.ph2!=="guess"||tm!==S.turn||S.spy[tm]===a.id||!S.made)return;
+      cnEndTurn(R,"");
+    }
+  },
+  view:function(R,host){return cnView(R,host)},
+  reset:function(){U.cns=-1}
+});
+function cnNorm(s){return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"")}
+function cnEndTurn(R,msg){var S=R.S;S.turn=S.turn==="R"?"B":"R";S.ph2="clue";S.clue=null;S.left=0;S.made=0;if(msg!==undefined)S.log=msg;R.H.botAt=Date.now()+1800;R.bump()}
+function cnReveal(R,i){
+  var S=R.S,c=S.bd[i],t=S.turn,o=t==="R"?"B":"R";S.rev[i]=1;S.made++;
+  if(c.t==="X"){S.win=o;S.why="L’assassino! "+CNT[t]+" hanno perso.";S.phase="over";R.bump();return}
+  if(c.t==="R"||c.t==="B"){S.rem[c.t]--;if(S.rem[c.t]<=0){S.win=c.t;S.why=CNT[c.t]+" hanno scoperto tutte le loro parole.";S.phase="over";R.bump();return}}
+  if(c.t===t){S.left--;if(S.left<=0){cnEndTurn(R,"«"+c.w+"»: giusta! Ma gli indizi sono finiti.");return}S.log="«"+c.w+"»: giusta!";R.bump();return}
+  cnEndTurn(R,c.t==="N"?"«"+c.w+"»: neutra. Passa il turno.":"«"+c.w+"»: era dell’altra squadra!");
+}
+function tickCN(){
+  var R=CN,S=R.S;if(!S||!R.isHost()||S.phase!=="play")return;
+  var now=Date.now();if(now<R.H.botAt)return;
+  if(S.ph2==="clue"){var sp=R.pl(S.spy[S.turn]);if(sp&&sp.bot){R.H.botAt=now+2500;R.reduce({type:"clue",id:sp.id,w:"Boh",n:1})}return}
+  var gs=S.players.filter(function(p){return p.bot&&S.team[p.id]===S.turn&&S.spy[S.turn]!==p.id});
+  var hg=S.players.filter(function(p){return !p.bot&&S.team[p.id]===S.turn&&S.spy[S.turn]!==p.id});
+  if(!gs.length||hg.length)return;
+  R.H.botAt=now+1600;var fr=[],mine=[];
+  S.bd.forEach(function(c,i){if(!S.rev[i]){fr.push(i);if(c.t===S.turn)mine.push(i)}});
+  if(S.made>=1&&Math.random()<0.3){R.reduce({type:"end",id:gs[0].id});return}
+  var pool=(mine.length&&Math.random()<0.7)?mine:fr;R.reduce({type:"pick",id:gs[0].id,i:pool[Math.floor(Math.random()*pool.length)]});
+}
+function cnView(R,host){
+  var S=R.S,me=S.team[ME.id],iSpy=S.spy[me]===ME.id,over=S.phase==="over",tn=S.turn,hd=R.hdr("Agenti segreti");
+  var sc='<div class="cnsc"><span class="r'+(tn==="R"&&!over?' on':'')+'">Rossi <b>'+S.rem.R+'</b></span><span class="b'+(tn==="B"&&!over?' on':'')+'">Blu <b>'+S.rem.B+'</b></span></div>';
+  var role=over?'':'<p class="cnrole '+(me==="R"?'r':'b')+'">Sei nella squadra <b>'+CNT[me]+'</b>'+(iSpy?' · sei il <b>CAPO</b> 🕵️':'')+'</p>';
+  var board='<div class="cnb">'+S.bd.map(function(c,i){
+    var rv=S.rev[i],k=rv?' v'+c.t:((iSpy||over)?' s'+c.t:''),sel=(U.cns===i&&!rv);
+    var can=!over&&!rv&&S.ph2==="guess"&&me===tn&&!iSpy;
+    return '<button class="cnc'+k+(sel?' sel':'')+'" data-a="cn_p" data-v="'+i+'"'+(c.w.length>=9?' style="font-size:min(8.3px,2.2vw)"':'')+(can?'':' disabled')+'>'+esc(c.w)+(c.t==="X"&&(iSpy||over||rv)?' ☠':'')+'</button>'}).join("")+'</div>';
+  var h=hd+sc+role,act="";
+  if(over){
+    h+='<div class="idban me" style="margin:6px 0">'+(S.win===me?'Avete vinto! ':'Avete perso. ')+esc(S.why)+'</div>'+board+
+    '<div class="grow"></div>'+(host?'<button class="btn" data-a="cn_rematch">Nuova partita</button>':'<p class="sub">In attesa dell’host…</p>')+'<button class="btn o" data-a="cn_leave">Torna alla home</button>';
+    return '<div class="cng">'+h+'</div>';
+  }
+  var spyName=R.name(S.spy[tn]);
+  if(S.ph2==="clue"){
+    if(iSpy&&me===tn){
+      act='<div class="cnin"><p class="lbl" style="margin:0">Dai un indizio di una parola e un numero</p><input class="inp" id="cnw" maxlength="20" placeholder="Indizio (una sola parola)" autocomplete="off" autocapitalize="none"><div class="seg" id="cnn">'+[1,2,3,4,5,6,7,8,9,0].map(function(n){return '<button data-a="cn_n" data-v="'+n+'" class="'+((U.cnn===undefined?1:U.cnn)===n?'on':'')+'">'+(n===0?'∞':n)+'</button>'}).join("")+'</div><button class="btn" data-a="cn_clue">Dai l’indizio</button></div>';
+    }else act='<div class="idban">Tocca ai <b>'+CNT[tn]+'</b>: <b>'+esc(spyName)+'</b> sta pensando all’indizio…</div>';
+  }else{
+    act='<div class="cnclue '+(tn==="R"?'r':'b')+'"><small>Indizio dei '+CNT[tn]+'</small><b>'+esc(S.clue.w)+' · '+(S.clue.n||'∞')+'</b><small>'+(S.left>50?'tentativi illimitati':'tentativi rimasti: '+S.left)+'</small></div>';
+    if(me===tn&&!iSpy){
+      act+=(U.cns>=0&&!S.rev[U.cns]?'<button class="btn" data-a="cn_ok">Conferma «'+esc(S.bd[U.cns].w)+'»</button>':'<p class="sub mid" style="margin:4px 0 0">Tocca una parola, poi conferma</p>')+(S.made?'<button class="btn o sm" data-a="cn_end">Passa il turno</button>':'');
+    }else if(me===tn&&iSpy)act+='<p class="sub mid" style="margin:4px 0 0">I tuoi compagni stanno indovinando. Niente suggerimenti!</p>';
+    else act+='<p class="sub mid" style="margin:4px 0 0">Stanno indovinando i '+CNT[tn]+'…</p>';
+  }
+  var lg=S.log?'<p class="cnlg">'+esc(S.log)+'</p>':'';
+  return '<div class="cng">'+h+act+lg+board+'</div>';
+}
+CN.click_=CN.click;
+CN.click=function(a,b){
+  if(CN.click_(a,b))return true;
+  var S=CN.S,v=b.dataset.v;
+  switch(a){
+    case "cn_p":if(S&&S.ph2==="guess"){U.cns=U.cns===+v?-1:+v;render()}return true;
+    case "cn_ok":if(U.cns>=0){var i=U.cns;U.cns=-1;CN.send("pick",{i:i})}return true;
+    case "cn_end":U.cns=-1;CN.send("end");return true;
+    case "cn_n":U.cnn=+v;U.cnw=($("#cnw")||{}).value||"";render();var e=$("#cnw");if(e)e.value=U.cnw;return true;
+    case "cn_clue":
+      var w=($("#cnw")||{}).value||"",n=U.cnn===undefined?1:U.cnn,wn=cnNorm(w);
+      if(!wn){toast("Scrivi l’indizio");return true}
+      if(/\s/.test(w.trim())){toast("Una sola parola");return true}
+      var bad=S.bd.some(function(c,i){if(S.rev[i])return false;var x=cnNorm(c.w);return x===wn||(Math.min(x.length,wn.length)>=4&&(x.indexOf(wn)>=0||wn.indexOf(x)>=0))});
+      if(bad){toast("Non puoi usare una parola della griglia");return true}
+      U.cnn=undefined;CN.send("clue",{w:w.trim(),n:n});return true;
+  }
+  return false;
+};
+
+/* ===== SULLA STESSA ONDA (stile Wavelength) ===== */
+var WVP=[["Freddo","Caldo"],["Brutto","Bello"],["Inutile","Utile"],["Cibo schifoso","Cibo buonissimo"],["Noioso","Divertente"],["Facile","Difficile"],["Timido","Sfacciato"],["Vecchio","Moderno"],["Triste","Felice"],["Debole","Forte"],["Lento","Veloce"],["Economico","Costoso"],["Sopravvalutato","Sottovalutato"],["Poco pericoloso","Pericoloso"],["Normale","Strano"],["Silenzioso","Rumoroso"],["Piccolo","Enorme"],["Antipatico","Simpatico"],["Serio","Ridicolo"],["Naturale","Artificiale"],["Mai visto","Visto mille volte"],["Da evitare","Da provare"],["Poco romantico","Molto romantico"],["Da ragazzi","Da adulti"],["Vita da pigro","Vita da sportivo"],["Povero","Ricco"],["Sporco","Pulito"],["Pesante","Leggero"],["Dolce","Salato"],["Cattivo","Buono"],["Poco famoso","Famosissimo"],["Da giorno","Da notte"],["Rilassante","Stressante"],["Imbarazzante","Fonte di orgoglio"],["Giusto","Sbagliato"],["Da estate","Da inverno"],["Vegetale","Animale"],["Lavoro","Svago"],["Pericoloso","Sicuro"],["Da bere","Da mangiare"],["Si fa da soli","Si fa in gruppo"],["Passato di moda","Di tendenza"],["Poco intelligente","Geniale"],["Da cantare sotto la doccia","Da ascoltare in silenzio"],["Mestiere facile","Mestiere duro"],["Si può dire a tutti","Segretissimo"],["Poco appetitoso","Da leccarsi i baffi"],["Sbadato","Preciso"]];
+var WVD={on:false,last:0};
+var WV=mkRoom({k:"wv",g:"wv",pfx:"wav-",pm:20,min:3,icon:"ti-wave-sine",title:"Sulla stessa onda",sub:"Indovina dove si trova il bersaglio su una scala da 0 a 100",cfg0:{mode:"teams",goal:10,rounds:8},
+  newH:function(){return {botAt:0,used:[]}},
+  newS:function(){return {mode:"teams",team:{},tm:"R",ps:"",sp:["",""],tg:50,clue:"",gs:50,cd:0,cdBy:"",ph2:"clue",rn:0,tn:0,sc:{R:0,B:0},tot:0,res:null,pi:{},win:null}},
+  chips:function(S){var c=S.cfg;return '<span class="chip">'+(c.mode==="teams"?'Squadre · primi a '+c.goal:'Cooperativa · '+c.rounds+' round')+'</span>'},
+  newView:function(R){return '<div class="row"><p class="lbl">Modalità</p><p class="hint keep">Squadre: Rossi contro Blu (servono almeno 4 giocatori, con 3 si gioca in cooperativa). Cooperativa: tutti insieme contro il punteggio massimo.</p>'+R.seg("mode",["teams","coop"],function(v){return v==="teams"?"Squadre":"Cooperativa"})+'</div>'+
+    (R.cfg.mode==="teams"?'<div class="row"><p class="lbl">Punti per vincere</p>'+R.seg("goal",[7,10,15],function(v){return v})+'</div>':'<div class="row"><p class="lbl">Numero di round</p>'+R.seg("rounds",[5,8,12],function(v){return v})+'</div>')},
+  rules:['Su ogni round c’è una scala tra due estremi opposti (per esempio «Freddo» e «Caldo») e un punto segreto da 0 a 100.','Il <b>telepate</b> è l’unico a vedere dov’è il bersaglio. Deve dare un indizio, una frase o una parola, che lo descriva sulla scala. Niente numeri e niente «a sinistra» o «a destra».','Gli altri della sua squadra discutono e spostano il cursore sul punto in cui pensano sia il bersaglio. Quando sono d’accordo, bloccano la risposta.','Più sei vicino, più punti fai: <b>4</b> in pieno, <b>3</b> vicino, <b>2</b> poco lontano.','In squadre, gli avversari possono rubare <b>1 punto</b> indovinando se il bersaglio era a sinistra o a destra della risposta. In cooperativa si gioca tutti insieme e si sommano i punti di ogni round.'],
+  start:function(R){
+    var S=R.S,c=S.cfg,n=S.players.length;
+    S.mode=(c.mode==="teams"&&n>=4)?"teams":"coop";
+    var all=shuffle(S.players.filter(function(p){return !p.bot})).concat(shuffle(S.players.filter(function(p){return p.bot})));
+    S.team={};all.forEach(function(p,i){S.team[p.id]=S.mode==="teams"?(i%2?"B":"R"):"A"});
+    S.sc={R:0,B:0};S.tot=0;S.rn=0;S.pi={R:0,B:0,A:0};S.win=null;S.res=null;R.H.used=[];S.phase="play";S.tn=0;
+    S.tm=Math.random()<0.5?"R":"B";if(S.mode==="coop")S.tm="A";
+    S.tm=S.tm==="R"?"B":(S.tm==="B"?"R":"A");/* wvRound cambia squadra */
+    wvRound(R);
+  },
+  act:function(R,a,host){
+    var S=R.S;if(S.phase!=="play")return;var tm=S.team[a.id];
+    if(a.type==="clue"){
+      var t=String(a.t||"").trim().slice(0,80);if(S.ph2!=="clue"||S.ps!==a.id||!t)return;
+      S.clue=t;S.ph2="guess";S.tn++;R.H.botAt=Date.now()+2500;R.bump();
+    }else if(a.type==="lock"){
+      if(S.ph2!=="guess"||tm!==S.tm||S.ps===a.id)return;
+      S.gs=Math.max(0,Math.min(100,Math.round(+a.v)));
+      if(S.mode==="teams"){S.ph2="counter";S.cd=0;S.cdBy="";R.H.botAt=Date.now()+2000;R.bump()}else wvReveal(R);
+    }else if(a.type==="cdir"){
+      if(S.ph2!=="counter"||S.mode!=="teams"||tm===S.tm||!tm||(a.d!==-1&&a.d!==1))return;
+      S.cd=a.d;S.cdBy=a.id;wvReveal(R);
+    }else if(a.type==="next"){
+      if(!host||S.ph2!=="reveal")return;
+      if(S.win!==null){S.phase="over";R.bump();return}
+      wvRound(R);
+    }
+  },
+  view:function(R,host){return wvView(R,host)},
+  reset:function(){U.wvv=50;U.wvr=-1;U.wvc=""}
+});
+function wvPts(d){d=Math.abs(d);return d<=4?4:(d<=10?3:(d<=17?2:0))}
+function wvRound(R){
+  var S=R.S,H=R.H;
+  S.rn++;S.res=null;S.clue="";S.cd=0;S.cdBy="";S.gs=50;S.ph2="clue";
+  if(S.mode==="teams")S.tm=S.tm==="R"?"B":"R";
+  var mem=S.players.filter(function(p){return S.team[p.id]===S.tm});
+  var idx=(S.pi[S.tm]||0);S.pi[S.tm]=idx+1;S.ps=mem[idx%mem.length].id;
+  var k;do{k=Math.floor(Math.random()*WVP.length)}while(H.used.indexOf(k)>=0&&H.used.length<WVP.length);H.used.push(k);
+  var flip=Math.random()<0.5;S.sp=flip?[WVP[k][1],WVP[k][0]]:WVP[k].slice();
+  S.tg=6+Math.floor(Math.random()*89);S.tn++;H.botAt=Date.now()+2200;R.bump();
+}
+function wvReveal(R){
+  var S=R.S,d=S.gs-S.tg,pts=wvPts(d),cp=0;
+  if(S.mode==="teams"){
+    S.sc[S.tm]+=pts;
+    if(pts<4&&d!==0&&S.cd){var right=S.tg>S.gs?1:-1;if(S.cd===right){cp=1;S.sc[S.tm==="R"?"B":"R"]+=1}}
+    var g=S.cfg.goal,a=S.sc.R,b=S.sc.B;
+    if((a>=g||b>=g)&&a!==b)S.win=a>b?"R":"B";
+  }else{
+    S.tot+=pts;if(S.rn>=S.cfg.rounds)S.win="A";
+  }
+  S.res={pts:pts,cp:cp};S.ph2="reveal";R.bump();
+}
+function wvRating(S){var m=S.cfg.rounds*4,r=S.tot/m;return r>=0.85?"Siete sulla stessa onda: telepatia pura!":(r>=0.65?"Ottima intesa!":(r>=0.4?"Buon lavoro, ma si può fare di meglio.":"Ognuno sta su un’altra frequenza…"))}
+function tickWV(){
+  var R=WV,S=R.S;if(!S||!R.isHost()||S.phase!=="play")return;
+  var now=Date.now();if(now<R.H.botAt)return;
+  var ps=R.pl(S.ps);
+  if(S.ph2==="clue"){if(ps&&ps.bot){R.H.botAt=now+2500;R.reduce({type:"clue",id:ps.id,t:"Boh, a occhio"})}return}
+  if(S.ph2==="guess"){
+    var gs=S.players.filter(function(p){return S.team[p.id]===S.tm&&p.id!==S.ps}),hum=gs.filter(function(p){return !p.bot});
+    if(!hum.length&&gs.length){R.H.botAt=now+2500;R.reduce({type:"lock",id:gs[0].id,v:Math.max(0,Math.min(100,S.tg+Math.round((Math.random()-0.5)*50)))})}return}
+  if(S.ph2==="counter"){
+    var cs=S.players.filter(function(p){return S.team[p.id]&&S.team[p.id]!==S.tm}),hc=cs.filter(function(p){return !p.bot});
+    if(!hc.length&&cs.length){R.H.botAt=now+2000;R.reduce({type:"cdir",id:cs[0].id,d:Math.random()<0.5?-1:1})}
+  }
+}
+function wvBands(S,t){
+  return [[17,'b2'],[10,'b3'],[4,'b4']].map(function(b){var l=Math.max(0,t-b[0]),r=Math.min(100,t+b[0]);return '<i class="wvb '+b[1]+'" style="left:'+l+'%;width:'+(r-l)+'%"></i>'}).join("");
+}
+function wvBar(S,opt){
+  var h='<div class="wvbar'+(opt.drag?' drag':'')+'" id="wvbar">';
+  if(opt.bands)h+=wvBands(S,S.tg);
+  if(opt.target)h+='<i class="wvtg" style="left:'+S.tg+'%"></i>';
+  if(opt.gs!==undefined)h+='<i class="wvgs" style="left:'+opt.gs+'%"></i>';
+  if(opt.needle!==undefined)h+='<div class="wvnd" id="wvnd" style="left:'+opt.needle+'%"><b id="wvnv">'+Math.round(opt.needle)+'</b></div>';
+  return h+'</div>';
+}
+function wvView(R,host){
+  var S=R.S,me=S.team[ME.id],teams=S.mode==="teams",tn=teams?(S.tm==="R"?"Rossi":"Blu"):"Tutti insieme",hd=R.hdr("Round "+S.rn+(teams?'':' / '+S.cfg.rounds));
+  if(U.wvr!==S.rn){U.wvr=S.rn;U.wvv=50}
+  var sc=teams?'<div class="cnsc"><span class="r'+(S.tm==="R"&&S.phase!=="over"?' on':'')+'">Rossi <b>'+S.sc.R+'</b></span><span class="b'+(S.tm==="B"&&S.phase!=="over"?' on':'')+'">Blu <b>'+S.sc.B+'</b></span></div>':'<div class="cnsc"><span class="on" style="border-color:var(--ac)">Punti <b>'+S.tot+'</b> / '+(S.cfg.rounds*4)+'</span></div>';
+  var sp='<div class="wvsp"><span>'+esc(S.sp[0])+'</span><span>'+esc(S.sp[1])+'</span></div>';
+  if(S.phase==="over"){
+    var wn=teams?(S.win==="R"?"Vincono i Rossi!":"Vincono i Blu!"):wvRating(S);
+    return R.hdr("Sulla stessa onda")+sc+'<div class="mid" style="margin-top:24px;font-size:54px">'+(teams?'🏆':'🌊')+'</div><h2 style="text-align:center">'+wn+'</h2>'+(teams?'':'<p class="sub mid">Punteggio finale: '+S.tot+' su '+(S.cfg.rounds*4)+'</p>')+'<div class="grow"></div>'+(host?'<button class="btn" data-a="wv_rematch">Nuova partita</button>':'<p class="sub">In attesa dell’host…</p>')+'<button class="btn o" data-a="wv_leave">Torna alla home</button>';
+  }
+  var iPs=S.ps===ME.id,myTurn=(teams?me===S.tm:true)&&!iPs,h=hd+sc;
+  var who='<p class="wvwho">'+(teams?'Squadra <b class="'+(S.tm==="R"?'r':'b')+'">'+tn+'</b> · ':'')+'telepate: <b>'+esc(R.name(S.ps))+(iPs?' (tu)':'')+'</b></p>';
+  if(S.ph2==="clue"){
+    h+=who+sp+wvBar(S,{bands:iPs,target:iPs});
+    if(iPs)h+='<div class="cnin"><p class="lbl" style="margin:0">Il bersaglio è dove vedi la zona colorata. Dai un indizio che lo descriva sulla scala: niente numeri!</p><input class="inp" id="wvc" maxlength="80" placeholder="Il tuo indizio" autocomplete="off" value="'+esc(U.wvc||"")+'"><button class="btn" data-a="wv_clue">Invia l’indizio</button></div>';
+    else h+='<div class="idban" style="margin-top:12px">'+esc(R.name(S.ps))+' sta pensando all’indizio…</div>';
+  }else if(S.ph2==="guess"){
+    h+=who+'<div class="wvcl">«'+esc(S.clue)+'»</div>'+sp+wvBar(S,{bands:iPs,target:iPs,needle:U.wvv,drag:myTurn});
+    if(myTurn)h+='<p class="sub mid" style="margin:6px 0">Trascina il cursore sul punto che pensate sia giusto, parlatene tra voi.</p><button class="btn" data-a="wv_lock">Blocca la risposta</button>';
+    else if(iPs)h+='<p class="sub mid" style="margin:8px 0">Tu non puoi parlare né dare altri suggerimenti!</p>';
+    else h+='<p class="sub mid" style="margin:8px 0">Gli avversari stanno decidendo dove mettere il cursore…</p>';
+  }else if(S.ph2==="counter"){
+    var cm=teams&&me&&me!==S.tm;
+    h+=who+'<div class="wvcl">«'+esc(S.clue)+'»</div>'+sp+wvBar(S,{bands:iPs,target:iPs,gs:S.gs});
+    h+=cm?'<p class="sub mid" style="margin:8px 0">Risposta bloccata a <b>'+S.gs+'</b>. Il bersaglio è a sinistra o a destra? Se indovinate rubate 1 punto.</p><div class="row2"><button class="btn" data-a="wv_cd" data-v="-1">◀ Più a sinistra</button><button class="btn" data-a="wv_cd" data-v="1">Più a destra ▶</button></div>':'<div class="idban" style="margin-top:12px">Risposta bloccata a <b>'+S.gs+'</b>. Gli avversari provano a rubare un punto…</div>';
+  }else{
+    var r=S.res,dd=S.gs-S.tg;
+    h+=who+'<div class="wvcl">«'+esc(S.clue)+'»</div>'+sp+wvBar(S,{bands:true,target:true,gs:S.gs});
+    h+='<div class="idban me" style="margin-top:10px">Bersaglio: <b>'+S.tg+'</b> · risposta: <b>'+S.gs+'</b> → '+(r.pts?'+'+r.pts+' punti':'nessun punto')+(r.cp?' · rubato 1 punto dagli avversari':'')+'</div>'+
+    (host?'<button class="btn" data-a="wv_next">'+(S.win!==null?'Vedi il risultato':'Prossimo round')+'</button>':'<p class="sub mid">In attesa dell’host…</p>');
+  }
+  return '<div class="cng">'+h+'</div>';
+}
+function wvSet(v,emit,smooth){
+  v=Math.max(0,Math.min(100,v));U.wvv=v;var n=$("#wvnd");
+  if(n){n.classList.toggle("sm",!!smooth);n.style.left=v+"%"}
+  var t=$("#wvnv");if(t)t.textContent=Math.round(v);
+  if(emit&&net&&WV.S){var now=Date.now();if(emit===2||now-WVD.last>45){WVD.last=now;net.emit("dial",{v:Math.round(v*10)/10,id:ME.id,c:WV.S.code})}}
+}
+function wvPos(e){var b=$("#wvbar");if(!b)return 50;var r=b.getBoundingClientRect();return (e.clientX-r.left)/r.width*100}
+document.addEventListener("pointerdown",function(e){
+  var b=e.target.closest&&e.target.closest("#wvbar.drag");if(!b)return;
+  WVD.on=true;try{b.setPointerCapture(e.pointerId)}catch(er){}wvSet(wvPos(e),1,false);e.preventDefault();
+});
+document.addEventListener("pointermove",function(e){if(WVD.on)wvSet(wvPos(e),1,false)});
+function wvUp(e){if(!WVD.on)return;WVD.on=false;wvSet(U.wvv,2,false)}
+document.addEventListener("pointerup",wvUp);document.addEventListener("pointercancel",wvUp);
+document.addEventListener("input",function(e){if(e.target&&e.target.id==="wvc")U.wvc=e.target.value});
+WV.bind_=WV.bind;
+WV.bind=function(){WV.bind_();net.on("dial",function(d){if(!d||!WV.S||d.c!==WV.S.code||d.id===ME.id||WVD.on)return;if(WV.S.ph2!=="guess")return;wvSet(d.v,0,true)})};
+WV.click_=WV.click;
+WV.click=function(a,b){
+  if(WV.click_(a,b))return true;
+  var S=WV.S,v=b.dataset.v;
+  switch(a){
+    case "wv_clue":var t=(U.wvc||($("#wvc")||{}).value||"").trim();if(!t){toast("Scrivi un indizio");return true}if(/\d/.test(t)){toast("Niente numeri nell’indizio!");return true}U.wvc="";WV.send("clue",{t:t});return true;
+    case "wv_lock":WV.send("lock",{v:U.wvv});return true;
+    case "wv_cd":WV.send("cdir",{d:+v});return true;
+    case "wv_next":WV.send("next");return true;
+  }
+  return false;
+};
+
 /* ===== LUPI ===== */
 var LPR={lupo:{n:"Lupo",e:"🐺",d:"Ogni notte i lupi scelgono chi sbranare. Di giorno fingi di essere un abitante. Vinci quando i lupi sono tanti quanti gli altri."},
   contadino:{n:"Contadino",e:"🧑‍🌾",d:"Non hai poteri. Ascolta, ragiona e vota per scoprire i lupi."},
@@ -9838,7 +10129,7 @@ function ownHash(pw){
 }
 function monOpen(){if(!OWN)return;monClose();var d=document.createElement("div");d.id="monov";d.style.cssText="position:fixed;inset:0;z-index:99999;background:#070912;display:flex;flex-direction:column";d.innerHTML='<div style="flex:none;padding:max(8px,env(safe-area-inset-top,0px)) 12px 6px;display:flex;align-items:center;background:#070912;border-bottom:1px solid #26356f"><button data-a="mon_close" style="background:none;border:1px solid #26356f;color:#e2e8ff;border-radius:10px;padding:6px 12px;font:600 14px system-ui">← Sal8</button></div><iframe src="monarca/index.html" style="flex:1;width:100%;border:0;background:#070912"></iframe>';document.body.appendChild(d)}
 function monClose(){var d=document.getElementById("monov");if(d)d.remove()}
-var GATE_OK=/^(gst|gsj|game|ncc-game|tab-game|s40-game|bri-game|wor-game|tvg|cgg|sdg|skg|idg|ldg|mmg|hgg|lpg|pbg|mpg|cpg|syg|bug|mvg|ygg|mig)$/;
+var GATE_OK=/^(gst|gsj|game|ncc-game|tab-game|s40-game|bri-game|wor-game|tvg|cgg|sdg|skg|idg|ldg|mmg|hgg|lpg|pbg|mpg|cpg|syg|bug|mvg|ygg|mig|cng|wvg)$/;
 function vGate(){
   return '<div style="height:12px"></div><h1 style="margin:0;text-align:center">'+LOGO8+'</h1><p class="sub" style="text-align:center">Giochi da fare con gli amici, ognuno dal proprio telefono</p>'+
   '<p class="hint" style="margin-top:14px">Sei il creatore?</p><input class="inp" id="ac" type="password" placeholder="Codice di accesso" value="'+esc(U.ac||"")+'" autocomplete="off" autocapitalize="off">'+
@@ -9860,7 +10151,7 @@ function gJoin(){
   U.code=code;U.err="";
   Object.keys(GBK).forEach(function(k){if(GBK[k].pfx===pfx)U.tg=k});
   Object.keys(CGK).forEach(function(k){if(CGK[k].pfx===pfx)U.cg=k});
-  var J={"imp-":joinGame,"ncc-":joinN,"tab-":joinT,"s40-":joinK,"bri-":joinB,"wor-":joinW,"sap-":joinS,"skb-":joinSK,"idv-":joinI,"ldd-":joinL,"mem-":function(){MM.join()},"hgm-":function(){HG.join()},"lup-":function(){LP.join()},"pro-":function(){PB.join()},"mop-":function(){MP.join()},"cup-":function(){CP.join()},"say-":function(){SY.join()},"bur-":function(){BU.join()},"mac-":function(){MV.join()},"yog-":function(){YG.join()},"mis-":function(){MI.join()}};
+  var J={"imp-":joinGame,"ncc-":joinN,"tab-":joinT,"s40-":joinK,"bri-":joinB,"wor-":joinW,"sap-":joinS,"skb-":joinSK,"idv-":joinI,"ldd-":joinL,"mem-":function(){MM.join()},"hgm-":function(){HG.join()},"lup-":function(){LP.join()},"pro-":function(){PB.join()},"mop-":function(){MP.join()},"cup-":function(){CP.join()},"say-":function(){SY.join()},"bur-":function(){BU.join()},"mac-":function(){MV.join()},"yog-":function(){YG.join()},"mis-":function(){MI.join()},"agt-":function(){CN.join()},"wav-":function(){WV.join()}};
   var f=J[pfx]||(GBK&&Object.keys(GBK).some(function(k){return GBK[k].pfx===pfx})?joinG:joinC);
   f();
 }
