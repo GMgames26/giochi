@@ -207,7 +207,7 @@ html:has(#app.pk),html:has(#app.pk) body{background:#1b6a4c}
 .pkp2{background:var(--sf);border-radius:14px;padding:8px 12px}.pkrow{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mu)}.pkrow b{color:var(--tx);font-size:15px}.pkrow .pktg,.pkrow b.pktg{font-size:26px;color:var(--ac)}.pkrow.tot{border-top:1px solid var(--bd);margin-top:4px;padding-top:5px}.pkrow.tot b{color:var(--ac)}
 .pkbar{height:8px;border-radius:4px;background:#0e4230;margin:5px 0}.pkbar i{display:block;height:100%;border-radius:4px;background:var(--ac)}
 .pkbs{background:#0e4230;border-radius:10px;padding:6px 10px;font-size:12px;color:#ffb4a2;text-align:center}.pkbs b{color:#ffd3c7}
-.pkam{display:flex;gap:5px}.pkas{flex:1;min-width:0;height:46px;border-radius:9px;border:1.5px dashed var(--bd);background:none;padding:2px;display:flex;align-items:center;justify-content:center;color:var(--tx);font-size:10px;line-height:1.15;text-align:center}.pkas.f{border:1.5px solid var(--ac);background:var(--sf)}.pkas.hit{background:var(--ac);color:var(--on)}.pkas b{font-weight:600;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pkam{display:flex;flex-wrap:wrap;gap:5px}.pkas{flex:0 0 calc((100% - 20px)/5);min-width:0;height:46px;border-radius:9px;border:1.5px dashed var(--bd);background:none;padding:2px;display:flex;align-items:center;justify-content:center;color:var(--tx);font-size:10px;line-height:1.15;text-align:center}.pkas.f{border:1.5px solid var(--ac);background:var(--sf)}.pkas.hit{background:var(--ac);color:var(--on)}.pkas b{font-weight:600;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .pkcn{display:flex;gap:6px}.pkcn>div{flex:1;background:var(--sf);border-radius:10px;padding:4px 2px;text-align:center}.pkcn b{display:block;font-size:17px}.pkcn small{font-size:10px;color:var(--mu)}
 .pkdk{position:absolute;left:2px;bottom:4px;width:46px;text-align:center;font-size:10px;color:var(--mu)}.pkdk img{width:100%;display:block;border-radius:5px;margin-bottom:2px}
 .pktb{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
@@ -662,7 +662,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="18/12 · 19:20";
+var APPV="18/12 · 20:10";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -7262,40 +7262,115 @@ var PKBOSS=[
 ];
 var PKSY={S:"♠",H:"♥",D:"♦",C:"♣"};
 var AMU=[
+ /* semi e colori */
  {id:"cu",n:"Cuore forte",d:"+3 molt. per ogni cuori che segna",c:5,k:"s",s:"H",m:3},
  {id:"fi",n:"Fiori pesanti",d:"+3 molt. per ogni fiori che segna",c:5,k:"s",s:"C",m:3},
  {id:"qu",n:"Quadri lucenti",d:"+20 fiches per ogni quadri che segna",c:4,k:"s",s:"D",ch:20},
  {id:"pi",n:"Picche acute",d:"+20 fiches per ogni picche che segna",c:4,k:"s",s:"S",ch:20},
+ {id:"ro",n:"Rosso vivo",d:"+2 molt. per ogni carta rossa che segna",c:4,k:"r",f:"red",m:2},
+ {id:"ne",n:"Notte nera",d:"+15 fiches per ogni carta nera che segna",c:4,k:"r",f:"black",ch:15},
+ /* valori */
  {id:"co",n:"Corte reale",d:"+4 molt. per ogni J, Q, K o asso che segna",c:5,k:"r",f:"royal",m:4},
  {id:"pa",n:"Pari bravi",d:"+2 molt. per ogni carta pari (2, 4, 6, 8, 10) che segna",c:4,k:"r",f:"even",m:2},
  {id:"dp",n:"Dispari svelti",d:"+25 fiches per ogni carta dispari (A, 3, 5, 7, 9) che segna",c:4,k:"r",f:"odd",ch:25},
  {id:"ba",n:"Basso profilo",d:"+3 molt. per ogni carta da 2 a 5 che segna",c:4,k:"r",f:"low",m:3},
- {id:"h1",n:"Occhio per le coppie",d:"+8 molt. con coppia o doppia coppia",c:4,k:"hs",hs:["pair","twopair"],m:8},
- {id:"h2",n:"Tris e scale",d:"+10 molt. con tris o scala",c:5,k:"hs",hs:["three","straight"],m:10},
- {id:"h3",n:"Colori e full",d:"+12 molt. con colore o full",c:6,k:"hs",hs:["flush","full"],m:12},
- {id:"h4",n:"Mani da campione",d:"×3 con poker, scala colore o cinquina",c:7,k:"hs",hs:["four","sflush","five"],x:3},
+ {id:"al",n:"Numeri alti",d:"+20 fiches per ogni carta da 6 a 10 che segna",c:4,k:"r",f:"mid",ch:20},
+ {id:"re",n:"Il Re",d:"+6 molt. per ogni K che segna",c:4,k:"r",f:"king",m:6},
+ {id:"rg",n:"La Regina",d:"+6 molt. per ogni Q che segna",c:4,k:"r",f:"queen",m:6},
+ {id:"fa",n:"Il Fante",d:"+6 molt. per ogni J che segna",c:4,k:"r",f:"jack",m:6},
+ {id:"as",n:"Asso pigliatutto",d:"+35 fiches per ogni asso che segna",c:4,k:"r",f:"ace",ch:35},
+ {id:"s7",n:"Sette bello",d:"+7 molt. per ogni 7 che segna",c:5,k:"r",f:"seven",m:7},
+ {id:"dc",n:"Decimo",d:"+4 molt. per ogni 10 che segna",c:4,k:"r",f:"ten",m:4},
+ /* combinazioni: tutte +10 molt. */
+ {id:"h1",n:"Solitari e coppie",d:"+10 molt. con carta alta o coppia",c:5,k:"hs",hs:["high","pair"],m:10},
+ {id:"h2",n:"Doppie e tris",d:"+10 molt. con doppia coppia o tris",c:5,k:"hs",hs:["twopair","three"],m:10},
+ {id:"h3",n:"Scale e colori",d:"+10 molt. con scala o colore",c:5,k:"hs",hs:["straight","flush"],m:10},
+ {id:"h4",n:"Full e poker",d:"+10 molt. con full o poker",c:5,k:"hs",hs:["full","four"],m:10},
+ {id:"h5",n:"Mani da campione",d:"+10 molt. con scala colore o cinquina",c:5,k:"hs",hs:["sflush","five"],m:10},
+ /* condizioni sulla mano */
+ {id:"me",n:"Meno è meglio",d:"+15 molt. se giochi 3 carte o meno",c:5,k:"if",cond:"le3",m:15},
+ {id:"ce",n:"Cecchino",d:"+25 molt. se giochi una sola carta",c:4,k:"if",cond:"n1",m:25},
+ {id:"cq",n:"Cinque carte",d:"+8 molt. se giochi 5 carte",c:4,k:"if",cond:"n5",m:8},
+ {id:"ul",n:"Ultimo respiro",d:"+15 molt. all’ultima mano della sfida",c:6,k:"if",cond:"last",m:15},
+ {id:"pr",n:"Primo colpo",d:"+120 fiches alla prima mano della sfida",c:4,k:"if",cond:"first",ch:120},
+ {id:"ab",n:"Abitudinario",d:"+8 molt. se giochi lo stesso tipo di mano della precedente",c:5,k:"if",cond:"same",m:8},
+ {id:"vr",n:"Variatore",d:"+8 molt. se giochi un tipo di mano diverso dalla precedente",c:5,k:"if",cond:"diff",m:8},
+ {id:"bc",n:"Bastian contrario",d:"+20 molt. nelle sfide boss",c:6,k:"if",cond:"boss",m:20},
+ {id:"fp",n:"Facile preda",d:"+10 molt. nelle sfide piccola e grande",c:4,k:"if",cond:"notboss",m:10},
+ /* moltiplicatori ×: pochi e mai esagerati */
+ {id:"sm",n:"Scommessa",d:"×1,5 sempre",c:8,k:"g",x:1.5},
+ {id:"dg",n:"Digiuno",d:"×2 se non ti restano scarti",c:6,k:"if",cond:"zero",x:2},
+ {id:"cf",n:"Colpo finale",d:"×1,5 all’ultima mano della sfida",c:6,k:"if",cond:"last",x:1.5},
+ {id:"mp2",n:"Mano perfetta",d:"×1,5 se tutte e 5 le carte giocate segnano",c:7,k:"if",cond:"allfive",x:1.5},
+ {id:"rb",n:"Re del banco",d:"×3 alla prima mano della sfida",c:10,k:"if",cond:"first",x:3},
+ {id:"bd",n:"Banda al completo",d:"×2 se tutti i tuoi posti amuleti sono pieni",c:8,k:"if",cond:"slotsfull",x:2},
+ {id:"cr",n:"Corona",d:"×1 più ×0,25 per ogni tavolo superato",c:8,k:"crown"},
+ {id:"ru",n:"Ruota della fortuna",d:"20% di probabilità di ×2",c:7,k:"wheel"},
+ /* sempre attivi */
  {id:"ma",n:"Cappello a cilindro",d:"+4 molt. sempre",c:4,k:"g",m:4},
  {id:"sa",n:"Sacco di fiches",d:"+30 fiches sempre",c:4,k:"g",ch:30},
- {id:"sm",n:"Scommessa",d:"×1,5 sempre",c:8,k:"g",x:1.5},
- {id:"ul",n:"Ultimo respiro",d:"+15 molt. all’ultima mano della sfida",c:6,k:"last",m:15},
- {id:"me",n:"Meno è meglio",d:"+15 molt. se giochi 3 carte o meno",c:5,k:"few",m:15},
- {id:"dg",n:"Digiuno",d:"×2 se non ti restano scarti",c:6,k:"zero",x:2},
+ {id:"cm",n:"Cilindro magico",d:"+8 molt. sempre",c:7,k:"g",m:8},
+ {id:"sg",n:"Sacco grande",d:"+60 fiches sempre",c:7,k:"g",ch:60},
+ /* che cambiano nel tempo */
  {id:"va",n:"Valanga",d:"+1 molt. per ogni mano giocata in questa partita",c:6,k:"grow"},
  {id:"fz",n:"Forziere",d:"+5 fiches per ogni €1 che possiedi",c:6,k:"money"},
  {id:"cl",n:"Collezionista",d:"+1 molt. ogni €2 di valore degli altri amuleti",c:7,k:"coll"},
- {id:"ec",n:"Eco",d:"Copia il bonus dell’amuleto alla sua sinistra",c:8,k:"copy"},
  {id:"pt",n:"Pietra che cresce",d:"+2 molt. ogni sfida superata (si accumula)",c:5,k:"stone",g:2},
- {id:"cr",n:"Corona",d:"×1 più ×0,25 per ogni tavolo superato",c:8,k:"crown"},
  {id:"sp",n:"Scintilla",d:"+10 fiches per ogni scarto usato (si accumula)",c:5,k:"spark",g:10},
  {id:"si",n:"Sigillata",d:"+3 molt. per ogni carta con sigillo nel mazzo",c:6,k:"seals"},
+ {id:"gs",n:"Gran sigillo",d:"+20 fiches per ogni carta con sigillo nel mazzo",c:5,k:"gseals"},
  {id:"st",n:"Studente",d:"+2 molt. per ogni livello guadagnato dalle combinazioni",c:6,k:"study"},
+ {id:"es",n:"Esperto",d:"+4 molt. per ogni livello guadagnato dalla mano che giochi",c:6,k:"expert"},
+ {id:"br",n:"Branco",d:"+3 molt. per ogni altro amuleto che possiedi",c:5,k:"branch"},
+ {id:"ri",n:"Riserva",d:"+3 molt. per ogni scarto che ti resta",c:5,k:"reserve"},
+ {id:"te",n:"Tempo",d:"+2 molt. per ogni mano che ti resta (compresa questa)",c:5,k:"time"},
+ {id:"cs",n:"Crescendo",d:"+3 molt. per ogni mano già giocata in questa sfida",c:5,k:"crescendo"},
+ {id:"ve",n:"Veterano",d:"+4 molt. per ogni tavolo superato",c:5,k:"veteran"},
+ {id:"fo",n:"Folla",d:"+2 molt. per ogni carta del mazzo oltre le 54",c:5,k:"crowd"},
+ {id:"mz",n:"Mazzo snello",d:"+2 molt. per ogni carta del mazzo sotto le 54 (massimo +30)",c:5,k:"lean"},
+ {id:"po",n:"Postino",d:"+2 molt. per ogni pacchetto aperto",c:5,k:"pack"},
+ {id:"mi",n:"Mistico",d:"+3 molt. per ogni tarocco usato",c:5,k:"mystic"},
+ {id:"cc",n:"Cimitero",d:"+2 molt. per ogni carta distrutta",c:5,k:"grave"},
+ {id:"un",n:"Strozzino",d:"+2 molt. per ogni €1 di interesse che prenderesti ora",c:5,k:"usury"},
+ {id:"fu",n:"Fuggiasco",d:"+5 molt. per ogni sfida saltata",c:4,k:"skip"},
+ /* copie */
+ {id:"ec",n:"Eco",d:"Copia il bonus dell’amuleto alla sua sinistra",c:8,k:"copy"},
+ {id:"ei",n:"Eco inverso",d:"Copia il bonus dell’amuleto alla sua destra",c:8,k:"copyr"},
+ /* fortuna */
+ {id:"da",n:"Dado d’oro",d:"Ogni mano da +1 a +20 molt. a caso",c:5,k:"dice"},
+ {id:"mo",n:"Testa o croce",d:"Ogni mano: 50% +25 molt., altrimenti +50 fiches",c:5,k:"coin"},
+ /* soldi */
  {id:"sv",n:"Salvadanaio",d:"+€3 a fine sfida",c:5,k:"eco",$:3},
+ {id:"bn",n:"Banchiere",d:"Gli interessi arrivano fino a €10",c:6,k:"bank"},
+ {id:"mc",n:"Mancia",d:"+€1 per ogni mano giocata",c:5,k:"tip",$:1},
+ {id:"ca",n:"Cassetta",d:"+€6 a fine boss",c:5,k:"bossbag",$:6},
+ {id:"rs",n:"Risparmiatore",d:"+€1 in più per ogni mano non usata",c:5,k:"thrift"},
+ {id:"rv",n:"Rivenditore",d:"Vendi gli amuleti al prezzo pieno",c:4,k:"resell"},
+ /* mani, scarti, posti */
  {id:"mp",n:"Mano in più",d:"+1 mano per ogni sfida",c:7,k:"pass",hands:1},
  {id:"se",n:"Scarto in più",d:"+1 scarto per ogni sfida",c:5,k:"pass",disc:1},
- {id:"ml",n:"Mano larga",d:"+1 carta in mano",c:6,k:"pass",hs:1}
+ {id:"sc",n:"Scorta",d:"+2 scarti per ogni sfida",c:6,k:"pass",disc:2},
+ {id:"am",n:"Ammiraglio",d:"+1 mano e +1 scarto per ogni sfida",c:9,k:"pass",hands:1,disc:1},
+ {id:"ml",n:"Mano larga",d:"+1 carta in mano",c:6,k:"pass",hs:1},
+ {id:"zn",n:"Zaino",d:"+2 posti amuleto (ne occupa uno)",c:7,k:"slot",sl:2},
+ {id:"bl",n:"Baule",d:"+2 posti amuleto (ne occupa uno)",c:9,k:"slot",sl:2}
 ];
-function pkEff(P,ai){var g=0;while(g++<8&&ai>=0){var a=P.am[ai],m=pkAm(a.id);if(!m)return null;if(m.k!=="copy")return {m:m,a:a,i:ai};ai--}return null}
-function pkDyn(P,m,a,i){
+function pkSlotsOf(l){var n=5;l.forEach(function(a){var m=pkAm(a.id);if(m&&m.k==="slot")n+=m.sl});return Math.min(9,n)}
+function pkSlots(P){return pkSlotsOf(P.am)}
+function pkEff(P,ai){var g=0;while(g++<8&&ai>=0&&ai<P.am.length){var a=P.am[ai],m=pkAm(a.id);if(!m)return null;if(m.k==="copy")ai--;else if(m.k==="copyr")ai++;else return {m:m,a:a,i:ai}}return null}
+function pkCond(P,k,cards,ev,t){
+  switch(k){
+    case "le3":return cards.length<=3;case "n1":return cards.length===1;case "n5":return cards.length===5;
+    case "first":return P.nh===0;case "last":return P.hands===1;case "zero":return P.disc===0;
+    case "boss":return P.bl===2;case "notboss":return P.bl<2;
+    case "same":return !!P.lt&&t===P.lt;case "diff":return !!P.lt&&t!==P.lt;
+    case "allfive":return cards.length===5&&ev.sc.length===5;
+    case "slotsfull":return P.am.length>=pkSlots(P);
+  }
+  return false;
+}
+function pkDyn(P,m,a,i,t,rnd){
+  rnd=rnd||Math.random;
   switch(m.k){
     case "money":return {ch:5*Math.max(0,P.money)};
     case "coll":var sm=0;P.am.forEach(function(b,bi){if(bi!==i){var q=pkAm(b.id);if(q)sm+=q.c}});return {mu:Math.floor(sm/2)};
@@ -7303,17 +7378,37 @@ function pkDyn(P,m,a,i){
     case "crown":return {x:1+0.25*(P.ante-1)};
     case "spark":return {ch:m.g*(a.v||0)};
     case "seals":return {mu:3*P.deck.filter(function(c){return c.e}).length};
-    case "study":var lv=0;for(var t in P.lv)lv+=P.lv[t]-1;return {mu:2*lv};
+    case "gseals":return {ch:20*P.deck.filter(function(c){return c.e}).length};
+    case "study":var lv=0;for(var q2 in P.lv)lv+=P.lv[q2]-1;return {mu:2*lv};
+    case "expert":return t?{mu:4*(pkLv(P,t)-1)}:{mu:0};
     case "grow":return {mu:P.nplay};
+    case "branch":return {mu:3*Math.max(0,P.am.length-1)};
+    case "reserve":return {mu:3*P.disc};
+    case "time":return {mu:2*Math.max(0,P.hands)};
+    case "crescendo":return {mu:3*P.nh};
+    case "veteran":return {mu:4*(P.ante-1)};
+    case "crowd":return {mu:2*Math.max(0,P.deck.length-54)};
+    case "lean":return {mu:Math.min(30,2*Math.max(0,54-P.deck.length))};
+    case "pack":return {mu:2*(P.pk||0)};
+    case "mystic":return {mu:3*(P.tu||0)};
+    case "grave":return {mu:2*(P.dest||0)};
+    case "usury":return {mu:2*pkInterest(P)};
+    case "skip":return {mu:5*(P.sk||0)};
+    case "dice":return {mu:1+Math.floor(rnd()*20)};
+    case "coin":return rnd()<.5?{mu:25}:{ch:50};
+    case "wheel":return rnd()<.2?{x:2}:null;
   }
   return null;
 }
 function pkNow(P,i){
   var E=pkEff(P,i);if(!E)return "";
-  if(E.m.k==="copy")return "";
-  var d=pkDyn(P,E.m,E.a,E.i);if(!d)return "";
+  var k=E.m.k;
+  if(k==="dice"||k==="coin"||k==="wheel")return "Il risultato cambia a ogni mano";
+  if(k==="expert")return "Dipende dalla mano che giochi";
+  var d=pkDyn(P,E.m,E.a,E.i,null,function(){return .5});if(!d)return "";
+  if(E.m.k==="copy"||E.m.k==="copyr")return "";
   var t=[];if(d.ch)t.push("+"+d.ch+" fiches");if(d.mu)t.push("+"+d.mu+" molt.");if(d.x&&d.x!==1)t.push("×"+String(d.x).replace(".",","));
-  return t.length?"Adesso: "+t.join(" ")+(E.i!==i?" (copiato)":""):"Adesso: nessun bonus";
+  return "Adesso: "+(t.length?t.join(" "):"nessun bonus")+(E.i!==i?" (copiato)":"");
 }
 function pkAm(id){for(var i=0;i<AMU.length;i++)if(AMU[i].id===id)return AMU[i]}
 function pkLab(r){return r===14?"A":r===13?"K":r===12?"Q":r===11?"J":String(r)}
@@ -7364,7 +7459,7 @@ function pkDeb(P,c){
 }
 function pkRk(f,c){
   if(c.s==="J")return false;var r=c.r;
-  if(f==="royal")return r>=11;if(f==="face")return r>=11&&r<=13;if(f==="ace")return r===14;
+  if(f==="royal")return r>=11;if(f==="king")return r===13;if(f==="queen")return r===12;if(f==="jack")return r===11;if(f==="ten")return r===10;if(f==="seven")return r===7;if(f==="mid")return r>=6&&r<=10;if(f==="red")return c.s==="H"||c.s==="D";if(f==="black")return c.s==="S"||c.s==="C";if(f==="face")return r>=11&&r<=13;if(f==="ace")return r===14;
   if(f==="even")return r<=10&&r%2===0;if(f==="odd")return r===14||(r<=9&&r%2===1);
   if(f==="low")return r<=5;return false;
 }
@@ -7403,10 +7498,12 @@ function pkScore(P,cards,rnd){
   
   P.am.forEach(function(a,ai){
     var E=pkEff(P,ai);if(!E)return;
-    var m=E.m,tx=null,x=1,ch=0,mu=0;
+    var m=E.m,tx=null,x=1,ch=0,mu=0,ex="";
     switch(m.k){
       case "hs":if(m.hs.indexOf(t)>=0){ch=m.ch||0;mu=m.m||0;x=m.x||1;tx=1}break;
-      default:var dv=pkDyn(P,m,E.a,E.i);if(dv&&m.k!=="grow"){ch=dv.ch||0;mu=dv.mu||0;x=dv.x||1;if(ch||mu||x!==1)tx=1}break;
+      case "if":if(pkCond(P,m.cond,cards,ev,t)){ch=m.ch||0;mu=m.m||0;x=m.x||1;tx=1}break;
+      case "tip":money+=m.$;ex="+€"+m.$;tx=1;break;
+      default:var dv=pkDyn(P,m,E.a,E.i,t,rnd);if(dv){ch=dv.ch||0;mu=dv.mu||0;x=dv.x||1;if(ch||mu||x!==1)tx=1}break;
       case "h":var ok=(m.x!==undefined)?(t===m.h):(t===m.h||(PKCT[m.h]&&PKCT[m.h].indexOf(t)>=0));if(ok){ch=m.ch||0;mu=m.m||0;x=m.x||1;tx=1}break;
       case "g":ch=m.ch||0;mu=m.m||0;x=m.x||1;tx=1;break;
       case "last":if(P.hands===1){mu=m.m;tx=1}break;
@@ -7418,7 +7515,7 @@ function pkScore(P,cards,rnd){
       case "purse":var q=Math.floor(P.money/4);if(q>0){mu=q;tx=1}break;
     }
     if(!tx)return;
-    var s=[];
+    var s=[];if(ex)s.push(ex);
     if(ch){chips+=ch;s.push("+"+ch)}
     if(mu){mult+=mu;s.push("+"+mu+" molt.")}
     if(x!==1){mult=mult*x;s.push("×"+String(x).replace(".",","))}
@@ -7453,7 +7550,7 @@ function pkInterest(P){
 }
 function pkPayout(P){
   var rew=PKREW[P.bl],hl=P.hands,eco=0,gold=0;
-  P.am.forEach(function(a){var m=pkAm(a.id);if(m.k==="eco")eco+=m.$});
+  P.am.forEach(function(a){var m=pkAm(a.id);if(m.k==="eco")eco+=m.$;if(m.k==="bossbag"&&P.bl===2)eco+=m.$;if(m.k==="thrift")eco+=Math.max(0,hl)});
   P.hand.forEach(function(id){if(pkC(P,id).e==="g")gold+=3});
   var it=pkInterest(P);
   return {rew:rew,hl:hl,eco:eco,gold:gold,it:it,tot:rew+hl+eco+gold+it};
@@ -7496,11 +7593,12 @@ function pkTarApply(P,t,sel){
     case "mon":P.money+=Math.min(20,P.money);break;
     case "am":P.money+=Math.min(16,4*P.am.length);break;
     case "seal":sel.forEach(function(id){pkC(P,id).e=t.k});break;
-    case "del":if(P.deck.length-sel.length<20)return "Il mazzo non può scendere sotto 20 carte";P.deck=P.deck.filter(function(c){return sel.indexOf(c.id)<0});P._m=null;break;
+    case "del":if(P.deck.length-sel.length<20)return "Il mazzo non può scendere sotto 20 carte";P.deck=P.deck.filter(function(c){return sel.indexOf(c.id)<0});P._m=null;P.dest=(P.dest||0)+sel.length;break;
     case "clone":var c=pkC(P,sel[0]);P.deck.push({id:c.id+"_"+Math.floor(Math.random()*99999),r:c.r,s:c.s,e:c.e});P._m=null;break;
     case "suit":var ss="SHDC"[Math.floor(Math.random()*4)];sel.forEach(function(id){pkC(P,id).s=ss});break;
     case "up":sel.forEach(function(id){var c2=pkC(P,id);if(c2.r<14)c2.r++});break;
   }
+  P.tu=(P.tu||0)+1;
   return "";
 }
 function pkPackGen(P,k,n){
@@ -7532,7 +7630,7 @@ function pkCanPlay(P,ids){
 function pkCommitPlay(P,ids,res){
   P.hand=P.hand.filter(function(id){return ids.indexOf(id)<0});
   ids.forEach(function(id){P.pile.push(id)});
-  P.hands--;P.nh++;P.nplay++;P.score+=res.total;P.money+=res.money;P.used[res.t]=1;
+  P.hands--;P.nh++;P.nplay++;P.lt=res.t;P.score+=res.total;P.money+=res.money;P.used[res.t]=1;
   var b=pkBoss(P);if(b&&b.k==="gabelliere")P.money=Math.max(0,P.money-1);
 }
 function pkDiscard(P,ids){
@@ -7551,16 +7649,22 @@ function pkAfterPay(P){
 }
 function pkNextBlind(P){P.bl++;if(P.bl>2){P.bl=0;P.ante++}P.phase="select";P.shop=null;P.pick=null}
 function pkSkip(P){if(P.bl>=2)return;P.money+=5;P.sk++;pkNextBlind(P)}
-function pkSell(P,i){var a=P.am[i];if(!a)return;P.money+=Math.max(1,Math.floor(pkAm(a.id).c/2));P.am.splice(i,1)}
+function pkSell(P,i){
+  var a=P.am[i];if(!a)return "";
+  var rest=P.am.filter(function(x,j){return j!==i});
+  if(rest.length>pkSlotsOf(rest))return "Prima vendi un altro amuleto: ti servono i posti";
+  var full=P.am.some(function(x){var q=pkAm(x.id);return q&&q.k==="resell"}),c=pkAm(a.id).c;
+  P.money+=Math.max(1,full?c:Math.floor(c/2));P.am.splice(i,1);return "";
+}
 function pkReroll(P){var c=3+P.rr;if(P.money<c)return "Servono €"+c;P.money-=c;P.rr++;P.shop=pkShopGen(P);return ""}
 function pkBuy(P,i){
   var it=P.shop[i];if(!it||it.sold)return "";
   if(P.money<it.c)return "Ti mancano €"+(it.c-P.money);
   if(it.t==="a"){
-    if(P.am.length>=5)return "Hai già 5 amuleti: vendine uno";
+    if(P.am.length>=pkSlots(P))return "Non hai posti liberi: vendi un amuleto";
     P.money-=it.c;P.am.push({id:it.id});it.sold=1;return "";
   }
-  P.money-=it.c;it.sold=1;
+  P.money-=it.c;it.sold=1;P.pk=(P.pk||0)+1;
   P.pick={m:"pack",k:it.k,o:pkPackGen(P,it.k,it.big?3:2),tg:null};
   return "";
 }
@@ -7583,7 +7687,7 @@ function pkCard(P,c,o){
   return '<div class="pkc'+(deb?' dbf':'')+(o.hit?' hit':'')+'" style="width:'+(o.w||54)+'px">'+pkImg(c)+pkBd(c)+(o.tx?'<span class="pkfl">'+esc(o.tx)+'</span>':'')+'</div>';
 }
 function pkAmRow(P,hitAi){
-  var h='';for(var i=0;i<5;i++){var a=P.am[i];
+  var h='',ns=pkSlots(P);for(var i=0;i<ns;i++){var a=P.am[i];
     if(a){var m=pkAm(a.id);h+='<button class="pkas f'+(hitAi===i?' hit':'')+'" data-a="pk_am" data-v="'+i+'"><b>'+esc(m.n)+'</b></button>'}
     else h+='<div class="pkas"></div>';}
   return '<div class="pkam">'+h+'</div>';
@@ -7594,7 +7698,7 @@ function pkHdr(P,mid){
 function pkSheet(P){
   var s=PK.sheet;if(!s)return '';var h='';
   if(s.k==="am"){var a=P.am[s.i];if(!a){PK.sheet=null;return ''}var m=pkAm(a.id);
-    h='<h3>'+esc(m.n)+'</h3><p>'+esc(m.d)+'</p>'+(pkNow(P,s.i)?'<p><b>'+esc(pkNow(P,s.i))+'</b></p>':'')+'<button class="pkbtn o" data-a="pk_sell" data-v="'+s.i+'">Vendi per €'+Math.max(1,Math.floor(m.c/2))+'</button><button class="pkbtn" data-a="pk_close">Chiudi</button>';
+    h='<h3>'+esc(m.n)+'</h3><p>'+esc(m.d)+'</p>'+(pkNow(P,s.i)?'<p><b>'+esc(pkNow(P,s.i))+'</b></p>':'')+'<button class="pkbtn o" data-a="pk_sell" data-v="'+s.i+'">Vendi per €'+Math.max(1,P.am.some(function(x){var q=pkAm(x.id);return q&&q.k==='resell'})?m.c:Math.floor(m.c/2))+'</button><button class="pkbtn" data-a="pk_close">Chiudi</button>';
     if(P.phase==="play"&&PK.A)h='<h3>'+esc(m.n)+'</h3><p>'+esc(m.d)+'</p>'+(pkNow(P,s.i)?'<p><b>'+esc(pkNow(P,s.i))+'</b></p>':'')+'<button class="pkbtn" data-a="pk_close">Chiudi</button>';
   }else if(s.k==="menu"){
     h='<h3>Menu</h3><button class="pkbtn o" data-a="pk_ph">Combinazioni e livelli</button><button class="pkbtn o" data-a="pk_rulesv">Regole</button><button class="pkbtn o" data-a="pk_quitq">Abbandona la partita</button><button class="pkbtn" data-a="pk_close">Chiudi</button>';
@@ -7622,7 +7726,7 @@ function vPKRules(){
   '<h4>Una mano</h4><p>Hai 8 carte. Ne scegli fino a 5 e le giochi: formano una combinazione di poker (coppia, tris, scala, colore…). Il punteggio è fiches × moltiplicatore. Ogni combinazione ha valori base, e solo le carte che formano la combinazione danno le loro fiches.</p>'+
   '<h4>Scarti</h4><p>Puoi scartare fino a 5 carte per pescarne di nuove. Gli scarti sono limitati.</p>'+
   '<h4>Jolly</h4><p>I due jolly del mazzo valgono come qualsiasi carta.</p>'+
-  '<h4>Negozio</h4><p>Dopo ogni sfida vinta trovi 3 amuleti (hai 5 posti) e 2 pacchetti. Aprendo un pacchetto scegli 1 carta tra quelle offerte. I Tarocchi raddoppiano i soldi, mettono sigilli sulle carte, ne distruggono, ne copiano o ne cambiano il valore. Le Tattiche fanno salire di livello una o due combinazioni. Ogni €5 che tieni ti dà €1 di interesse, fino a €5.</p>'+
+  '<h4>Negozio</h4><p>Dopo ogni sfida vinta trovi 3 amuleti (hai 5 posti, alcuni amuleti ne aggiungono) e 2 pacchetti. Aprendo un pacchetto scegli 1 carta tra quelle offerte. I Tarocchi raddoppiano i soldi, mettono sigilli sulle carte, ne distruggono, ne copiano o ne cambiano il valore. Le Tattiche fanno salire di livello una o due combinazioni. Ogni €5 che tieni ti dà €1 di interesse, fino a €5.</p>'+
   '<h4>Boss</h4><p>Ogni boss ha una regola cattiva. La vedi già quando scegli la sfida.</p>'+
   '<h4>Saltare</h4><p>Puoi saltare la sfida piccola o la grande per prendere €5, ma salti anche il negozio.</p></div>';
 }
@@ -7790,7 +7894,7 @@ function pkClick(a,v){
     case "pk_quitq":PK.sheet={k:"quit"};render();return;
     case "pk_quit":clearTimeout(PK.tm);PK.A=null;PK.P=null;ls("gdp_pkr","");PK.sheet=null;U.screen="pkh";render();return;
     case "pk_am":PK.sheet={k:"am",i:+v};render();return;
-    case "pk_sell":pkSell(P,+v);PK.sheet=null;pkSave();render();return;
+    case "pk_sell":var se=pkSell(P,+v);if(se){toast(se);return}PK.sheet=null;pkSave();render();return;
     case "pk_start":pkStartBlind(P);PK.sel=[];pkSortHand(P,PK.sort);pkSave();render();return;
     case "pk_skip":pkSkip(P);pkSave();render();return;
     case "pk_c":if(PK.A)return;var ix=PK.sel.indexOf(v);if(ix>=0)PK.sel.splice(ix,1);else if(PK.sel.length<5)PK.sel.push(v);else{toast("Massimo 5 carte");return}pkSelUpd();return;
