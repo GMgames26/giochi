@@ -207,7 +207,7 @@ html:has(#app.pk),html:has(#app.pk) body{background:#1b6a4c}
 .pkp2{background:var(--sf);border-radius:14px;padding:8px 12px}.pkrow{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mu)}.pkrow b{color:var(--tx);font-size:15px}.pkrow .pktg,.pkrow b.pktg{font-size:26px;color:var(--ac)}.pkrow.tot{border-top:1px solid var(--bd);margin-top:4px;padding-top:5px}.pkrow.tot b{color:var(--ac)}
 .pkbar{height:8px;border-radius:4px;background:#0e4230;margin:5px 0}.pkbar i{display:block;height:100%;border-radius:4px;background:var(--ac)}
 .pkbs{background:#0e4230;border-radius:10px;padding:6px 10px;font-size:12px;color:#ffb4a2;text-align:center}.pkbs b{color:#ffd3c7}
-.pkam{display:flex;flex-wrap:wrap;gap:5px}.pkas{flex:0 0 calc((100% - 20px)/5);min-width:0;height:46px;border-radius:9px;border:1.5px dashed var(--bd);background:none;padding:2px;display:flex;align-items:center;justify-content:center;color:var(--tx);font-size:10px;line-height:1.15;text-align:center}.pkas.f{border:1.5px solid var(--ac);background:var(--sf)}.pkas.hit{background:var(--ac);color:var(--on)}.pkas b{font-weight:600;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pkam{display:flex;flex-wrap:wrap;gap:5px}.pkas{flex:0 0 calc((100% - 20px)/5);min-width:0;height:46px;border-radius:9px;border:1.5px dashed var(--bd);background:none;padding:2px;display:flex;align-items:center;justify-content:center;color:var(--tx);font-size:10px;line-height:1.15;text-align:center}.pkas.f{border:1.5px solid var(--ac);background:var(--sf)}.pkas.hit{background:var(--ac);color:var(--on)}.pkas.im{aspect-ratio:1;height:auto;padding:0;border:0;background:none;overflow:visible;transition:transform .12s}.pkas.im.hit{background:none;transform:translateY(-4px) scale(1.07)}.pkas.im.hit .pkai{box-shadow:0 0 0 3px var(--ac)}.pkai{width:100%;height:100%;display:block;border-radius:12px;object-fit:cover}.pkai.sh{width:54px;height:54px;flex:none}.pkai.bg{width:96px;height:96px;align-self:center;margin-bottom:2px}.pkas b{font-weight:600;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .pkcn{display:flex;gap:6px}.pkcn>div{flex:1;background:var(--sf);border-radius:10px;padding:4px 2px;text-align:center}.pkcn b{display:block;font-size:17px}.pkcn small{font-size:10px;color:var(--mu)}
 .pkdk{position:absolute;left:2px;bottom:4px;width:46px;text-align:center;font-size:10px;color:var(--mu)}.pkdk img{width:100%;display:block;border-radius:5px;margin-bottom:2px}
 .pktb{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
@@ -662,7 +662,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="18/12 · 20:10";
+var APPV="18/12 · 20:40";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -7355,6 +7355,8 @@ var AMU=[
  {id:"zn",n:"Zaino",d:"+2 posti amuleto (ne occupa uno)",c:7,k:"slot",sl:2},
  {id:"bl",n:"Baule",d:"+2 posti amuleto (ne occupa uno)",c:9,k:"slot",sl:2}
 ];
+var PKIMG={};"cu fi qu pi ro ne co pa ba sa ma sv fz bn ru ec ei rb da bl".split(" ").forEach(function(k){PKIMG[k]=1});
+function pkAmImg(id,cl){return PKIMG[id]?'<img class="pkai'+(cl?" "+cl:"")+'" src="poker/'+id+'.webp" alt="" draggable="false">':""}
 function pkSlotsOf(l){var n=5;l.forEach(function(a){var m=pkAm(a.id);if(m&&m.k==="slot")n+=m.sl});return Math.min(9,n)}
 function pkSlots(P){return pkSlotsOf(P.am)}
 function pkEff(P,ai){var g=0;while(g++<8&&ai>=0&&ai<P.am.length){var a=P.am[ai],m=pkAm(a.id);if(!m)return null;if(m.k==="copy")ai--;else if(m.k==="copyr")ai++;else return {m:m,a:a,i:ai}}return null}
@@ -7688,7 +7690,7 @@ function pkCard(P,c,o){
 }
 function pkAmRow(P,hitAi){
   var h='',ns=pkSlots(P);for(var i=0;i<ns;i++){var a=P.am[i];
-    if(a){var m=pkAm(a.id);h+='<button class="pkas f'+(hitAi===i?' hit':'')+'" data-a="pk_am" data-v="'+i+'"><b>'+esc(m.n)+'</b></button>'}
+    if(a){var m=pkAm(a.id);h+='<button class="pkas f'+(hitAi===i?' hit':'')+(PKIMG[a.id]?' im':'')+'" data-a="pk_am" data-v="'+i+'">'+(PKIMG[a.id]?pkAmImg(a.id):'<b>'+esc(m.n)+'</b>')+'</button>'}
     else h+='<div class="pkas"></div>';}
   return '<div class="pkam">'+h+'</div>';
 }
@@ -7698,8 +7700,8 @@ function pkHdr(P,mid){
 function pkSheet(P){
   var s=PK.sheet;if(!s)return '';var h='';
   if(s.k==="am"){var a=P.am[s.i];if(!a){PK.sheet=null;return ''}var m=pkAm(a.id);
-    h='<h3>'+esc(m.n)+'</h3><p>'+esc(m.d)+'</p>'+(pkNow(P,s.i)?'<p><b>'+esc(pkNow(P,s.i))+'</b></p>':'')+'<button class="pkbtn o" data-a="pk_sell" data-v="'+s.i+'">Vendi per €'+Math.max(1,P.am.some(function(x){var q=pkAm(x.id);return q&&q.k==='resell'})?m.c:Math.floor(m.c/2))+'</button><button class="pkbtn" data-a="pk_close">Chiudi</button>';
-    if(P.phase==="play"&&PK.A)h='<h3>'+esc(m.n)+'</h3><p>'+esc(m.d)+'</p>'+(pkNow(P,s.i)?'<p><b>'+esc(pkNow(P,s.i))+'</b></p>':'')+'<button class="pkbtn" data-a="pk_close">Chiudi</button>';
+    h=pkAmImg(a.id,'bg')+'<h3>'+esc(m.n)+'</h3><p>'+esc(m.d)+'</p>'+(pkNow(P,s.i)?'<p><b>'+esc(pkNow(P,s.i))+'</b></p>':'')+'<button class="pkbtn o" data-a="pk_sell" data-v="'+s.i+'">Vendi per €'+Math.max(1,P.am.some(function(x){var q=pkAm(x.id);return q&&q.k==='resell'})?m.c:Math.floor(m.c/2))+'</button><button class="pkbtn" data-a="pk_close">Chiudi</button>';
+    if(P.phase==="play"&&PK.A)h=pkAmImg(a.id,'bg')+'<h3>'+esc(m.n)+'</h3><p>'+esc(m.d)+'</p>'+(pkNow(P,s.i)?'<p><b>'+esc(pkNow(P,s.i))+'</b></p>':'')+'<button class="pkbtn" data-a="pk_close">Chiudi</button>';
   }else if(s.k==="menu"){
     h='<h3>Menu</h3><button class="pkbtn o" data-a="pk_ph">Combinazioni e livelli</button><button class="pkbtn o" data-a="pk_rulesv">Regole</button><button class="pkbtn o" data-a="pk_quitq">Abbandona la partita</button><button class="pkbtn" data-a="pk_close">Chiudi</button>';
   }else if(s.k==="ph"){
@@ -7814,7 +7816,7 @@ function vPKShop(P){
       t=(it.big?'Pacchetto grande ':'Pacchetto ')+(it.k==="t"?'Tarocchi':'Tattiche');
       d=it.k==="t"?'Scegli 1 carta su '+n+': sigilli, soldi e carte del mazzo.':'Scegli 1 carta su '+n+': fanno salire di livello le combinazioni.';
     }
-    h+='<div class="pksi'+(it.sold?' sold':'')+(it.t==="k"?' pack':'')+'"><div><b>'+esc(t)+'</b><span>'+esc(d)+'</span></div>'+(it.sold?'<em>Preso</em>':'<button class="pkbuy'+(P.money<it.c?' no':'')+'" data-a="pk_buy" data-v="'+i+'">€'+it.c+'</button>')+'</div>';
+    h+='<div class="pksi'+(it.sold?' sold':'')+(it.t==="k"?' pack':'')+'">'+(it.t==="a"?pkAmImg(it.id,"sh"):'')+'<div><b>'+esc(t)+'</b><span>'+esc(d)+'</span></div>'+(it.sold?'<em>Preso</em>':'<button class="pkbuy'+(P.money<it.c?' no':'')+'" data-a="pk_buy" data-v="'+i+'">€'+it.c+'</button>')+'</div>';
   });
   h+='</div><div class="pkbt"><button class="pkbtn o" data-a="pk_rr">Ricarica €'+(3+P.rr)+'</button><button class="pkbtn" data-a="pk_next">Prossima sfida</button></div>';
   return h;
