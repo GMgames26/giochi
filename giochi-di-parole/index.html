@@ -724,12 +724,19 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 .wvcl{text-align:center;font-size:22px;font-weight:800;padding:12px;background:var(--sf);border-radius:14px;border:2px solid var(--ac);overflow-wrap:anywhere}
 .idban.me b{color:inherit}
 .wvwho{text-align:center;font-size:13px;color:var(--mu);margin:0}.wvwho b.r{color:#ff8a80}.wvwho b.b{color:#8ab4ff}
+#app.tl{--bg:#1c1226;--sf:#2a1b3a;--bd:#4b3466;--tx:#f6eefc;--mu:#b9a2cf;--ac:#e879c6;--on:#2a0a22}
+.tlw{display:flex;gap:8px;align-items:center;margin-bottom:6px}.tlw .inp{margin-top:0;flex:1}.tlw button{flex:none;height:50px;border-radius:14px;border:1.5px solid var(--bd);background:var(--sf);color:var(--mu);font-weight:700;font-size:13px;padding:0 10px;width:98px}
+.tlw.lie button{background:var(--ac);border-color:var(--ac);color:var(--on)}.tlw.lie .inp{border-color:var(--ac)}
+.tlo{display:flex;align-items:center;gap:12px;text-align:left;width:100%;min-height:64px;border-radius:16px;border:2px solid var(--bd);background:var(--sf);color:var(--tx);padding:10px 14px;margin-bottom:8px;font-size:16px;font-weight:600;flex-wrap:wrap}
+.tlo b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--bd);display:flex;align-items:center;justify-content:center}.tlo span{flex:1}.tlo small{flex-basis:100%;color:var(--mu);margin-left:42px}
+.tlo.sel{border-color:var(--ac)}.tlo.sel b{background:var(--ac);color:var(--on)}.tlo.lie{border-color:#e0524a;background:#4a1d28}.tlo.tru{border-color:#4fd18b}.tlo:disabled{opacity:1}
+.tlsc{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;font-size:12px;color:var(--mu)}.tlsc span{background:var(--sf);border-radius:10px;padding:3px 8px}.tlsc b{color:var(--ac)}
 </style>
 <div id="app"></div>
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="19/12 · 00:50";
+var APPV="19/12 · 01:10";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -775,7 +782,7 @@ function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionSt
 var LOGO8='<svg class="logo8" viewBox="0 0 170 170" role="img" aria-label="Sal8"><rect width="170" height="170" rx="36" fill="#1f2a44"/><text x="28" y="62" font-size="44" fill="#fdf6e6" font-weight="700" style="font-family:Quicksand,sans-serif">Sal</text><g transform="rotate(-8 124 46)"><rect x="102" y="24" width="44" height="44" rx="10" fill="#fdf6e6"/><text x="124" y="62" text-anchor="middle" font-size="44" fill="#1f2a44" font-weight="700" style="font-family:Quicksand,sans-serif">8</text></g><rect x="30" y="86" width="110" height="62" rx="16" fill="#d98e2c"/><rect x="38" y="91" width="45" height="32" rx="11" fill="#f4b860"/><rect x="87" y="91" width="45" height="32" rx="11" fill="#f4b860"/><rect x="30" y="118" width="53" height="22" rx="8" fill="#f9c97a"/><rect x="87" y="118" width="53" height="22" rx="8" fill="#f9c97a"/><rect x="24" y="136" width="122" height="12" rx="6" fill="#c07a22"/><rect x="14" y="98" width="28" height="48" rx="13" fill="#e8a23c"/><rect x="128" y="98" width="28" height="48" rx="13" fill="#e8a23c"/><rect x="18" y="101" width="20" height="9" rx="4.5" fill="#f4b860"/><rect x="132" y="101" width="20" height="9" rx="4.5" fill="#f4b860"/><rect x="30" y="148" width="9" height="11" rx="2.5" fill="#c07a22"/><rect x="131" y="148" width="9" height="11" rx="2.5" fill="#c07a22"/></svg>';
 var OWN_SALT="sal8-v1",OWN_HASH="2c9b49469ce2be91f0a0a25765eebc6bd8b309ff4fed16f71ff2fdb0b4db7051";
 var OWN=false;try{OWN=localStorage.getItem("gdp_own")===OWN_HASH}catch(e){}
-var GCL={"bur-":"4","mac-":"5","imp-":"A","ncc-":"B","tab-":"C","s40-":"D","bri-":"E","wor-":"F","sca-":"G","dam-":"H","for-":"J","tri-":"K","nav-":"L","gob-":"M","sap-":"N","skb-":"P","idv-":"Q","ldd-":"R","sco-":"S","tre-":"T","set-":"U","mem-":"V","hgm-":"W","lup-":"X","pro-":"Y","mop-":"Z","cup-":"2","say-":"3","yog-":"6","mis-":"7","agt-":"8","wav-":"9"};
+var GCL={"bur-":"4","mac-":"5","imp-":"A","ncc-":"B","tab-":"C","s40-":"D","bri-":"E","wor-":"F","sca-":"G","dam-":"H","for-":"J","tri-":"K","nav-":"L","gob-":"M","sap-":"N","skb-":"P","idv-":"Q","ldd-":"R","sco-":"S","tre-":"T","set-":"U","mem-":"V","hgm-":"W","lup-":"X","pro-":"Y","mop-":"Z","cup-":"2","say-":"3","yog-":"6","mis-":"7","agt-":"8","wav-":"9","tvb-":"I"};
 var ME={id:ss("gdp_id")||rid(),name:(ls("gdp_name")||"").slice(0,12)};
 ss("gdp_id",ME.id);
 var cfg={max:6,imp:1,turns:2,rounds:3,cat:true,timer:3,last:true};
@@ -985,6 +992,7 @@ function vHub(){
   '<button class="gm coral" data-a="go" data-v="mih"><i class="ti ti-search"></i><div><b>Misteri di gruppo</b><span>Da 3 a 20: nessuno vede tutto, risolvete il caso insieme</span></div></button>'+
   '<button class="gm viol" data-a="go" data-v="cnh"><i class="ti ti-spy"></i><div><b>Agenti segreti</b><span>Rossi contro Blu: un indizio, tante parole da scoprire (stile Codenames)</span></div></button>'+
   '<button class="gm sky" data-a="go" data-v="wvh"><i class="ti ti-wave-sine"></i><div><b>Sulla stessa onda</b><span>Un indizio, un cursore da 0 a 100: siete sulla stessa lunghezza d’onda? (stile Wavelength)</span></div></button>'+
+  '<button class="gm pink" data-a="go" data-v="tlh"><i class="ti ti-masks-theater"></i><div><b>Due verità e una bugia</b><span>Scrivi tre frasi su di te: gli altri trovano quella falsa</span></div></button>'+
   '<button class="gm gold" data-a="go" data-v="pkh"><i class="ti ti-spade"></i><div><b>Poker Roguelike</b><span>Da solo: mani di poker, amuleti, boss, 8 tavoli</span></div></button>'+
   '<button class="gm gold" data-a="go" data-v="sch"><i class="ti ti-cards"></i><div><b>Scopa Roguelike</b><span>Da solo: prese, portafortuna, boss, 8 tavoli</span></div></button>'+
   '<button class="gm pink" data-a="go" data-v="tav"><i class="ti ti-users"></i><div><b>In coppia</b><span>Scacchi, Dama, Forza 4, Tris, Gobblet, Battaglia navale</span></div></button>'+
@@ -1112,7 +1120,7 @@ function render(){
   if(U.screen==="car"){preDeck("n");preDeck("f")}else if(U.screen.indexOf("bri")===0)preDeck("n");else if(U.screen.indexOf("s40")===0||/^(bu|mv)[hnjrg]$/.test(U.screen)||/^pk[hgr]$/.test(U.screen))preDeck("f");
   if(!OWN&&!GATE_OK.test(U.screen))U.screen=U.err?"gsj":"gst";
   var app=$("#app");app.className=U.screen==="hub"?"":(U.screen.indexOf("ncc")===0?"ncc":(U.screen.indexOf("tab")===0?"tab":((U.screen.indexOf("car")===0||U.screen.indexOf("s40")===0||U.screen.indexOf("bri")===0||U.screen.indexOf("cg")===0)?"car":(U.screen.indexOf("wor")===0?"wor":(U.screen==="tav"||/^tv/.test(U.screen)?"tav":"imp")))));
-  if(U.screen.indexOf("sd")===0)app.className="sd";else if(/^sk[hnjrg]$/.test(U.screen))app.className="sk";if(/^id[hnjrg]$/.test(U.screen))app.className="idv";if(/^ld[hnjrg]$/.test(U.screen))app.className="ld";if(/^mm[hnjrg]$/.test(U.screen))app.className="mm";if(/^hg[hnjrg]$/.test(U.screen))app.className="hg";if(/^pb[hnjrg]$/.test(U.screen))app.className="pb";if(/^mp[hnjrg]$/.test(U.screen))app.className="mp";if(/^sy[hnjrg]$/.test(U.screen))app.className="sy";if(/^(bu|mv)[hnjrg]$/.test(U.screen))app.className="car";if(/^yg[hnjrg]$/.test(U.screen))app.className="yg";if(/^cp[hnjrg]$/.test(U.screen))app.className="cp";if(/^lp[hnjrg]$/.test(U.screen))app.className="lp";if(/^sc[hgra]$/.test(U.screen))app.className="sc";if(/^pk[hgr]$/.test(U.screen))app.className="pk";if(/^cn[hnjrg]$/.test(U.screen))app.className="cn";if(/^wv[hnjrg]$/.test(U.screen))app.className="wv";if(/^rc[hg]$/.test(U.screen))app.className="rc";if(/^mi[hnjrg]$/.test(U.screen))app.className="mi";
+  if(U.screen.indexOf("sd")===0)app.className="sd";else if(/^sk[hnjrg]$/.test(U.screen))app.className="sk";if(/^id[hnjrg]$/.test(U.screen))app.className="idv";if(/^ld[hnjrg]$/.test(U.screen))app.className="ld";if(/^mm[hnjrg]$/.test(U.screen))app.className="mm";if(/^hg[hnjrg]$/.test(U.screen))app.className="hg";if(/^pb[hnjrg]$/.test(U.screen))app.className="pb";if(/^mp[hnjrg]$/.test(U.screen))app.className="mp";if(/^sy[hnjrg]$/.test(U.screen))app.className="sy";if(/^(bu|mv)[hnjrg]$/.test(U.screen))app.className="car";if(/^yg[hnjrg]$/.test(U.screen))app.className="yg";if(/^cp[hnjrg]$/.test(U.screen))app.className="cp";if(/^lp[hnjrg]$/.test(U.screen))app.className="lp";if(/^sc[hgra]$/.test(U.screen))app.className="sc";if(/^pk[hgr]$/.test(U.screen))app.className="pk";if(/^cn[hnjrg]$/.test(U.screen))app.className="cn";if(/^wv[hnjrg]$/.test(U.screen))app.className="wv";if(/^tl[hnjrg]$/.test(U.screen))app.className="tl";if(/^rc[hg]$/.test(U.screen))app.className="rc";if(/^mi[hnjrg]$/.test(U.screen))app.className="mi";
   try{var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute("content",app.className==="sc"?"#0d3a2e":(app.className==="pk"?"#1b6a4c":"#1f2a44"))}catch(e){}if(/^su[hg]$/.test(U.screen))app.className="su"+(SUC.theme==="chiaro"?" sul":"");if(U.screen==="gst"||U.screen==="gsj")app.className="";if(/^sk/.test(U.screen))skLoad();
   var h="";
   switch(U.screen){
@@ -1134,6 +1142,7 @@ function render(){
     case "mih":h=MI.vHome();break;case "min":h=MI.vNew();break;case "mij":h=MI.vJoin();break;case "mir":h=MI.vRules();break;case "mig":h=MI.vGame();break;
     case "cnh":h=CN.vHome();break;case "cnn":h=CN.vNew();break;case "cnj":h=CN.vJoin();break;case "cnr":h=CN.vRules();break;case "cng":h=CN.vGame();break;
     case "wvh":h=WV.vHome();break;case "wvn":h=WV.vNew();break;case "wvj":h=WV.vJoin();break;case "wvr":h=WV.vRules();break;case "wvg":h=WV.vGame();break;
+    case "tlh":h=TL.vHome();break;case "tln":h=TL.vNew();break;case "tlj":h=TL.vJoin();break;case "tlr":h=TL.vRules();break;case "tlg":h=TL.vGame();break;
     case "pkh":h=vPKHome();break;case "pkg":h=vPKGame();break;case "pkr":h=vPKRules();break;case "suh":h=vSUHome();break;case "sug":h=vSUGame();break;case "sch":h=vSCHome();break;case "scg":h=vSCGame();break;case "scr":h=vSCRules();break;case "sca":h=vSCAch();break;
     case "ldh":h=vLDHome();break;case "ldn":h=vLDNew();break;case "ldj":h=vLDJoin();break;case "ldr":h=vLDRules();break;case "ldg":h=vLDGame();break;
     case "skh":h=vSKHome();break;case "skn":h=vSKNew();break;case "skj":h=vSKJoin();break;case "skr":h=vSKRules();break;case "skg":h=vSKGame();break;
@@ -1147,7 +1156,7 @@ function render(){
   if(fk!==null){var ne=document.querySelector('.crin[data-ri="'+fk+'"]');if(ne){ne.focus();try{ne.setSelectionRange(fp,fp)}catch(er){}}}
 }
 function tick(){
-  tickN();tickT();tickK();tickB();tickW();tickG();tickC();tickS();tickSK();tickI();tickL();tickMM();tickHG();tickLP();tickPB();tickMP();tickSY();tickYG();tickMV();tickBU();tickCP();tickSU();tickMI();tickCN();tickWV();
+  tickN();tickT();tickK();tickB();tickW();tickG();tickC();tickS();tickSK();tickI();tickL();tickMM();tickHG();tickLP();tickPB();tickMP();tickSY();tickYG();tickMV();tickBU();tickCP();tickSU();tickMI();tickCN();tickWV();tickTL();
   if(!G||G.phase!=="discuss")return;
   var left=Math.max(0,Math.round((G.endsAt+skew-Date.now())/1000));
   var e=$("#tm");if(e)e.textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");
@@ -8737,6 +8746,101 @@ WV.click=function(a,b){
   return false;
 };
 
+/* ===== DUE VERITÀ E UNA BUGIA ===== */
+var TLX=[["Ho vissuto in un altro Paese","Ho mangiato un insetto","So suonare uno strumento"],["Ho un tatuaggio nascosto","Ho incontrato una persona famosa","Ho un animale insolito"]];
+var TL=mkRoom({k:"tl",g:"tl",pfx:"tvb-",pm:20,min:3,icon:"ti-masks-theater",title:"Due verità e una bugia",sub:"Scrivi tre frasi su di te: gli altri trovano la bugia",cfg0:{},
+  newH:function(){return {st:{},lie:-1,botAt:0}},
+  newS:function(){return {sub:{},ord:[],ri:0,show:null,votes:{},res:null,sc:{}}},
+  chips:function(S){return '<span class="chip">ognuno scrive 3 frasi</span>'},
+  newView:function(R){return '<p class="sub">Ognuno scrive due cose vere e una bugia su di sé. Poi, a turno, gli altri provano a scoprire qual è la bugia.</p>'},
+  rules:['Ognuno scrive <b>tre frasi su di sé</b>: due vere e una falsa, e segna qual è la bugia. Meglio le cose strane o poco note.','A turno, le frasi di un giocatore compaiono sullo schermo (in ordine casuale). Gli altri votano quale pensano sia la bugia.','Chi indovina fa <b>2 punti</b>. Chi ha scritto le frasi fa <b>1 punto</b> per ogni persona che ha ingannato.','Alla fine vince chi ha più punti.'],
+  start:function(R){
+    var S=R.S,H=R.H;S.sub={};S.sc={};S.res=null;S.show=null;S.votes={};S.ri=0;H.st={};
+    S.players.forEach(function(p){S.sc[p.id]=0;
+      if(p.bot){var b=TLX[Math.floor(Math.random()*TLX.length)];H.st[p.id]={l:b.slice(),lie:Math.floor(Math.random()*3)};S.sub[p.id]=1}});
+    S.phase="write";R.H.botAt=Date.now()+1500;R.bump();
+  },
+  act:function(R,a,host){
+    var S=R.S,H=R.H;
+    if(a.type==="sub"&&S.phase==="write"&&R.pl(a.id)){
+      var l=(a.l||[]).map(function(x){return String(x||"").trim().slice(0,90)}),lie=+a.lie;
+      if(l.length!==3||l.some(function(x){return !x})||!(lie>=0&&lie<3))return;
+      H.st[a.id]={l:l,lie:lie};S.sub[a.id]=1;
+      if(S.players.every(function(p){return S.sub[p.id]}))tlBegin(R);else R.bump();
+    }else if(a.type==="force"&&host&&S.phase==="write"){
+      var have=S.players.filter(function(p){return S.sub[p.id]});if(have.length>=3){S.players=have;tlBegin(R)}
+    }else if(a.type==="vote"&&S.phase==="play"&&S.show&&!S.res&&a.id!==S.show.id&&R.pl(a.id)&&a.i>=0&&a.i<3){
+      S.votes[a.id]=a.i;
+      var need=S.players.filter(function(p){return p.id!==S.show.id});
+      if(need.every(function(p){return S.votes[p.id]!==undefined}))tlReveal(R);else R.bump();
+    }else if(a.type==="next"&&host&&S.phase==="play"&&S.res){
+      S.ri++;if(S.ri>=S.ord.length){S.phase="over";S.show=null;R.bump()}else tlShow(R)
+    }
+  },
+  view:function(R,host){return tlView(R,host)},
+  reset:function(){U.tlw=["","",""];U.tll=-1;U.tlv=-1;U.tlr=-1}
+});
+function tlBegin(R){var S=R.S;S.ord=shuffle(S.players.map(function(p){return p.id}));S.ri=0;S.phase="play";tlShow(R)}
+function tlShow(R){
+  var S=R.S,H=R.H,id=S.ord[S.ri],st=H.st[id],ix=shuffle([0,1,2]);
+  S.show={id:id,l:ix.map(function(i){return st.l[i]})};H.lie=ix.indexOf(st.lie);S.votes={};S.res=null;U.tlv=-1;H.botAt=Date.now()+1500;R.bump();
+}
+function tlReveal(R){
+  var S=R.S,H=R.H,cnt=[0,0,0],ok=[],fooled=0;
+  Object.keys(S.votes).forEach(function(k){cnt[S.votes[k]]++;if(S.votes[k]===H.lie){ok.push(k);S.sc[k]+=2}else{fooled++}});
+  S.sc[S.show.id]+=fooled;S.res={lie:H.lie,cnt:cnt,ok:ok,fooled:fooled};R.bump();
+}
+function tickTL(){
+  var R=TL,S=R.S;if(!S||!R.isHost())return;var now=Date.now();if(now<R.H.botAt)return;
+  if(S.phase==="play"&&S.show&&!S.res){
+    var b=S.players.filter(function(p){return p.bot&&p.id!==S.show.id&&S.votes[p.id]===undefined})[0];
+    if(b){R.H.botAt=now+800+Math.random()*1200;R.reduce({type:"vote",id:b.id,i:Math.floor(Math.random()*3)})}
+  }
+}
+function tlView(R,host){
+  var S=R.S,hd=R.hdr("Due verità e una bugia");
+  if(U.tlw===undefined){U.tlw=["","",""];U.tll=-1;U.tlv=-1}
+  if(S.phase==="write"){
+    var mine=S.sub[ME.id],n=Object.keys(S.sub).length,N=S.players.length;
+    if(mine)return hd+'<div class="mid" style="margin-top:30px;font-size:44px">✍️</div><h2 style="text-align:center">Frasi inviate</h2><p class="sub mid">In attesa degli altri: '+n+' / '+N+'</p><div class="grow"></div>'+(host&&n>=3&&n<N?'<button class="btn o" data-a="tl_force">Inizia senza aspettare chi manca</button>':'');
+    var ok=U.tlw.every(function(x){return x.trim()})&&U.tll>=0;
+    return hd+'<h2 style="margin:6px 0 0">Scrivi tre frasi su di te</h2><p class="sub" style="margin:0 0 6px">Due vere e una falsa. Poi segna quale è la bugia.</p>'+
+    [0,1,2].map(function(i){return '<div class="tlw'+(U.tll===i?' lie':'')+'"><input class="inp tlin" data-i="'+i+'" maxlength="90" placeholder="Frase '+(i+1)+'" value="'+esc(U.tlw[i])+'" autocomplete="off"><button data-a="tl_lie" data-v="'+i+'">'+(U.tll===i?'🤥 Bugia':'È la bugia?')+'</button></div>'}).join("")+
+    '<div class="grow"></div><button class="btn" data-a="tl_sub"'+(ok?'':' disabled')+'>Invia le frasi</button>';
+  }
+  if(S.phase==="over"){
+    var rk=S.players.slice().sort(function(a,b){return S.sc[b.id]-S.sc[a.id]}),mx=S.sc[rk[0].id];
+    return hd+'<h2 style="text-align:center">'+esc(rk.filter(function(p){return S.sc[p.id]===mx}).map(function(p){return p.name}).join(", "))+(rk.filter(function(p){return S.sc[p.id]===mx}).length>1?' vincono!':' vince!')+'</h2><p class="sub mid">Il miglior bugiardo, o il miglior detective</p>'+
+    rk.map(function(p,i){return '<div class="pl'+(S.sc[p.id]===mx?' on':'')+'"><span>'+(i+1)+'. '+esc(p.name)+(p.id===ME.id?' (tu)':'')+'</span><span>'+S.sc[p.id]+' punti</span></div>'}).join("")+'<div class="grow"></div>'+(host?'<button class="btn" data-a="tl_rematch">Nuova partita</button>':'<p class="sub">In attesa dell’host…</p>')+'<button class="btn o" data-a="tl_leave">Torna alla home</button>';
+  }
+  var sh=S.show,pn=R.name(sh.id),mineRound=sh.id===ME.id,res=S.res,L=["A","B","C"];
+  var top=R.hdr('Turno '+(S.ri+1)+' / '+S.ord.length);
+  var opts=sh.l.map(function(t,i){
+    var cls='tlo';if(res)cls+=(i===res.lie?' lie':' tru');else if(U.tlv===i)cls+=' sel';
+    var meta=res?'<small>'+res.cnt[i]+(res.cnt[i]===1?' voto':' voti')+(i===res.lie?' · BUGIA':'')+'</small>':'';
+    return '<button class="'+cls+'" data-a="tl_v" data-v="'+i+'"'+((res||mineRound||S.votes[ME.id]!==undefined)?' disabled':'')+'><b>'+L[i]+'</b><span>'+esc(t)+'</span>'+meta+'</button>'}).join("");
+  var info,nv=Object.keys(S.votes).length,tot=S.players.length-1;
+  if(res)info='<div class="idban me">'+(res.ok.length?esc(res.ok.map(function(id){return R.name(id)}).join(", "))+' ha scoperto la bugia (+2). ':'Nessuno ha scoperto la bugia! ')+esc(pn)+' prende +'+res.fooled+'</div>';
+  else if(mineRound)info='<div class="idban">Sono le tue frasi! Resta serio e aspetta i voti: '+nv+' / '+tot+'</div>';
+  else info='<div class="idban">'+(S.votes[ME.id]!==undefined?'Voto inviato. Aspetta gli altri: '+nv+' / '+tot:'Quale frase di <b>'+esc(pn)+'</b> è la bugia?')+'</div>';
+  var sc='<div class="tlsc">'+S.players.slice().sort(function(a,b){return S.sc[b.id]-S.sc[a.id]}).map(function(p){return '<span>'+esc(p.name)+' <b>'+S.sc[p.id]+'</b></span>'}).join("")+'</div>';
+  return '<div class="cng">'+top+'<h2 style="text-align:center;margin:4px 0">'+esc(pn)+(mineRound?' (tu)':'')+'</h2>'+info+opts+'<div class="grow"></div>'+(res&&host?'<button class="btn" data-a="tl_next">'+(S.ri+1>=S.ord.length?'Vedi la classifica':'Prossimo giocatore')+'</button>':(res?'<p class="sub mid">In attesa dell’host…</p>':''))+sc+'</div>';
+}
+document.addEventListener("input",function(e){var t=e.target;if(t&&t.classList&&t.classList.contains("tlin")){U.tlw[+t.dataset.i]=t.value;var b=document.querySelector('[data-a=tl_sub]');if(b)b.disabled=!(U.tlw.every(function(x){return x.trim()})&&U.tll>=0)}});
+TL.click_=TL.click;
+TL.click=function(a,b){
+  if(TL.click_(a,b))return true;
+  var S=TL.S,v=b.dataset.v;
+  switch(a){
+    case "tl_lie":U.tll=U.tll===+v?-1:+v;render();return true;
+    case "tl_sub":if(U.tlw.every(function(x){return x.trim()})&&U.tll>=0){var l=U.tlw.slice(),lie=U.tll;U.tlw=["","",""];U.tll=-1;TL.send("sub",{l:l,lie:lie})}return true;
+    case "tl_force":TL.send("force");return true;
+    case "tl_v":if(S&&S.show&&!S.res){U.tlv=+v;TL.send("vote",{i:+v});render()}return true;
+    case "tl_next":TL.send("next");return true;
+  }
+  return false;
+};
+
 /* ===== LUPI ===== */
 var LPR={lupo:{n:"Lupo",e:"🐺",d:"Ogni notte i lupi scelgono chi sbranare. Di giorno fingi di essere un abitante. Vinci quando i lupi sono tanti quanti gli altri."},
   contadino:{n:"Contadino",e:"🧑‍🌾",d:"Non hai poteri. Ascolta, ragiona e vota per scoprire i lupi."},
@@ -10129,7 +10233,7 @@ function ownHash(pw){
 }
 function monOpen(){if(!OWN)return;monClose();var d=document.createElement("div");d.id="monov";d.style.cssText="position:fixed;inset:0;z-index:99999;background:#070912;display:flex;flex-direction:column";d.innerHTML='<div style="flex:none;padding:max(8px,env(safe-area-inset-top,0px)) 12px 6px;display:flex;align-items:center;background:#070912;border-bottom:1px solid #26356f"><button data-a="mon_close" style="background:none;border:1px solid #26356f;color:#e2e8ff;border-radius:10px;padding:6px 12px;font:600 14px system-ui">← Sal8</button></div><iframe src="monarca/index.html" style="flex:1;width:100%;border:0;background:#070912"></iframe>';document.body.appendChild(d)}
 function monClose(){var d=document.getElementById("monov");if(d)d.remove()}
-var GATE_OK=/^(gst|gsj|game|ncc-game|tab-game|s40-game|bri-game|wor-game|tvg|cgg|sdg|skg|idg|ldg|mmg|hgg|lpg|pbg|mpg|cpg|syg|bug|mvg|ygg|mig|cng|wvg)$/;
+var GATE_OK=/^(gst|gsj|game|ncc-game|tab-game|s40-game|bri-game|wor-game|tvg|cgg|sdg|skg|idg|ldg|mmg|hgg|lpg|pbg|mpg|cpg|syg|bug|mvg|ygg|mig|cng|wvg|tlg)$/;
 function vGate(){
   return '<div style="height:12px"></div><h1 style="margin:0;text-align:center">'+LOGO8+'</h1><p class="sub" style="text-align:center">Giochi da fare con gli amici, ognuno dal proprio telefono</p>'+
   '<p class="hint" style="margin-top:14px">Sei il creatore?</p><input class="inp" id="ac" type="password" placeholder="Codice di accesso" value="'+esc(U.ac||"")+'" autocomplete="off" autocapitalize="off">'+
@@ -10151,7 +10255,7 @@ function gJoin(){
   U.code=code;U.err="";
   Object.keys(GBK).forEach(function(k){if(GBK[k].pfx===pfx)U.tg=k});
   Object.keys(CGK).forEach(function(k){if(CGK[k].pfx===pfx)U.cg=k});
-  var J={"imp-":joinGame,"ncc-":joinN,"tab-":joinT,"s40-":joinK,"bri-":joinB,"wor-":joinW,"sap-":joinS,"skb-":joinSK,"idv-":joinI,"ldd-":joinL,"mem-":function(){MM.join()},"hgm-":function(){HG.join()},"lup-":function(){LP.join()},"pro-":function(){PB.join()},"mop-":function(){MP.join()},"cup-":function(){CP.join()},"say-":function(){SY.join()},"bur-":function(){BU.join()},"mac-":function(){MV.join()},"yog-":function(){YG.join()},"mis-":function(){MI.join()},"agt-":function(){CN.join()},"wav-":function(){WV.join()}};
+  var J={"imp-":joinGame,"ncc-":joinN,"tab-":joinT,"s40-":joinK,"bri-":joinB,"wor-":joinW,"sap-":joinS,"skb-":joinSK,"idv-":joinI,"ldd-":joinL,"mem-":function(){MM.join()},"hgm-":function(){HG.join()},"lup-":function(){LP.join()},"pro-":function(){PB.join()},"mop-":function(){MP.join()},"cup-":function(){CP.join()},"say-":function(){SY.join()},"bur-":function(){BU.join()},"mac-":function(){MV.join()},"yog-":function(){YG.join()},"mis-":function(){MI.join()},"agt-":function(){CN.join()},"wav-":function(){WV.join()},"tvb-":function(){TL.join()}};
   var f=J[pfx]||(GBK&&Object.keys(GBK).some(function(k){return GBK[k].pfx===pfx})?joinG:joinC);
   f();
 }
