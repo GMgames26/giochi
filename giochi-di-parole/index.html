@@ -386,6 +386,7 @@ html:has(#app.sc),html:has(#app.sc) body{background:#0d3a2e}
 .mtpr2{padding:9px 12px;border-top:1px solid var(--bd)}.mtpr2:first-of-type{border-top:0}
 .mtpt{display:flex;align-items:center;gap:7px;font-size:14px;flex-wrap:wrap}.mthz{font-size:12px}.mtpt em{font-style:normal;font-size:11px;background:#8b95a5;color:#fff;border-radius:6px;padding:1px 7px}
 .mtpr2 .mtbt{margin-top:7px}
+.mtpt2{display:flex;gap:8px;align-items:center;margin:3px 0 0 17px;font-size:12px;color:var(--mt,#9aa3b2)}.mtrt b{color:var(--tx);font-size:14px}.mtrt.off{opacity:.7}.mtpt2 em{font-style:normal;font-size:11px;background:#8b95a5;color:#fff;border-radius:6px;padding:1px 7px}
 .mtrow{display:flex;align-items:center;gap:6px;padding:7px 0;border-bottom:1px solid var(--bd);flex-wrap:wrap;font-size:13px}
 .mtbt{width:100%;display:flex;gap:5px;flex-wrap:wrap}
 .mtst2{display:flex;align-items:center;gap:12px;margin-top:6px}.mtst2 b{min-width:64px;text-align:center}
@@ -998,7 +999,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="19/12 · 18:10";
+var APPV="19/12 · 18:30";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -11646,23 +11647,27 @@ function mtSheet(R,S){
   if(o==="props"){
     var mine=[];MTB.forEach(function(b,i){if(S.own[i]===me)mine.push(i)});
     var curP=S.ord[S.cur]===me&&["roll","end","debt"].indexOf(S.st)>=0;
-    var grp={},ord=[];
-    mine.forEach(function(i){var b=MTB[i],k=b.t==="p"?"g"+b.g:b.t;if(!grp[k]){grp[k]=[];ord.push(k)}grp[k].push(i)});
-    var rows=ord.map(function(k){
+    var grp={},ord=[],mgl=[];
+    mine.forEach(function(i){var b=MTB[i],k=b.t==="p"?"g"+b.g:b.t;if(!grp[k]){grp[k]=[];ord.push(k)}grp[k].push(i);if(S.mg[i])mgl.push(i)});
+    var rowF=function(i,canB){
+      var b=MTB[i],bt='',hs=S.hs[i];
+      if(curP){
+        if(canB)bt+='<button class="vnch" data-a="mt_do" data-v="build:'+i+'"'+(mtCan(S,me,{type:"build",n:i})?'':' disabled')+'>+ Casa '+MTH[b.g]+' €</button>'+(hs?'<button class="vnch" data-a="mt_do" data-v="sell:'+i+'"'+(mtCan(S,me,{type:"sell",n:i})?'':' disabled')+'>− Casa</button>':'');
+        bt+=S.mg[i]?'<button class="vnch" data-a="mt_do" data-v="unmort:'+i+'"'+(mtCan(S,me,{type:"unmort",n:i})?'':' disabled')+'>Riscatta '+Math.ceil(b.p/2*1.1)+' €</button>':(hs?'':'<button class="vnch" data-a="mt_do" data-v="mort:'+i+'"'+(mtCan(S,me,{type:"mort",n:i})?'':' disabled')+'>Ipoteca +'+b.p/2+' €</button>');
+      }
+      var hz=hs?(hs===5?'<span class="mthz">🏨</span>':'<span class="mthz">'+'🏠'.repeat(hs)+'</span>'):'';
+      var rt=S.mg[i]?'<span class="mtrt off">nessun affitto</span>':b.t==="u"?'<span class="mtrt">affitto '+(mtRent(S,i,1)===10?'10':'4')+'× dadi</span>':'<span class="mtrt">affitto <b>'+mtRent(S,i,0)+' €</b></span>';
+      return '<div class="mtpr2"><div class="mtpt"><span class="cqdot" style="background:'+(b.g!==undefined?MTG[b.g]:'#9aa3b2')+'"></span><b>'+esc(b.n)+'</b>'+hz+'</div><div class="mtpt2">'+rt+(S.mg[i]?'<em>ipotecata</em>':'')+'</div>'+(bt?'<div class="mtbt">'+bt+'</div>':'')+'</div>';
+    };
+    var rows='';
+    if(mgl.length)rows+='<div class="mtgc"><div class="mtgh" style="background:#7b8494"><b>Ipotecate</b><span>'+mgl.length+'</span></div>'+mgl.map(function(i){return rowF(i,false)}).join("")+'</div>';
+    rows+=ord.map(function(k){
       var l=grp[k],b0=MTB[l[0]],isP=b0.t==="p",col=isP?MTG[b0.g]:(b0.t==="s"?"#5b6b86":"#d6a21e");
       var tot=isP?MTSET[b0.g].length:(b0.t==="s"?MTB.filter(function(x){return x.t==="s"}).length:2);
-      var full=l.length===tot&&(isP||true),canB=isP&&full;
+      var full=l.length===tot,canB=isP&&full;
+      var vis=l.filter(function(i){return !S.mg[i]});if(!vis.length)return '';
       var hd='<div class="mtgh" style="background:'+col+'"><b>'+(isP?["Marrone","Azzurro","Rosa","Arancio","Rosso","Giallo","Verde","Blu"][b0.g]:b0.t==="s"?'Stazioni':'Servizi')+'</b><span>'+(isP?(full?'✓ tutto il colore':l.length+' su '+tot):l.length+' su '+tot)+'</span></div>';
-      var rs=l.map(function(i){
-        var b=MTB[i],bt='',hs=S.hs[i];
-        if(curP){
-          if(canB)bt+='<button class="vnch" data-a="mt_do" data-v="build:'+i+'"'+(mtCan(S,me,{type:"build",n:i})?'':' disabled')+'>+ Casa '+MTH[b.g]+' €</button>'+(hs?'<button class="vnch" data-a="mt_do" data-v="sell:'+i+'"'+(mtCan(S,me,{type:"sell",n:i})?'':' disabled')+'>− Casa</button>':'');
-          bt+=S.mg[i]?'<button class="vnch" data-a="mt_do" data-v="unmort:'+i+'"'+(mtCan(S,me,{type:"unmort",n:i})?'':' disabled')+'>Riscatta '+Math.ceil(b.p/2*1.1)+' €</button>':(hs?'':'<button class="vnch" data-a="mt_do" data-v="mort:'+i+'"'+(mtCan(S,me,{type:"mort",n:i})?'':' disabled')+'>Ipoteca +'+b.p/2+' €</button>');
-        }
-        var hz=hs?(hs===5?'<span class="mthz">🏨</span>':'<span class="mthz">'+'🏠'.repeat(hs)+'</span>'):'';
-        return '<div class="mtpr2"><div class="mtpt"><b>'+esc(b.n)+'</b>'+hz+(S.mg[i]?'<em>ipotecata</em>':'')+'</div>'+(bt?'<div class="mtbt">'+bt+'</div>':'')+'</div>';
-      }).join("");
-      return '<div class="mtgc">'+hd+rs+'</div>';
+      return '<div class="mtgc">'+hd+vis.map(function(i){return rowF(i,canB)}).join("")+'</div>';
     }).join("");
     var pay=(S.st==="debt"&&S.debt&&S.ord[S.cur]===me&&S.cash[me]>=S.debt.amt)?'<button class="btn" data-a="mt_pay" style="margin-bottom:8px">Paga '+S.debt.amt+' € ora</button>':'';
     return head+pay+'<h2 style="margin:0">Le tue proprietà</h2><p class="sub" style="margin:2px 0">Contanti: '+mtMoney(S.cash[me])+(S.gf[me]?' · carta prigione ×'+S.gf[me]:'')+'</p>'+(rows||'<p class="sub">Non hai ancora proprietà.</p>')+foot;
@@ -11720,6 +11725,7 @@ function mtView(R,host){
   else if(S.phase==="play")btn='<p class="sub mid" style="margin:6px 0">Aspetta il tuo turno…</p>';
   return '<div class="vng">'+hd+'<div class="mtpls">'+pl+'</div>'+mtBoard(S)+inf+'<div class="vnbt">'+btn+'</div><div class="vnhd"><b style="flex:1">'+mtMoney(S.cash[me]||0)+'</b><button class="btn o sm" data-a="mt_props" style="width:auto;flex:none;margin:0">🏠 Proprietà</button></div></div>'+mtSheet(R,S);
 }
+(function(){var _r2=render;render=function(){var sh=document.querySelector(".cqsh"),o=U.mto,st=sh?sh.scrollTop:0,was=window._mtso;_r2.apply(this,arguments);window._mtso=U.mto;if(sh&&o&&was===o&&(o==="props"||o==="trade")){var n=document.querySelector(".cqsh");if(n)n.scrollTop=st}}})();
 MT.click_=MT.click;
 MT.click=function(a,b){
   if(MT.click_(a,b))return true;
