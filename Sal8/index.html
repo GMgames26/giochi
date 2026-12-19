@@ -451,9 +451,9 @@ html:has(#app.sc),html:has(#app.sc) body{background:#0d3a2e}
 .tbg5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
 .tbg5 div{height:28px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;border-radius:5px;background:#fffaf0;border:1px solid #d9b96a;border-bottom:3px solid #cfa24a;color:#4a3410}
 .tbg5 div.d{background:#c9482f;color:#fff;border:1px solid #9a2f1c;transform:translateY(2px)}
-.txw{display:flex;flex-direction:column}
+.txw{display:flex;flex-direction:column}.txw .btn{height:44px;min-height:0;font-size:15px;border-radius:12px}.txw .txbs{gap:6px}.txw .btn.sm{height:36px}
 .txtop{display:flex;justify-content:space-between;font-size:12px;color:var(--mu);margin:0 4px 4px}
-.txt{position:relative;width:100%;aspect-ratio:390/430}
+.txt{position:relative;width:100%;aspect-ratio:390/412}
 .txt:before{content:"";position:absolute;left:3%;right:3%;top:5%;bottom:5%;border-radius:50%/46%;background:#1d6b4a;border:10px solid #5a3a22;box-shadow:inset 0 0 0 3px #7a5230,inset 0 0 40px rgba(0,0,0,.3)}
 .txt.img{background:#0f1317 url(carte/tx_tavolo.webp) center/100% 100% no-repeat;border-radius:14px}.txt.img:before{display:none}
 .txs{position:absolute;transform:translate(-50%,-50%);width:70px;text-align:center;z-index:2}
@@ -470,12 +470,12 @@ html:has(#app.sc),html:has(#app.sc) body{background:#0d3a2e}
 .txpot{color:#fff;font-size:13px;text-shadow:0 1px 2px #000;margin-bottom:6px}.txpot b{color:#ffe9a8}
 .txbd{display:flex;gap:4px;justify-content:center}
 .txsl{width:38px;height:54px;border:2px dashed rgba(255,255,255,.3);border-radius:5px;display:block}
-.txme{display:flex;justify-content:center;align-items:center;gap:8px;margin:4px 0 2px;flex-wrap:wrap}.txme.off{opacity:.45}
+.txme{display:flex;justify-content:center;align-items:center;gap:8px;margin:2px 0 0;flex-wrap:wrap}.txme.off{opacity:.45}
 .txme .txc{box-shadow:0 2px 8px rgba(0,0,0,.5)}
-.txhn{flex-basis:100%;text-align:center;font-size:13px;color:var(--mu)}.txhn b{color:var(--tx)}
-.txlg{text-align:center;font-size:13px;color:var(--mu);margin:4px 0;min-height:18px}
+.txhn{flex-basis:100%;text-align:center;font-size:12.5px;color:var(--mu)}.txhn b{color:var(--tx)}
+.txlg{text-align:center;font-size:12.5px;color:var(--mu);margin:2px 0 4px;min-height:16px}
 .txbs{display:flex;gap:8px}.txbs .btn{margin:0;flex:1}
-.txrp{margin-top:8px}.txrr{display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.txrp{margin-top:6px}.txrr{display:flex;gap:5px;justify-content:center;align-items:center;flex-wrap:wrap;margin-bottom:6px}.txrr .vnch{padding:5px 10px;font-size:13px}.txrr b{font-size:15px}
 .txres{background:var(--sf);border:1.5px solid var(--bd);border-radius:12px;padding:8px 12px;margin:4px 0 8px;font-size:14px}.txrs span{color:var(--mu);font-size:12px}
 #app .kbk{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin:0 0 10px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--mu);font-size:13px}.kbk b{font-size:26px;color:var(--tx)}
 .kcc{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin:0 0 10px}.kcc.lk{opacity:.5}
@@ -1063,7 +1063,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="20/12 · 02:10";
+var APPV="20/12 · 02:25";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -11269,8 +11269,8 @@ function txView(R,host){
   }
   var bd="";for(var i=0;i<5;i++)bd+=S.board[i]!==undefined?txImg(S.board[i],38):'<span class="txsl"></span>';
   var tbl='<div class="txt'+(TXIMG.t?' img':'')+'">'+seats+'<div class="txmid"><div class="txpot">Piatto <b>'+pot+'</b></div><div class="txbd">'+bd+'</div></div></div>';
-  var mine=hole&&!S.out[me]?'<div class="txme'+(S.fold[me]?' off':'')+'">'+txImg(hole[0],62)+txImg(hole[1],62)+'<div class="txhn">'+(S.board.length>=3&&!S.fold[me]?'Hai: <b>'+TXN[txBest(hole.concat(S.board))[0]]+'</b>':(S.fold[me]?'Hai passato':'Le tue carte'))+'</div></div>':'';
-  var info='<p class="txlg">'+esc(S.log||"")+'</p>';
+  var mine=hole&&!S.out[me]?'<div class="txme'+(S.fold[me]?' off':'')+'">'+txImg(hole[0],50)+txImg(hole[1],50)+(U.txo&&myTurn?'':'<div class="txhn">'+(S.board.length>=3&&!S.fold[me]?'Hai: <b>'+TXN[txBest(hole.concat(S.board))[0]]+'</b>':(S.fold[me]?'Hai passato':'Le tue carte'))+'</div>')+'</div>':'';
+  var info=(U.txo&&myTurn)?'':'<p class="txlg">'+esc(S.log||"")+'</p>';
   var ctl="";
   if(over&&S.camp)return tcOver(R,hd);
   if(over){
