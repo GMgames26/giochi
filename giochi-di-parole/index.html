@@ -381,6 +381,11 @@ html:has(#app.sc),html:has(#app.sc) body{background:#0d3a2e}
 .mtpl{flex:none;font-size:11px;font-weight:700;border:1.5px solid var(--bd);border-radius:14px;padding:2px 8px;display:flex;align-items:center;gap:4px;color:var(--mu)}
 .mtpl i{width:9px;height:9px;border-radius:50%;background:var(--c)}
 .mtpl.on{border-color:var(--c);color:var(--tx)}.mtpl.dead{opacity:.35;text-decoration:line-through}
+.mtgc{border:1.5px solid var(--bd);border-radius:12px;overflow:hidden;margin:9px 0;background:var(--sf)}
+.mtgh{display:flex;justify-content:space-between;align-items:center;padding:6px 12px;color:#fff;font-size:13px;text-shadow:0 1px 2px rgba(0,0,0,.45)}.mtgh span{font-size:12px;opacity:.95}
+.mtpr2{padding:9px 12px;border-top:1px solid var(--bd)}.mtpr2:first-of-type{border-top:0}
+.mtpt{display:flex;align-items:center;gap:7px;font-size:14px;flex-wrap:wrap}.mthz{font-size:12px}.mtpt em{font-style:normal;font-size:11px;background:#8b95a5;color:#fff;border-radius:6px;padding:1px 7px}
+.mtpr2 .mtbt{margin-top:7px}
 .mtrow{display:flex;align-items:center;gap:6px;padding:7px 0;border-bottom:1px solid var(--bd);flex-wrap:wrap;font-size:13px}
 .mtbt{width:100%;display:flex;gap:5px;flex-wrap:wrap}
 .mtst2{display:flex;align-items:center;gap:12px;margin-top:6px}.mtst2 b{min-width:64px;text-align:center}
@@ -993,7 +998,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="19/12 · 17:50";
+var APPV="19/12 · 18:10";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -11641,13 +11646,23 @@ function mtSheet(R,S){
   if(o==="props"){
     var mine=[];MTB.forEach(function(b,i){if(S.own[i]===me)mine.push(i)});
     var curP=S.ord[S.cur]===me&&["roll","end","debt"].indexOf(S.st)>=0;
-    var rows=mine.map(function(i){
-      var b=MTB[i],bt='';
-      if(curP){
-        if(b.t==="p"){bt+='<button class="vnch" data-a="mt_do" data-v="build:'+i+'"'+(mtCan(S,me,{type:"build",n:i})?'':' disabled')+'>+Casa '+MTH[b.g]+'</button><button class="vnch" data-a="mt_do" data-v="sell:'+i+'"'+(mtCan(S,me,{type:"sell",n:i})?'':' disabled')+'>−Casa</button>'}
-        bt+=S.mg[i]?'<button class="vnch" data-a="mt_do" data-v="unmort:'+i+'"'+(mtCan(S,me,{type:"unmort",n:i})?'':' disabled')+'>Riscatta '+Math.ceil(b.p/2*1.1)+'</button>':'<button class="vnch" data-a="mt_do" data-v="mort:'+i+'"'+(mtCan(S,me,{type:"mort",n:i})?'':' disabled')+'>Ipoteca +'+b.p/2+'</button>';
-      }
-      return '<div class="mtrow"><span class="cqdot" style="background:'+(b.g!==undefined?MTG[b.g]:'#9aa3b2')+'"></span><b>'+esc(b.n)+'</b><small>'+(S.hs[i]?(S.hs[i]===5?'albergo':S.hs[i]+' c.'):'')+(S.mg[i]?' ipot.':'')+'</small><div class="mtbt">'+bt+'</div></div>';
+    var grp={},ord=[];
+    mine.forEach(function(i){var b=MTB[i],k=b.t==="p"?"g"+b.g:b.t;if(!grp[k]){grp[k]=[];ord.push(k)}grp[k].push(i)});
+    var rows=ord.map(function(k){
+      var l=grp[k],b0=MTB[l[0]],isP=b0.t==="p",col=isP?MTG[b0.g]:(b0.t==="s"?"#5b6b86":"#d6a21e");
+      var tot=isP?MTSET[b0.g].length:(b0.t==="s"?MTB.filter(function(x){return x.t==="s"}).length:2);
+      var full=l.length===tot&&(isP||true),canB=isP&&full;
+      var hd='<div class="mtgh" style="background:'+col+'"><b>'+(isP?["Marrone","Azzurro","Rosa","Arancio","Rosso","Giallo","Verde","Blu"][b0.g]:b0.t==="s"?'Stazioni':'Servizi')+'</b><span>'+(isP?(full?'✓ tutto il colore':l.length+' su '+tot):l.length+' su '+tot)+'</span></div>';
+      var rs=l.map(function(i){
+        var b=MTB[i],bt='',hs=S.hs[i];
+        if(curP){
+          if(canB)bt+='<button class="vnch" data-a="mt_do" data-v="build:'+i+'"'+(mtCan(S,me,{type:"build",n:i})?'':' disabled')+'>+ Casa '+MTH[b.g]+' €</button>'+(hs?'<button class="vnch" data-a="mt_do" data-v="sell:'+i+'"'+(mtCan(S,me,{type:"sell",n:i})?'':' disabled')+'>− Casa</button>':'');
+          bt+=S.mg[i]?'<button class="vnch" data-a="mt_do" data-v="unmort:'+i+'"'+(mtCan(S,me,{type:"unmort",n:i})?'':' disabled')+'>Riscatta '+Math.ceil(b.p/2*1.1)+' €</button>':(hs?'':'<button class="vnch" data-a="mt_do" data-v="mort:'+i+'"'+(mtCan(S,me,{type:"mort",n:i})?'':' disabled')+'>Ipoteca +'+b.p/2+' €</button>');
+        }
+        var hz=hs?(hs===5?'<span class="mthz">🏨</span>':'<span class="mthz">'+'🏠'.repeat(hs)+'</span>'):'';
+        return '<div class="mtpr2"><div class="mtpt"><b>'+esc(b.n)+'</b>'+hz+(S.mg[i]?'<em>ipotecata</em>':'')+'</div>'+(bt?'<div class="mtbt">'+bt+'</div>':'')+'</div>';
+      }).join("");
+      return '<div class="mtgc">'+hd+rs+'</div>';
     }).join("");
     var pay=(S.st==="debt"&&S.debt&&S.ord[S.cur]===me&&S.cash[me]>=S.debt.amt)?'<button class="btn" data-a="mt_pay" style="margin-bottom:8px">Paga '+S.debt.amt+' € ora</button>':'';
     return head+pay+'<h2 style="margin:0">Le tue proprietà</h2><p class="sub" style="margin:2px 0">Contanti: '+mtMoney(S.cash[me])+(S.gf[me]?' · carta prigione ×'+S.gf[me]:'')+'</p>'+(rows||'<p class="sub">Non hai ancora proprietà.</p>')+foot;
