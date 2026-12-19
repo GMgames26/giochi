@@ -342,20 +342,7 @@ html:has(#app.sc),html:has(#app.sc) body{background:#0d3a2e}
 .lmt:disabled{opacity:1}
 #app.vn{--bg:#1c1a26;--sf:#2a2638;--bd:#463f5e;--tx:#f1eef8;--mu:#aaa3c4;--ac:#f2c230;--on:#241a00;height:100dvh;min-height:0;overflow:hidden;padding:calc(30px + env(safe-area-inset-top)) 10px calc(8px + env(safe-area-inset-bottom))}
 .vng{display:flex;flex-direction:column;height:100%;min-height:0}
-.vnsv{width:100%;max-height:46dvh;display:block;flex:none;margin:4px auto 0}
-.vnbg{fill:#26223a}
-.vnrd{stroke:#3a3452;stroke-width:14;stroke-linecap:round}
-.vnsc{stroke:#6a5a8a;stroke-width:1.5;stroke-dasharray:4 4}
-.vnrm{fill:#383250;stroke:#5a5080;stroke-width:1.5}
-.vnrm.rch{stroke:#f2c230;stroke-width:3}
-.vnrt{fill:#d9d2f0;font-size:9.5px;font-weight:700;text-anchor:middle}
-.vnnd{fill:#4a4268;stroke:#6a5f90;stroke-width:1}
-.vnnd.rch{fill:#f2c230;stroke:#fff}
-.vnpc{stroke:#14121c;stroke-width:1.5}.vnpc.me{stroke:#fff;stroke-width:2.2}
-.vnpw.cur .vnpc{stroke:#f2c230;stroke-width:3}
-.vnpw.out{opacity:.35}
-.vnpi{fill:#14121c;font-size:7px;font-weight:800;text-anchor:middle;pointer-events:none}
-.vnhit{fill:rgba(242,194,48,.08);stroke:none;cursor:pointer;pointer-events:all}
+.vnsv{width:100%;max-height:50dvh;display:block;flex:none;margin:2px auto 0}
 .vninfo{flex:none;font-size:13px;margin-top:6px}
 .vnlg{font-size:12px;color:var(--mu);margin-top:2px;line-height:1.25;min-height:30px}
 .vnbt{flex:1;min-height:0;overflow:auto}
@@ -397,6 +384,36 @@ html:has(#app.sc),html:has(#app.sc) body{background:#0d3a2e}
 .mtrow{display:flex;align-items:center;gap:6px;padding:7px 0;border-bottom:1px solid var(--bd);flex-wrap:wrap;font-size:13px}
 .mtbt{width:100%;display:flex;gap:5px;flex-wrap:wrap}
 .mtst2{display:flex;align-items:center;gap:12px;margin-top:6px}.mtst2 b{min-width:64px;text-align:center}
+.vnfr{fill:#2b2340;stroke:#f2c230;stroke-width:1.2}
+.vngl{fill:none;stroke:rgba(255,255,255,.3);stroke-width:.5}
+.vnce{fill:#e9e3d3;stroke:#b9b09a;stroke-width:.5}.vnce.b{fill:#ddd5c1}
+.vnrm{stroke:#2b2340;stroke-width:1.8}
+.vnri{font-size:27px;text-anchor:middle;opacity:.5;pointer-events:none}
+.vnrt{fill:#fff;font-size:7.4px;font-weight:800;text-anchor:middle;paint-order:stroke;stroke:#2b2340;stroke-width:2.4px;pointer-events:none}
+.vndr{fill:#f2c230;stroke:#7a5b00;stroke-width:.6}
+.vnsx{fill:#fff;font-size:11px;font-weight:900;text-anchor:middle;paint-order:stroke;stroke:#2b2340;stroke-width:2px}
+.vnch2{fill:rgba(242,194,48,.55);stroke:#fff;stroke-width:1;cursor:pointer;pointer-events:all;animation:vnpl 1s ease-in-out infinite}
+.vnrch{fill:rgba(242,194,48,.18);stroke:#f2c230;stroke-width:3;cursor:pointer;pointer-events:all;animation:vnpl 1s ease-in-out infinite}
+@keyframes vnpl{50%{opacity:.55}}
+.vnpw.cur{animation:vnbob 1s ease-in-out infinite}
+@keyframes vnbob{50%{transform:translateY(-2.5px)}}
+.vnout{opacity:.35}
+.vnps{flex:none;display:flex;gap:5px;overflow-x:auto}
+.vnpp{flex:none;font-size:11px;font-weight:700;border:1.5px solid var(--bd);border-radius:14px;padding:2px 8px;display:flex;align-items:center;gap:4px;color:var(--mu)}
+.vnpp i{width:9px;height:9px;border-radius:50%;background:var(--c)}.vnpp small{opacity:.7}
+.vnpp.on{border-color:var(--c);color:var(--tx)}.vnpp.dead{opacity:.35;text-decoration:line-through}
+.vnth,.vntr{display:flex;align-items:center;gap:3px;margin-top:3px}
+.vnth span:first-child{flex:1}
+.vnpl{width:24px;flex:none;height:18px;border-radius:5px;font-size:9px;font-weight:800;color:#14121c;text-align:center;line-height:18px}
+.vnnt{width:74px;flex:none;font-size:10px;color:var(--mu);text-align:center}
+.vnn{flex:1;min-width:0;font-size:12.5px}
+.vntr.mine .vnn{color:var(--mu)}
+.vncl{width:24px;height:26px;flex:none;border:1px solid var(--bd);background:var(--sf);color:var(--tx);border-radius:6px;font-size:14px;text-align:center;line-height:24px;padding:0}
+.vncl.y{background:#1f5a3a;border-color:#34d399}.vncl.n{background:#4a2326;border-color:#e5484d}.vncl.q{background:#4a4020;border-color:#f2c230}
+.vncl.dis{opacity:.5;border-style:dashed}
+.vnin{width:74px;flex:none;box-sizing:border-box;height:26px;background:var(--sf);border:1px solid var(--bd);color:var(--tx);border-radius:6px;padding:0 5px;font-size:11px}
+.vnta{width:100%;box-sizing:border-box;background:var(--sf);border:1px solid var(--bd);color:var(--tx);border-radius:10px;padding:8px;font-size:13px;font-family:inherit}
+.vnhr{border-bottom:1px solid var(--bd);padding:7px 0;font-size:13px}.vnhr small{display:block;color:var(--mu);font-size:11px}
 #app.pk{--bg:#1b6a4c;--sf:#14573d;--bd:#2f8a66;--tx:#f3f8f4;--mu:#a6d4c0;--ac:#f2c14e;--on:#2a1d00;background:#1b6a4c;height:100dvh;min-height:0;overflow:hidden;padding:calc(34px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom))}
 html:has(#app.pk),html:has(#app.pk) body{background:#1b6a4c}
 .pkr{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0}
@@ -976,7 +993,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="19/12 · 21:00";
+var APPV="19/12 · 22:00";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -10881,21 +10898,39 @@ document.addEventListener("pointerdown",function(e){
 var VNS=["Contessa Garofano","Barone Girasole","Dottoressa Edera","Capitano Cobalto","Professor Glicine","Governante Perla"];
 var VNSC=["#e5484d","#f2c230","#2fb36d","#3b82f6","#a45cf0","#e8e8ee"];
 var VNSI=["CG","BG","DE","CC","PG","GP"];
-var VNW=["Pugnale","Fiala di veleno","Mazza da golf","Sciarpa di seta","Attizzatoio","Statuetta"];
-var VNR=["Serra","Biblioteca","Osservatorio","Cucina","Salotto","Sala musica","Cantina","Sala da pranzo","Atelier"];
-var VNE=[[0,1],[1,2],[3,4],[4,5],[6,7],[7,8],[0,3],[3,6],[1,4],[4,7],[2,5],[5,8]];
-var VNC=[60,180,300];
-var VNP=[],VNA=[];
+var VNW=["Candelabro","Pugnale","Tubo di piombo","Rivoltella","Corda","Chiave inglese"];
+var VNR=["Cucina","Sala da pranzo","Serra","Biblioteca","Salotto","Sala biliardo","Studio","Ingresso","Sala da ballo"];
+var VNRE=["🍳","🍽️","🌿","📚","🛋️","🎱","🖋️","🚪","💃"];
+var VNRC=["#d6a46a","#c98173","#7bb584","#9577b3","#d9b94f","#5f9bb0","#9a8066","#a99d92","#c97aa6"];
+var VNX0=[0,6,12],VNCS=21;
+var VNRM=[];for(var q=0;q<9;q++)VNRM.push({x:VNX0[q%3],y:VNX0[Math.floor(q/3)]});
+function vnRoomAt(x,y){for(var r=0;r<9;r++){var m=VNRM[r];if(x>=m.x&&x<m.x+4&&y>=m.y&&y<m.y+4)return r}return -1}
+var VNSIDES=[["r","b"],["l","r"],["l","b"],["t","b"],["t","b","l","r"],["t","b"],["t","r"],["l","r"],["t","l"]];
+var VNADJ={},VNRD=[];
 (function(){
-  for(var i=0;i<9;i++){VNP[i]=[VNC[i%3],VNC[Math.floor(i/3)]];VNA[i]=[]}
-  VNE.forEach(function(e,k){
-    var a=VNP[e[0]],b=VNP[e[1]],n1=9+2*k,n2=10+2*k;
-    VNP[n1]=[a[0]+(b[0]-a[0])*.4,a[1]+(b[1]-a[1])*.4];VNP[n2]=[a[0]+(b[0]-a[0])*.6,a[1]+(b[1]-a[1])*.6];
-    VNA[n1]=[e[0],n2];VNA[n2]=[n1,e[1]];VNA[e[0]].push(n1);VNA[e[1]].push(n2);
-  });
+  for(var y=0;y<16;y++)for(var x=0;x<16;x++){
+    if(vnRoomAt(x,y)>=0)continue;var n=y*16+x,a=[];
+    [[1,0],[-1,0],[0,1],[0,-1]].forEach(function(d){var X=x+d[0],Y=y+d[1];if(X<0||Y<0||X>15||Y>15)return;if(vnRoomAt(X,Y)<0)a.push(Y*16+X)});
+    VNADJ[n]=a;
+  }
+  for(var r=0;r<9;r++){
+    var m=VNRM[r],ds=[];VNADJ[256+r]=ds;
+    VNSIDES[r].forEach(function(sd){
+      var x=sd==="r"?m.x+4:sd==="l"?m.x-1:sd==="b"?m.x+2:m.x+1,y=sd==="b"?m.y+4:sd==="t"?m.y-1:sd==="r"?m.y+1:m.y+2;
+      var c=y*16+x;ds.push({c:c,s:sd});VNADJ[c].push(256+r);
+    });
+  }
 })();
-var VNSEC={0:8,8:0,2:6,6:2};
-var VNST=[9+2*0+0,9+2*3+1,9+2*5+0,9+2*9+1,9+2*10+0,9+2*7+1];
+var VNSEC={256:264,264:256,258:262,262:258};
+var VNST=[80,5,79,10,160,175];
+function vnPx(n){if(n>=256){var m=VNRM[n-256];return [(m.x+2)*VNCS,(m.y+2)*VNCS]}return [(n%16+.5)*VNCS,(Math.floor(n/16)+.5)*VNCS]}
+var VNIMG={b:false,p:[0,0,0,0,0,0]};
+(function(){
+  try{
+    var t=new Image();t.onload=function(){VNIMG.b=true;if(/^vn/.test(U.screen))render()};t.src="carte/vn_board.webp";
+    for(var i=0;i<6;i++)(function(i){var q=new Image();q.onload=function(){VNIMG.p[i]=1;if(/^vn/.test(U.screen))render()};q.src="carte/vn_p"+i+".webp"})(i);
+  }catch(e){}
+})();
 function vnCn(c){return c<6?VNS[c]:c<12?VNW[c-6]:VNR[c-12]}
 function vnOcc(S,ex){var o={};S.sp.forEach(function(n,i){if(i!==ex)o[n]=1});return o}
 function vnReach(S,from,steps,sIdx){
@@ -10903,12 +10938,12 @@ function vnReach(S,from,steps,sIdx){
   while(q.length){
     var c=q.shift(),n=c[0],d=c[1];
     if(d>=steps)continue;
-    if(n<9&&n!==from)continue;
-    VNA[n].forEach(function(m){
-      if(best[m]!==undefined&&best[m]<=d+1)return;
-      if(m>=9&&occ[m])return;
-      best[m]=d+1;res[m]=1;
-      if(m>=9||m!==from)q.push([m,d+1]);
+    if(n>=256&&n!==from)continue;
+    VNADJ[n].forEach(function(m){
+      var mm=m.c!==undefined?m.c:m;
+      if(best[mm]!==undefined&&best[mm]<=d+1)return;
+      if(mm<256&&occ[mm])return;
+      best[mm]=d+1;res[mm]=1;q.push([mm,d+1]);
     });
   }
   delete res[from];return Object.keys(res).map(Number);
@@ -10931,19 +10966,20 @@ function vnFind(S,by,s,w,r){
 }
 function vnDoRef(R,by,id,c){
   var S=R.S;S.sh={to:by,from:id,card:c};S.st="seen";S.ref=null;
+  if(S.hist.length&&S.hist[S.hist.length-1].by===by)S.hist[S.hist.length-1].rf=id;
   S.log=R.name(id)+" mostra una carta a "+R.name(by);R.H.botAt=Date.now()+1100;
   var bp=R.pl(by);if(bp&&bp.bot){R.H.bk[by]=R.H.bk[by]||{};R.H.bk[by][c]=1}
   R.bump();
 }
 var VN=mkRoom({k:"vn",g:"vn",pfx:"vnb-",pm:6,min:3,icon:"ti-building-castle",title:"Villa Nebbia",sub:"Chi, con cosa e dove? Scopri il colpevole prima degli altri",cfg0:{},
   newH:function(){return {sol:[0,6,12],bk:{},botAt:0}},
-  newS:function(){return {ord:[],sus:{},sp:[],hands:{},out:{},cur:0,st:"",dd:null,dv:0,hyp:null,sh:null,ref:null,log:"",winner:null,acc:null}},
+  newS:function(){return {ord:[],sus:{},sp:[],hands:{},out:{},cur:0,st:"",dd:null,dv:0,hyp:null,sh:null,ref:null,log:"",winner:null,acc:null,hist:[]}},
   chips:function(S){return ''},
   newView:function(R){return '<p class="sub">Da 3 a 6 giocatori. Un delitto a Villa Nebbia: nelle carte distribuite ci sono indizi, solo tre carte nascoste sono la soluzione. Ogni giocatore è uno dei sospettati.</p>'},
-  rules:['Nella villa è stato commesso un delitto. Tre carte segrete dicono <b>chi</b> è il colpevole, con quale <b>arma</b> e in quale <b>stanza</b>. Le altre carte sono distribuite tra i giocatori.','Al tuo turno tira i dadi e muoviti sulla pianta toccando una casella raggiungibile. Entrare in una stanza ferma subito il movimento. Dalle stanze d’angolo opposte c’è un passaggio segreto.','Quando sei in una stanza puoi fare un’<b>ipotesi</b>: scegli un sospettato e un’arma. Sospettato e arma vengono portati nella stanza.','Partendo da chi ti segue, ognuno controlla le proprie carte: il primo che ne ha una uguale a una dell’ipotesi la mostra <b>solo a te</b>. Segna tutto sul taccuino!','Quando pensi di sapere la soluzione, fai la tua <b>accusa</b> (sospettato, arma e stanza). Se è giusta vinci. Se è sbagliata sei eliminato: continui solo a mostrare le carte agli altri.'],
+  rules:['Nella villa è stato commesso un delitto. Tre carte segrete dicono <b>chi</b> è il colpevole, con quale <b>arma</b> e in quale <b>stanza</b>. Le altre carte sono distribuite tra i giocatori.','Al tuo turno tira i dadi e muovi la tua pedina sui quadratini dei corridoi, toccando una casella evidenziata. Non puoi passare sopra altre pedine. Per entrare in una stanza devi arrivare a una sua porta e usare un passo in più: entrando ti fermi. Dalle stanze d’angolo opposte c’è un passaggio segreto.','Quando sei in una stanza puoi fare un’<b>ipotesi</b>: scegli un sospettato e un’arma. Sospettato e arma vengono portati nella stanza.','Partendo da chi ti segue, ognuno controlla le proprie carte: il primo che ne ha una uguale a una dell’ipotesi la mostra <b>solo a te</b>. Segna tutto sul taccuino!','Quando pensi di sapere la soluzione, fai la tua <b>accusa</b> (sospettato, arma e stanza). Se è giusta vinci. Se è sbagliata sei eliminato: continui solo a mostrare le carte agli altri.'],
   start:function(R){
     var S=R.S,H=R.H,ids=shuffle(S.players.map(function(p){return p.id}));
-    S.ord=ids;S.sus={};S.out={};S.hands={};S.winner=null;S.acc=null;
+    S.ord=ids;S.sus={};S.out={};S.hands={};S.winner=null;S.acc=null;S.hist=[];
     var sl=shuffle([0,1,2,3,4,5]);ids.forEach(function(id,i){S.sus[id]=sl[i];S.hands[id]=[]});
     S.sp=VNST.slice();
     var su=shuffle([0,1,2,3,4,5]),we=shuffle([6,7,8,9,10,11]),ro=shuffle([12,13,14,15,16,17,18,19,20]);
@@ -10954,7 +10990,7 @@ var VN=mkRoom({k:"vn",g:"vn",pfx:"vnb-",pm:6,min:3,icon:"ti-building-castle",tit
   },
   act:function(R,a,host){vnAct(R,a,host)},
   view:function(R,host){return vnView(R,host)},
-  reset:function(){U.vnn={};U.vno=null;U.vnh={};U.vna={}}
+  reset:function(){U.vnn={};U.vnt={};U.vng="";U.vno=null;U.vnh={};U.vna={}}
 });
 function vnAct(R,a,host){
   var S=R.S,H=R.H;if(S.phase!=="play")return;
@@ -10966,27 +11002,29 @@ function vnAct(R,a,host){
   }
   if(a.type==="seen"){if(S.st==="seen"&&S.sh&&a.id===S.sh.to){S.st="act3";S.sh=null;S.log=nm+" ha fatto la sua ipotesi";R.bump()}return}
   if(a.id!==me)return;
+  var pos=S.sp[S.sus[me]];
   switch(a.type){
     case "roll":
       if(S.st!=="roll")return;
       var d1=1+Math.floor(Math.random()*6),d2=1+Math.floor(Math.random()*6);S.dd=[d1,d2];S.dv=d1+d2;S.st="move";S.log=nm+" tira i dadi: "+d1+" + "+d2+" = "+S.dv;
-      if(!vnReach(S,S.sp[S.sus[me]],S.dv,S.sus[me]).length){S.log+=" (non può muoversi)";S.st=S.sp[S.sus[me]]<9?"act":"act2"}
+      if(!vnReach(S,pos,S.dv,S.sus[me]).length){S.log+=" (non può muoversi)";S.st=pos>=256?"act":"act2"}
       R.bump();return;
     case "secret":
-      if(S.st==="roll"&&VNSEC[S.sp[S.sus[me]]]!==undefined){S.sp[S.sus[me]]=VNSEC[S.sp[S.sus[me]]];S.st="act";S.log=nm+" usa il passaggio segreto: "+VNR[S.sp[S.sus[me]]];R.bump()}return;
+      if(S.st==="roll"&&VNSEC[pos]!==undefined){S.sp[S.sus[me]]=VNSEC[pos];S.st="act";S.log=nm+" usa il passaggio segreto: "+VNR[S.sp[S.sus[me]]-256];R.bump()}return;
     case "stay":
-      if(S.st==="roll"&&S.sp[S.sus[me]]<9){S.st="act";S.log=nm+" resta in "+VNR[S.sp[S.sus[me]]];R.bump()}return;
+      if(S.st==="roll"&&pos>=256){S.st="act";S.log=nm+" resta in "+VNR[pos-256];R.bump()}return;
     case "move":
       if(S.st!=="move")return;
-      var rc=vnReach(S,S.sp[S.sus[me]],S.dv,S.sus[me]);if(rc.indexOf(a.n)<0)return;
-      S.sp[S.sus[me]]=a.n;S.st=a.n<9?"act":"act2";S.log=nm+(a.n<9?" entra in "+VNR[a.n]:" si muove");R.bump();return;
+      var rc=vnReach(S,pos,S.dv,S.sus[me]);if(rc.indexOf(a.n)<0)return;
+      S.sp[S.sus[me]]=a.n;S.st=a.n>=256?"act":"act2";S.log=nm+(a.n>=256?" entra in "+VNR[a.n-256]:" si muove");R.bump();return;
     case "hyp":
-      var pos=S.sp[S.sus[me]];
-      if(S.st!=="act"||pos>=9)return;
+      if(S.st!=="act"||pos<256)return;
       if(!(a.s>=0&&a.s<6&&a.w>=6&&a.w<12))return;
-      S.sp[a.s]=pos;S.hyp={by:me,s:a.s,w:a.w,r:12+pos};
-      S.log=nm+": «"+VNS[a.s]+", "+VNW[a.w-6].toLowerCase()+", in "+VNR[pos]+"»";
-      var f=vnFind(S,me,a.s,a.w,12+pos);
+      var rm=pos-256;
+      S.sp[a.s]=pos;S.hyp={by:me,s:a.s,w:a.w,r:12+rm};
+      S.hist.push({by:me,s:a.s,w:a.w,r:12+rm,rf:""});if(S.hist.length>40)S.hist.shift();
+      S.log=nm+": «"+VNS[a.s]+", "+VNW[a.w-6].toLowerCase()+", in "+VNR[rm]+"»";
+      var f=vnFind(S,me,a.s,a.w,12+rm);
       if(!f){S.st="act3";S.log+=" — nessuno può smentire!"}
       else{
         var fp=R.pl(f.id);
@@ -11024,19 +11062,18 @@ function tickVN(){
     if(us.length===1&&uw.length===1&&ur.length===1){R.reduce({type:"acc",id:id,s:us[0],w:uw[0],r:ur[0]});return}
   }
   if(S.st==="roll"){
-    if(pos<9&&ur.indexOf(12+pos)>=0&&Math.random()<.7){R.reduce({type:"stay",id:id});return}
-    if(VNSEC[pos]!==undefined&&ur.indexOf(12+VNSEC[pos])>=0&&Math.random()<.5){R.reduce({type:"secret",id:id});return}
+    if(pos>=256&&ur.indexOf(12+pos-256)>=0&&Math.random()<.7){R.reduce({type:"stay",id:id});return}
+    if(VNSEC[pos]!==undefined&&ur.indexOf(12+VNSEC[pos]-256)>=0&&Math.random()<.5){R.reduce({type:"secret",id:id});return}
     R.reduce({type:"roll",id:id});return;
   }
   if(S.st==="move"){
-    var rc=vnReach(S,S.sp[S.sus[id]],S.dv,S.sus[id]);
-    var rooms=rc.filter(function(n){return n<9&&ur.indexOf(12+n)>=0});
+    var rc=vnReach(S,pos,S.dv,S.sus[id]);
+    var rooms=rc.filter(function(n){return n>=256&&ur.indexOf(12+n-256)>=0});
     var pick;
     if(rooms.length)pick=rooms[Math.floor(Math.random()*rooms.length)];
     else{
-      // avvicinati a una stanza utile
-      var tg=ur.map(function(c){return c-12}),bd=1e9;
-      rc.forEach(function(n){var d=1e9;tg.forEach(function(t){var dx=VNP[n][0]-VNP[t][0],dy=VNP[n][1]-VNP[t][1];d=Math.min(d,dx*dx+dy*dy)});d+=Math.random()*400;if(d<bd){bd=d;pick=n}});
+      var tg=ur.map(function(c){return 256+c-12}),bd=1e9;
+      rc.forEach(function(n){var d=1e9,pn=vnPx(n);tg.forEach(function(t){var pt=vnPx(t),dx=pn[0]-pt[0],dy=pn[1]-pt[1];d=Math.min(d,dx*dx+dy*dy)});d+=Math.random()*300;if(d<bd){bd=d;pick=n}});
     }
     R.reduce({type:"move",id:id,n:pick});return;
   }
@@ -11046,36 +11083,75 @@ function tickVN(){
   }
   R.reduce({type:"end",id:id});
 }
+function vnPawn(x,y,si,sc,cur,me){
+  if(VNIMG.p[si])return '<g transform="translate('+x+' '+y+')"><g class="vnpw'+(cur?' cur':'')+'"><ellipse cx="0" cy="1" rx="'+(7*sc)+'" ry="'+(3*sc)+'" fill="#000" opacity=".35"/><image href="carte/vn_p'+si+'.webp" x="'+(-11*sc)+'" y="'+(-24*sc)+'" width="'+(22*sc)+'" height="'+(26*sc)+'"/></g></g>';
+  var c=VNSC[si];
+  return '<g transform="translate('+x+' '+y+') scale('+sc+')"><g class="vnpw'+(cur?' cur':'')+'"><ellipse cx="0" cy="1.6" rx="6.2" ry="2.4" fill="#000" opacity=".35"/><ellipse cx="0" cy="-.2" rx="5.2" ry="2.1" fill="'+c+'"/><path d="M-3.8 -.4Q-3.4 -6.4 0 -7Q3.4 -6.4 3.8 -.4Z" fill="'+c+'"/><circle cx="0" cy="-9.6" r="3.6" fill="'+c+'"/><ellipse cx="0" cy="-.2" rx="5.2" ry="2.1" fill="url(#vnpw)"/><path d="M-3.8 -.4Q-3.4 -6.4 0 -7Q3.4 -6.4 3.8 -.4Z" fill="url(#vnpw)"/><circle cx="0" cy="-9.6" r="3.6" fill="url(#vnpw)"/>'+(cur?'<circle cx="0" cy="-9.6" r="4.6" fill="none" stroke="#fff" stroke-width=".9"/>':'')+(me?'<circle cx="0" cy="-12.5" r="1.4" fill="#fff"/>':'')+'</g></g>';
+}
 function vnBoard(S,mine,rc){
-  var h='<svg class="vnsv" viewBox="0 0 360 360"><rect x="0" y="0" width="360" height="360" rx="14" class="vnbg"/>';
-  VNE.forEach(function(e,k){var a=VNP[e[0]],b=VNP[e[1]];h+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" class="vnrd"/>'});
-  [[0,8],[2,6]].forEach(function(p){var a=VNP[p[0]],b=VNP[p[1]];h+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" class="vnsc"/>'});
-  for(var i=0;i<9;i++){
-    var p=VNP[i];h+='<g><rect x="'+(p[0]-36)+'" y="'+(p[1]-36)+'" width="72" height="72" rx="9" class="vnrm'+(rc.indexOf(i)>=0?' rch':'')+'"/><text x="'+p[0]+'" y="'+(p[1]-24)+'" class="vnrt">'+VNR[i]+'</text></g>';
+  var Z=VNCS*16,h='<svg class="vnsv" viewBox="-3 -3 '+(Z+6)+' '+(Z+6)+'"><defs><radialGradient id="vnpw" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".45" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></radialGradient>'+
+  '<pattern id="vnpq" width="10.5" height="10.5" patternUnits="userSpaceOnUse"><path d="M0 0H10.5V10.5" fill="none" stroke="#000" stroke-opacity=".13" stroke-width=".7"/></pattern></defs>'+
+  '<rect x="-3" y="-3" width="'+(Z+6)+'" height="'+(Z+6)+'" rx="8" class="vnfr"/>';
+  var im=VNIMG.b;
+  if(im)h+='<image href="carte/vn_board.webp" x="0" y="0" width="'+Z+'" height="'+Z+'" preserveAspectRatio="none"/>';
+  else h+='<rect x="0" y="0" width="'+Z+'" height="'+Z+'" fill="#cfc7b6"/>';
+  for(var y=0;y<16;y++)for(var x=0;x<16;x++){if(vnRoomAt(x,y)>=0)continue;h+='<rect x="'+x*VNCS+'" y="'+y*VNCS+'" width="'+VNCS+'" height="'+VNCS+'" class="'+(im?'vngl':'vnce'+((x+y)%2?' b':''))+'"/>'}
+  for(var r=0;r<9;r++){
+    var m=VNRM[r],rx=m.x*VNCS,ry=m.y*VNCS,rw=4*VNCS;
+    if(!im){
+      h+='<rect x="'+rx+'" y="'+ry+'" width="'+rw+'" height="'+rw+'" rx="3" fill="'+VNRC[r]+'" class="vnrm"/><rect x="'+rx+'" y="'+ry+'" width="'+rw+'" height="'+rw+'" rx="3" fill="url(#vnpq)"/>';
+      h+='<text x="'+(rx+rw/2)+'" y="'+(ry+rw/2+10)+'" class="vnri">'+VNRE[r]+'</text>';
+    }
+    h+='<text x="'+(rx+rw/2)+'" y="'+(ry+9)+'" class="vnrt">'+VNR[r]+'</text>';
+    VNSIDES[r].forEach(function(sd){
+      var dx=sd==="r"?rx+rw-1.5:sd==="l"?rx-1.5:sd==="b"?rx+2*VNCS+2:rx+VNCS+2,dy=sd==="b"?ry+rw-1.5:sd==="t"?ry-1.5:sd==="r"?ry+VNCS+2:ry+2*VNCS+2;
+      var hz=sd==="b"||sd==="t";
+      h+='<rect x="'+dx+'" y="'+dy+'" width="'+(hz?VNCS-4:3)+'" height="'+(hz?3:VNCS-4)+'" rx="1" class="vndr"/>';
+    });
+    if(VNSEC[256+r]!==undefined)h+='<text x="'+(r%3===0?rx+rw-7:rx+7)+'" y="'+(ry+rw-4)+'" class="vnsx">⇄</text>';
   }
-  for(var n=9;n<VNP.length;n++){var q=VNP[n];h+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="6" class="vnnd'+(rc.indexOf(n)>=0?' rch':'')+'"/>'}
   var cnt={};
   S.sp.forEach(function(n,si){
-    var x=VNP[n][0],y=VNP[n][1];
-    if(n<9){var k=cnt[n]=(cnt[n]||0);x+=-18+(k%3)*18;y+=-6+Math.floor(k/3)*18;cnt[n]++}
     var pid=null;for(var id in S.sus)if(S.sus[id]===si)pid=id;
-    var cur=pid&&S.ord[S.cur]===pid,me=pid===ME.id;
-    h+='<g class="vnpw'+(cur?' cur':'')+(S.out[pid]?' out':'')+'"><circle cx="'+x+'" cy="'+y+'" r="8.5" fill="'+VNSC[si]+'" class="vnpc'+(me?' me':'')+'"/><text x="'+x+'" y="'+(y+3.2)+'" class="vnpi">'+VNSI[si]+'</text></g>';
+    var cur=pid&&S.ord[S.cur]===pid,me=pid===ME.id,p,x,y;
+    if(n>=256){var m=VNRM[n-256],k=cnt[n]=(cnt[n]||0);cnt[n]++;x=m.x*VNCS+16+(k%3)*26;y=m.y*VNCS+52+Math.floor(k/3)*22}
+    else{p=vnPx(n);x=p[0];y=p[1]+6}
+    h+=vnPawn(x,y,si,n>=256?1.25:1,cur,me).replace('class="vnpw','class="'+(S.out[pid]?'vnout ':'')+'vnpw');
   });
-  if(mine)rc.forEach(function(n){var q=VNP[n];h+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+(n<9?30:13)+'" class="vnhit" data-a="vn_mv" data-v="'+n+'"/>'});
+  rc.forEach(function(n){
+    if(n>=256){var m=VNRM[n-256];h+='<rect x="'+m.x*VNCS+'" y="'+m.y*VNCS+'" width="'+4*VNCS+'" height="'+4*VNCS+'" rx="3" class="vnrch" data-a="vn_mv" data-v="'+n+'"/>'}
+    else{var p=vnPx(n);h+='<rect x="'+(p[0]-VNCS/2)+'" y="'+(p[1]-VNCS/2)+'" width="'+VNCS+'" height="'+VNCS+'" class="vnch2" data-a="vn_mv" data-v="'+n+'"/>'}
+  });
   return h+'</svg>';
 }
 function vnSheet(R,S){
   var o=U.vno;if(!o)return "";
-  var mk=function(arr,key,sel,cls){return arr.map(function(c){var on=sel===c;return '<button class="vnch'+(on?' on':'')+'" data-a="vn_sel" data-v="'+key+':'+c+'">'+esc(vnCn(c))+'</button>'}).join("")};
+  var mk=function(arr,key,sel){return arr.map(function(c){var on=sel===c;return '<button class="vnch'+(on?' on':'')+'" data-a="vn_sel" data-v="'+key+':'+c+'">'+esc(vnCn(c))+'</button>'}).join("")};
   var head='<div class="cqmo"><div class="cqsh">',foot='</div></div>';
+  var tabs='<div class="vnr" style="margin-bottom:8px"><button class="btn sm'+(o==="note"?'':' o')+'" data-a="vn_note" style="margin:0">Taccuino</button><button class="btn sm'+(o==="hist"?'':' o')+'" data-a="vn_hist" style="margin:0">Ipotesi fatte</button><button class="btn o sm" data-a="vn_cl" style="margin:0;flex:none;width:44px">✕</button></div>';
   if(o==="note"){
-    var nt=U.vnn||{};
-    var grp=function(t,a,b){var r='<p class="hint" style="margin:10px 0 4px">'+t+'</p>';for(var c=a;c<b;c++){var own=S.hands[ME.id]&&S.hands[ME.id].indexOf(c)>=0,v=own?"✗":(nt[c]||"");r+='<button class="cqcd'+(own?'':'')+'" data-a="vn_nt" data-v="'+c+'"'+(own?' disabled':'')+'><span>'+esc(vnCn(c))+'</span><small style="font-size:18px;min-width:24px;text-align:right">'+(own?'🂠':v)+'</small></button>'}return r};
-    return head+'<h2 style="margin:0">Taccuino</h2><p class="sub" style="margin:2px 0">Tocca per segnare: ✓ ce l’ha qualcuno, ✗ è fuori gioco, ? dubbio. Le tue carte sono già escluse.</p>'+grp("Sospettati",0,6)+grp("Armi",6,12)+grp("Stanze",12,21)+'<button class="btn" data-a="vn_cl" style="margin-top:10px">Chiudi</button>'+foot;
+    var nt=U.vnn||{},tt=U.vnt||{};
+    var hd='<div class="vnth"><span></span>'+S.ord.map(function(id){var si=S.sus[id];return '<span class="vnpl" title="'+esc(R.name(id))+'" style="background:'+VNSC[si]+'">'+VNSI[si]+'</span>'}).join("")+'<span class="vnnt">Nota</span></div>';
+    var grp=function(t,a,b){
+      var r='<p class="hint" style="margin:10px 0 2px">'+t+'</p>'+hd;
+      for(var c=a;c<b;c++){
+        var mineC=S.hands[ME.id]&&S.hands[ME.id].indexOf(c)>=0;
+        r+='<div class="vntr'+(mineC?' mine':'')+'"><span class="vnn">'+esc(vnCn(c))+'</span>'+S.ord.map(function(id){
+          if(id===ME.id)return '<span class="vncl dis">'+(mineC?'●':'')+'</span>';
+          if(mineC)return '<span class="vncl dis">✗</span>';
+          var v=nt[c+":"+id]||"";return '<button class="vncl'+(v==="✓"?' y':v==="✗"?' n':v==="?"?' q':'')+'" data-a="vn_nt" data-v="'+c+':'+id+'">'+v+'</button>'}).join("")+
+          '<input class="vnin" data-vnt="'+c+'" maxlength="24" placeholder="…" value="'+esc(tt[c]||"")+'"></div>';
+      }
+      return r;
+    };
+    return head2(tabs)+'<p class="sub" style="margin:0 0 4px;font-size:12px">Tocca una casella per segnare ✓ ce l’ha, ✗ non ce l’ha, ? forse. Se ti mostrano una carta, si segna da sola. Le tue carte sono già escluse.</p>'+grp("Sospettati",0,6)+grp("Armi",6,12)+grp("Stanze",12,21)+'<p class="hint" style="margin:12px 0 2px">Appunti liberi</p><textarea class="vnta" id="vng" rows="4" placeholder="Scrivi qui i tuoi sospetti…">'+esc(U.vng||"")+'</textarea>'+foot;
+  }
+  if(o==="hist"){
+    var rows=S.hist.slice().reverse().map(function(x){return '<div class="vnhr"><b>'+esc(R.name(x.by))+'</b>: '+esc(VNS[x.s])+', '+esc(VNW[x.w-6])+', '+esc(VNR[x.r-12])+'<small>'+(x.rf?'smentita da '+esc(R.name(x.rf)):'nessuno ha potuto smentire')+'</small></div>'}).join("");
+    return head2(tabs)+(rows||'<p class="sub">Ancora nessuna ipotesi.</p>')+foot;
   }
   if(o==="hyp"){
-    var hy=U.vnh||{},pos=S.sp[S.sus[ME.id]];
+    var hy=U.vnh||{},pos=S.sp[S.sus[ME.id]]-256;
     return head+'<h2 style="margin:0">Ipotesi in '+VNR[pos]+'</h2><p class="hint">Sospettato</p><div class="vnchs">'+mk([0,1,2,3,4,5],"hs",hy.s)+'</div><p class="hint">Arma</p><div class="vnchs">'+mk([6,7,8,9,10,11],"hw",hy.w)+'</div><button class="btn" data-a="vn_hok"'+(hy.s>=0&&hy.w>=6?'':' disabled')+' style="margin-top:12px">Fai l’ipotesi</button><button class="btn o" data-a="vn_cl">Annulla</button>'+foot;
   }
   if(o==="acc"){
@@ -11083,17 +11159,18 @@ function vnSheet(R,S){
     return head+'<h2 style="margin:0">Accusa finale</h2><p class="sub" style="margin:2px 0">Se sbagli sei eliminato!</p><p class="hint">Colpevole</p><div class="vnchs">'+mk([0,1,2,3,4,5],"as",ac.s)+'</div><p class="hint">Arma</p><div class="vnchs">'+mk([6,7,8,9,10,11],"aw",ac.w)+'</div><p class="hint">Stanza</p><div class="vnchs">'+mk([12,13,14,15,16,17,18,19,20],"ar",ac.r)+'</div><button class="btn" data-a="vn_aok"'+(ac.s>=0&&ac.w>=6&&ac.r>=12?'':' disabled')+' style="margin-top:12px">Accuso!</button><button class="btn o" data-a="vn_cl">Annulla</button>'+foot;
   }
   return "";
+  function head2(t){return '<div class="cqmo"><div class="cqsh" style="max-height:88dvh">'+t}
 }
 function vnView(R,host){
   var S=R.S,hd=R.hdr("Villa Nebbia");
   if(!S.ord.length)return hd;
   var me=S.ord[S.cur],mine=me===ME.id&&S.phase==="play"&&!S.out[ME.id],pos=S.sp[S.sus[ME.id]];
-  var rc=[];if(mine&&S.st==="move")rc=vnReach(S,S.sp[S.sus[ME.id]],S.dv,S.sus[ME.id]);
+  var rc=[];if(mine&&S.st==="move")rc=vnReach(S,pos,S.dv,S.sus[ME.id]);
   var hand=(S.hands[ME.id]||[]).map(function(c){return '<span class="vnhc t'+(c<6?'s':c<12?'w':'r')+'">'+esc(vnCn(c))+'</span>'}).join("");
+  var strip='<div class="vnps">'+S.ord.map(function(id){var si=S.sus[id];return '<span class="vnpp'+(id===me?' on':'')+(S.out[id]?' dead':'')+'" style="--c:'+VNSC[si]+'"><i></i>'+esc(R.name(id))+'<small>'+S.hands[id].length+'</small></span>'}).join("")+'</div>';
   var info='<div class="vninfo"><b>'+esc(R.name(me))+'</b> · '+VNS[S.sus[me]]+(S.dd&&(S.st==="move")?' · 🎲 '+S.dd[0]+' + '+S.dd[1]+' = '+S.dv:'')+'<div class="vnlg">'+esc(S.log||"")+'</div></div>';
   var btn="";
   if(S.phase==="over"){
-    var sol=R.H&&R.H.sol;
     var w=S.winner;return hd+'<h2 style="text-align:center">'+(w?esc(R.name(w))+' risolve il caso!':'Caso irrisolto')+'</h2><p class="sub mid">'+esc(S.log)+'</p>'+(S.acc&&S.acc.by?'<p class="sub mid">Accusa: '+VNS[S.acc.s]+', '+VNW[S.acc.w-6].toLowerCase()+', '+VNR[S.acc.r-12]+'</p>':'')+vnBoard(S,false,[])+'<div class="grow"></div>'+(host?'<button class="btn" data-a="vn_rematch">Nuova partita</button>':'<p class="sub">In attesa dell’host…</p>')+'<button class="btn o" data-a="vn_leave">Torna alla home</button>';
   }
   if(S.out[ME.id])btn='<p class="sub mid" style="margin:6px 0">Sei stato eliminato: continui a smentire gli altri.</p>';
@@ -11103,18 +11180,19 @@ function vnView(R,host){
     btn='<div class="vnseen">'+esc(R.name(S.sh.from))+' ti mostra:<b>'+esc(vnCn(S.sh.card))+'</b></div><button class="btn" data-a="vn_seen">Ho visto</button>';
   }else if(mine){
     if(S.st==="roll"){
-      btn='<div class="vnr"><button class="btn" data-a="vn_roll">🎲 Tira i dadi</button>'+(pos<9?'<button class="btn o" data-a="vn_stay">Resta qui</button>':'')+(VNSEC[pos]!==undefined?'<button class="btn o" data-a="vn_sec">Passaggio segreto</button>':'')+'</div>';
+      btn='<div class="vnr"><button class="btn" data-a="vn_roll">🎲 Tira i dadi</button>'+(pos>=256?'<button class="btn o" data-a="vn_stay">Resta qui</button>':'')+(VNSEC[pos]!==undefined?'<button class="btn o" data-a="vn_sec">Passaggio segreto</button>':'')+'</div>';
     }else if(S.st==="move")btn='<p class="sub mid" style="margin:6px 0">Tocca una casella evidenziata</p>';
     else if(S.st==="act")btn='<div class="vnr"><button class="btn" data-a="vn_hyp">Fai un’ipotesi</button><button class="btn o" data-a="vn_end">Fine turno</button></div>';
     else if(S.st==="act2"||S.st==="act3")btn='<div class="vnr"><button class="btn o" data-a="vn_end">Fine turno</button></div>';
-    if(["roll","act","act2","act3"].indexOf(S.st)>=0)btn+='<button class="btn o sm" data-a="vn_acc" style="margin-top:6px;border-color:#e5484d;color:#ff8a8a">Accusa finale</button>';
+    if(["roll","act","act2","act3"].indexOf(S.st)>=0)btn+='<button class="mtbk" data-a="vn_acc" style="margin:8px auto 0;display:block">Accusa finale</button>';
   }else if(S.phase==="play"&&!btn)btn='<p class="sub mid" style="margin:6px 0">Aspetta il tuo turno…</p>';
-  return '<div class="vng">'+hd+vnBoard(S,mine&&S.st==="move",rc)+info+'<div class="vnbt">'+btn+'</div><div class="vnhd"><div class="vnhs">'+hand+'</div><button class="btn o sm" data-a="vn_note" style="width:auto;flex:none;margin:0">📝 Taccuino</button></div></div>'+vnSheet(R,S);
+  return '<div class="vng">'+hd+strip+vnBoard(S,mine&&S.st==="move",rc)+info+'<div class="vnbt">'+btn+'</div><div class="vnhd"><div class="vnhs">'+hand+'</div><button class="btn o sm" data-a="vn_note" style="width:auto;flex:none;margin:0">📝 Taccuino</button></div></div>'+vnSheet(R,S);
 }
 VN.click_=VN.click;
 VN.click=function(a,b){
   if(VN.click_(a,b))return true;
   var S=VN.S,v=b.dataset.v;
+  var keep=function(){var sh=document.querySelector(".cqsh"),st=sh?sh.scrollTop:0;render();sh=document.querySelector(".cqsh");if(sh)sh.scrollTop=st};
   switch(a){
     case "vn_roll":VN.send("roll");return true;
     case "vn_stay":VN.send("stay");return true;
@@ -11122,20 +11200,26 @@ VN.click=function(a,b){
     case "vn_end":VN.send("end");return true;
     case "vn_mv":VN.send("move",{n:+v});return true;
     case "vn_show":VN.send("show",{c:+v});return true;
-    case "vn_seen":if(S.sh&&S.sh.to===ME.id){U.vnn=U.vnn||{};U.vnn[S.sh.card]="✓"}VN.send("seen");return true;
+    case "vn_seen":if(S.sh&&S.sh.to===ME.id){U.vnn=U.vnn||{};U.vnn[S.sh.card+":"+S.sh.from]="✓"}VN.send("seen");return true;
     case "vn_hyp":U.vnh={s:-1,w:-1};U.vno="hyp";render();return true;
     case "vn_acc":U.vna={s:-1,w:-1,r:-1};U.vno="acc";render();return true;
     case "vn_note":U.vno="note";render();return true;
+    case "vn_hist":U.vno="hist";render();return true;
     case "vn_cl":U.vno=null;render();return true;
     case "vn_sel":var p=v.split(":"),n=+p[1];
       if(p[0]==="hs")U.vnh.s=n;else if(p[0]==="hw")U.vnh.w=n;else if(p[0]==="as")U.vna.s=n;else if(p[0]==="aw")U.vna.w=n;else U.vna.r=n;
       render();return true;
     case "vn_hok":if(U.vnh.s>=0&&U.vnh.w>=6){VN.send("hyp",{s:U.vnh.s,w:U.vnh.w});U.vno=null;render()}return true;
     case "vn_aok":if(U.vna.s>=0&&U.vna.w>=6&&U.vna.r>=12){VN.send("acc",{s:U.vna.s,w:U.vna.w,r:U.vna.r});U.vno=null;render()}return true;
-    case "vn_nt":var c=+v;U.vnn=U.vnn||{};var cyc={"":"✓","✓":"✗","✗":"?","?":""};U.vnn[c]=cyc[U.vnn[c]||""];render();return true;
+    case "vn_nt":U.vnn=U.vnn||{};var cyc={"":"✓","✓":"✗","✗":"?","?":""};U.vnn[v]=cyc[U.vnn[v]||""];keep();return true;
   }
   return false;
 };
+document.addEventListener("input",function(e){
+  var t=e.target;if(!t||!t.dataset)return;
+  if(t.dataset.vnt!==undefined){U.vnt=U.vnt||{};U.vnt[t.dataset.vnt]=t.value}
+  else if(t.id==="vng")U.vng=t.value;
+});
 
 /* ===== MATTONE ===== */
 var MTG=["#8b5a3c","#7cc7e8","#e056a0","#f08c2b","#e5484d","#f2d12a","#2fb36d","#2f5fd0"];
