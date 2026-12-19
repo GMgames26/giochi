@@ -326,7 +326,7 @@ html:has(#app.sc),html:has(#app.sc) body{background:#0d3a2e}
 .dvlg{font-size:12px;color:var(--mu);text-align:center;margin-top:8px;min-height:16px}
 #app.lm{--bg:#10202b;--sf:#183040;--bd:#2a4a60;--ac:#ffd166;--on:#2b1d00;background:#10202b}
 .lmgrid{display:grid;gap:7px;width:100%;max-width:420px;margin:10px auto 0}
-.lmt{aspect-ratio:1;border:0;border-radius:12px;background:#22435a;transition:background .15s,transform .15s}
+.lmt{aspect-ratio:1;border:0;border-radius:12px;background:#22435a;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .lmt.lit{background:#ffd166;box-shadow:0 0 18px #ffd16688}
 .lmt.ok{background:#34d399}
 .lmt.bad{background:#ef4444}
@@ -910,7 +910,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="19/12 · 17:00";
+var APPV="19/12 · 17:20";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -10786,21 +10786,27 @@ function vLMGame(){
   }
   var hearts="";for(var h=0;h<3;h++)hearts+=h<LM.lives?"❤️":"🖤";
   var msg=LM.ph==="show"?"Memorizza le tessere!":LM.ph==="play"?"Tocca le tessere che si sono illuminate ("+Object.keys(LM.ok).length+"/"+LM.tg.length+")":"Partita finita";
-  return topbar(back("go","lmh"),'<b>Livello '+LM.lv+'</b> &nbsp; '+hearts)+'<p class="sub mid" style="margin:8px 0">'+msg+'</p><div class="lmgrid" style="grid-template-columns:repeat('+n+',1fr)">'+t+'</div>'+
+  return topbar(back("go","lmh"),'<span id="lmh1"><b>Livello '+LM.lv+'</b> &nbsp; '+hearts+'</span>')+'<p id="lmm" class="sub mid" style="margin:8px 0">'+msg+'</p><div class="lmgrid" style="grid-template-columns:repeat('+n+',1fr)">'+t+'</div>'+
   (LM.ph==="end"?'<div class="mid" style="margin-top:16px"><h2 style="margin:0">Hai raggiunto il livello '+LM.lv+'</h2><p class="sub">Record: livello '+LM.best+'</p></div><button class="btn" data-a="lm_new">Rigioca</button><button class="btn o" data-a="go" data-v="lmh">Indietro</button>':'');
 }
 document.addEventListener("click",function(e){
   var b=e.target.closest("[data-a]");if(!b||b.disabled)return;
   var a=b.dataset.a;if(a.indexOf("lm_")!==0)return;
   if(a==="lm_new"){LM.lives=3;lmStart(1);return}
-  if(a==="lm_t"&&LM.ph==="play"){
-    var i=+b.dataset.v;if(LM.ok[i]||LM.bad[i])return;
-    if(LM.tg.indexOf(i)>=0){LM.ok[i]=1;
-      if(Object.keys(LM.ok).length>=LM.tg.length){LM.ph="done";render();clearTimeout(LM.tm);LM.tm=setTimeout(function(){if(U.screen==="lmg")lmStart(LM.lv+1)},700);return}
-    }else{LM.bad[i]=1;LM.lives--;
-      if(LM.lives<=0){LM.ph="end";if(LM.lv>LM.best){LM.best=LM.lv;ls("gdp_lmb",String(LM.best))}}}
-    render();
-  }
+});
+function lmHud(){
+  var hh="";for(var h=0;h<3;h++)hh+=h<LM.lives?"❤️":"🖤";
+  var a=document.getElementById("lmh1"),m=document.getElementById("lmm");
+  if(a)a.innerHTML='<b>Livello '+LM.lv+'</b> &nbsp; '+hh;
+  if(m)m.textContent="Tocca le tessere che si sono illuminate ("+Object.keys(LM.ok).length+"/"+LM.tg.length+")";
+}
+document.addEventListener("pointerdown",function(e){
+  var b=e.target.closest&&e.target.closest('[data-a="lm_t"]');if(!b||b.disabled||LM.ph!=="play")return;
+  var i=+b.dataset.v;if(LM.ok[i]||LM.bad[i])return;
+  if(LM.tg.indexOf(i)>=0){LM.ok[i]=1;b.className="lmt ok";lmHud();
+    if(Object.keys(LM.ok).length>=LM.tg.length){LM.ph="done";clearTimeout(LM.tm);LM.tm=setTimeout(function(){if(U.screen==="lmg")lmStart(LM.lv+1)},500)}
+  }else{LM.bad[i]=1;LM.lives--;b.className="lmt bad";lmHud();
+    if(LM.lives<=0){LM.ph="end";if(LM.lv>LM.best){LM.best=LM.lv;ls("gdp_lmb",String(LM.best))}render()}}
 });
 /* ===== LUPI ===== */
 var LPR={lupo:{n:"Lupo",e:"🐺",d:"Ogni notte i lupi scelgono chi sbranare. Di giorno fingi di essere un abitante. Vinci quando i lupi sono tanti quanti gli altri."},
