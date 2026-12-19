@@ -297,6 +297,33 @@ html:has(#app.sc),html:has(#app.sc) body{background:#0d3a2e}
 @keyframes tnp{to{transform:scale(1.05)}}
 .tncs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
 .tncs button{min-height:56px;border:0;border-radius:14px;color:#fff;font-size:16px;font-weight:800;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+#app.dv{--bg:#241c36;--sf:#31264a;--bd:#4a3b6e;--tx:#f3eefb;--mu:#b3a6d1;--ac:#ffb347;--on:#2b1700;height:100dvh;min-height:0;overflow:hidden;padding:calc(34px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom))}
+.dvg{display:flex;flex-direction:column;height:100%;min-height:0}
+.dvsb{flex:none;display:flex;flex-direction:column;gap:5px;margin-bottom:8px}
+.dvsc{border:1.5px solid var(--bd);border-radius:12px;padding:5px 10px}
+.dvsc.on{border-color:var(--ac)}
+.dvt{display:flex;justify-content:space-between;font-size:13px;font-weight:700}
+.dvbar{height:5px;border-radius:3px;background:#3d3158;margin-top:4px;overflow:hidden}
+.dvbar i{display:block;height:100%;background:var(--ac)}
+.dvinfo{flex:none;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.dvinfo small{display:block;color:var(--mu);font-size:11px}
+.dvinfo b{font-size:16px}
+.dvrp{text-align:right}.dvrp b{font-size:30px;color:var(--ac);line-height:1}
+.dvrd{flex:none;font-size:12px;color:var(--mu);margin:4px 0 8px}
+.dvbd{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.dvh{font-size:13px;color:var(--mu);margin:0;text-align:center}
+.dvph{display:flex;gap:12px;align-items:center;text-align:left;width:100%;border:1.5px solid var(--bd);background:var(--sf);color:var(--tx);border-radius:14px;padding:12px;font-size:15px;font-weight:600}
+.dvph b{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;color:#2b1700;background:#7dd3a0}
+.dvph.l2 b{background:#ffd166}.dvph.l3 b{background:#ff7a7a}
+.dvbig{background:var(--sf);border:1.5px solid var(--bd);border-radius:18px;padding:22px 14px;font-size:22px;font-weight:800;text-align:center;line-height:1.25}
+.dvbig.sm{font-size:16px;padding:14px;font-weight:700}
+.dvbolt{background:var(--sf);border:1.5px solid var(--bd);border-radius:16px;padding:18px 14px;text-align:center;display:flex;flex-direction:column;gap:6px;font-size:28px}
+.dvbolt b{font-size:17px}.dvbolt span{font-size:14px;color:var(--mu)}
+.dvfoot{flex:none}
+.dvr{display:flex;gap:8px;margin-top:8px}
+.dvr .btn{margin-top:0;flex:1}
+.dvno{background:#c0392b!important;color:#fff!important}.dvok{background:#2fa36b!important;color:#fff!important}
+.dvlg{font-size:12px;color:var(--mu);text-align:center;margin-top:8px;min-height:16px}
 #app.pk{--bg:#1b6a4c;--sf:#14573d;--bd:#2f8a66;--tx:#f3f8f4;--mu:#a6d4c0;--ac:#f2c14e;--on:#2a1d00;background:#1b6a4c;height:100dvh;min-height:0;overflow:hidden;padding:calc(34px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom))}
 html:has(#app.pk),html:has(#app.pk) body{background:#1b6a4c}
 .pkr{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0}
@@ -876,7 +903,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="19/12 · 15:30";
+var APPV="19/12 · 16:00";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -922,7 +949,7 @@ function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionSt
 var LOGO8='<svg class="logo8" viewBox="0 0 170 170" role="img" aria-label="Sal8"><rect width="170" height="170" rx="36" fill="#1f2a44"/><text x="28" y="62" font-size="44" fill="#fdf6e6" font-weight="700" style="font-family:Quicksand,sans-serif">Sal</text><g transform="rotate(-8 124 46)"><rect x="102" y="24" width="44" height="44" rx="10" fill="#fdf6e6"/><text x="124" y="62" text-anchor="middle" font-size="44" fill="#1f2a44" font-weight="700" style="font-family:Quicksand,sans-serif">8</text></g><rect x="30" y="86" width="110" height="62" rx="16" fill="#d98e2c"/><rect x="38" y="91" width="45" height="32" rx="11" fill="#f4b860"/><rect x="87" y="91" width="45" height="32" rx="11" fill="#f4b860"/><rect x="30" y="118" width="53" height="22" rx="8" fill="#f9c97a"/><rect x="87" y="118" width="53" height="22" rx="8" fill="#f9c97a"/><rect x="24" y="136" width="122" height="12" rx="6" fill="#c07a22"/><rect x="14" y="98" width="28" height="48" rx="13" fill="#e8a23c"/><rect x="128" y="98" width="28" height="48" rx="13" fill="#e8a23c"/><rect x="18" y="101" width="20" height="9" rx="4.5" fill="#f4b860"/><rect x="132" y="101" width="20" height="9" rx="4.5" fill="#f4b860"/><rect x="30" y="148" width="9" height="11" rx="2.5" fill="#c07a22"/><rect x="131" y="148" width="9" height="11" rx="2.5" fill="#c07a22"/></svg>';
 var OWN_SALT="sal8-v1",OWN_HASH="2c9b49469ce2be91f0a0a25765eebc6bd8b309ff4fed16f71ff2fdb0b4db7051";
 var OWN=false;try{OWN=localStorage.getItem("gdp_own")===OWN_HASH}catch(e){}
-var GC2={"trg-":"M0","cnq-":"Q0","tnt-":"R0"};
+var GC2={"trg-":"M0","cnq-":"Q0","tnt-":"R0","dvc-":"T0"};
 var GCL={"bur-":"4","mac-":"5","imp-":"A","ncc-":"B","tab-":"C","s40-":"D","bri-":"E","wor-":"F","sca-":"G","dam-":"H","for-":"J","tri-":"K","nav-":"L","gob-":"M","sap-":"N","skb-":"P","idv-":"Q","ldd-":"R","sco-":"S","tre-":"T","set-":"U","mem-":"V","hgm-":"W","lup-":"X","pro-":"Y","mop-":"Z","cup-":"2","say-":"3","yog-":"6","mis-":"7","agt-":"8","wav-":"9","tvb-":"I","rnk-":"O","cer-":"1","vis-":"0"};
 var ME={id:ss("gdp_id")||rid(),name:(ls("gdp_name")||"").slice(0,12)};
 ss("gdp_id",ME.id);
@@ -1137,7 +1164,7 @@ function vHub(){
   '<button class="gm pink" data-a="go" data-v="rkh"><i class="ti ti-list-numbers"></i><div><b>Ranking</b><span>Metti 5 cose in ordine: gli altri indovinano la tua classifica</span></div></button>'+
   '<button class="gm pink" data-a="go" data-v="qzh"><i class="ti ti-bolt"></i><div><b>Il Cervellone</b><span>Quiz a risposta rapida: più sei veloce, più punti fai</span></div></button>'+
   '<button class="gm pink" data-a="go" data-v="vsh"><i class="ti ti-photo"></i><div><b>Visioni</b><span>Un indizio, tante immagini: scopri quale carta è quella giusta</span></div></button>'+
-  '<button class="gm pink" data-a="go" data-v="mkh"><i class="ti ti-hourglass"></i><div><b>Tre giri</b><span>Due squadre, le stesse carte in tre modi: parole, una parola, mimo</span></div></button>'+'<button class="gm pink" data-a="go" data-v="cqh"><i class="ti ti-world"></i><div><b>Conquista</b><span>Conquista il mondo: rinforzi, dadi, carte e obiettivi segreti</span></div></button>'+'<button class="gm pink" data-a="go" data-v="tnh"><i class="ti ti-palette"></i><div><b>Tinte</b><span>Colore, numero o carta speciale: svuota la mano per primo</span></div></button>'+
+  '<button class="gm pink" data-a="go" data-v="mkh"><i class="ti ti-hourglass"></i><div><b>Tre giri</b><span>Due squadre, le stesse carte in tre modi: parole, una parola, mimo</span></div></button>'+'<button class="gm pink" data-a="go" data-v="cqh"><i class="ti ti-world"></i><div><b>Conquista</b><span>Conquista il mondo: rinforzi, dadi, carte e obiettivi segreti</span></div></button>'+'<button class="gm pink" data-a="go" data-v="tnh"><i class="ti ti-palette"></i><div><b>Tinte</b><span>Colore, numero o carta speciale: svuota la mano per primo</span></div></button>'+'<button class="gm pink" data-a="go" data-v="dvh"><i class="ti ti-hand-finger"></i><div><b>Uno, due, tre</b><span>A coppie: dite la stessa parola nello stesso momento</span></div></button>'+
   '<button class="gm gold" data-a="go" data-v="pkh"><i class="ti ti-spade"></i><div><b>Poker Roguelike</b><span>Da solo: mani di poker, amuleti, boss, 8 tavoli</span></div></button>'+
   '<button class="gm gold" data-a="go" data-v="sch"><i class="ti ti-cards"></i><div><b>Scopa Roguelike</b><span>Da solo: prese, portafortuna, boss, 8 tavoli</span></div></button>'+
   '<button class="gm pink" data-a="go" data-v="tav"><i class="ti ti-users"></i><div><b>In coppia</b><span>Scacchi, Dama, Forza 4, Tris, Gobblet, Battaglia navale</span></div></button>'+
@@ -1265,7 +1292,7 @@ function render(){
   if(U.screen==="car"){preDeck("n");preDeck("f")}else if(U.screen.indexOf("bri")===0)preDeck("n");else if(U.screen.indexOf("s40")===0||/^(bu|mv)[hnjrg]$/.test(U.screen)||/^pk[hgr]$/.test(U.screen))preDeck("f");
   if(!OWN&&!GATE_OK.test(U.screen))U.screen=U.err?"gsj":"gst";
   var app=$("#app");app.className=U.screen==="hub"?"":(U.screen.indexOf("ncc")===0?"ncc":(U.screen.indexOf("tab")===0?"tab":((U.screen.indexOf("car")===0||U.screen.indexOf("s40")===0||U.screen.indexOf("bri")===0||U.screen.indexOf("cg")===0)?"car":(U.screen.indexOf("wor")===0?"wor":(U.screen==="tav"||/^tv/.test(U.screen)?"tav":"imp")))));
-  if(U.screen.indexOf("sd")===0)app.className="sd";else if(/^sk[hnjrg]$/.test(U.screen))app.className="sk";if(/^id[hnjrg]$/.test(U.screen))app.className="idv";if(/^ld[hnjrg]$/.test(U.screen))app.className="ld";if(/^mm[hnjrg]$/.test(U.screen))app.className="mm";if(/^hg[hnjrg]$/.test(U.screen))app.className="hg";if(/^pb[hnjrg]$/.test(U.screen))app.className="pb";if(/^mp[hnjrg]$/.test(U.screen))app.className="mp";if(/^sy[hnjrg]$/.test(U.screen))app.className="sy";if(/^(bu|mv)[hnjrg]$/.test(U.screen))app.className="car";if(/^yg[hnjrg]$/.test(U.screen))app.className="yg";if(/^cp[hnjrg]$/.test(U.screen))app.className="cp";if(/^lp[hnjrg]$/.test(U.screen))app.className="lp";if(/^sc[hgra]$/.test(U.screen))app.className="sc";if(/^pk[hgr]$/.test(U.screen))app.className="pk";if(/^cn[hnjrg]$/.test(U.screen))app.className="cn";if(/^wv[hnjrg]$/.test(U.screen))app.className="wv";if(/^tl[hnjrg]$/.test(U.screen))app.className="tl";if(/^rk[hnjrg]$/.test(U.screen))app.className="rk";if(/^qz[hnjrg]$/.test(U.screen))app.className="qz";if(/^vs[hnjrg]$/.test(U.screen))app.className="vs";if(/^mk[hnjrg]$/.test(U.screen))app.className="mk";if(/^cq[hnjrg]$/.test(U.screen))app.className="cq";if(/^tn[hnjrg]$/.test(U.screen))app.className="tn";if(/^rc[hg]$/.test(U.screen))app.className="rc";if(/^mi[hnjrg]$/.test(U.screen))app.className="mi";
+  if(U.screen.indexOf("sd")===0)app.className="sd";else if(/^sk[hnjrg]$/.test(U.screen))app.className="sk";if(/^id[hnjrg]$/.test(U.screen))app.className="idv";if(/^ld[hnjrg]$/.test(U.screen))app.className="ld";if(/^mm[hnjrg]$/.test(U.screen))app.className="mm";if(/^hg[hnjrg]$/.test(U.screen))app.className="hg";if(/^pb[hnjrg]$/.test(U.screen))app.className="pb";if(/^mp[hnjrg]$/.test(U.screen))app.className="mp";if(/^sy[hnjrg]$/.test(U.screen))app.className="sy";if(/^(bu|mv)[hnjrg]$/.test(U.screen))app.className="car";if(/^yg[hnjrg]$/.test(U.screen))app.className="yg";if(/^cp[hnjrg]$/.test(U.screen))app.className="cp";if(/^lp[hnjrg]$/.test(U.screen))app.className="lp";if(/^sc[hgra]$/.test(U.screen))app.className="sc";if(/^pk[hgr]$/.test(U.screen))app.className="pk";if(/^cn[hnjrg]$/.test(U.screen))app.className="cn";if(/^wv[hnjrg]$/.test(U.screen))app.className="wv";if(/^tl[hnjrg]$/.test(U.screen))app.className="tl";if(/^rk[hnjrg]$/.test(U.screen))app.className="rk";if(/^qz[hnjrg]$/.test(U.screen))app.className="qz";if(/^vs[hnjrg]$/.test(U.screen))app.className="vs";if(/^mk[hnjrg]$/.test(U.screen))app.className="mk";if(/^cq[hnjrg]$/.test(U.screen))app.className="cq";if(/^tn[hnjrg]$/.test(U.screen))app.className="tn";if(/^dv[hnjrg]$/.test(U.screen))app.className="dv";if(/^rc[hg]$/.test(U.screen))app.className="rc";if(/^mi[hnjrg]$/.test(U.screen))app.className="mi";
   try{var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute("content",app.className==="sc"?"#0d3a2e":(app.className==="pk"?"#1b6a4c":"#1f2a44"))}catch(e){}if(/^su[hg]$/.test(U.screen))app.className="su"+(SUC.theme==="chiaro"?" sul":"");if(U.screen==="gst"||U.screen==="gsj")app.className="";if(/^sk/.test(U.screen))skLoad();
   var h="";
   switch(U.screen){
@@ -1290,7 +1317,7 @@ function render(){
     case "tlh":h=TL.vHome();break;case "tln":h=TL.vNew();break;case "tlj":h=TL.vJoin();break;case "tlr":h=TL.vRules();break;case "tlg":h=TL.vGame();break;
     case "rkh":h=RK.vHome();break;case "rkn":h=RK.vNew();break;case "rkj":h=RK.vJoin();break;case "rkr":h=RK.vRules();break;case "rkg":h=RK.vGame();break;
     case "qzh":h=QZ.vHome();break;case "qzn":h=QZ.vNew();break;case "qzj":h=QZ.vJoin();break;case "qzr":h=QZ.vRules();break;case "qzg":h=QZ.vGame();break;
-    case "vsh":h=VS.vHome();break;case "vsn":h=VS.vNew();break;case "vsj":h=VS.vJoin();break;case "vsr":h=VS.vRules();break;case "vsg":h=VS.vGame();break;case "tnh":h=TN.vHome();break;case "tnn":h=TN.vNew();break;case "tnj":h=TN.vJoin();break;case "tnr":h=TN.vRules();break;case "tng":h=TN.vGame();break;case "cqh":h=CQ.vHome();break;case "cqn":h=CQ.vNew();break;case "cqj":h=CQ.vJoin();break;case "cqr":h=CQ.vRules();break;case "cqg":h=CQ.vGame();break;case "mkh":h=MK.vHome();break;case "mkn":h=MK.vNew();break;case "mkj":h=MK.vJoin();break;case "mkr":h=MK.vRules();break;case "mkg":h=MK.vGame();break;
+    case "vsh":h=VS.vHome();break;case "vsn":h=VS.vNew();break;case "vsj":h=VS.vJoin();break;case "vsr":h=VS.vRules();break;case "vsg":h=VS.vGame();break;case "dvh":h=DV.vHome();break;case "dvn":h=DV.vNew();break;case "dvj":h=DV.vJoin();break;case "dvr":h=DV.vRules();break;case "dvg":h=DV.vGame();break;case "tnh":h=TN.vHome();break;case "tnn":h=TN.vNew();break;case "tnj":h=TN.vJoin();break;case "tnr":h=TN.vRules();break;case "tng":h=TN.vGame();break;case "cqh":h=CQ.vHome();break;case "cqn":h=CQ.vNew();break;case "cqj":h=CQ.vJoin();break;case "cqr":h=CQ.vRules();break;case "cqg":h=CQ.vGame();break;case "mkh":h=MK.vHome();break;case "mkn":h=MK.vNew();break;case "mkj":h=MK.vJoin();break;case "mkr":h=MK.vRules();break;case "mkg":h=MK.vGame();break;
     case "pkh":h=vPKHome();break;case "pkg":h=vPKGame();break;case "pkr":h=vPKRules();break;case "suh":h=vSUHome();break;case "sug":h=vSUGame();break;case "sch":h=vSCHome();break;case "scg":h=vSCGame();break;case "scr":h=vSCRules();break;case "sca":h=vSCAch();break;
     case "ldh":h=vLDHome();break;case "ldn":h=vLDNew();break;case "ldj":h=vLDJoin();break;case "ldr":h=vLDRules();break;case "ldg":h=vLDGame();break;
     case "skh":h=vSKHome();break;case "skn":h=vSKNew();break;case "skj":h=vSKJoin();break;case "skr":h=vSKRules();break;case "skg":h=vSKGame();break;
@@ -1304,7 +1331,7 @@ function render(){
   if(fk!==null){var ne=document.querySelector('.crin[data-ri="'+fk+'"]');if(ne){ne.focus();try{ne.setSelectionRange(fp,fp)}catch(er){}}}
 }
 function tick(){
-  tickN();tickT();tickK();tickB();tickW();tickG();tickC();tickS();tickSK();tickI();tickL();tickMM();tickHG();tickLP();tickPB();tickMP();tickSY();tickYG();tickMV();tickBU();tickCP();tickSU();tickMI();tickCN();tickWV();tickTL();tickRK();tickQZ();tickVS();tickMK();tickCQ();tickTN();
+  tickN();tickT();tickK();tickB();tickW();tickG();tickC();tickS();tickSK();tickI();tickL();tickMM();tickHG();tickLP();tickPB();tickMP();tickSY();tickYG();tickMV();tickBU();tickCP();tickSU();tickMI();tickCN();tickWV();tickTL();tickRK();tickQZ();tickVS();tickMK();tickCQ();tickTN();tickDV();
   if(!G||G.phase!=="discuss")return;
   var left=Math.max(0,Math.round((G.endsAt+skew-Date.now())/1000));
   var e=$("#tm");if(e)e.textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");
@@ -10504,6 +10531,212 @@ TN.click=function(a,b){
   return false;
 };
 
+/* ===== UNO DUE TRE (DV) ===== */
+var DVC=[
+["Il colore della neve","Un frutto che si mangia d’estate","Qualcosa che si trova in quasi tutte le borse"],
+["Chi fra di noi arriva sempre in ritardo?","Chi fra di noi sopravvivrebbe meglio su un’isola deserta?","Chi fra di noi diventerebbe famoso per una figuraccia?"],
+["Il contrario di caldo","Un lavoro in cui si indossa la divisa","Una cosa da non dire mai al primo appuntamento"],
+["La capitale d’Italia","Una città europea da vedere almeno una volta","Un posto dove non andresti mai in vacanza"],
+["Il giorno dopo il lunedì","Un giorno della settimana che non sopporti","Qualcosa da fare di domenica pomeriggio"],
+["Il suono che fa il gatto","Un animale che fa paura a molti","Un animale che inizia con la lettera C e non è un cane"],
+["Il numero che viene dopo il nove","Un numero che porta sfortuna","Un numero che c’è sulla tua carta d’identità… o quasi"],
+["Un frutto giallo","Un condimento per la pasta","Un ingrediente che non metteresti mai nella pizza"],
+["Chi fra di noi cucina meglio?","Chi fra di noi litiga più spesso con il navigatore?","Chi fra di noi potrebbe vivere senza telefono per un mese?"],
+["Il mare che bagna la Sicilia","Una montagna famosa","Una cosa che si porta in spiaggia"],
+["Un mezzo di trasporto con due ruote","Un oggetto che si trova in ogni cucina","Un oggetto che hai in casa e non usi mai"],
+["Il contrario di giorno","Un mese dell’anno che ami","Qualcosa che si fa solo di notte"],
+["La squadra di calcio più amata in Italia","Un calciatore famoso","Una cosa che dice sempre il tifoso al bar"],
+["Il piatto più famoso di Napoli","Un dolce tipico italiano","Un cibo che ti fa tornare bambino"],
+["Chi fra di noi dà i consigli peggiori?","Chi fra di noi si offende più facilmente?","Chi fra di noi ha il segreto più imbarazzante?"],
+["Il colore del semaforo che vuol dire stop","Un colore che sta bene a tutti","Un colore che non metteresti mai addosso"],
+["Una stagione calda","Una cosa che si fa a Capodanno","Una promessa che si fa e non si mantiene mai"],
+["La parte del corpo con cui si cammina","Una parte del corpo che si nota subito di una persona","La parte del corpo che ti fa più male il giorno dopo la palestra"],
+["Il frutto che cade in testa a Newton","Un frutto che sembra un altro","Un frutto che ti piace e a tutti gli altri no"],
+["Una cosa che si accende con un interruttore","Qualcosa che si trova in bagno","Qualcosa che si compra e poi si butta subito"],
+["Chi fra di noi è il più pigro?","Chi fra di noi fa più selfie?","Chi fra di noi sarebbe il primo a perdere la testa in un film horror?"],
+["Il verso del cane","Un animale che vive nel mare","Un animale che vorresti come amico"],
+["Una cosa che si legge","Un libro che tutti hanno letto a scuola","Una cosa che si finge di aver letto"],
+["Un colore della bandiera italiana","Una cosa che si vede solo in Italia","Un luogo comune sugli italiani"],
+["Il numero di giorni di una settimana","Un lavoro che faresti gratis","Un lavoro che non faresti nemmeno per un milione"],
+["Chi fra di noi è il più simpatico?","Chi fra di noi mentirebbe meglio?","Chi fra di noi sarebbe il peggior coinquilino?"],
+["Una bevanda calda","Una bevanda da aperitivo","Una bevanda che fa davvero male"],
+["Il dolce che si spegne con le candeline","Un regalo che nessuno vuole","Il peggior regalo di Natale"],
+["Un colore dell’arcobaleno","Un fiore","Una pianta che non riesci a tenere in vita"],
+["Il verso del gallo","Un animale da fattoria","Un animale che non è quello che sembra"],
+["Un sapore","Una spezia","Una cosa che sa di niente"],
+["Chi fra di noi avrebbe più successo in televisione?","Chi fra di noi si perderebbe in una città nuova?","Chi fra di noi cambierebbe più volte idea sul menu?"],
+["Un mezzo che vola","Un posto dove si aspetta","Una cosa che si fa in coda"],
+["Il cognome di Totò","Una canzone che tutti conoscono","Un cantante che ti vergogni di ascoltare"],
+["Il colore della banana","Il colore di una cosa che si mangia e non te lo aspetti","Un colore che hai sul telefono"],
+["Una cosa che si usa per scrivere","Qualcosa che si perde sempre","Qualcosa che hai in tasca in questo momento"],
+["Un sport con la palla","Uno sport che non si capisce","Uno sport che faresti alle Olimpiadi"],
+["Chi fra di noi risponde sempre tardi ai messaggi?","Chi fra di noi mette più like?","Chi fra di noi ha più foto nel telefono?"],
+["Il frutto da cui si fa il vino","Un tipo di formaggio","Qualcosa che sta bene con il formaggio"],
+["Una parte della casa","Una stanza che usi sempre","Una stanza che non ti serve a niente"],
+["La stagione dopo l’inverno","Una festa dell’anno","Una festa che non meriterebbe di esistere"],
+["Un cartone animato","Una cosa che guardavi da bambino","Una cosa che da piccolo ti faceva paura"],
+["Un tipo di scarpa","Un capo che si mette in estate","Un capo di abbigliamento che non metterai mai più"],
+["Un mestiere antico","Un lavoro che fanno i genitori","Un lavoro che ti piacerebbe provare per un giorno"],
+["Chi fra di noi parla di più?","Chi fra di noi ascolta meglio?","Chi fra di noi non riesce a stare zitto durante un film?"],
+["Una cosa che si fa a letto","Una cosa che si fa in bagno","Una cosa che fai quando credi che nessuno ti guardi"],
+["Il verso della mucca","Un animale che dorme tanto","Un animale che sarebbe un ottimo capo"],
+["Una cosa che si mette sul pane","Un cibo che si mangia con le mani","Un cibo che non dovrebbe esistere"],
+["Un oggetto che serve per aprire","Qualcosa che si rompe facilmente","Un oggetto che avresti dovuto buttare anni fa"],
+["Una città di mare","Un’isola","Un paese dove vivresti volentieri"],
+["Un animale con la lana","Un animale con i colori","Un animale con il quale non faresti a cambio di vita"],
+["Qualcosa di dolce","Qualcosa di salato","Qualcosa di amaro che mangi lo stesso"],
+["Chi fra di noi si addormenta per primo al cinema?","Chi fra di noi paga sempre all’ultimo?","Chi fra di noi guida peggio?"],
+["Il nome di un mese","Il nome di una nota musicale","Il nome di un personaggio storico"],
+["Un tipo di pasta","Un sugo","Un nome di pasta che nessuno sa pronunciare"],
+["Una cosa che si trova in cielo","Una cosa che si trova sul fondo del mare","Una cosa che si trova sotto il letto"],
+["Il contrario di grande","Il contrario di allegro","Il contrario di cortese"]
+];
+var DVF=[
+["Chi va a Roma perde la…","Il re degli animali","Un frutto rosso con il nocciolo","Un tipo di pasta lunga"],
+["Il colore del latte","Un animale che fa «muuu»","Una verdura arancione che mangiano i conigli","La città che chiamano Serenissima"],
+["Chi dorme non piglia…","Il contrario di notte","L’animale che porta la cicogna… in una storia","Uno strumento con i tasti bianchi e neri"],
+["L’acqua è…","Il giorno dopo la domenica","Il frutto che dà il vino","Un mese con meno di 30 giorni"],
+["Meglio un uovo oggi che una gallina…","Il satellite della Terra","Un mare tra Italia e Croazia","Un cantautore italiano"],
+["Il sole sorge a…","Il metallo di cui è fatto l’anello di nozze","Il capoluogo della Lombardia","Una pasta ripiena"],
+["Chi ben comincia è a metà dell’…","Il numero dopo il dodici","Il contrario di salita","Un fiume italiano"],
+["Una mela al giorno toglie il medico di…","La capitale della Francia","Il colore della banana matura","Un animale che vive nel Polo Nord"],
+["Non è tutto oro quel che…","Il piatto con pomodoro e mozzarella","Il pianeta dopo la Terra","Un dolce con il caffè e il mascarpone"],
+["Il mattino ha l’oro in…","Il metallo che attira la calamita","Il numero dei giorni di una settimana","Una montagna italiana"],
+["L’appetito vien mangiando, la sete…","Il contrario di sopra","Il verso del leone","Un pesce che si mangia in scatola"],
+["Natale con i tuoi, Pasqua con chi…","Il cibo del cane","Il giorno di Capodanno","Il tipo di albero dei pinoli"],
+["Chi trova un amico trova un…","Il sale è di colore…","Il capoluogo del Piemonte","Un animale che costruisce dighe"],
+["Il lupo perde il pelo ma non il…","Il figlio della pecora","Il numero dei lati di un triangolo","Una città con la torre pendente"],
+["Tra il dire e il fare c’è di mezzo il…","L’opposto di bianco","Il nome della moglie di Adamo","Un tipo di scarpa da ginnastica"],
+["Chi la fa l’aspetti: lo dice il…","La stagione delle foglie che cadono","Il mestiere di chi cura i denti","Uno strumento a sei corde"],
+["Can che abbaia non…","Il colore della neve","Il numero dopo il venti","Un colore dell’arcobaleno"],
+["A caval donato non si guarda in…","Il contrario di dentro","La capitale della Spagna","Un cibo che si mangia a Pasqua"],
+["Ride bene chi ride…","Il colore del carbone","Il mese di Ferragosto","Un attrezzo per inchiodare"],
+["Il fumo negli occhi, il rosso della…","L’uccello che fa «cucù»","Il giorno di Natale","Un vegetale che fa piangere quando si taglia"],
+["L’erba del vicino è sempre più…","Il frutto di colore arancione che dà il succo","Il numero di ruote di un’auto","Un animale con la gobba"],
+["Una rondine non fa…","Il contrario di aperto","Il nome del primo uomo","Un cibo di forma rotonda con il buco"],
+["Moglie e buoi dei paesi…","La stagione con il caldo","Il nome del pianeta con gli anelli","Uno sport con la racchetta"],
+["Rosso di sera, bel tempo si…","Il contrario di lungo","Il colore dell’erba","Il lavoro di chi fa il pane"]
+];
+var DV=mkRoom({k:"dv",g:"dv",pfx:"dvc-",pm:10,min:4,icon:"ti-hand-finger",title:"Uno, due, tre",sub:"A coppie: dite la stessa parola, insieme",cfg0:{win:10},
+  newH:function(){return {dn:[],db:[],botAt:0}},
+  newS:function(){return {pairs:[],sc:[],pi:0,rc:0,rd:"",st:"",ct:"n",ci:0,lv:0,wi:0,R:0,rn:0,rno:1,winner:-1,log:""}},
+  chips:function(S){return '<span class="chip">si vince a '+S.cfg.win+' punti</span>'},
+  newView:function(R){return '<p class="sub">Servono giocatori in numero pari (da 4 a 10): si gioca a coppie. Il telefono pesca le carte e segna i punti, si risponde a voce.</p><p class="hint">Punti per vincere</p>'+R.seg("win",[7,10,15],function(v){return v})},
+  rules:['Si gioca <b>a coppie</b>. A turno una coppia fa il suo round, mentre un giocatore di un’altra coppia legge le carte e tiene il telefono.','Il lettore legge ad alta voce le <b>3 frasi</b> della carta: facile (1 punto), media (2) e difficile (3). La coppia sceglie quale giocare, <b>senza vedere la carta</b>.','La coppia dice «1, 2, 3» e subito dopo il 3 dice la risposta <b>nello stesso momento</b>. Se la parola è uguale, il lettore preme «Uguali» e i punti si sommano al round.','Dopo ogni carta giusta la coppia può <b>fermarsi</b> e mettere al sicuro i punti del round, oppure <b>rischiare</b> un’altra carta.','Se sbagliate, il round finisce e perdete tanti punti quanto vale la carta (ma mai più di quelli presi nel round). Se sbagliate <b>alla prima carta</b>, perdete 1 punto dal totale.','Le <b>carte fulmine</b> hanno 4 frasi brevi di una parola ciascuna, una dopo l’altra. Se le indovinate tutte e 4 prendete 1 punto, altrimenti niente e il round finisce.','Vince la prima coppia che arriva al punteggio stabilito (di solito 10).'],
+  start:function(R){
+    var S=R.S,H=R.H,n=S.players.length;
+    if(n%2){toast("Servono giocatori in numero pari");return}
+    var ids=shuffle(S.players.map(function(p){return p.id}));S.pairs=[];S.sc=[];
+    for(var i=0;i<n;i+=2){S.pairs.push([ids[i],ids[i+1]]);S.sc.push(0)}
+    H.dn=shuffle(DVC.map(function(x,i){return i}));H.db=shuffle(DVF.map(function(x,i){return i}));
+    S.pi=0;S.rc=0;S.rno=1;S.winner=-1;S.phase="play";dvBegin(R);
+  },
+  act:function(R,a,host){dvAct(R,a,host)},
+  view:function(R,host){return dvView(R,host)},
+  reset:function(){}
+});
+function dvDraw(R){
+  var S=R.S,H=R.H;
+  if(Math.random()<.2){if(!H.db.length)H.db=shuffle(DVF.map(function(x,i){return i}));S.ct="b";S.ci=H.db.pop()}
+  else{if(!H.dn.length)H.dn=shuffle(DVC.map(function(x,i){return i}));S.ct="n";S.ci=H.dn.pop()}
+  S.st="pick";S.lv=0;S.wi=0;
+}
+function dvBegin(R){
+  var S=R.S,P=S.pairs[S.pi],oth=[];
+  S.players.forEach(function(p){if(P.indexOf(p.id)<0)oth.push(p.id)});
+  S.rd=oth[S.rc%oth.length];S.rc++;S.R=0;S.rn=0;
+  dvDraw(R);S.log="Round "+S.rno+": tocca a "+R.name(P[0])+" e "+R.name(P[1]);R.H.botAt=Date.now()+1500;R.bump();
+}
+function dvBank(R){
+  var S=R.S;S.sc[S.pi]+=S.R;S.R=0;
+  if(S.sc[S.pi]>=S.cfg.win){S.winner=S.pi;S.phase="over";S.log="Vince la coppia "+R.name(S.pairs[S.pi][0])+" e "+R.name(S.pairs[S.pi][1])+"!";R.bump();return}
+  S.pi=(S.pi+1)%S.pairs.length;S.rno++;dvBegin(R);
+}
+function dvAct(R,a,host){
+  var S=R.S,H=R.H;if(S.phase!=="play")return;
+  if(a.id!==S.rd&&!(host&&a.type==="skip"))return;
+  H.botAt=Date.now()+900+Math.random()*500;
+  switch(a.type){
+    case "pick":if(S.st==="pick"&&S.ct==="n"&&(a.v===1||a.v===2||a.v===3)){S.lv=a.v;S.st="ask";R.bump()}return;
+    case "bolt":if(S.st==="pick"&&S.ct==="b"){S.st="word";S.wi=0;R.bump()}return;
+    case "ok":
+      if(S.st==="ask"){S.R+=S.lv;S.rn++;S.st="next";S.log="Uguali! +"+S.lv+" nel round";R.bump()}
+      else if(S.st==="word"){S.wi++;if(S.wi>=4){S.R+=1;S.rn++;S.st="next";S.log="Fulmine completo! +1 nel round"}R.bump()}
+      return;
+    case "no":
+      if(S.st==="ask"){
+        if(S.rn===0){S.sc[S.pi]=Math.max(0,S.sc[S.pi]-1);S.log="Sbagliato alla prima carta: -1 punto"}
+        else{var l=Math.min(S.lv,S.R);S.R-=l;S.log="Sbagliato: -"+l+" punti nel round"}
+        dvBank(R);
+      }else if(S.st==="word"){S.log="Fulmine sbagliato: niente punti";dvBank(R)}
+      return;
+    case "more":if(S.st==="next"){dvDraw(R);R.bump()}return;
+    case "stop":if(S.st==="next"){S.log="Si fermano e salvano "+S.R+" punti";dvBank(R)}return;
+    case "skip":S.log="Round saltato";dvBank(R);return;
+  }
+}
+function tickDV(){
+  var R=DV,S=R.S;if(!S||!R.isHost()||S.phase!=="play"||Date.now()<R.H.botAt)return;
+  var pl=R.pl(S.rd);if(!pl||!pl.bot)return;
+  var t=null,r=Math.random();
+  if(S.st==="pick")t=S.ct==="b"?{type:"bolt"}:{type:"pick",v:1+Math.floor(r*3)};
+  else if(S.st==="ask")t={type:r<.62?"ok":"no"};
+  else if(S.st==="word")t={type:r<.8?"ok":"no"};
+  else if(S.st==="next")t={type:(S.R>=3||r<.35)?"stop":"more"};
+  if(t){t.id=S.rd;R.reduce(t)}
+}
+function dvPn(R,P){return esc(R.name(P[0]))+' &amp; '+esc(R.name(P[1]))}
+function dvView(R,host){
+  var S=R.S,hd=R.hdr("Uno, due, tre");
+  if(!S.pairs.length)return hd;
+  if(S.phase==="over"){
+    var rows=S.pairs.map(function(P,i){return '<div class="pl'+(i===S.winner?' on':'')+'"><span>'+dvPn(R,P)+'</span><span><b>'+S.sc[i]+'</b></span></div>'}).join("");
+    return hd+'<h2 style="text-align:center">Vincono '+dvPn(R,S.pairs[S.winner])+'!</h2><p class="sub mid">Dopo '+S.rno+' round</p>'+rows+'<div class="grow"></div>'+(host?'<button class="btn" data-a="dv_rematch">Nuova partita</button>':'<p class="sub">In attesa dell’host…</p>')+'<button class="btn o" data-a="dv_leave">Torna alla home</button>';
+  }
+  var P=S.pairs[S.pi],inP=P.indexOf(ME.id)>=0,isRd=S.rd===ME.id;
+  var sb=S.pairs.map(function(Q,i){var w=Math.min(100,S.sc[i]/S.cfg.win*100);return '<div class="dvsc'+(i===S.pi?' on':'')+'"><div class="dvt"><span>'+dvPn(R,Q)+'</span><b>'+S.sc[i]+'</b></div><div class="dvbar"><i style="width:'+w+'%"></i></div></div>'}).join("");
+  var info='<div class="dvinfo"><div><small>Round '+S.rno+' · gioca</small><b>'+dvPn(R,P)+'</b></div><div class="dvrp"><small>punti del round</small><b>'+S.R+'</b></div></div><div class="dvrd">Legge le carte: <b>'+esc(R.name(S.rd))+'</b>'+(isRd?' (tu)':'')+'</div>';
+  var body="",btn="";
+  var phrase=S.ct==="n"?(S.st==="ask"?DVC[S.ci][S.lv-1]:""):(S.st==="word"?DVF[S.ci][S.wi]:"");
+  if(isRd){
+    if(S.st==="pick"&&S.ct==="n"){
+      body='<p class="dvh">Leggi le 3 frasi: la coppia sceglie e tu tocchi quella scelta</p>'+[1,2,3].map(function(v){return '<button class="dvph l'+v+'" data-a="dv_pick" data-v="'+v+'"><b>'+v+'</b><span>'+esc(DVC[S.ci][v-1])+'</span></button>'}).join("");
+    }else if(S.st==="pick"){
+      body='<div class="dvbolt">⚡<b>Carta fulmine</b><span>4 frasi in fila, una parola ciascuna. Se le indovinano tutte: 1 punto, altrimenti niente.</span></div>';btn='<button class="btn" data-a="dv_bolt">Inizia</button>';
+    }else if(S.st==="ask"||S.st==="word"){
+      body=(S.st==="word"?'<p class="dvh">⚡ Fulmine · frase '+(S.wi+1)+' di 4</p>':'<p class="dvh">Leggi la frase · vale '+S.lv+(S.lv===1?' punto':' punti')+'</p>')+'<div class="dvbig">'+esc(phrase)+'</div><p class="dvh">La coppia dice 1-2-3 e risponde insieme</p>';
+      btn='<button class="btn dvno" data-a="dv_no">Diverse ✗</button><button class="btn dvok" data-a="dv_ok">Uguali ✓</button>';
+    }else{
+      body='<div class="dvbolt"><b>Giusto! Nel round: '+S.R+(S.R===1?' punto':' punti')+'</b><span>Chiedi alla coppia: si ferma e salva i punti, oppure rischia un’altra carta?</span></div>';
+      btn='<button class="btn o" data-a="dv_more">Un’altra carta</button><button class="btn" data-a="dv_stop">Si ferma: salva '+S.R+'</button>';
+    }
+  }else{
+    var msg;
+    if(S.st==="pick")msg=inP?'Ascoltate le 3 frasi e scegliete: facile (1), media (2) o difficile (3).':esc(R.name(S.rd))+' sta leggendo le frasi alla coppia.';
+    else if(S.st==="ask"||S.st==="word")msg=inP?'Dite «1, 2, 3» e poi la risposta, insieme!':'La coppia sta per rispondere…';
+    else msg=inP?'Vi fermate o rischiate un’altra carta? Ditelo a '+esc(R.name(S.rd))+'.':'La coppia decide se fermarsi o rischiare.';
+    body='<div class="dvbolt">'+(inP?'<b>Non guardate lo schermo</b>':'<b>Si gioca dal vivo</b>')+'<span>'+msg+'</span></div>';
+    if(!inP&&(S.st==="ask"||S.st==="word"))body+='<div class="dvbig sm">'+esc(phrase)+'</div>';
+  }
+  var hs=host&&!isRd?'<button class="btn o sm" style="margin-top:6px" data-a="dv_skip">Salta il round</button>':'';
+  return '<div class="dvg">'+hd+'<div class="dvsb">'+sb+'</div>'+info+'<div class="dvbd">'+body+'</div><div class="dvfoot">'+(btn?'<div class="dvr">'+btn+'</div>':'')+'<div class="dvlg">'+esc(S.log||"")+'</div>'+hs+'</div></div>';
+}
+DV.click_=DV.click;
+DV.click=function(a,b){
+  if(DV.click_(a,b))return true;
+  var v=+b.dataset.v;
+  switch(a){
+    case "dv_pick":DV.send("pick",{v:v});return true;
+    case "dv_bolt":DV.send("bolt");return true;
+    case "dv_ok":DV.send("ok");return true;
+    case "dv_no":DV.send("no");return true;
+    case "dv_more":DV.send("more");return true;
+    case "dv_stop":DV.send("stop");return true;
+    case "dv_skip":DV.send("skip");return true;
+  }
+  return false;
+};
+
 /* ===== LUPI ===== */
 var LPR={lupo:{n:"Lupo",e:"🐺",d:"Ogni notte i lupi scelgono chi sbranare. Di giorno fingi di essere un abitante. Vinci quando i lupi sono tanti quanti gli altri."},
   contadino:{n:"Contadino",e:"🧑‍🌾",d:"Non hai poteri. Ascolta, ragiona e vota per scoprire i lupi."},
@@ -11896,7 +12129,7 @@ function ownHash(pw){
 }
 function monOpen(){if(!OWN)return;monClose();var d=document.createElement("div");d.id="monov";d.style.cssText="position:fixed;inset:0;z-index:99999;background:#070912;display:flex;flex-direction:column";d.innerHTML='<div style="flex:none;padding:max(8px,env(safe-area-inset-top,0px)) 12px 6px;display:flex;align-items:center;background:#070912;border-bottom:1px solid #26356f"><button data-a="mon_close" style="background:none;border:1px solid #26356f;color:#e2e8ff;border-radius:10px;padding:6px 12px;font:600 14px system-ui">← Sal8</button></div><iframe src="monarca/index.html" style="flex:1;width:100%;border:0;background:#070912"></iframe>';document.body.appendChild(d)}
 function monClose(){var d=document.getElementById("monov");if(d)d.remove()}
-var GATE_OK=/^(gst|gsj|game|ncc-game|tab-game|s40-game|bri-game|wor-game|tvg|cgg|sdg|skg|idg|ldg|mmg|hgg|lpg|pbg|mpg|cpg|syg|bug|mvg|ygg|mig|cng|wvg|tlg|rkg|qzg|vsg|mkg|cqg|tng)$/;
+var GATE_OK=/^(gst|gsj|game|ncc-game|tab-game|s40-game|bri-game|wor-game|tvg|cgg|sdg|skg|idg|ldg|mmg|hgg|lpg|pbg|mpg|cpg|syg|bug|mvg|ygg|mig|cng|wvg|tlg|rkg|qzg|vsg|mkg|cqg|tng|dvg)$/;
 function vGate(){
   return '<div style="height:12px"></div><h1 style="margin:0;text-align:center">'+LOGO8+'</h1><p class="sub" style="text-align:center">Giochi da fare con gli amici, ognuno dal proprio telefono</p>'+
   '<p class="hint" style="margin-top:14px">Sei il creatore?</p><input class="inp" id="ac" type="password" placeholder="Codice di accesso" value="'+esc(U.ac||"")+'" autocomplete="off" autocapitalize="off">'+
@@ -11918,7 +12151,7 @@ function gJoin(){
   U.code=code;U.err="";
   Object.keys(GBK).forEach(function(k){if(GBK[k].pfx===pfx)U.tg=k});
   Object.keys(CGK).forEach(function(k){if(CGK[k].pfx===pfx)U.cg=k});
-  var J={"tnt-":function(){TN.join()},"cnq-":function(){CQ.join()},"imp-":joinGame,"ncc-":joinN,"tab-":joinT,"s40-":joinK,"bri-":joinB,"wor-":joinW,"sap-":joinS,"skb-":joinSK,"idv-":joinI,"ldd-":joinL,"mem-":function(){MM.join()},"hgm-":function(){HG.join()},"lup-":function(){LP.join()},"pro-":function(){PB.join()},"mop-":function(){MP.join()},"cup-":function(){CP.join()},"say-":function(){SY.join()},"bur-":function(){BU.join()},"mac-":function(){MV.join()},"yog-":function(){YG.join()},"mis-":function(){MI.join()},"agt-":function(){CN.join()},"wav-":function(){WV.join()},"tvb-":function(){TL.join()},"rnk-":function(){RK.join()},"cer-":function(){QZ.join()},"vis-":function(){VS.join()},"trg-":function(){MK.join()}};
+  var J={"dvc-":function(){DV.join()},"tnt-":function(){TN.join()},"cnq-":function(){CQ.join()},"imp-":joinGame,"ncc-":joinN,"tab-":joinT,"s40-":joinK,"bri-":joinB,"wor-":joinW,"sap-":joinS,"skb-":joinSK,"idv-":joinI,"ldd-":joinL,"mem-":function(){MM.join()},"hgm-":function(){HG.join()},"lup-":function(){LP.join()},"pro-":function(){PB.join()},"mop-":function(){MP.join()},"cup-":function(){CP.join()},"say-":function(){SY.join()},"bur-":function(){BU.join()},"mac-":function(){MV.join()},"yog-":function(){YG.join()},"mis-":function(){MI.join()},"agt-":function(){CN.join()},"wav-":function(){WV.join()},"tvb-":function(){TL.join()},"rnk-":function(){RK.join()},"cer-":function(){QZ.join()},"vis-":function(){VS.join()},"trg-":function(){MK.join()}};
   var f=J[pfx]||(GBK&&Object.keys(GBK).some(function(k){return GBK[k].pfx===pfx})?joinG:joinC);
   f();
 }
