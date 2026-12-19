@@ -324,6 +324,13 @@ html:has(#app.sc),html:has(#app.sc) body{background:#0d3a2e}
 .dvr .btn{margin-top:0;flex:1}
 .dvno{background:#c0392b!important;color:#fff!important}.dvok{background:#2fa36b!important;color:#fff!important}
 .dvlg{font-size:12px;color:var(--mu);text-align:center;margin-top:8px;min-height:16px}
+#app.lm{--bg:#10202b;--sf:#183040;--bd:#2a4a60;--ac:#ffd166;--on:#2b1d00;background:#10202b}
+.lmgrid{display:grid;gap:7px;width:100%;max-width:420px;margin:10px auto 0}
+.lmt{aspect-ratio:1;border:0;border-radius:12px;background:#22435a;transition:background .15s,transform .15s}
+.lmt.lit{background:#ffd166;box-shadow:0 0 18px #ffd16688}
+.lmt.ok{background:#34d399}
+.lmt.bad{background:#ef4444}
+.lmt:disabled{opacity:1}
 #app.pk{--bg:#1b6a4c;--sf:#14573d;--bd:#2f8a66;--tx:#f3f8f4;--mu:#a6d4c0;--ac:#f2c14e;--on:#2a1d00;background:#1b6a4c;height:100dvh;min-height:0;overflow:hidden;padding:calc(34px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom))}
 html:has(#app.pk),html:has(#app.pk) body{background:#1b6a4c}
 .pkr{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0}
@@ -903,7 +910,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="19/12 · 16:30";
+var APPV="19/12 · 17:00";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -1141,7 +1148,7 @@ var HCAT=[
  {id:"car",ic:"ti-cards",cl:"gold",n:"Carte",d:"Scala 40, Burraco, Briscola, Tinte e altri",g:["car","tnh"]},
  {id:"str",ic:"ti-chess",cl:"viol",n:"Strategia e tavolo",d:"Conquista, Perudo, scacchi, memory",g:["cqh","ldh","tav","mmh"]},
  {id:"qz",ic:"ti-bolt",cl:"mint",n:"Quiz e logica",d:"Rapidità e cervello",g:["qzh","suh"]},
- {id:"sol",ic:"ti-user",cl:"coral",n:"Da solo",d:"Roguelike e giochi in single player",g:["mon_open","rch","pkh","sch"]}
+ {id:"sol",ic:"ti-user",cl:"coral",n:"Da solo",d:"Roguelike e giochi in single player",g:["mon_open","rch","lmh","pkh","sch"]}
 ];
 function hubBtns(){
   var h='<button class="gm mint" data-a="go" data-v="imp"><i class="ti ti-mask"></i><div><b>Impostore</b><span>Scopri chi non conosce la parola</span></div></button>'+
@@ -1163,6 +1170,7 @@ function hubBtns(){
   '<button class="gm coral" data-a="go" data-v="hgh"><i class="ti ti-skull"></i><div><b>Impiccato</b><span>Uno sceglie la parola, gli altri la indovinano</span></div></button>'+
   '<button class="gm sky" data-a="go" data-v="suh"><i class="ti ti-numbers"></i><div><b>Sudoku</b><span>3 livelli, appunti, massimo 3 errori</span></div></button>'+
   '<button class="gm viol" data-a="mon_open"><i class="ti ti-ghost-2"></i><div><b>Monarca delle Ombre</b><span>Da solo: gioco a turni, evoca ombre e sali di livello</span></div></button>'+
+  '<button class="gm mint" data-a="go" data-v="lmh"><i class="ti ti-bulb"></i><div><b>Lampi</b><span>Da solo: memorizza le tessere che si illuminano e toccale</span></div></button>'+
   '<button class="gm sky" data-a="go" data-v="rch"><i class="ti ti-puzzle"></i><div><b>Rompicapo</b><span>Da solo: 30 livelli misti di logica, deduzione e gesti</span></div></button>'+
   '<button class="gm coral" data-a="go" data-v="mih"><i class="ti ti-search"></i><div><b>Misteri di gruppo</b><span>Da 3 a 20: nessuno vede tutto, risolvete il caso insieme</span></div></button>'+
   '<button class="gm viol" data-a="go" data-v="cnh"><i class="ti ti-spy"></i><div><b>Agenti segreti</b><span>Rossi contro Blu: un indizio, tante parole da scoprire (stile Codenames)</span></div></button>'+
@@ -1311,7 +1319,7 @@ function render(){
   if(U.screen==="car"){preDeck("n");preDeck("f")}else if(U.screen.indexOf("bri")===0)preDeck("n");else if(U.screen.indexOf("s40")===0||/^(bu|mv)[hnjrg]$/.test(U.screen)||/^pk[hgr]$/.test(U.screen))preDeck("f");
   if(!OWN&&!GATE_OK.test(U.screen))U.screen=U.err?"gsj":"gst";
   var app=$("#app");app.className=U.screen==="hub"?"":(U.screen.indexOf("ncc")===0?"ncc":(U.screen.indexOf("tab")===0?"tab":((U.screen.indexOf("car")===0||U.screen.indexOf("s40")===0||U.screen.indexOf("bri")===0||U.screen.indexOf("cg")===0)?"car":(U.screen.indexOf("wor")===0?"wor":(U.screen==="tav"||/^tv/.test(U.screen)?"tav":"imp")))));
-  if(U.screen.indexOf("sd")===0)app.className="sd";else if(/^sk[hnjrg]$/.test(U.screen))app.className="sk";if(/^id[hnjrg]$/.test(U.screen))app.className="idv";if(/^ld[hnjrg]$/.test(U.screen))app.className="ld";if(/^mm[hnjrg]$/.test(U.screen))app.className="mm";if(/^hg[hnjrg]$/.test(U.screen))app.className="hg";if(/^pb[hnjrg]$/.test(U.screen))app.className="pb";if(/^mp[hnjrg]$/.test(U.screen))app.className="mp";if(/^sy[hnjrg]$/.test(U.screen))app.className="sy";if(/^(bu|mv)[hnjrg]$/.test(U.screen))app.className="car";if(/^yg[hnjrg]$/.test(U.screen))app.className="yg";if(/^cp[hnjrg]$/.test(U.screen))app.className="cp";if(/^lp[hnjrg]$/.test(U.screen))app.className="lp";if(/^sc[hgra]$/.test(U.screen))app.className="sc";if(/^pk[hgr]$/.test(U.screen))app.className="pk";if(/^cn[hnjrg]$/.test(U.screen))app.className="cn";if(/^wv[hnjrg]$/.test(U.screen))app.className="wv";if(/^tl[hnjrg]$/.test(U.screen))app.className="tl";if(/^rk[hnjrg]$/.test(U.screen))app.className="rk";if(/^qz[hnjrg]$/.test(U.screen))app.className="qz";if(/^vs[hnjrg]$/.test(U.screen))app.className="vs";if(/^mk[hnjrg]$/.test(U.screen))app.className="mk";if(/^cq[hnjrg]$/.test(U.screen))app.className="cq";if(/^tn[hnjrg]$/.test(U.screen))app.className="tn";if(/^dv[hnjrg]$/.test(U.screen))app.className="dv";if(/^rc[hg]$/.test(U.screen))app.className="rc";if(/^mi[hnjrg]$/.test(U.screen))app.className="mi";
+  if(U.screen.indexOf("sd")===0)app.className="sd";else if(/^sk[hnjrg]$/.test(U.screen))app.className="sk";if(/^id[hnjrg]$/.test(U.screen))app.className="idv";if(/^ld[hnjrg]$/.test(U.screen))app.className="ld";if(/^mm[hnjrg]$/.test(U.screen))app.className="mm";if(/^hg[hnjrg]$/.test(U.screen))app.className="hg";if(/^pb[hnjrg]$/.test(U.screen))app.className="pb";if(/^mp[hnjrg]$/.test(U.screen))app.className="mp";if(/^sy[hnjrg]$/.test(U.screen))app.className="sy";if(/^(bu|mv)[hnjrg]$/.test(U.screen))app.className="car";if(/^yg[hnjrg]$/.test(U.screen))app.className="yg";if(/^cp[hnjrg]$/.test(U.screen))app.className="cp";if(/^lp[hnjrg]$/.test(U.screen))app.className="lp";if(/^sc[hgra]$/.test(U.screen))app.className="sc";if(/^pk[hgr]$/.test(U.screen))app.className="pk";if(/^cn[hnjrg]$/.test(U.screen))app.className="cn";if(/^wv[hnjrg]$/.test(U.screen))app.className="wv";if(/^tl[hnjrg]$/.test(U.screen))app.className="tl";if(/^rk[hnjrg]$/.test(U.screen))app.className="rk";if(/^qz[hnjrg]$/.test(U.screen))app.className="qz";if(/^vs[hnjrg]$/.test(U.screen))app.className="vs";if(/^mk[hnjrg]$/.test(U.screen))app.className="mk";if(/^cq[hnjrg]$/.test(U.screen))app.className="cq";if(/^tn[hnjrg]$/.test(U.screen))app.className="tn";if(/^lm[hg]$/.test(U.screen))app.className="lm";if(/^dv[hnjrg]$/.test(U.screen))app.className="dv";if(/^rc[hg]$/.test(U.screen))app.className="rc";if(/^mi[hnjrg]$/.test(U.screen))app.className="mi";
   try{var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute("content",app.className==="sc"?"#0d3a2e":(app.className==="pk"?"#1b6a4c":"#1f2a44"))}catch(e){}if(/^su[hg]$/.test(U.screen))app.className="su"+(SUC.theme==="chiaro"?" sul":"");if(U.screen==="gst"||U.screen==="gsj")app.className="";if(/^sk/.test(U.screen))skLoad();
   var h="";
   switch(U.screen){
@@ -1329,7 +1337,7 @@ function render(){
     case "buh":h=BU.vHome();break;case "bun":h=BU.vNew();break;case "buj":h=BU.vJoin();break;case "bur":h=BU.vRules();break;case "bug":h=BU.vGame();break;case "mvh":h=MV.vHome();break;case "mvn":h=MV.vNew();break;case "mvj":h=MV.vJoin();break;case "mvr":h=MV.vRules();break;case "mvg":h=MV.vGame();break;case "ygh":h=YG.vHome();break;case "ygn":h=YG.vNew();break;case "ygj":h=YG.vJoin();break;case "ygr":h=YG.vRules();break;case "ygg":h=YG.vGame();break;case "syh":h=SY.vHome();break;case "syn":h=SY.vNew();break;case "syj":h=SY.vJoin();break;case "syr":h=SY.vRules();break;case "syg":h=SY.vGame();break;case "mph":h=MP.vHome();break;case "mpn":h=MP.vNew();break;case "mpj":h=MP.vJoin();break;case "mpr":h=MP.vRules();break;case "mpg":h=MP.vGame();break;
     case "cph":h=CP.vHome();break;case "cpn":h=CP.vNew();break;case "cpj":h=CP.vJoin();break;case "cpr":h=CP.vRules();break;case "cpg":h=CP.vGame();break;
     case "pbh":h=PB.vHome();break;case "pbn":h=PB.vNew();break;case "pbj":h=PB.vJoin();break;case "pbr":h=PB.vRules();break;case "pbg":h=PB.vGame();break;
-    case "rch":h=vRCHome();break;case "rcg":h=vRCGame();break;
+    case "lmh":h=vLMHome();break;case "lmg":h=vLMGame();break;case "rch":h=vRCHome();break;case "rcg":h=vRCGame();break;
     case "mih":h=MI.vHome();break;case "min":h=MI.vNew();break;case "mij":h=MI.vJoin();break;case "mir":h=MI.vRules();break;case "mig":h=MI.vGame();break;
     case "cnh":h=CN.vHome();break;case "cnn":h=CN.vNew();break;case "cnj":h=CN.vJoin();break;case "cnr":h=CN.vRules();break;case "cng":h=CN.vGame();break;
     case "wvh":h=WV.vHome();break;case "wvn":h=WV.vNew();break;case "wvj":h=WV.vJoin();break;case "wvr":h=WV.vRules();break;case "wvg":h=WV.vGame();break;
@@ -10757,6 +10765,43 @@ DV.click=function(a,b){
   return false;
 };
 
+/* ===== LAMPI ===== */
+var LM={lv:1,lives:3,ph:"home",n:3,tg:[],ok:{},bad:{},best:+(ls("gdp_lmb")||0),tm:0};
+function lmSize(l){return l<=2?3:l<=6?4:l<=11?5:l<=17?6:7}
+function lmCount(l){var n=l+2,m=lmSize(l);return Math.min(n,Math.floor(m*m*0.5))}
+function lmStart(l){
+  LM.lv=l;LM.n=lmSize(l);var all=[];for(var i=0;i<LM.n*LM.n;i++)all.push(i);
+  LM.tg=shuffle(all).slice(0,lmCount(l));LM.ok={};LM.bad={};LM.ph="show";U.screen="lmg";render();
+  clearTimeout(LM.tm);LM.tm=setTimeout(function(){LM.ph="play";if(U.screen==="lmg")render()},1400+LM.tg.length*150);
+}
+function vLMHome(){
+  return topbar(back("go","hub"),"")+'<div class="mid" style="margin-top:10px"><i class="ti ti-bulb" style="font-size:48px;color:var(--ac)"></i></div><h1>Lampi</h1><p class="sub">Alcune tessere si illuminano per un attimo. Ricordale e toccale tutte. Hai 3 vite: ogni tessera sbagliata ne costa una.</p>'+
+  '<div class="mid" style="margin:14px 0"><span class="chip">Record: livello '+LM.best+'</span></div><button class="btn" data-a="lm_new">Inizia</button>';
+}
+function vLMGame(){
+  var n=LM.n,t='';
+  for(var i=0;i<n*n;i++){
+    var c="lmt";if(LM.ph==="show"&&LM.tg.indexOf(i)>=0)c+=" lit";else if(LM.ok[i])c+=" ok";else if(LM.bad[i])c+=" bad";else if(LM.ph==="end"&&LM.tg.indexOf(i)>=0)c+=" lit";
+    t+='<button class="'+c+'" data-a="lm_t" data-v="'+i+'"'+(LM.ph==="play"?'':' disabled')+'></button>';
+  }
+  var hearts="";for(var h=0;h<3;h++)hearts+=h<LM.lives?"❤️":"🖤";
+  var msg=LM.ph==="show"?"Memorizza le tessere!":LM.ph==="play"?"Tocca le tessere che si sono illuminate ("+Object.keys(LM.ok).length+"/"+LM.tg.length+")":"Partita finita";
+  return topbar(back("go","lmh"),'<b>Livello '+LM.lv+'</b> &nbsp; '+hearts)+'<p class="sub mid" style="margin:8px 0">'+msg+'</p><div class="lmgrid" style="grid-template-columns:repeat('+n+',1fr)">'+t+'</div>'+
+  (LM.ph==="end"?'<div class="mid" style="margin-top:16px"><h2 style="margin:0">Hai raggiunto il livello '+LM.lv+'</h2><p class="sub">Record: livello '+LM.best+'</p></div><button class="btn" data-a="lm_new">Rigioca</button><button class="btn o" data-a="go" data-v="lmh">Indietro</button>':'');
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-a]");if(!b||b.disabled)return;
+  var a=b.dataset.a;if(a.indexOf("lm_")!==0)return;
+  if(a==="lm_new"){LM.lives=3;lmStart(1);return}
+  if(a==="lm_t"&&LM.ph==="play"){
+    var i=+b.dataset.v;if(LM.ok[i]||LM.bad[i])return;
+    if(LM.tg.indexOf(i)>=0){LM.ok[i]=1;
+      if(Object.keys(LM.ok).length>=LM.tg.length){LM.ph="done";render();clearTimeout(LM.tm);LM.tm=setTimeout(function(){if(U.screen==="lmg")lmStart(LM.lv+1)},700);return}
+    }else{LM.bad[i]=1;LM.lives--;
+      if(LM.lives<=0){LM.ph="end";if(LM.lv>LM.best){LM.best=LM.lv;ls("gdp_lmb",String(LM.best))}}}
+    render();
+  }
+});
 /* ===== LUPI ===== */
 var LPR={lupo:{n:"Lupo",e:"🐺",d:"Ogni notte i lupi scelgono chi sbranare. Di giorno fingi di essere un abitante. Vinci quando i lupi sono tanti quanti gli altri."},
   contadino:{n:"Contadino",e:"🧑‍🌾",d:"Non hai poteri. Ascolta, ragiona e vota per scoprire i lupi."},
