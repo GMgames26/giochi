@@ -1056,7 +1056,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="20/12 · 01:10";
+var APPV="20/12 · 01:30";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -10941,6 +10941,7 @@ function tbCard(){
     return g;
   }
 }
+function tbPr(S){return Math.max(100,Math.min(1000,(S.cfg&&S.cfg.price)||100))}
 function tbE(c){return (c/100).toFixed(2).replace(".",",")+" €"}
 function tbPrizes(pot){
   var u=Math.round(pot/10),pc=[5,10,15,20],r=[],sum=0;
@@ -10953,39 +10954,40 @@ function tbValid(rows,dr,pi){
   var best=0,tot=0;rows.forEach(function(r){var c=r.filter(function(n){return dr.indexOf(n)>=0}).length;if(c>best)best=c;tot+=c});
   return pi<4?best>=TBN[pi]:tot>=15;
 }
-var TB=mkRoom({k:"tb",g:"tb",pfx:"tbl-",pm:12,min:2,icon:"ti-number",title:"Tombola",sub:"Chi estrae dal vivo, tutti con le proprie cartelle",cfg0:{cards:2,money:0,price:50},
+var TB=mkRoom({k:"tb",g:"tb",pfx:"tbl-",pm:12,min:2,icon:"ti-number",title:"Tombola",sub:"Chi estrae dal vivo, tutti con le proprie cartelle",cfg0:{cards:2,money:0,price:100},
   newH:function(){return {pool:[],dr:[],botAt:0}},
   newS:function(){return {cards:{},buy:{},pot:0,prz:[0,0,0,0,0],sec:[],n:0,pz:[null,null,null,null,null],pi:0,gn:0,log:""}},
   chips:function(S){
     if(!S.cfg.money)return '<span class="chip">'+S.cfg.cards+(S.cfg.cards===1?' cartella':' cartelle')+' a testa</span>';
-    var pr=S.cfg.price||50,out='<span class="chip">A soldi · '+tbE(pr)+' a cartella</span>';
-    if(ME.id===S.hostId)return out+'<p class="hint" style="margin:8px 0 0">Tu estrai i numeri: non compri cartelle. Il montepremi è la somma delle cartelle comprate dagli altri.</p>';
+    var pr=tbPr(S),out='<span class="chip">A soldi · '+tbE(pr)+' a cartella</span>';
+    if(ME.id===S.hostId){var sc=S.sec.length;return out+'<div class="tbbuy"><p class="lb">Tu estrai: compra le sezioni del tabellone (massimo 4)</p><div class="seg tbsg">'+[0,1,2,3,4,5].map(function(v){return '<button data-a="tb_sec" data-v="'+v+'" class="'+(S.sec.indexOf(v)>=0?'on':'')+'">'+(v+1)+'</button>'}).join("")+'</div><p class="hint" style="margin:6px 0 0">'+(sc?sc+(sc===1?' sezione':' sezioni')+': spendi <b>'+tbE(sc*pr)+'</b>':'Nessuna sezione: non giochi, estrai e basta')+'</p></div>'}
     var n=S.buy[ME.id]||1;
     return out+'<div class="tbbuy"><p class="lb">Quante cartelle compri? (massimo 4)</p><div class="seg">'+[1,2,3,4].map(function(v){return '<button data-a="tb_buy" data-v="'+v+'" class="'+(n===v?'on':'')+'">'+v+'</button>'}).join("")+'</div><p class="hint" style="margin:6px 0 0">Spendi <b>'+tbE(n*pr)+'</b></p></div>';
   },
   newView:function(R){
     var c=R.cfg,h='<p class="sub">Chi crea la stanza estrae i numeri e li dice ad alta voce. Gli altri giocatori segnano sulle proprie cartelle. Servono almeno 2 persone.</p><p class="hint">Modalità</p>'+R.seg("money",[0,1],function(v){return v?"A soldi":"Per gioco"});
-    if(c.money){var pr=c.price||50;h+='<p class="hint">Prezzo di una cartella (a scatti di 10 centesimi)</p><div class="tbstep"><button data-a="tb_pr" data-v="-10">−</button><b>'+tbE(pr)+'</b><button data-a="tb_pr" data-v="10">+</button></div><p class="hint">Ognuno compra da 1 a 4 cartelle nella stanza. Il montepremi si divide tra ambo, terno, quaterna, cinquina e tombola, e la tombola vale molto di più.</p>'}
+    if(c.money){var pr=tbPr({cfg:c});h+='<p class="hint">Prezzo di una cartella o sezione, da 1 a 10 € (a scatti di 10 centesimi)</p><div class="tbstep"><button data-a="tb_pr" data-v="-10">−</button><b>'+tbE(pr)+'</b><button data-a="tb_pr" data-v="10">+</button></div><p class="hint">Ognuno compra da 1 a 4 cartelle nella stanza; chi estrae compra le sezioni del tabellone (stesso prezzo, massimo 4). Il montepremi si divide tra ambo, terno, quaterna, cinquina e tombola, e la tombola vale molto di più.</p>'}
     else h+='<p class="hint">Cartelle a testa</p>'+R.seg("cards",[1,2,3],function(v){return v});
     return h},
   rules:['Chi crea la stanza è <b>chi estrae</b>: preme «Estrai», vede il numero uscito solo lui e lo dice <b>ad alta voce</b>.','Ogni altro giocatore ha le sue cartelle (3 righe, 15 numeri) e, quando sente un numero che ha, <b>tocca la casella per abbassarla</b>.','I premi si assegnano in ordine: <b>ambo</b> (2 numeri nella stessa riga), <b>terno</b> (3), <b>quaterna</b> (4), <b>cinquina</b> (riga completa) e <b>tombola</b> (cartella completa).','Quando hai la combinazione, tocca «Chiama». Il telefono controlla davvero i numeri usciti: se hai chiamato troppo presto non succede niente. Vince il premio chi chiama per primo.','Chi estrae può <b>giocare anche lui</b> con una o più sezioni del tabellone, che si segnano da sole.','La partita finisce alla tombola.'],
   start:function(R){
     var S=R.S,H=R.H;S.cards={};
-    var pr=S.cfg.price||50,sold=0;
+    var pr=tbPr(S),sold=0;
     S.players.forEach(function(p){if(p.id===S.hostId)return;
       var nn=S.cfg.cards;
       if(S.cfg.money){nn=S.buy[p.id]||(p.bot?1+Math.floor(Math.random()*4):1);nn=Math.max(1,Math.min(4,nn));S.buy[p.id]=nn;sold+=nn}
       var a=[];for(var i=0;i<nn;i++)a.push(tbCard());S.cards[p.id]=a});
-    S.pot=S.cfg.money?sold*pr:0;S.prz=tbPrizes(S.pot);
+    if(S.cfg.money)sold+=S.sec.length;S.pot=S.cfg.money?sold*pr:0;S.prz=tbPrizes(S.pot);
     var pool=[];for(var i=1;i<=90;i++)pool.push(i);H.pool=shuffle(pool);H.dr=[];H.botAt=0;
-    S.n=0;S.sec=[];S.pz=[null,null,null,null,null];S.pi=0;S.gn=(S.gn||0)+1;S.log="Premi «Estrai» per iniziare";S.phase="play";R.bump();
+    S.n=0;if(!S.cfg.money)S.sec=[];S.pz=[null,null,null,null,null];S.pi=0;S.gn=(S.gn||0)+1;S.log="Premi «Estrai» per iniziare";S.phase="play";R.bump();
   },
   act:function(R,a,host){
     var S=R.S,H=R.H;
     if(a.type==="buy"){if(S.phase!=="lobby"||host||!S.cfg.money)return;S.buy[a.id]=Math.max(1,Math.min(4,+a.n||1));R.bump();return}
+    if(a.type==="sec"&&S.cfg.money&&S.phase==="lobby"){if(!host)return;var j=+a.s,q=S.sec.indexOf(j);if(q>=0)S.sec.splice(q,1);else if(S.sec.length<4)S.sec.push(j);R.bump();return}
     if(S.phase!=="play")return;
     if(a.type==="draw"){if(!host||!H.pool.length)return;H.dr.push(H.pool.pop());S.n=H.dr.length;S.log="Nuovo numero estratto";H.botAt=Date.now()+1500+Math.random()*1500;R.bump();return}
-    if(a.type==="sec"){if(!host)return;var i=+a.s,k=S.sec.indexOf(i);if(k>=0)S.sec.splice(k,1);else S.sec.push(i);R.bump();return}
+    if(a.type==="sec"){if(!host||S.cfg.money)return;var i=+a.s,k=S.sec.indexOf(i);if(k>=0)S.sec.splice(k,1);else S.sec.push(i);R.bump();return}
     if(a.type==="claim"){
       if(S.pi>=5)return;
       var sets=host?S.sec.map(tbSec):(S.cards[a.id]||[]).map(tbRows);
@@ -11009,11 +11011,11 @@ function tickTB(){
 }
 function tbBal(R,S){
   if(!S.cfg.money)return "";
-  var pr=S.cfg.price||50,rows=S.players.filter(function(p){return p.id!==S.hostId}).map(function(p){
-    var sp=(S.buy[p.id]||0)*pr,won=0;S.pz.forEach(function(w,i){if(w===p.id)won+=S.prz[i]});
-    return {n:R.name(p.id),sp:sp,won:won,net:won-sp,c:S.buy[p.id]||0};
+  var pr=tbPr(S),rows=S.players.filter(function(p){return p.id!==S.hostId||S.sec.length}).map(function(p){
+    var sp=(p.id===S.hostId?S.sec.length:(S.buy[p.id]||0))*pr,won=0;S.pz.forEach(function(w,i){if(w===p.id)won+=S.prz[i]});
+    return {n:R.name(p.id),sp:sp,won:won,net:won-sp,c:p.id===S.hostId?S.sec.length:(S.buy[p.id]||0),h:p.id===S.hostId};
   }).sort(function(a,b){return b.net-a.net});
-  return '<div class="tbpp" style="margin-top:12px"><p class="lb">Conti finali (vincite meno cartelle comprate)</p>'+rows.map(function(r){return '<div class="tbbl"><span>'+esc(r.n)+' <small>'+r.c+(r.c===1?' cartella':' cartelle')+' · '+tbE(r.sp)+'</small></span><b class="'+(r.net>=0?'pos':'neg')+'">'+(r.net>=0?'+':'−')+tbE(Math.abs(r.net))+'</b></div>'}).join("")+'</div>';
+  return '<div class="tbpp" style="margin-top:12px"><p class="lb">Conti finali (vincite meno cartelle comprate)</p>'+rows.map(function(r){return '<div class="tbbl"><span>'+esc(r.n)+' <small>'+r.c+(r.h?(r.c===1?' sezione':' sezioni'):(r.c===1?' cartella':' cartelle'))+' · '+tbE(r.sp)+'</small></span><b class="'+(r.net>=0?'pos':'neg')+'">'+(r.net>=0?'+':'−')+tbE(Math.abs(r.net))+'</b></div>'}).join("")+'</div>';
 }
 function tbView(R,host){
   var S=R.S,H=R.H,hd=R.hdr("Tombola"),done=S.phase==="over";
@@ -11034,8 +11036,8 @@ function tbView(R,host){
       var mine=S.sec.indexOf(s)>=0;
       return '<div class="tbsec'+(mine?' mine':'')+'"><div class="tbsh"><b>Sezione '+(s+1)+'</b><button data-a="tb_sec" data-v="'+s+'">'+(mine?'Lascia':'Gioco io')+'</button></div><div class="tbg5">'+tbSec(s).map(function(r){return r.map(function(n){return '<div class="'+(dr.indexOf(n)>=0?'d':'')+'">'+n+'</div>'}).join("")}).join("")+'</div></div>';
     }).join("");
-    body+=money?'<div class="tbpp"><p class="lb">Tabellone</p><div class="tbbd2">'+[0,1,2,3,4,5].map(function(s){return '<div class="tbsec"><div class="tbsh"><b>Sezione '+(s+1)+'</b></div><div class="tbg5">'+tbSec(s).map(function(r){return r.map(function(n){return '<div class="'+(dr.indexOf(n)>=0?'d':'')+'">'+n+'</div>'}).join("")}).join("")+'</div></div>'}).join("")+'</div></div>':'<div class="tbpp"><p class="lb">Tabellone in 6 sezioni. Con «Gioco io» giochi con quella sezione.</p><div class="tbbd2">'+secs+'</div></div>';
-    foot=(S.sec.length&&!money?'<button class="btn o" data-a="tb_claim">Chiama '+TBP[S.pi].toLowerCase()+' con le mie sezioni</button>':'')+'<button class="btn" data-a="tb_draw"'+(dr.length>=90?' disabled':'')+'>Estrai</button>';
+    body+=money?'<div class="tbpp"><p class="lb">Tabellone'+(S.sec.length?' · giochi le sezioni evidenziate':'')+'</p><div class="tbbd2">'+[0,1,2,3,4,5].map(function(s){return '<div class="tbsec'+(S.sec.indexOf(s)>=0?' mine':'')+'"><div class="tbsh"><b>Sezione '+(s+1)+'</b>'+(S.sec.indexOf(s)>=0?'<small>tua</small>':'')+'</div><div class="tbg5">'+tbSec(s).map(function(r){return r.map(function(n){return '<div class="'+(dr.indexOf(n)>=0?'d':'')+'">'+n+'</div>'}).join("")}).join("")+'</div></div>'}).join("")+'</div></div>':'<div class="tbpp"><p class="lb">Tabellone in 6 sezioni. Con «Gioco io» giochi con quella sezione.</p><div class="tbbd2">'+secs+'</div></div>';
+    foot=(S.sec.length?'<button class="btn o" data-a="tb_claim">Chiama '+TBP[S.pi].toLowerCase()+' con le mie sezioni</button>':'')+'<button class="btn" data-a="tb_draw"'+(dr.length>=90?' disabled':'')+'>Estrai</button>';
   }else{
     var cs=S.cards[ME.id]||[];
     var cards=cs.map(function(g,ci){
@@ -11056,7 +11058,7 @@ TB.click=function(a,b){
     case "tb_claim":TB.send("claim");return true;
     case "tb_sec":TB.send("sec",{s:+v});return true;
     case "tb_buy":TB.send("buy",{n:+v});return true;
-    case "tb_pr":var np=(TB.cfg.price||50)+(+v);TB.cfg.price=Math.max(10,Math.min(1000,np));TB.save();render();return true;
+    case "tb_pr":TB.cfg.price=Math.max(100,Math.min(1000,tbPr({cfg:TB.cfg})+(+v)));TB.save();render();return true;
     case "tb_mk":
       var p=v.split(":"),k=v;if(U.tbm[k])delete U.tbm[k];else U.tbm[k]=1;
       b.classList.toggle("m");
