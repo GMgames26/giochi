@@ -903,7 +903,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="19/12 · 16:00";
+var APPV="19/12 · 16:30";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -1135,9 +1135,16 @@ function nameOf(id){var p=G&&G.players.filter(function(x){return x.id===id})[0];
 function topbar(left,right){return '<div class="top"><div>'+left+'</div><div>'+(right||"")+'</div></div>'}
 function back(a,v){return '<button class="ic" data-a="'+a+'"'+(v?' data-v="'+v+'"':'')+' aria-label="Indietro"><span style="font-size:24px">&#8592;</span></button>'}
 
-function vHub(){
-  return '<div style="height:12px"></div><h1 style="margin:0;text-align:center">'+LOGO8+'</h1><p class="sub" style="text-align:center">Da giocare con gli amici, ognuno dal proprio telefono</p>'+
-  '<button class="gm mint" data-a="go" data-v="imp"><i class="ti ti-mask"></i><div><b>Impostore</b><span>Scopri chi non conosce la parola</span></div></button>'+
+var HCAT=[
+ {id:"par",ic:"ti-confetti",cl:"pink",n:"Party con gli amici",d:"Bluff, voti e risate: si gioca insieme dal vivo",g:["imp","lph","pbh","mph","syh","tlh","rkh","cph","ygh","dvh","wvh","mih","vsh","idh"]},
+ {id:"par2",ic:"ti-abc",cl:"sky",n:"Parole e indizi",d:"Indovina, associa, completa",g:["ncc","tab","wor","cnh","mkh","sdh","hgh","skh"]},
+ {id:"car",ic:"ti-cards",cl:"gold",n:"Carte",d:"Scala 40, Burraco, Briscola, Tinte e altri",g:["car","tnh"]},
+ {id:"str",ic:"ti-chess",cl:"viol",n:"Strategia e tavolo",d:"Conquista, Perudo, scacchi, memory",g:["cqh","ldh","tav","mmh"]},
+ {id:"qz",ic:"ti-bolt",cl:"mint",n:"Quiz e logica",d:"Rapidità e cervello",g:["qzh","suh"]},
+ {id:"sol",ic:"ti-user",cl:"coral",n:"Da solo",d:"Roguelike e giochi in single player",g:["mon_open","rch","pkh","sch"]}
+];
+function hubBtns(){
+  var h='<button class="gm mint" data-a="go" data-v="imp"><i class="ti ti-mask"></i><div><b>Impostore</b><span>Scopri chi non conosce la parola</span></div></button>'+
   '<button class="gm sky" data-a="go" data-v="ncc"><i class="ti ti-pencil"></i><div><b>Nomi, cose, città</b><span>Una lettera, tante categorie, vince il più veloce</span></div></button>'+
   '<button class="gm coral" data-a="go" data-v="tab"><i class="ti ti-forbid"></i><div><b>Taboo</b><span>Fai indovinare la parola senza dirla</span></div></button>'+
   '<button class="gm gold" data-a="go" data-v="car"><i class="ti ti-cards"></i><div><b>Carte</b><span>Scala 40 e altri giochi di carte</span></div></button>'+
@@ -1167,8 +1174,20 @@ function vHub(){
   '<button class="gm pink" data-a="go" data-v="mkh"><i class="ti ti-hourglass"></i><div><b>Tre giri</b><span>Due squadre, le stesse carte in tre modi: parole, una parola, mimo</span></div></button>'+'<button class="gm pink" data-a="go" data-v="cqh"><i class="ti ti-world"></i><div><b>Conquista</b><span>Conquista il mondo: rinforzi, dadi, carte e obiettivi segreti</span></div></button>'+'<button class="gm pink" data-a="go" data-v="tnh"><i class="ti ti-palette"></i><div><b>Tinte</b><span>Colore, numero o carta speciale: svuota la mano per primo</span></div></button>'+'<button class="gm pink" data-a="go" data-v="dvh"><i class="ti ti-hand-finger"></i><div><b>Uno, due, tre</b><span>A coppie: dite la stessa parola nello stesso momento</span></div></button>'+
   '<button class="gm gold" data-a="go" data-v="pkh"><i class="ti ti-spade"></i><div><b>Poker Roguelike</b><span>Da solo: mani di poker, amuleti, boss, 8 tavoli</span></div></button>'+
   '<button class="gm gold" data-a="go" data-v="sch"><i class="ti ti-cards"></i><div><b>Scopa Roguelike</b><span>Da solo: prese, portafortuna, boss, 8 tavoli</span></div></button>'+
-  '<button class="gm pink" data-a="go" data-v="tav"><i class="ti ti-users"></i><div><b>In coppia</b><span>Scacchi, Dama, Forza 4, Tris, Gobblet, Battaglia navale</span></div></button>'+
-  '<p class="mid" style="margin:14px 0 4px"><button class="btn o sm" style="width:auto;padding:0 16px;margin:0" data-a="gt_lock">Blocca app su questo telefono</button></p>';
+  '<button class="gm pink" data-a="go" data-v="tav"><i class="ti ti-users"></i><div><b>In coppia</b><span>Scacchi, Dama, Forza 4, Tris, Gobblet, Battaglia navale</span></div></button>';
+  var m={};(h.match(/<button class="gm[\s\S]*?<\/button>/g)||[]).forEach(function(x){var k=(x.match(/data-v="([^"]+)"/)||x.match(/data-a="([^"]+)"/))[1];m[k]=x});
+  return m;
+}
+function vHub(){
+  var m=hubBtns();
+  return '<div style="height:12px"></div><h1 style="margin:0;text-align:center">'+LOGO8+'</h1><p class="sub" style="text-align:center">Da giocare con gli amici, ognuno dal proprio telefono</p>'+
+  HCAT.map(function(c){var n=c.g.filter(function(k){return m[k]}).length;
+    return '<button class="gm '+c.cl+'" data-a="hcat" data-v="'+c.id+'"><i class="ti '+c.ic+'"></i><div><b>'+c.n+'</b><span>'+n+' giochi · '+c.d+'</span></div></button>'}).join("")+
+'<p class="mid" style="margin:14px 0 4px"><button class="btn o sm" style="width:auto;padding:0 16px;margin:0" data-a="gt_lock">Blocca app su questo telefono</button></p>';
+}
+function vCat(){
+  var c=HCAT.filter(function(x){return x.id===U.cat})[0]||HCAT[0],m=hubBtns();
+  return topbar(back("go","hub"),"")+'<h2 style="margin:6px 0 2px">'+c.n+'</h2><p class="sub" style="margin-top:0">'+c.d+'</p>'+c.g.map(function(k){return m[k]||""}).join("");
 }
 function vImp(){
   return topbar(back("go","hub"),"")+
@@ -1297,7 +1316,7 @@ function render(){
   var h="";
   switch(U.screen){
     case "gst":h=vGate();break;case "gsj":h=vGuest();break;
-    case "hub":h=vHub();break;case "imp":h=vImp();break;case "new":h=vNew();break;
+    case "hub":h=vHub();break;case "cat":h=vCat();break;case "imp":h=vImp();break;case "new":h=vNew();break;
     case "join":h=vJoin();break;case "rules":h=vRules();break;case "game":h=vGame();break;
     case "ncc":h=vNHome();break;case "ncc-new":h=vNNew();break;case "ncc-join":h=vNJoin();break;case "ncc-rules":h=vNRules();break;case "ncc-game":h=vNGame();break;
     case "tab":h=vTHome();break;case "tab-new":h=vTNew();break;case "tab-join":h=vTJoin();break;case "tab-rules":h=vTRules();break;case "tab-game":h=vTGame();break;
@@ -1345,6 +1364,7 @@ document.addEventListener("click",function(e){
   var a=b.dataset.a,v=b.dataset.v,k=b.dataset.k;
   switch(a){
     case "go":U.screen=v;U.err="";render();break;
+    case "hcat":U.cat=v;U.screen="cat";render();break;
     case "mon_open":monOpen();break;case "mon_close":monClose();break;
     case "stp":var lim={max:[3,20],turns:[1,4],rounds:[1,10]}[k];cfg[k]=Math.min(lim[1],Math.max(lim[0],cfg[k]+(+v)));ls("gdp_cfg",JSON.stringify(cfg));render();break;
     case "set":cfg[k]=+v;ls("gdp_cfg",JSON.stringify(cfg));render();break;
