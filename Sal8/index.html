@@ -421,6 +421,30 @@ html:has(#app.sc),html:has(#app.sc) body{background:#0d3a2e}
 .vnin{width:74px;flex:none;box-sizing:border-box;height:26px;background:var(--sf);border:1px solid var(--bd);color:var(--tx);border-radius:6px;padding:0 5px;font-size:11px}
 .vnta{width:100%;box-sizing:border-box;background:var(--sf);border:1px solid var(--bd);color:var(--tx);border-radius:10px;padding:8px;font-size:13px;font-family:inherit}
 .vnhr{border-bottom:1px solid var(--bd);padding:7px 0;font-size:13px}.vnhr small{display:block;color:var(--mu);font-size:11px}
+.tbw{display:flex;flex-direction:column;height:calc(100dvh - 40px - env(safe-area-inset-bottom));min-height:0}
+.tbbd{flex:1;min-height:0;overflow:auto}
+.tbft{flex:none;padding-top:8px}
+.tbpp{background:#f6e9c8;border:2px solid #b98a2e;border-radius:12px;padding:10px;margin:0 0 12px;color:#4a3410}
+.tbpp .lb{font-size:12px;color:#7a5a1c;margin:0 0 8px}
+.tbpz{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:6px 0}
+.tbpz div{background:#fbf2da;border:1.5px solid #cfa24a;border-radius:8px;padding:4px 1px;text-align:center;color:#7a5a1c;font-size:10.5px;line-height:1.25;overflow:hidden}
+.tbpz div b{display:block;font-size:11.5px;color:#4a3410}.tbpz div.cur{border-color:#c9482f;background:#f6e0b8}.tbpz div.w{background:#d6e8c4;border-color:#2f7d4f}
+.tblg{text-align:center;font-size:13px;color:var(--mu);margin:2px 0 10px;min-height:18px}
+.tbcd table{width:100%;border-collapse:separate;border-spacing:3px;table-layout:fixed}
+.tbcd td{height:42px;padding:0;text-align:center;border-radius:6px;font-size:17px;font-weight:600;user-select:none}
+.tbcd td.n{background:#fffaf0;border:1px solid #d9b96a;border-bottom:4px solid #cfa24a;color:#4a3410;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tbcd td.e{background:repeating-linear-gradient(45deg,#ead9ac,#ead9ac 4px,#e3d09b 4px,#e3d09b 8px)}
+.tbcd td.m{background:#c9482f;color:#fff;border:1px solid #9a2f1c;transform:translateY(3px)}
+.tbball{width:150px;height:150px;border-radius:50%;margin:8px auto;background:#fffaf0;border:3px solid #b98a2e;border-bottom:8px solid #cfa24a;display:flex;align-items:center;justify-content:center;font-size:76px;font-weight:600;color:#4a3410}
+.tbprev{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:8px 0 0;font-size:20px;font-weight:600;color:#7a5a1c;min-height:26px}
+.tbbd2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tbsec{background:#fbf2da;border:1.5px solid #cfa24a;border-radius:10px;padding:5px}
+.tbsec.mine{border:2.5px solid #2f7d4f;background:#f2f0d2;padding:4px}
+.tbsh{display:flex;justify-content:space-between;align-items:center;margin:0 1px 3px;font-size:12px;color:#7a5a1c}
+.tbsh button{height:24px;font-size:11px;padding:0 7px;border:1px solid #b98a2e;border-radius:6px;color:#4a3410;background:#fffaf0}
+.tbg5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+.tbg5 div{height:28px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;border-radius:5px;background:#fffaf0;border:1px solid #d9b96a;border-bottom:3px solid #cfa24a;color:#4a3410}
+.tbg5 div.d{background:#c9482f;color:#fff;border:1px solid #9a2f1c;transform:translateY(2px)}
 #app.pk{--bg:#1b6a4c;--sf:#14573d;--bd:#2f8a66;--tx:#f3f8f4;--mu:#a6d4c0;--ac:#f2c14e;--on:#2a1d00;background:#1b6a4c;height:100dvh;min-height:0;overflow:hidden;padding:calc(34px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom))}
 html:has(#app.pk),html:has(#app.pk) body{background:#1b6a4c}
 .pkr{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0}
@@ -1000,7 +1024,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="19/12 · 19:50";
+var APPV="19/12 · 23:40";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -1046,7 +1070,7 @@ function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionSt
 var LOGO8='<svg class="logo8" viewBox="0 0 170 170" role="img" aria-label="Sal8"><rect width="170" height="170" rx="36" fill="#1f2a44"/><text x="28" y="62" font-size="44" fill="#fdf6e6" font-weight="700" style="font-family:Quicksand,sans-serif">Sal</text><g transform="rotate(-8 124 46)"><rect x="102" y="24" width="44" height="44" rx="10" fill="#fdf6e6"/><text x="124" y="62" text-anchor="middle" font-size="44" fill="#1f2a44" font-weight="700" style="font-family:Quicksand,sans-serif">8</text></g><rect x="30" y="86" width="110" height="62" rx="16" fill="#d98e2c"/><rect x="38" y="91" width="45" height="32" rx="11" fill="#f4b860"/><rect x="87" y="91" width="45" height="32" rx="11" fill="#f4b860"/><rect x="30" y="118" width="53" height="22" rx="8" fill="#f9c97a"/><rect x="87" y="118" width="53" height="22" rx="8" fill="#f9c97a"/><rect x="24" y="136" width="122" height="12" rx="6" fill="#c07a22"/><rect x="14" y="98" width="28" height="48" rx="13" fill="#e8a23c"/><rect x="128" y="98" width="28" height="48" rx="13" fill="#e8a23c"/><rect x="18" y="101" width="20" height="9" rx="4.5" fill="#f4b860"/><rect x="132" y="101" width="20" height="9" rx="4.5" fill="#f4b860"/><rect x="30" y="148" width="9" height="11" rx="2.5" fill="#c07a22"/><rect x="131" y="148" width="9" height="11" rx="2.5" fill="#c07a22"/></svg>';
 var OWN_SALT="sal8-v1",OWN_HASH="c943224bc5b42fc6c26d2790aed1fa05168b8bb6ece678f48321748b7d25cd4d";
 var OWN=false;try{OWN=localStorage.getItem("gdp_own")===OWN_HASH}catch(e){}
-var GC2={"trg-":"M0","cnq-":"Q0","tnt-":"R0","dvc-":"T0","vnb-":"U0","mtn-":"V0"};
+var GC2={"trg-":"M0","cnq-":"Q0","tnt-":"R0","dvc-":"T0","vnb-":"U0","mtn-":"V0","tbl-":"W0"};
 var GCL={"bur-":"4","mac-":"5","imp-":"A","ncc-":"B","tab-":"C","s40-":"D","bri-":"E","wor-":"F","sca-":"G","dam-":"H","for-":"J","tri-":"K","nav-":"L","gob-":"M","sap-":"N","skb-":"P","idv-":"Q","ldd-":"R","sco-":"S","tre-":"T","set-":"U","mem-":"V","hgm-":"W","lup-":"X","pro-":"Y","mop-":"Z","cup-":"2","say-":"3","yog-":"6","mis-":"7","agt-":"8","wav-":"9","tvb-":"I","rnk-":"O","cer-":"1","vis-":"0"};
 var ME={id:ss("gdp_id")||rid(),name:(ls("gdp_name")||"").slice(0,12)};
 ss("gdp_id",ME.id);
@@ -1233,7 +1257,7 @@ function topbar(left,right){return '<div class="top"><div>'+left+'</div><div>'+(
 function back(a,v){return '<button class="ic" data-a="'+a+'"'+(v?' data-v="'+v+'"':'')+' aria-label="Indietro"><span style="font-size:24px">&#8592;</span></button>'}
 
 var HCAT=[
- {id:"par",ic:"ti-confetti",cl:"pink",n:"Party con gli amici",d:"Bluff, voti e risate: si gioca insieme dal vivo",g:["vnh","imp","lph","pbh","mph","syh","tlh","rkh","cph","ygh","dvh","wvh","mih","vsh","idh"]},
+ {id:"par",ic:"ti-confetti",cl:"pink",n:"Party con gli amici",d:"Bluff, voti e risate: si gioca insieme dal vivo",g:["vnh","imp","lph","pbh","mph","syh","tlh","rkh","cph","ygh","dvh","tbh","wvh","mih","vsh","idh"]},
  {id:"par2",ic:"ti-abc",cl:"sky",n:"Parole e indizi",d:"Indovina, associa, completa",g:["ncc","tab","wor","cnh","mkh","sdh","hgh","skh"]},
  {id:"car",ic:"ti-cards",cl:"gold",n:"Carte",d:"Scala 40, Burraco, Briscola, Tinte e altri",g:["car","tnh"]},
  {id:"str",ic:"ti-chess",cl:"viol",n:"Strategia e tavolo",d:"Conquista, Perudo, scacchi, memory",g:["mth","cqh","ldh","tav","mmh"]},
@@ -1271,7 +1295,8 @@ function hubBtns(){
   '<button class="gm pink" data-a="go" data-v="rkh"><i class="ti ti-list-numbers"></i><div><b>Ranking</b><span>Metti 5 cose in ordine: gli altri indovinano la tua classifica</span></div></button>'+
   '<button class="gm pink" data-a="go" data-v="qzh"><i class="ti ti-bolt"></i><div><b>Il Cervellone</b><span>Quiz a risposta rapida: più sei veloce, più punti fai</span></div></button>'+
   '<button class="gm pink" data-a="go" data-v="vsh"><i class="ti ti-photo"></i><div><b>Visioni</b><span>Un indizio, tante immagini: scopri quale carta è quella giusta</span></div></button>'+
-  '<button class="gm pink" data-a="go" data-v="mkh"><i class="ti ti-hourglass"></i><div><b>Tre giri</b><span>Due squadre, le stesse carte in tre modi: parole, una parola, mimo</span></div></button>'+'<button class="gm pink" data-a="go" data-v="cqh"><i class="ti ti-world"></i><div><b>Conquista</b><span>Conquista il mondo: rinforzi, dadi, carte e obiettivi segreti</span></div></button>'+'<button class="gm pink" data-a="go" data-v="tnh"><i class="ti ti-palette"></i><div><b>Tinte</b><span>Colore, numero o carta speciale: svuota la mano per primo</span></div></button>'+'<button class="gm pink" data-a="go" data-v="dvh"><i class="ti ti-hand-finger"></i><div><b>Uno, due, tre</b><span>A coppie: dite la stessa parola nello stesso momento</span></div></button>'+
+  '<button class="gm pink" data-a="go" data-v="mkh"><i class="ti ti-hourglass"></i><div><b>Tre giri</b><span>Due squadre, le stesse carte in tre modi: parole, una parola, mimo</span></div></button>'+'<button class="gm pink" data-a="go" data-v="cqh"><i class="ti ti-world"></i><div><b>Conquista</b><span>Conquista il mondo: rinforzi, dadi, carte e obiettivi segreti</span></div></button>'+'<button class="gm pink" data-a="go" data-v="tnh"><i class="ti ti-palette"></i><div><b>Tinte</b><span>Colore, numero o carta speciale: svuota la mano per primo</span></div></button>'+'<button class="gm gold" data-a="go" data-v="tbh"><i class="ti ti-number"></i><div><b>Tombola</b><span>Uno estrae dal vivo, tutti segnano le proprie cartelle</span></div></button>'+
+  '<button class="gm pink" data-a="go" data-v="dvh"><i class="ti ti-hand-finger"></i><div><b>Uno, due, tre</b><span>A coppie: dite la stessa parola nello stesso momento</span></div></button>'+
   '<button class="gm gold" data-a="go" data-v="pkh"><i class="ti ti-spade"></i><div><b>Poker Roguelike</b><span>Da solo: mani di poker, amuleti, boss, 8 tavoli</span></div></button>'+
   '<button class="gm gold" data-a="go" data-v="sch"><i class="ti ti-cards"></i><div><b>Scopa Roguelike</b><span>Da solo: prese, portafortuna, boss, 8 tavoli</span></div></button>'+
   '<button class="gm pink" data-a="go" data-v="tav"><i class="ti ti-users"></i><div><b>In coppia</b><span>Scacchi, Dama, Forza 4, Tris, Gobblet, Battaglia navale</span></div></button>';
@@ -1436,7 +1461,7 @@ function render(){
     case "tlh":h=TL.vHome();break;case "tln":h=TL.vNew();break;case "tlj":h=TL.vJoin();break;case "tlr":h=TL.vRules();break;case "tlg":h=TL.vGame();break;
     case "rkh":h=RK.vHome();break;case "rkn":h=RK.vNew();break;case "rkj":h=RK.vJoin();break;case "rkr":h=RK.vRules();break;case "rkg":h=RK.vGame();break;
     case "qzh":h=QZ.vHome();break;case "qzn":h=QZ.vNew();break;case "qzj":h=QZ.vJoin();break;case "qzr":h=QZ.vRules();break;case "qzg":h=QZ.vGame();break;
-    case "vsh":h=VS.vHome();break;case "vsn":h=VS.vNew();break;case "vsj":h=VS.vJoin();break;case "vsr":h=VS.vRules();break;case "vsg":h=VS.vGame();break;case "mth":h=MT.vHome();break;case "mtn":h=MT.vNew();break;case "mtj":h=MT.vJoin();break;case "mtr":h=MT.vRules();break;case "mtg":h=MT.vGame();break;case "vnh":h=VN.vHome();break;case "vnn":h=VN.vNew();break;case "vnj":h=VN.vJoin();break;case "vnr":h=VN.vRules();break;case "vng":h=VN.vGame();break;case "dvh":h=DV.vHome();break;case "dvn":h=DV.vNew();break;case "dvj":h=DV.vJoin();break;case "dvr":h=DV.vRules();break;case "dvg":h=DV.vGame();break;case "tnh":h=TN.vHome();break;case "tnn":h=TN.vNew();break;case "tnj":h=TN.vJoin();break;case "tnr":h=TN.vRules();break;case "tng":h=TN.vGame();break;case "cqh":h=CQ.vHome();break;case "cqn":h=CQ.vNew();break;case "cqj":h=CQ.vJoin();break;case "cqr":h=CQ.vRules();break;case "cqg":h=CQ.vGame();break;case "mkh":h=MK.vHome();break;case "mkn":h=MK.vNew();break;case "mkj":h=MK.vJoin();break;case "mkr":h=MK.vRules();break;case "mkg":h=MK.vGame();break;
+    case "vsh":h=VS.vHome();break;case "vsn":h=VS.vNew();break;case "vsj":h=VS.vJoin();break;case "vsr":h=VS.vRules();break;case "vsg":h=VS.vGame();break;case "mth":h=MT.vHome();break;case "mtn":h=MT.vNew();break;case "mtj":h=MT.vJoin();break;case "mtr":h=MT.vRules();break;case "mtg":h=MT.vGame();break;case "vnh":h=VN.vHome();break;case "vnn":h=VN.vNew();break;case "vnj":h=VN.vJoin();break;case "vnr":h=VN.vRules();break;case "vng":h=VN.vGame();break;case "tbh":h=TB.vHome();break;case "tbn":h=TB.vNew();break;case "tbj":h=TB.vJoin();break;case "tbr":h=TB.vRules();break;case "tbg":h=TB.vGame();break;case "dvh":h=DV.vHome();break;case "dvn":h=DV.vNew();break;case "dvj":h=DV.vJoin();break;case "dvr":h=DV.vRules();break;case "dvg":h=DV.vGame();break;case "tnh":h=TN.vHome();break;case "tnn":h=TN.vNew();break;case "tnj":h=TN.vJoin();break;case "tnr":h=TN.vRules();break;case "tng":h=TN.vGame();break;case "cqh":h=CQ.vHome();break;case "cqn":h=CQ.vNew();break;case "cqj":h=CQ.vJoin();break;case "cqr":h=CQ.vRules();break;case "cqg":h=CQ.vGame();break;case "mkh":h=MK.vHome();break;case "mkn":h=MK.vNew();break;case "mkj":h=MK.vJoin();break;case "mkr":h=MK.vRules();break;case "mkg":h=MK.vGame();break;
     case "pkh":h=vPKHome();break;case "pkg":h=vPKGame();break;case "pkr":h=vPKRules();break;case "suh":h=vSUHome();break;case "sug":h=vSUGame();break;case "sch":h=vSCHome();break;case "scg":h=vSCGame();break;case "scr":h=vSCRules();break;case "sca":h=vSCAch();break;
     case "ldh":h=vLDHome();break;case "ldn":h=vLDNew();break;case "ldj":h=vLDJoin();break;case "ldr":h=vLDRules();break;case "ldg":h=vLDGame();break;
     case "skh":h=vSKHome();break;case "skn":h=vSKNew();break;case "skj":h=vSKJoin();break;case "skr":h=vSKRules();break;case "skg":h=vSKGame();break;
@@ -1450,7 +1475,7 @@ function render(){
   if(fk!==null){var ne=document.querySelector('.crin[data-ri="'+fk+'"]');if(ne){ne.focus();try{ne.setSelectionRange(fp,fp)}catch(er){}}}
 }
 function tick(){
-  tickN();tickT();tickK();tickB();tickW();tickG();tickC();tickS();tickSK();tickI();tickL();tickMM();tickHG();tickLP();tickPB();tickMP();tickSY();tickYG();tickMV();tickBU();tickCP();tickSU();tickMI();tickCN();tickWV();tickTL();tickRK();tickQZ();tickVS();tickMK();tickCQ();tickTN();tickDV();tickVN();tickMT();
+  tickN();tickT();tickK();tickB();tickW();tickG();tickC();tickS();tickSK();tickI();tickL();tickMM();tickHG();tickLP();tickPB();tickMP();tickSY();tickYG();tickMV();tickBU();tickCP();tickSU();tickMI();tickCN();tickWV();tickTL();tickRK();tickQZ();tickVS();tickMK();tickCQ();tickTN();tickDV();tickVN();tickMT();tickTB();
   if(!G||G.phase!=="discuss")return;
   var left=Math.max(0,Math.round((G.endsAt+skew-Date.now())/1000));
   var e=$("#tm");if(e)e.textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");
@@ -10858,6 +10883,122 @@ DV.click=function(a,b){
   return false;
 };
 
+/* ===== TOMBOLA ===== */
+var TBP=["Ambo","Terno","Quaterna","Cinquina","Tombola"],TBN=[2,3,4,5,15];
+function tbCard(){
+  for(;;){
+    var cnt=[1,1,1,1,1,1,1,1,1],left=6,rows=null;
+    while(left>0){var c=Math.floor(Math.random()*9);if(cnt[c]<3){cnt[c]++;left--}}
+    for(var t=0;t<300&&!rows;t++){
+      var rs=[[],[],[]],ok=true,order=shuffle([0,1,2,3,4,5,6,7,8]);
+      for(var oi=0;oi<9;oi++){
+        var c2=order[oi],cand=[0,1,2].filter(function(r){return rs[r].length<5});
+        if(cand.length<cnt[c2]){ok=false;break}
+        shuffle(cand).slice(0,cnt[c2]).forEach(function(r){rs[r].push(c2)});
+      }
+      if(ok&&rs.every(function(r){return r.length===5}))rows=rs;
+    }
+    if(!rows)continue;
+    var g=[[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0]];
+    for(var c3=0;c3<9;c3++){
+      var lo=c3===0?1:c3*10,hi=c3===8?90:c3*10+9,pool=[];for(var n=lo;n<=hi;n++)pool.push(n);
+      var pick=shuffle(pool).slice(0,cnt[c3]).sort(function(a,b){return a-b});
+      [0,1,2].filter(function(r){return rows[r].indexOf(c3)>=0}).forEach(function(r,i){g[r][c3]=pick[i]});
+    }
+    return g;
+  }
+}
+function tbSec(s){var rb=Math.floor(s/2),ch=s%2,o=[];for(var r=0;r<3;r++){var row=[];for(var c=0;c<5;c++)row.push((rb*3+r)*10+ch*5+c+1);o.push(row)}return o}
+function tbRows(g){return g.map(function(r){return r.filter(Boolean)})}
+function tbValid(rows,dr,pi){
+  var best=0,tot=0;rows.forEach(function(r){var c=r.filter(function(n){return dr.indexOf(n)>=0}).length;if(c>best)best=c;tot+=c});
+  return pi<4?best>=TBN[pi]:tot>=15;
+}
+var TB=mkRoom({k:"tb",g:"tb",pfx:"tbl-",pm:12,min:2,icon:"ti-number",title:"Tombola",sub:"Chi estrae dal vivo, tutti con le proprie cartelle",cfg0:{cards:2},
+  newH:function(){return {pool:[],dr:[],botAt:0}},
+  newS:function(){return {cards:{},sec:[],n:0,pz:[null,null,null,null,null],pi:0,gn:0,log:""}},
+  chips:function(S){return '<span class="chip">'+S.cfg.cards+(S.cfg.cards===1?' cartella':' cartelle')+' a testa</span>'},
+  newView:function(R){return '<p class="sub">Chi crea la stanza estrae i numeri e li dice ad alta voce. Gli altri giocatori segnano sulle proprie cartelle. Servono almeno 2 persone.</p><p class="hint">Cartelle a testa</p>'+R.seg("cards",[1,2,3],function(v){return v})},
+  rules:['Chi crea la stanza è <b>chi estrae</b>: preme «Estrai», vede il numero uscito solo lui e lo dice <b>ad alta voce</b>.','Ogni altro giocatore ha le sue cartelle (3 righe, 15 numeri) e, quando sente un numero che ha, <b>tocca la casella per abbassarla</b>.','I premi si assegnano in ordine: <b>ambo</b> (2 numeri nella stessa riga), <b>terno</b> (3), <b>quaterna</b> (4), <b>cinquina</b> (riga completa) e <b>tombola</b> (cartella completa).','Quando hai la combinazione, tocca «Chiama». Il telefono controlla davvero i numeri usciti: se hai chiamato troppo presto non succede niente. Vince il premio chi chiama per primo.','Chi estrae può <b>giocare anche lui</b> con una o più sezioni del tabellone, che si segnano da sole.','La partita finisce alla tombola.'],
+  start:function(R){
+    var S=R.S,H=R.H;S.cards={};
+    S.players.forEach(function(p){if(p.id===S.hostId)return;var a=[];for(var i=0;i<S.cfg.cards;i++)a.push(tbCard());S.cards[p.id]=a});
+    var pool=[];for(var i=1;i<=90;i++)pool.push(i);H.pool=shuffle(pool);H.dr=[];H.botAt=0;
+    S.n=0;S.sec=[];S.pz=[null,null,null,null,null];S.pi=0;S.gn=(S.gn||0)+1;S.log="Premi «Estrai» per iniziare";S.phase="play";R.bump();
+  },
+  act:function(R,a,host){
+    var S=R.S,H=R.H;if(S.phase!=="play")return;
+    if(a.type==="draw"){if(!host||!H.pool.length)return;H.dr.push(H.pool.pop());S.n=H.dr.length;S.log="Nuovo numero estratto";H.botAt=Date.now()+1500+Math.random()*1500;R.bump();return}
+    if(a.type==="sec"){if(!host)return;var i=+a.s,k=S.sec.indexOf(i);if(k>=0)S.sec.splice(k,1);else S.sec.push(i);R.bump();return}
+    if(a.type==="claim"){
+      if(S.pi>=5)return;
+      var sets=host?S.sec.map(tbSec):(S.cards[a.id]||[]).map(tbRows);
+      if(sets.some(function(rw){return tbValid(rw,H.dr,S.pi)})){
+        S.pz[S.pi]=a.id;S.log=R.name(a.id)+" fa "+TBP[S.pi].toLowerCase()+"!";S.pi++;S.cl=a.id+":"+S.pi;
+        if(S.pi>=5)S.phase="over";H.botAt=Date.now()+1300;
+      }else S.log=R.name(a.id)+" ha chiamato "+TBP[S.pi].toLowerCase()+" troppo presto";
+      R.bump();
+    }
+  },
+  view:function(R,host){return tbView(R,host)},
+  reset:function(){U.tbm={};U.tbk=""}
+});
+function tickTB(){
+  var R=TB,S=R.S;if(!S||!R.isHost()||S.phase!=="play"||!R.H.botAt||Date.now()<R.H.botAt)return;
+  var H=R.H,bots=shuffle(S.players.filter(function(p){return p.bot}));H.botAt=0;
+  for(var i=0;i<bots.length;i++){
+    var cs=S.cards[bots[i].id]||[];
+    if(cs.some(function(g){return tbValid(tbRows(g),H.dr,S.pi)})){R.reduce({type:"claim",id:bots[i].id});return}
+  }
+}
+function tbView(R,host){
+  var S=R.S,H=R.H,hd=R.hdr("Tombola"),done=S.phase==="over";
+  var key=S.code+":"+S.gn;if(U.tbk!==key){U.tbm={};U.tbk=key}
+  var pz='<div class="tbpz">'+TBP.map(function(n,i){var w=S.pz[i];return '<div class="'+(w?'w':(i===S.pi&&!done?'cur':''))+'"><b>'+n+'</b><span>'+(w?esc(R.name(w)):(i===S.pi&&!done?'in gioco':'—'))+'</span></div>'}).join("");
+  pz+='</div>';
+  var log='<p class="tblg">'+esc(S.log||"")+'</p>';
+  if(done){
+    return '<div class="tbw">'+hd+'<div class="tbbd">'+pz+'<div class="tbpp mid" style="margin-top:14px"><h2 style="margin:0;color:#4a3410">Tombola!</h2><p style="margin:6px 0 0">Ha vinto la tombola <b>'+esc(R.name(S.pz[4]))+'</b></p><p class="lb" style="margin:8px 0 0">'+S.n+' numeri estratti</p></div></div><div class="tbft">'+(host?'<button class="btn" data-a="tb_rematch">Nuova partita</button>':'<p class="sub">In attesa dell’host…</p>')+'<button class="btn o" data-a="tb_leave">Torna alla home</button></div></div>';
+  }
+  var body="",foot="";
+  if(host){
+    var dr=H.dr||[],last=dr.length?dr[dr.length-1]:"—",prev=dr.slice(-6,-1).reverse().map(function(n){return '<span>'+n+'</span>'}).join("");
+    body='<div class="tbpp"><p class="lb">Solo tu vedi il numero: dillo ad alta voce</p><div class="tbball">'+last+'</div><p class="lb mid" style="margin:0">Estratti '+dr.length+' su 90</p><div class="tbprev">'+prev+'</div></div>';
+    var secs=[0,1,2,3,4,5].map(function(s){
+      var mine=S.sec.indexOf(s)>=0;
+      return '<div class="tbsec'+(mine?' mine':'')+'"><div class="tbsh"><b>Sezione '+(s+1)+'</b><button data-a="tb_sec" data-v="'+s+'">'+(mine?'Lascia':'Gioco io')+'</button></div><div class="tbg5">'+tbSec(s).map(function(r){return r.map(function(n){return '<div class="'+(dr.indexOf(n)>=0?'d':'')+'">'+n+'</div>'}).join("")}).join("")+'</div></div>';
+    }).join("");
+    body+='<div class="tbpp"><p class="lb">Tabellone in 6 sezioni. Con «Gioco io» giochi con quella sezione.</p><div class="tbbd2">'+secs+'</div></div>';
+    foot=(S.sec.length?'<button class="btn o" data-a="tb_claim">Chiama '+TBP[S.pi].toLowerCase()+' con le mie sezioni</button>':'')+'<button class="btn" data-a="tb_draw"'+(dr.length>=90?' disabled':'')+'>Estrai</button>';
+  }else{
+    var cs=S.cards[ME.id]||[];
+    var cards=cs.map(function(g,ci){
+      var cnt=0,t=g.map(function(r){return '<tr>'+r.map(function(n){if(!n)return '<td class="e"></td>';var m=U.tbm[ci+":"+n];if(m)cnt++;return '<td class="n'+(m?' m':'')+'" data-a="tb_mk" data-v="'+ci+':'+n+'">'+n+'</td>'}).join("")+'</tr>'}).join("");
+      return '<div class="tbpp tbcd"><p class="lb">Cartella '+(ci+1)+' · segnati <b id="tbc'+ci+'">'+cnt+'</b> su 15</p><table>'+t+'</table></div>';
+    }).join("");
+    body='<p class="sub" style="margin:2px 0 8px">'+(S.n?'Estratti '+S.n+' numeri. Ascolta e tocca quelli che hai.':'In attesa del primo numero…')+'</p>'+cards;
+    foot='<button class="btn" data-a="tb_claim">Chiama '+TBP[S.pi].toLowerCase()+'</button>';
+  }
+  return '<div class="tbw">'+hd+'<div class="tbbd">'+pz+log+body+'</div><div class="tbft">'+foot+'</div></div>';
+}
+TB.click_=TB.click;
+TB.click=function(a,b){
+  if(TB.click_(a,b))return true;
+  var v=b.dataset.v;
+  switch(a){
+    case "tb_draw":TB.send("draw");return true;
+    case "tb_claim":TB.send("claim");return true;
+    case "tb_sec":TB.send("sec",{s:+v});return true;
+    case "tb_mk":
+      var p=v.split(":"),k=v;if(U.tbm[k])delete U.tbm[k];else U.tbm[k]=1;
+      b.classList.toggle("m");
+      var c=0;for(var x in U.tbm)if(x.indexOf(p[0]+":")===0)c++;
+      var el=document.getElementById("tbc"+p[0]);if(el)el.textContent=c;
+      return true;
+  }
+  return false;
+};
+
 /* ===== LAMPI ===== */
 var LM={lv:1,lives:3,ph:"home",n:3,tg:[],ok:{},bad:{},best:+(ls("gdp_lmb")||0),tm:0};
 function lmSize(l){return l<=2?3:l<=6?4:l<=11?5:l<=17?6:7}
@@ -13168,7 +13309,7 @@ function ownHash(pw){
 }
 function monOpen(){if(!OWN)return;monClose();var d=document.createElement("div");d.id="monov";d.style.cssText="position:fixed;inset:0;z-index:99999;background:#070912;display:flex;flex-direction:column";d.innerHTML='<div style="flex:none;padding:max(8px,env(safe-area-inset-top,0px)) 12px 6px;display:flex;align-items:center;background:#070912;border-bottom:1px solid #26356f"><button data-a="mon_close" style="background:none;border:1px solid #26356f;color:#e2e8ff;border-radius:10px;padding:6px 12px;font:600 14px system-ui">← Sal8</button></div><iframe src="monarca/index.html" style="flex:1;width:100%;border:0;background:#070912"></iframe>';document.body.appendChild(d)}
 function monClose(){var d=document.getElementById("monov");if(d)d.remove()}
-var GATE_OK=/^(gst|gsj|game|ncc-game|tab-game|s40-game|bri-game|wor-game|tvg|cgg|sdg|skg|idg|ldg|mmg|hgg|lpg|pbg|mpg|cpg|syg|bug|mvg|ygg|mig|cng|wvg|tlg|rkg|qzg|vsg|mkg|cqg|tng|dvg|vng|mtg)$/;
+var GATE_OK=/^(gst|gsj|game|ncc-game|tab-game|s40-game|bri-game|wor-game|tvg|cgg|sdg|skg|idg|ldg|mmg|hgg|lpg|pbg|mpg|cpg|syg|bug|mvg|ygg|mig|cng|wvg|tlg|rkg|qzg|vsg|mkg|cqg|tng|dvg|vng|mtg|tbg)$/;
 function vGate(){
   return '<div style="height:12px"></div><h1 style="margin:0;text-align:center">'+LOGO8+'</h1><p class="sub" style="text-align:center">Giochi da fare con gli amici, ognuno dal proprio telefono</p>'+
   '<p class="hint" style="margin-top:14px">Sei il creatore?</p><input class="inp" id="ac" type="password" placeholder="Codice di accesso" value="'+esc(U.ac||"")+'" autocomplete="off" autocapitalize="off">'+
@@ -13190,7 +13331,7 @@ function gJoin(){
   U.code=code;U.err="";
   Object.keys(GBK).forEach(function(k){if(GBK[k].pfx===pfx)U.tg=k});
   Object.keys(CGK).forEach(function(k){if(CGK[k].pfx===pfx)U.cg=k});
-  var J={"mtn-":function(){MT.join()},"vnb-":function(){VN.join()},"dvc-":function(){DV.join()},"tnt-":function(){TN.join()},"cnq-":function(){CQ.join()},"imp-":joinGame,"ncc-":joinN,"tab-":joinT,"s40-":joinK,"bri-":joinB,"wor-":joinW,"sap-":joinS,"skb-":joinSK,"idv-":joinI,"ldd-":joinL,"mem-":function(){MM.join()},"hgm-":function(){HG.join()},"lup-":function(){LP.join()},"pro-":function(){PB.join()},"mop-":function(){MP.join()},"cup-":function(){CP.join()},"say-":function(){SY.join()},"bur-":function(){BU.join()},"mac-":function(){MV.join()},"yog-":function(){YG.join()},"mis-":function(){MI.join()},"agt-":function(){CN.join()},"wav-":function(){WV.join()},"tvb-":function(){TL.join()},"rnk-":function(){RK.join()},"cer-":function(){QZ.join()},"vis-":function(){VS.join()},"trg-":function(){MK.join()}};
+  var J={"mtn-":function(){MT.join()},"tbl-":function(){TB.join()},"vnb-":function(){VN.join()},"dvc-":function(){DV.join()},"tnt-":function(){TN.join()},"cnq-":function(){CQ.join()},"imp-":joinGame,"ncc-":joinN,"tab-":joinT,"s40-":joinK,"bri-":joinB,"wor-":joinW,"sap-":joinS,"skb-":joinSK,"idv-":joinI,"ldd-":joinL,"mem-":function(){MM.join()},"hgm-":function(){HG.join()},"lup-":function(){LP.join()},"pro-":function(){PB.join()},"mop-":function(){MP.join()},"cup-":function(){CP.join()},"say-":function(){SY.join()},"bur-":function(){BU.join()},"mac-":function(){MV.join()},"yog-":function(){YG.join()},"mis-":function(){MI.join()},"agt-":function(){CN.join()},"wav-":function(){WV.join()},"tvb-":function(){TL.join()},"rnk-":function(){RK.join()},"cer-":function(){QZ.join()},"vis-":function(){VS.join()},"trg-":function(){MK.join()}};
   var f=J[pfx]||(GBK&&Object.keys(GBK).some(function(k){return GBK[k].pfx===pfx})?joinG:joinC);
   f();
 }
