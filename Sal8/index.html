@@ -477,6 +477,13 @@ html:has(#app.sc),html:has(#app.sc) body{background:#0d3a2e}
 .txbs{display:flex;gap:8px}.txbs .btn{margin:0;flex:1}
 .txrp{margin-top:8px}.txrr{display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap;margin-bottom:8px}
 .txres{background:var(--sf);border:1.5px solid var(--bd);border-radius:12px;padding:8px 12px;margin:4px 0 8px;font-size:14px}.txrs span{color:var(--mu);font-size:12px}
+#app .kbk{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin:0 0 10px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--mu);font-size:13px}.kbk b{font-size:26px;color:var(--tx)}
+.kcc{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin:0 0 10px}.kcc.lk{opacity:.5}
+.kch{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.kch b{font-size:16px}.kch span{font-size:12px;color:var(--mu)}
+.kcm{font-size:13px;color:var(--mu);margin-top:4px}.kcm b{color:var(--tx)}
+.kcd i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--bd);margin-left:3px}.kcd i.on{background:#e0a93a}
+.kres{text-align:center}.kres .pos,.pos{color:#3fd08c}.kres .neg,.neg{color:#ef6a55}.kun{color:#e0a93a}
+.txtop .kpay{color:#3fd08c;font-weight:600}
 #app.pk{--bg:#1b6a4c;--sf:#14573d;--bd:#2f8a66;--tx:#f3f8f4;--mu:#a6d4c0;--ac:#f2c14e;--on:#2a1d00;background:#1b6a4c;height:100dvh;min-height:0;overflow:hidden;padding:calc(34px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom))}
 html:has(#app.pk),html:has(#app.pk) body{background:#1b6a4c}
 .pkr{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0}
@@ -1056,7 +1063,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="20/12 · 01:30";
+var APPV="20/12 · 02:10";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -1494,7 +1501,7 @@ function render(){
     case "tlh":h=TL.vHome();break;case "tln":h=TL.vNew();break;case "tlj":h=TL.vJoin();break;case "tlr":h=TL.vRules();break;case "tlg":h=TL.vGame();break;
     case "rkh":h=RK.vHome();break;case "rkn":h=RK.vNew();break;case "rkj":h=RK.vJoin();break;case "rkr":h=RK.vRules();break;case "rkg":h=RK.vGame();break;
     case "qzh":h=QZ.vHome();break;case "qzn":h=QZ.vNew();break;case "qzj":h=QZ.vJoin();break;case "qzr":h=QZ.vRules();break;case "qzg":h=QZ.vGame();break;
-    case "vsh":h=VS.vHome();break;case "vsn":h=VS.vNew();break;case "vsj":h=VS.vJoin();break;case "vsr":h=VS.vRules();break;case "vsg":h=VS.vGame();break;case "mth":h=MT.vHome();break;case "mtn":h=MT.vNew();break;case "mtj":h=MT.vJoin();break;case "mtr":h=MT.vRules();break;case "mtg":h=MT.vGame();break;case "vnh":h=VN.vHome();break;case "vnn":h=VN.vNew();break;case "vnj":h=VN.vJoin();break;case "vnr":h=VN.vRules();break;case "vng":h=VN.vGame();break;case "tbh":h=TB.vHome();break;case "tbn":h=TB.vNew();break;case "tbj":h=TB.vJoin();break;case "tbr":h=TB.vRules();break;case "tbg":h=TB.vGame();break;case "txh":h=TX.vHome();break;case "txn":h=TX.vNew();break;case "txj":h=TX.vJoin();break;case "txr":h=TX.vRules();break;case "txg":h=TX.vGame();break;case "dvh":h=DV.vHome();break;case "dvn":h=DV.vNew();break;case "dvj":h=DV.vJoin();break;case "dvr":h=DV.vRules();break;case "dvg":h=DV.vGame();break;case "tnh":h=TN.vHome();break;case "tnn":h=TN.vNew();break;case "tnj":h=TN.vJoin();break;case "tnr":h=TN.vRules();break;case "tng":h=TN.vGame();break;case "cqh":h=CQ.vHome();break;case "cqn":h=CQ.vNew();break;case "cqj":h=CQ.vJoin();break;case "cqr":h=CQ.vRules();break;case "cqg":h=CQ.vGame();break;case "mkh":h=MK.vHome();break;case "mkn":h=MK.vNew();break;case "mkj":h=MK.vJoin();break;case "mkr":h=MK.vRules();break;case "mkg":h=MK.vGame();break;
+    case "vsh":h=VS.vHome();break;case "vsn":h=VS.vNew();break;case "vsj":h=VS.vJoin();break;case "vsr":h=VS.vRules();break;case "vsg":h=VS.vGame();break;case "txc":h=tcView();break;case "mth":h=MT.vHome();break;case "mtn":h=MT.vNew();break;case "mtj":h=MT.vJoin();break;case "mtr":h=MT.vRules();break;case "mtg":h=MT.vGame();break;case "vnh":h=VN.vHome();break;case "vnn":h=VN.vNew();break;case "vnj":h=VN.vJoin();break;case "vnr":h=VN.vRules();break;case "vng":h=VN.vGame();break;case "tbh":h=TB.vHome();break;case "tbn":h=TB.vNew();break;case "tbj":h=TB.vJoin();break;case "tbr":h=TB.vRules();break;case "tbg":h=TB.vGame();break;case "txh":h=TX.vHome();break;case "txn":h=TX.vNew();break;case "txj":h=TX.vJoin();break;case "txr":h=TX.vRules();break;case "txg":h=TX.vGame();break;case "dvh":h=DV.vHome();break;case "dvn":h=DV.vNew();break;case "dvj":h=DV.vJoin();break;case "dvr":h=DV.vRules();break;case "dvg":h=DV.vGame();break;case "tnh":h=TN.vHome();break;case "tnn":h=TN.vNew();break;case "tnj":h=TN.vJoin();break;case "tnr":h=TN.vRules();break;case "tng":h=TN.vGame();break;case "cqh":h=CQ.vHome();break;case "cqn":h=CQ.vNew();break;case "cqj":h=CQ.vJoin();break;case "cqr":h=CQ.vRules();break;case "cqg":h=CQ.vGame();break;case "mkh":h=MK.vHome();break;case "mkn":h=MK.vNew();break;case "mkj":h=MK.vJoin();break;case "mkr":h=MK.vRules();break;case "mkg":h=MK.vGame();break;
     case "pkh":h=vPKHome();break;case "pkg":h=vPKGame();break;case "pkr":h=vPKRules();break;case "suh":h=vSUHome();break;case "sug":h=vSUGame();break;case "sch":h=vSCHome();break;case "scg":h=vSCGame();break;case "scr":h=vSCRules();break;case "sca":h=vSCAch();break;
     case "ldh":h=vLDHome();break;case "ldn":h=vLDNew();break;case "ldj":h=vLDJoin();break;case "ldr":h=vLDRules();break;case "ldg":h=vLDGame();break;
     case "skh":h=vSKHome();break;case "skn":h=vSKNew();break;case "skj":h=vSKJoin();break;case "skr":h=vSKRules();break;case "skg":h=vSKGame();break;
@@ -11071,7 +11078,7 @@ TB.click=function(a,b){
 
 /* ===== TEXAS HOLD'EM (TX) ===== */
 var TXN=["Carta alta","Coppia","Doppia coppia","Tris","Scala","Colore","Full","Poker","Scala colore"];
-var TXB=[[10,20],[15,30],[25,50],[50,100],[75,150],[100,200],[150,300],[200,400],[300,600],[500,1000]];
+var TXB=[[10,20],[15,30],[25,50],[50,100],[75,150],[100,200],[150,300],[200,400],[300,600],[500,1000],[700,1400],[1000,2000],[1500,3000],[2000,4000],[3000,6000],[5000,10000]];
 var TXIMG={t:false};(function(){var i=new Image();i.onload=function(){TXIMG.t=true;if(/^tx/.test(U.screen))render()};i.src="carte/tx_tavolo.webp"})();
 function txR(c){return 2+Math.floor(c/4)}
 function txFile(c){var r=txR(c);return (r<=10?r:{11:"J",12:"Q",13:"K",14:"A"}[r])+"CDHS"[c%4]}
@@ -11112,6 +11119,7 @@ var TX=mkRoom({k:"tx",g:"tx",pfx:"txh-",pm:8,min:2,icon:"ti-play-card",title:"Te
   rules:['Ogni giocatore riceve <b>2 carte coperte</b>. Al centro vengono girate 5 <b>carte comuni</b> (flop: 3, turn: 1, river: 1). Vince chi forma la <b>migliore combinazione di 5 carte</b> usando le proprie 2 e le 5 comuni, o chi resta l’unico in gioco.','Prima del flop due giocatori pagano i <b>blind</b> (puntate obbligatorie). A turno puoi <b>passare</b> (butti le carte), fare <b>check</b> (se nessuno ha puntato), <b>seguire</b> la puntata o <b>rilanciare</b>. Puoi anche andare <b>all-in</b>, cioè puntare tutte le tue fiche.','Se vai all-in con meno degli altri, si crea un piatto separato: puoi vincere solo la parte che hai coperto.','Dal migliore al peggiore: scala colore, poker, full, colore, scala, tris, doppia coppia, coppia, carta alta.','Dopo ogni mano il banco passa al giocatore successivo. Con i <b>blind crescenti</b> le puntate obbligatorie salgono ogni 6 mani. Chi resta con tutte le fiche vince il torneo.'],
   start:function(R){
     var S=R.S,H=R.H;S.ord=shuffle(S.players.map(function(p){return p.id}));S.ch={};S.out={};
+    if(S.camp){var bt=shuffle(S.players.filter(function(p){return p.id!==ME.id}).map(function(p){return p.id}));S.ord=shuffle([ME.id].concat(bt.slice(0,7)));S.camp.pool=bt.slice(7).map(function(id){return {id:id,ch:S.cfg.chips}})}
     S.ord.forEach(function(id){S.ch[id]=S.cfg.chips});S.hn=0;S.dl=Math.floor(Math.random()*S.ord.length);S.winner=null;S.phase="play";
     txNew(R);
   },
@@ -11119,16 +11127,18 @@ var TX=mkRoom({k:"tx",g:"tx",pfx:"txh-",pm:8,min:2,icon:"ti-play-card",title:"Te
   view:function(R,host){return txView(R,host)},
   reset:function(){U.txh=null;U.txr=0}
 });
+function txF(S){if(!S.camp)return 1;var m=ME.id;return (S.fold[m]||S.allin[m]||S.out[m])?.2:.5}
 function txPot(S){var t=0;S.ord.forEach(function(id){t+=S.tot[id]||0});return t}
 function txNext(S,i,f){var n=S.ord.length;for(var k=0;k<n;k++){i=(i+1)%n;if(f(S.ord[i]))return i}return -1}
 function txPay(S,id,a){a=Math.min(a,S.ch[id]);S.ch[id]-=a;S.bet[id]=(S.bet[id]||0)+a;S.tot[id]=(S.tot[id]||0)+a;if(S.ch[id]===0)S.allin[id]=1;return a}
 function txNew(R){
   var S=R.S,H=R.H;
   S.ord.forEach(function(id){if(S.ch[id]<=0)S.out[id]=1});
+  if(S.camp&&tcStep(R))return;
   var al=S.ord.filter(function(id){return !S.out[id]});
   if(al.length<2){S.phase="over";S.winner=al[0];S.st="over";S.log=R.name(al[0])+" vince il torneo!";R.bump();return}
   S.hn++;
-  var lv=Math.min(TXB.length-1,S.cfg.bl+(S.cfg.up?Math.floor((S.hn-1)/6):0));S.sb=TXB[lv][0];S.bb=TXB[lv][1];
+  var lv=Math.min(TXB.length-1,S.cfg.bl+(S.cfg.up?Math.floor((S.hn-1)/(S.camp?5:6)):0));S.sb=TXB[lv][0];S.bb=TXB[lv][1];
   S.dl=txNext(S,S.dl,function(id){return !S.out[id]});
   S.fold={};S.allin={};S.bet={};S.tot={};S.acted={};S.board=[];S.show={};S.res=null;S.st="pre";
   var dk=[];for(var i=0;i<52;i++)dk.push(i);H.dk=shuffle(dk);H.hole={};
@@ -11152,7 +11162,7 @@ function txSettle(R,first){
   if(done){txStreet(R);return}
   var id=S.ord[S.cur];
   if(S.out[id]||S.fold[id]||S.allin[id]||(S.acted[id]&&S.bet[id]>=S.cb)){S.cur=txNext(S,S.cur,function(x){return !S.out[x]&&!S.fold[x]&&!S.allin[x]})}
-  H.botAt=Date.now()+900+Math.random()*900;R.bump();
+  H.botAt=Date.now()+(900+Math.random()*900)*txF(S);R.bump();
 }
 function txStreet(R){
   var S=R.S,H=R.H;
@@ -11164,9 +11174,9 @@ function txStreet(R){
   if(txCan(S).length<=1){txStreet(R);return}
   S.cur=txNext(S,S.dl,function(x){return !S.out[x]&&!S.fold[x]&&!S.allin[x]});
   S.log=S.st==="flop"?"Flop":S.st==="turn"?"Turn":"River";
-  H.botAt=Date.now()+1000+Math.random()*800;R.bump();
+  H.botAt=Date.now()+(1000+Math.random()*800)*txF(S);R.bump();
 }
-function txEnd(R,msg){var S=R.S,H=R.H;S.st="end";S.log=msg;H.nextAt=Date.now()+(S.show&&Object.keys(S.show).length?9000:6000);R.bump()}
+function txEnd(R,msg){var S=R.S,H=R.H;S.st="end";S.log=msg;H.nextAt=Date.now()+(S.show&&Object.keys(S.show).length?9000:6000)*txF(S);R.bump()}
 function txAward(R,id){
   var S=R.S,amt=txPot(S);S.ch[id]+=amt;S.res=[{amt:amt,w:[id],h:""}];
   txEnd(R,R.name(id)+" vince "+amt+" (gli altri passano)");
@@ -11208,15 +11218,23 @@ function txAct(R,a,host){
   S.acted[id]=1;txSettle(R,false);
 }
 function txBotChoose(R,id){
-  var S=R.S,H=R.H,h=H.hole[id],to=S.cb-(S.bet[id]||0),mx=(S.bet[id]||0)+S.ch[id],pot=txPot(S);
+  var S=R.S,H=R.H,pl=R.pl(id)||{},sk=pl.sk===undefined?0.6:pl.sk,ag=pl.ag||1,h=H.hole[id],to=S.cb-(S.bet[id]||0),mx=(S.bet[id]||0)+S.ch[id],pot=txPot(S);
   var r1=txR(h[0]),r2=txR(h[1]),s;
   if(S.board.length>=3){var b=txBest(h.concat(S.board));s=[0.12,0.45,0.68,0.78,0.85,0.88,0.92,0.97,1][b[0]];if(b[0]===1&&b[1]<=8)s=0.3}
   else{s=(Math.max(r1,r2)-2)/28+(r1===r2?0.45+r1/40:0)+(h[0]%4===h[1]%4?0.06:0)+(Math.abs(r1-r2)<=2?0.04:0);s=Math.min(1,s)}
-  s+=(Math.random()-.5)*0.18;
-  if(to===0){if(s>0.62&&Math.random()<.7)return {type:"raise",to:S.cb+Math.max(S.bb,Math.round(pot*(0.4+Math.random()*0.4)))};return {type:"check"}}
+  s+=(Math.random()-.5)*(0.5*(1-sk)+0.06);
+  if(Math.random()<(1-sk)*0.09){return to===0?{type:"check"}:(Math.random()<.5?{type:"call"}:{type:"fold"})}
+  var stk=mx/S.bb,rp=0.25+0.75*sk;
+  if(sk>.5&&stk<8&&((S.board.length<3&&s>0.38)||s>0.6))return {type:"allin"};
+  if(to===0){
+    if(s>0.62&&Math.random()<.78*rp*ag)return {type:"raise",to:S.cb+Math.max(S.bb,Math.round(pot*(0.4+Math.random()*0.4)))};
+    if(sk>0.55&&S.board.length>=3&&s<0.3&&Math.random()<0.15*sk*ag)return {type:"raise",to:S.cb+Math.max(S.bb,Math.round(pot*0.6))};
+    return {type:"check"};
+  }
   var price=to/(pot+to);
-  if(s>0.86&&Math.random()<.5)return {type:"raise",to:S.cb+Math.max(S.mr,Math.round(pot*0.6))};
-  if(s>price*1.6+0.1||(to<=S.bb&&s>0.2)){return {type:"call"}}
+  if(s>0.86&&Math.random()<.55*rp*ag)return {type:"raise",to:S.cb+Math.max(S.mr,Math.round(pot*0.6))};
+  var thr=price*(0.9+0.9*sk)+0.04+0.08*sk;
+  if(s>thr||(to<=S.bb*(sk<.4?2:1)&&s>(sk<.4?0.1:0.2))){return {type:"call"}}
   return {type:"fold"};
 }
 function tickTX(){
@@ -11225,7 +11243,7 @@ function tickTX(){
   if(S.st==="end"){if(H.nextAt&&now>=H.nextAt){H.nextAt=0;txNew(R)}return}
   if(S.st==="over"||now<H.botAt)return;
   var id=S.ord[S.cur],pl=R.pl(id);if(!pl||!pl.bot)return;
-  H.botAt=now+1500;var d=txBotChoose(R,id);d.id=id;R.reduce(d);
+  H.botAt=now+1500*txF(S);var d=txBotChoose(R,id);d.id=id;R.reduce(d);
 }
 var _txb=TX.bcast;TX.bcast=function(){_txb();var R=TX;if(!net||!R.S||!R.isHost()||!R.H||!R.H.hole)return;R.S.players.forEach(function(p){if(p.id!==ME.id&&!p.bot&&R.H.hole[p.id])net.emit("txp",{to:p.id,n:R.S.hn,c:R.H.hole[p.id]})})};
 var _txbd=TX.bind;TX.bind=function(){_txbd();net.on("txp",function(d){if(!d||d.to!==ME.id)return;var o=U.txh;if(o&&o.n===d.n&&o.c.join()===d.c.join())return;U.txh={n:d.n,c:d.c};if(U.screen==="txg")render()})};
@@ -11254,6 +11272,7 @@ function txView(R,host){
   var mine=hole&&!S.out[me]?'<div class="txme'+(S.fold[me]?' off':'')+'">'+txImg(hole[0],62)+txImg(hole[1],62)+'<div class="txhn">'+(S.board.length>=3&&!S.fold[me]?'Hai: <b>'+TXN[txBest(hole.concat(S.board))[0]]+'</b>':(S.fold[me]?'Hai passato':'Le tue carte'))+'</div></div>':'';
   var info='<p class="txlg">'+esc(S.log||"")+'</p>';
   var ctl="";
+  if(over&&S.camp)return tcOver(R,hd);
   if(over){
     var rk=S.ord.slice().sort(function(a,b){return S.ch[b]-S.ch[a]}).map(function(id,i){return '<div class="pl'+(id===S.winner?' on':'')+'"><span>'+(i+1)+'. '+esc(R.name(id))+'</span><b>'+S.ch[id]+'</b></div>'}).join("");
     return hd+'<h2 style="text-align:center;margin:6px 0">'+esc(R.name(S.winner))+' vince il torneo!</h2><p class="sub mid">Dopo '+S.hn+' mani</p>'+rk+'<div class="grow"></div>'+(host?'<button class="btn" data-a="tx_rematch">Nuova partita</button>':'<p class="sub">In attesa dell’host…</p>')+'<button class="btn o" data-a="tx_leave">Torna alla home</button>';
@@ -11275,7 +11294,7 @@ function txView(R,host){
   }else{
     ctl='<p class="sub" style="margin:6px 0">'+(curId?'Tocca a <b>'+esc(R.name(curId))+'</b>':'')+'</p>'+(host&&curId&&curId!==me?'<button class="btn o sm" data-a="tx_skip" style="width:auto;margin:6px auto 0;display:block">Fai passare '+esc(R.name(curId))+'</button>':'');
   }
-  var blind='<div class="txtop"><span>Mano '+S.hn+'</span><span>Blind '+S.sb+'/'+S.bb+'</span></div>';
+  var blind='<div class="txtop"><span>Mano '+S.hn+'</span>'+(S.camp?'<span class="'+(tcLeft(S)<=S.camp.pz.length?'kpay':'')+'">Rimasti '+tcLeft(S)+'/'+S.camp.n+(tcLeft(S)<=S.camp.pz.length?' · in zona premi':'')+'</span>':'')+'<span>Blind '+S.sb+'/'+S.bb+'</span></div>';
   return '<div class="txw">'+hd+blind+tbl+mine+info+'<div class="txct">'+ctl+'</div></div>';
 }
 TX.click_=TX.click;
@@ -11295,6 +11314,137 @@ TX.click=function(a,b){
   }
   return false;
 };
+/* ===== POKER CARRIERA (TC) ===== */
+var TCL=[
+ {n:"Taverna del Cactus",p:5,bi:100,sk:.08},
+ {n:"Bettola di frontiera",p:5,bi:200,sk:.2},
+ {n:"Saloon del Ponte",p:8,bi:200,sk:.3},
+ {n:"Salone dei Mercanti",p:8,bi:400,sk:.42},
+ {n:"Circolo della Ferrovia",p:16,bi:300,sk:.52},
+ {n:"Club del Governatore",p:16,bi:600,sk:.62},
+ {n:"Casinò Dorato",p:24,bi:500,sk:.74},
+ {n:"Gran Casinò",p:24,bi:1000,sk:.84},
+ {n:"Torneo dei Campioni",p:32,bi:1000,sk:.93},
+ {n:"Finale del Deserto",p:32,bi:2500,sk:1}
+];
+var TCNM=["Ugo","Lia","Remo","Sara","Nico","Ada","Otto","Gina","Dino","Elsa","Fabio","Rita","Mario","Zeno","Tina","Lele","Teo","Vera","Bruno","Ines","Carlo","Dora","Enzo","Gigi","Hugo","Irma","Livio","Mara","Nora","Pina","Rocco","Sofia","Tullio","Vito","Wanda","Yuri","Zita","Aldo","Bice","Cleo","Edo"];
+var TC={on:0,sv:null};
+function tcLoad(){if(TC.sv)return TC.sv;var d=null;try{d=JSON.parse(ls("gdp_txc"))}catch(e){}
+  if(!d||typeof d.bk!=="number")d={bk:1000,unl:1,best:{}};d.best=d.best||{};TC.sv=d;return d}
+function tcSave(){ls("gdp_txc",JSON.stringify(TC.sv))}
+function tcE(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,".")+" €"}
+function tcPrizes(L){
+  var pot=L.p*L.bi,sh=L.p<8?[.6,.4]:[.5,.3,.2],r=[],sum=0;
+  sh.forEach(function(x,i){if(i<sh.length-1){var v=Math.round(pot*x/10)*10;r.push(v);sum+=v}});
+  r.push(pot-sum);return r;
+}
+function tcOrd(n){return n+"°"}
+function tcSimHand(S,ch,sk){
+  var bb=S.bb,m=2+Math.floor(Math.random()*Math.min(3,ch.length-1)),act=shuffle(ch.slice()).slice(0,m);
+  if(Math.random()<0.16){
+    var a=act[0],b=act[1],st=Math.min(a.ch,b.ch),pa=0.5+((sk[a.id]||.5)-(sk[b.id]||.5))*0.12,w=Math.random()<pa?a:b,l=w===a?b:a;
+    w.ch+=st;l.ch-=st;return;
+  }
+  var pot=0,cons=[],bi=0,bw=-1;
+  act.forEach(function(p,i){var c=Math.min(p.ch,Math.max(S.sb,Math.round(bb*(1.2+Math.random()*7))));cons.push(c);pot+=c;
+    var w=(0.35+(sk[p.id]||.5))*(0.3+Math.random());if(w>bw){bw=w;bi=i}});
+  act.forEach(function(p,i){p.ch-=cons[i]});act[bi].ch+=pot;
+}
+function tcSimPool(R){
+  var S=R.S,C=S.camp,P=C.pool;if(P.length<2)return;
+  var sk={};S.players.forEach(function(p){sk[p.id]=p.sk});
+  var arr=shuffle(P.slice()),k=Math.max(1,Math.ceil(arr.length/8)),chunks=[];
+  for(var i=0;i<k;i++)chunks.push([]);arr.forEach(function(p,i){chunks[i%k].push(p)});
+  chunks.forEach(function(ch){if(ch.length>=2)tcSimHand(S,ch,sk)});
+  C.pool=P.filter(function(p){return p.ch>0});
+}
+function tcFinish(R,rank){
+  var S=R.S,C=S.camp;if(C.done)return;C.done=1;
+  var sv=tcLoad(),L=TCL[C.lvl],prize=C.pz[rank-1]||0,unl=0;
+  sv.bk+=prize;
+  if(!sv.best[C.lvl]||rank<sv.best[C.lvl])sv.best[C.lvl]=rank;
+  if(rank<=C.pz.length&&C.lvl+1===sv.unl&&sv.unl<TCL.length){sv.unl++;unl=sv.unl-1}
+  tcSave();C.res={rank:rank,prize:prize,unl:unl};
+  S.phase="over";S.st="over";S.winner=rank===1?ME.id:null;S.log=rank===1?"Hai vinto il torneo!":"Eliminato: "+rank+"° posto";R.bump();
+}
+function tcStep(R){
+  var S=R.S,C=S.camp,me=ME.id;
+  if(C.done)return true;
+  if(S.hn>0&&!S.out[me])tcSimPool(R);
+  var oth=S.ord.filter(function(id){return id!==me&&!S.out[id]}).length+C.pool.length;
+  if(S.out[me]){tcFinish(R,oth+1);return true}
+  if(oth===0){tcFinish(R,1);return true}
+  var dlId=S.ord[S.dl],old=S.ord.length;
+  S.ord=S.ord.filter(function(id){if(S.out[id]){delete S.ch[id];delete S.out[id];return false}return true});
+  var T=S.ord.length+C.pool.length,k=Math.ceil(T/8),tgt=k<=1?T:Math.ceil(T/k);
+  while(S.ord.length>tgt){
+    var cand=S.ord.filter(function(id){return id!==me}),mv=cand[Math.floor(Math.random()*cand.length)];
+    S.ord=S.ord.filter(function(id){return id!==mv});C.pool.push({id:mv,ch:S.ch[mv]});delete S.ch[mv];delete S.out[mv];
+  }
+  while(S.ord.length<tgt&&C.pool.length){
+    var pi=Math.floor(Math.random()*C.pool.length),e=C.pool.splice(pi,1)[0];
+    S.ord.splice(Math.floor(Math.random()*(S.ord.length+1)),0,e.id);S.ch[e.id]=e.ch;
+  }
+  var di=S.ord.indexOf(dlId);S.dl=di>=0?di:Math.min(S.dl,S.ord.length-1);
+  return false;
+}
+async function tcStart(i){
+  var sv=tcLoad(),L=TCL[i];if(!L||sv.bk<L.bi||i+1>sv.unl)return;
+  if(!ME.name)ME.name="Tu";
+  sv.bk-=L.bi;tcSave();TC.on=1;
+  await TX.create();
+  var S=TX.S;if(!S)return;
+  S.cfg.chips=3000;S.cfg.bl=2;S.cfg.up=1;S.cfg.camp=1;
+  var nm=shuffle(TCNM.slice()),bots=[];
+  for(var k=0;k<L.p-1;k++){bots.push({id:"b"+rid(),name:nm[k],bot:1,sk:Math.max(.02,Math.min(1,L.sk+(Math.random()-.5)*0.2)),ag:0.7+Math.random()*0.6})}
+  S.players=[S.players[0]].concat(bots);
+  S.camp={lvl:i,n:L.p,pool:[],pz:tcPrizes(L),done:0,res:null};
+  TX.send("start");
+}
+function tcLeft(S){return S.ord.filter(function(id){return !S.out[id]}).length+S.camp.pool.length}
+function tcView(){
+  var sv=tcLoad(),min=TCL[0].bi;
+  var h=topbar(back("go","txh"),"")+'<h2 style="margin:4px 0">Carriera</h2><p class="sub" style="margin:0 0 10px">Parti da 1.000 €. Vinci i tornei per guadagnare e sbloccare tavoli più grandi e avversari più forti.</p>'+
+   '<div class="kbk"><span>Il tuo budget</span><b>'+tcE(sv.bk)+'</b></div>';
+  if(sv.bk<min)h+='<div class="kbk" style="background:#3a1f1a;border-color:#7a3a2a"><span>Sei al verde: non puoi pagare nemmeno il primo tavolo.</span><button class="btn sm" data-a="tx_crs" style="width:auto;margin:6px 0 0;padding:0 16px">Ricomincia con 1.000 €</button></div>';
+  h+=TCL.map(function(L,i){
+    var lock=i+1>sv.unl,pz=tcPrizes(L),bt=sv.best[i],ok=!lock&&sv.bk>=L.bi,dots="";
+    for(var d=0;d<5;d++)dots+='<i class="'+(d<Math.max(1,Math.round(L.sk*5))?'on':'')+'"></i>';
+    return '<div class="kcc'+(lock?' lk':'')+'"><div class="kch"><b>'+(i+1)+' · '+L.n+'</b><span>'+L.p+' giocatori</span></div>'+
+     '<div class="kcm">Buy-in <b>'+tcE(L.bi)+'</b> · Premi: '+pz.map(function(v,j){return tcOrd(j+1)+' '+tcE(v)}).join(' · ')+'</div>'+
+     '<div class="kcm">'+(L.p>8?'Tavoli da 8, finale a 8 giocatori. ':'Un solo tavolo. ')+'<span class="kcd">Avversari '+dots+'</span></div>'+
+     (bt?'<div class="kcm">Miglior piazzamento: <b>'+tcOrd(bt)+'</b></div>':'')+
+     (lock?'<div class="kcm">Bloccato: vai a premio nel tavolo precedente</div>':'<button class="btn'+(ok?'':' o')+'" data-a="tx_cs" data-v="'+i+'"'+(ok?'':' disabled')+' style="margin-top:8px">'+(ok?'Gioca':'Budget insufficiente')+'</button>')+'</div>';
+  }).join("");
+  return h;
+}
+function tcOver(R,hd){
+  var S=R.S,C=S.camp,L=TCL[C.lvl],res=C.res||{rank:0,prize:0},sv=tcLoad(),net=res.prize-L.bi;
+  return hd+'<div class="kres"><p class="sub mid" style="margin:4px 0">'+L.n+'</p><h1 style="margin:0">'+(res.rank===1?'Hai vinto il torneo!':'Sei arrivato '+tcOrd(res.rank))+'</h1>'+
+   '<p>'+(res.prize?'Premio <b class="pos">+'+tcE(res.prize)+'</b>':'Fuori dai premi')+'</p>'+
+   '<p class="sub">Buy-in '+tcE(L.bi)+' · netto <b class="'+(net>=0?'pos':'neg')+'">'+(net>=0?'+':'−')+tcE(Math.abs(net))+'</b></p>'+
+   '<div class="kbk"><span>Il tuo budget</span><b>'+tcE(sv.bk)+'</b></div>'+
+   (res.unl?'<p class="kun">Sbloccato: <b>'+TCL[res.unl].n+'</b></p>':'')+'</div><div class="grow"></div>'+
+   (sv.bk>=L.bi?'<button class="btn" data-a="tx_crep">Rigioca questo torneo ('+tcE(L.bi)+')</button>':'')+
+   '<button class="btn o" data-a="tx_cmenu">Torna alla carriera</button>';
+}
+var _txll=TX.leaveLocal;TX.leaveLocal=function(m){var c=TC.on;TC.on=0;_txll(m);if(c&&!m){U.screen="txc";render()}};
+var _txck=TX.click;
+TX.click=function(a,b){
+  var S=TX.S;
+  if(a==="tx_leave"&&S&&S.camp&&S.phase==="play"){
+    if(!U.txlv){U.txlv=1;toast("Tocca ancora per abbandonare: perdi il buy-in");setTimeout(function(){U.txlv=0},3000);return true}
+    U.txlv=0;
+  }
+  if(a==="tx_cs"){tcStart(+b.dataset.v);return true}
+  if(a==="tx_crs"){TC.sv={bk:1000,unl:1,best:tcLoad().best};tcSave();render();return true}
+  if(a==="tx_cmenu"){TX.leaveLocal();return true}
+  if(a==="tx_crep"){var l=S&&S.camp?S.camp.lvl:0;TX.leaveLocal();tcStart(l);return true}
+  return _txck(a,b);
+};
+var _txvh=TX.vHome;
+TX.vHome=function(){return _txvh().replace('<button class="btn" data-a="tx_new">','<button class="btn" data-a="go" data-v="txc">Carriera (da solo, contro il computer)</button><button class="btn o" data-a="tx_new">')};
+
 
 /* ===== LAMPI ===== */
 var LM={lv:1,lives:3,ph:"home",n:3,tg:[],ok:{},bad:{},best:+(ls("gdp_lmb")||0),tm:0};
