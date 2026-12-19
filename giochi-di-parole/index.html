@@ -369,13 +369,13 @@ html:has(#app.sc),html:has(#app.sc) body{background:#0d3a2e}
 .vnch.on{border-color:var(--ac);background:#4a3f2a}
 .vnseen{background:var(--sf);border:1.5px solid var(--ac);border-radius:14px;padding:12px;text-align:center;font-size:14px}
 .vnseen b{display:block;font-size:22px;color:var(--ac);margin-top:4px}
-#app.mt{--bg:#16221d;--sf:#203229;--bd:#37574a;--tx:#eef7f1;--mu:#9fc2b1;--ac:#f2c230;--on:#241a00;height:100dvh;min-height:0;overflow:hidden;padding:calc(30px + env(safe-area-inset-top)) 8px calc(8px + env(safe-area-inset-bottom))}
-.mtsv{width:100%;max-height:52dvh;display:block;flex:none;margin:4px auto 0;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
+#app.mt{--bg:#16221d;--sf:#203229;--bd:#37574a;--tx:#eef7f1;--mu:#9fc2b1;--ac:#f2c230;--on:#241a00;height:100dvh;min-height:0;overflow:hidden;padding:calc(30px + env(safe-area-inset-top)) 3px calc(8px + env(safe-area-inset-bottom))}
+.mtsv{width:100%;max-height:60dvh;display:block;flex:none;margin:4px auto 0}
 .mtsq{fill:#f4eedd;stroke:#8a7d62;stroke-width:.6}
 .mtcl{cursor:pointer}
 .mtst{stroke:#2a2418;stroke-width:.5}
 .mtnm{fill:#2b2a24;font-size:4.9px;font-weight:700;text-anchor:middle;pointer-events:none}
-.mtct{fill:#2b2a24;font-size:8px;font-weight:900;text-anchor:middle;pointer-events:none}
+.mtct{fill:#2b2a24;font-weight:900;text-anchor:middle;pointer-events:none}
 .mtic{font-size:11px;font-weight:900;text-anchor:middle;pointer-events:none}
 .mtem{font-size:9px;text-anchor:middle;pointer-events:none}
 .mtpr{fill:#4a463a;font-size:5.6px;font-weight:800;text-anchor:middle;pointer-events:none}
@@ -976,7 +976,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="19/12 · 20:10";
+var APPV="19/12 · 21:00";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -11315,7 +11315,7 @@ function mtCan(S,id,a){
 }
 var MT=mkRoom({k:"mt",g:"mt",pfx:"mtn-",pm:6,min:2,icon:"ti-building-skyscraper",title:"Mattone",sub:"Compra, costruisci e fai fallire gli altri",cfg0:{cash:1500,laps:50},
   newH:function(){return {botAt:0,dk:[[],[]]}},
-  newS:function(){return {ord:[],cash:{},pos:{},own:[],hs:[],mg:[],jail:{},gf:{},out:{},cur:0,st:"",dd:null,dv:0,dbl:0,mv:false,goJ:false,debt:null,auc:null,tr:null,cd:null,log:"",winner:null,turns:0}},
+  newS:function(){return {rn:0,ord:[],cash:{},pos:{},own:[],hs:[],mg:[],jail:{},gf:{},out:{},cur:0,st:"",dd:null,dv:0,dbl:0,mv:false,goJ:false,debt:null,auc:null,tr:null,cd:null,log:"",winner:null,turns:0}},
   chips:function(S){return '<span class="chip">Capitale '+S.cfg.cash+' €</span><span class="chip">'+(S.cfg.laps?S.cfg.laps+' giri':'senza limite')+'</span>'},
   newView:function(R){return '<p class="sub">Da 2 a 6 giocatori. Compra le proprietà, costruisci case e alberghi e fai pagare gli affitti. Vince l’ultimo che non fallisce.</p><p class="hint">Capitale iniziale</p>'+R.seg("cash",[1000,1500,2000],function(v){return v})+'<p class="hint">Durata (giri di tavolo)</p>'+R.seg("laps",[30,50,100,0],function(v){return v?v:"Senza limite"})},
   rules:['Tira due dadi e muoviti sul tabellone. Se arrivi su una proprietà libera puoi comprarla; se non la compri, parte un’<b>asta</b> tra tutti.','Se arrivi su una proprietà di un altro paghi l’<b>affitto</b>. Con tutte le proprietà di un colore l’affitto raddoppia e puoi costruire <b>case</b> (fino a 4) e poi un <b>albergo</b>, sempre in modo uniforme.','Le stazioni e i servizi hanno affitti speciali. Puoi <b>ipotecare</b> una proprietà per incassare metà del prezzo, ma finché è ipotecata non riscuote affitti.','Con un doppio tiri ancora; al terzo doppio vai in prigione. In prigione esci pagando 50, con la carta apposita o facendo un doppio (al terzo turno paghi comunque).','Puoi proporre <b>scambi</b> agli altri nel tuo turno.','Se non riesci a pagare un debito, anche vendendo case e ipotecando, sei in <b>bancarotta</b>. Vince l’ultimo giocatore rimasto.'],
@@ -11363,7 +11363,7 @@ function mtAct(R,a,host){
     case "roll":
       if(S.st!=="roll")return;
       var d1=1+Math.floor(Math.random()*6),d2=1+Math.floor(Math.random()*6),dbl=d1===d2;
-      S.dd=[d1,d2];S.dv=d1+d2;S.cd=null;
+      S.dd=[d1,d2];S.dv=d1+d2;S.cd=null;S.rn=(S.rn||0)+1;
       if(S.jail[cur]){
         if(dbl){delete S.jail[cur];S.log=nm+" tira "+d1+"+"+d2+": doppio, esce di prigione!";S.dbl=0;mtMove(R,cur,S.dv);mtLand(R,cur);S.dbl=0;if(!S.debt&&S.st!=="buy"&&S.st!=="auction")S.st="end";R.bump();return}
         S.jail[cur]++;
@@ -11477,14 +11477,14 @@ function mtHouse(x,y,hotel){
   return hotel?'<g transform="translate('+x+' '+y+')"><path d="M0 7V3L4 0L8 3V7Z" fill="#e5484d" stroke="#7a1d20" stroke-width=".6"/><rect x="3" y="4" width="2" height="3" fill="#fff6"/></g>':'<g transform="translate('+x+' '+y+')"><path d="M0 5.5V2.6L2.7 0.6L5.4 2.6V5.5Z" fill="#34c27a" stroke="#14683f" stroke-width=".5"/></g>';
 }
 function mtBoard(S){
-  var h='<svg class="mtsv" viewBox="-6 -6 342 342"><defs>'+
-  '<linearGradient id="mtfr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a5230"/><stop offset="1" stop-color="#4b3019"/></linearGradient>'+
+  var h='<svg class="mtsv" viewBox="-1 -1 332 332"><defs>'+
+  '<linearGradient id="mtag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fd18c"/><stop offset="1" stop-color="#1a8a50"/></linearGradient>'+
   '<radialGradient id="mtfe" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#2f6a52"/><stop offset="1" stop-color="#1b3f31"/></radialGradient>'+
   '<linearGradient id="mtgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>'+
   '<radialGradient id="mtpw" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".45" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient>'+
   '<pattern id="mtmg" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#9aa39d"/><rect width="2" height="4" fill="#7e8883"/></pattern>'+
   '<filter id="mtsh" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="1.2" stdDeviation="1" flood-color="#000" flood-opacity=".55"/></filter></defs>'+
-  '<rect x="-6" y="-6" width="342" height="342" rx="14" fill="url(#mtfr)"/><rect x="0" y="0" width="330" height="330" rx="4" fill="url(#mtfe)" stroke="#2a1a0c" stroke-width="1.5"/>';
+  '<rect x="0" y="0" width="330" height="330" rx="3" fill="url(#mtfe)" stroke="#0e2218" stroke-width="1"/>';
   // sagoma città al centro
   h+='<g opacity=".16" fill="#cfe9dc"><rect x="62" y="205" width="22" height="55"/><rect x="88" y="185" width="26" height="75"/><rect x="118" y="215" width="20" height="45"/><rect x="142" y="170" width="30" height="90"/><rect x="176" y="200" width="22" height="60"/><rect x="202" y="190" width="26" height="70"/><rect x="232" y="220" width="30" height="40"/></g>';
   for(var i=0;i<40;i++){
@@ -11497,10 +11497,10 @@ function mtBoard(S){
     if(S.mg[i])h+='<rect width="'+lw+'" height="'+lh+'" fill="url(#mtmg)" opacity=".85"/>';
     var cx=lw/2;
     if(corner){
-      if(b.t==="go")h+='<rect width="40" height="40" fill="#d9efe1"/><text x="20" y="15" class="mtct" fill="#1c7a49">VIA</text><path d="M7 28H30M23 21L31 28L23 35" fill="none" stroke="#1c7a49" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>';
-      else if(b.t==="jl")h+='<rect width="40" height="40" fill="#fbe3c4"/><rect x="8" y="8" width="24" height="24" rx="2" fill="#f08c2b" opacity=".35"/><path d="M13 8V32M20 8V32M27 8V32" stroke="#3a2a1a" stroke-width="2.2"/><text x="20" y="38" class="mtct" font-size="5" fill="#7a3d00">PRIGIONE</text>';
-      else if(b.t==="pk")h+='<rect width="40" height="40" fill="#e2ecf7"/><circle cx="20" cy="17" r="10" fill="#2f5fd0"/><text x="20" y="22" class="mtct" fill="#fff" font-size="14">P</text><text x="20" y="36.5" class="mtct" font-size="4.6">PARCHEGGIO</text>';
-      else h+='<rect width="40" height="40" fill="#f9d9d9"/><path d="M13 8V26M20 8V26M27 8V26" stroke="#3a2a1a" stroke-width="2"/><path d="M8 32H32M26 28L32 32L26 36" fill="none" stroke="#c0332f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="20" y="9" class="mtct" font-size="0"></text>';
+      if(b.t==="go")h+='<rect width="40" height="40" fill="#d6f0de"/><text x="20" y="9.5" class="mtct" fill="#14683f" font-size="9">VIA!</text><polygon points="4,21 17,9.5 17,16.5 36,16.5 36,25.5 17,25.5 17,32.5" fill="url(#mtag)" stroke="#0f5a33" stroke-width=".9" stroke-linejoin="round"/><polygon points="7.5,21 17,12.6 17,16.5 36,16.5 36,18.5 15.5,18.5 15.5,17" fill="#fff" opacity=".28"/><text x="20" y="38" class="mtct" font-size="5" fill="#14683f">ritira 200</text>';
+      else if(b.t==="jl")h+='<rect width="40" height="40" fill="#f6e3c8"/><rect x="14" y="3" width="23" height="23" rx="2" fill="#f4a460" fill-opacity=".35" stroke="#a85a14" stroke-width="1.5"/><path d="M19.5 3.8V25.2M25.5 3.8V25.2M31.5 3.8V25.2" stroke="#3d2f22" stroke-width="2"/><rect x="14" y="13" width="23" height="1.6" fill="#3d2f22" opacity=".7"/><text x="20" y="33" class="mtct" font-size="5.6" fill="#7a3d00">PRIGIONE</text><text x="20" y="38.4" class="mtct" font-size="3.8" fill="#8a6a45">solo transito</text><text x="6" y="14" class="mtct" font-size="3.6" fill="#8a6a45" transform="rotate(-90 6 14)">visita</text>';
+      else if(b.t==="pk")h+='<rect width="40" height="40" fill="#dcebfa"/><circle cx="9" cy="9" r="6.2" fill="#2f5fd0" stroke="#fff" stroke-width="1"/><text x="9" y="12.4" class="mtct" fill="#fff" font-size="9.5">P</text><text x="26.2" y="10.4" class="mtct" font-size="3.5" fill="#1c3f8a">PARCHEGGIO</text><path d="M10 31L13 23.5H27L31 31Z" fill="#cfe6ff" stroke="#9a1c20" stroke-width=".8"/><rect x="5" y="26" width="31" height="8" rx="3.2" fill="#e5484d" stroke="#9a1c20" stroke-width=".8"/><rect x="5" y="26" width="31" height="3" rx="2" fill="#fff" opacity=".25"/><circle cx="12" cy="34.4" r="3.4" fill="#1d1d1d"/><circle cx="12" cy="34.4" r="1.3" fill="#cfd4da"/><circle cx="29" cy="34.4" r="3.4" fill="#1d1d1d"/><circle cx="29" cy="34.4" r="1.3" fill="#cfd4da"/>';
+      else h+='<rect width="40" height="40" fill="#fbdcdc"/><path d="M20 3.5V7M9.5 7.5L12 10M30.5 7.5L28 10M4 16H8M32 16H36" stroke="#e5484d" stroke-width="1.8" stroke-linecap="round"/><path d="M12.5 23Q12.5 11 20 11Q27.5 11 27.5 23Z" fill="#e5484d" stroke="#8a1f24" stroke-width="1"/><path d="M15.5 21Q15.5 14 19 13" fill="none" stroke="#fff" stroke-width="1.6" opacity=".6" stroke-linecap="round"/><rect x="10" y="23" width="20" height="4.6" rx="1.2" fill="#464b57"/><text x="20" y="33.6" class="mtct" font-size="5.2" fill="#8a1f24">VAI IN</text><text x="20" y="39" class="mtct" font-size="5.2" fill="#8a1f24">PRIGIONE</text>';
     }else{
       if(b.t==="p"){
         h+='<rect width="'+lw+'" height="10" fill="'+MTG[b.g]+'" class="mtst"/><rect width="'+lw+'" height="10" fill="url(#mtgl)"/>';
@@ -11510,12 +11510,12 @@ function mtBoard(S){
         }
       }
       var lines=mtNm(b.n),y0=b.t==="p"?17:14;
-      lines.forEach(function(t,ix){h+='<text x="'+cx+'" y="'+(y0+ix*5.6)+'" class="mtnm">'+esc(t)+'</text>'});
+      lines.forEach(function(t,ix){h+='<text x="'+cx+'" y="'+(y0+ix*5.6)+'" class="mtnm"'+(t.length>9?' style="font-size:4.2px"':'')+'>'+esc(t)+'</text>'});
       var ic=b.t==="c"?(b.d?'<text x="'+cx+'" y="33" class="mtic" fill="#2f5fd0">✦</text>':'<text x="'+cx+'" y="33" class="mtic" fill="#e0731d">?</text>'):b.t==="s"?'<text x="'+cx+'" y="31" class="mtem">🚉</text>':b.t==="u"?'<text x="'+cx+'" y="31" class="mtem">'+(b.n==="Acquedotto"?'💧':'💡')+'</text>':b.t==="tx"?'<text x="'+cx+'" y="33" class="mtic" fill="#b3261e">€</text>':'';
       h+=ic;
       if(b.p&&b.t!=="tx")h+='<text x="'+cx+'" y="37.4" class="mtpr">'+b.p+'</text>';
       if(b.t==="tx")h+='<text x="'+cx+'" y="38" class="mtpr">'+b.p+'</text>';
-      if(o)h+='<rect y="38.4" width="'+lw+'" height="1.6" fill="'+oc+'"/><circle cx="'+(lw-4.2)+'" cy="14" r="2.6" fill="'+oc+'" stroke="#fff" stroke-width=".7"/>';
+      if(o)h+='<rect x="-.4" y="-5" width="'+(lw+.8)+'" height="5" rx="1" fill="'+oc+'" stroke="#fff" stroke-width=".8"/>';
     }
     h+='</g>';
   }
@@ -11524,11 +11524,12 @@ function mtBoard(S){
   S.ord.forEach(function(id,ix){
     if(S.out[id])return;var p=S.pos[id],q=MTSQ(p),k=cnt[p]=(cnt[p]||0);cnt[p]++;
     var jx=q.x+q.w/2-7+(k%3)*7.5,jy=q.y+q.h/2+4+Math.floor(k/3)*8,cur=S.ord[S.cur]===id;
+    if(p===10){if(S.jail[id]){var jk=cnt.j=(cnt.j||0);cnt.j++;cnt[p]--;jx=q.x+22+(jk%3)*7;jy=q.y+17+Math.floor(jk/3)*8}else{var vk=cnt.v=(cnt.v||0);cnt.v++;cnt[p]--;jx=q.x+7+(vk%2)*8;jy=q.y+31-Math.floor(vk/2)*9}}
     h+='<g transform="translate('+jx+' '+jy+')"><g class="mtpw'+(cur?' cur':'')+'" filter="url(#mtsh)"><ellipse cx="0" cy="3.4" rx="4" ry="1.7" fill="'+MTCOL[ix]+'"/><path d="M-3.4 3.2Q-3 -2 0 -2.2Q3 -2 3.4 3.2Z" fill="'+MTCOL[ix]+'"/><circle cx="0" cy="-4.2" r="2.9" fill="'+MTCOL[ix]+'"/><ellipse cx="0" cy="3.4" rx="4" ry="1.7" fill="url(#mtpw)"/><path d="M-3.4 3.2Q-3 -2 0 -2.2Q3 -2 3.4 3.2Z" fill="url(#mtpw)"/><circle cx="0" cy="-4.2" r="2.9" fill="url(#mtpw)"/>'+(S.jail[id]?'<path d="M-4 -7V4M0 -7V4M4 -7V4" stroke="#111" stroke-width="1"/>':'')+'</g></g>';
   });
   h+='<text x="165" y="118" class="mtti">MATTONE</text><text x="165" y="132" class="mtsu">compra · costruisci · riscuoti</text>';
   if(S.dd){
-    var key=S.dd.join("-")+":"+S.turns+":"+S.cur+":"+S.dbl+":"+S.log.length,fresh=U.mtdk!==key;U.mtdk=key;
+    var key=S.rn||0,fresh=U.mtdk!==key;U.mtdk=key;
     h+='<g class="mtdc'+(fresh?' roll':'')+'"><g transform="translate(145 170)"><g class="mtdv"><rect x="-17" y="-17" width="34" height="34" rx="7" class="mtdi"/><g class="mtpp">'+mtPips(S.dd[0])+'</g></g></g><g transform="translate(185 170)"><g class="mtdv"><rect x="-17" y="-17" width="34" height="34" rx="7" class="mtdi"/><g class="mtpp">'+mtPips(S.dd[1])+'</g></g></g></g>';
   }
   if(S.cd)h+='<foreignObject x="55" y="202" width="220" height="64"><div xmlns="http://www.w3.org/1999/xhtml" class="mtcd"><b>'+(S.cd.d?'Buona sorte':'Sorpresa')+'</b>'+esc(S.cd.x)+'</div></foreignObject>';
