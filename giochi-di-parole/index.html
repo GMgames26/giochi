@@ -869,7 +869,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="19/12 · 14:15";
+var APPV="19/12 · 14:30";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -10354,7 +10354,7 @@ function tnCd(n,cls,attr){
   var u=(k===6||k===9)?' u':'';if(k<10){mid='<b class="tcm'+u+'">'+k+'</b>';cor=u?'<u>'+k+'</u>':k}
   else if(k===12){mid='<b class="tcm s">+2</b>';cor="+2"}
   else{mid='<span class="tcm">'+tnSym(k)+'</span>';cor=k===10?"⊘":(k===11?"⇄":(k===13?"★":"+4"))}
-  return '<div class="tc '+(cls||'')+'" style="background-image:url(carte/q_'+TNF[c]+'.webp);--cc:'+TNC[c]+'" '+(attr||'')+'>'+mid+'<i class="tcl">'+cor+'</i><i class="tcr">'+cor+'</i></div>';
+  return '<div class="tc '+(cls||'')+'" style="background-image:url(carte/q_'+TNF[c]+'.webp);--cc:'+(c===3?'#c98300':TNC[c])+'" '+(attr||'')+'>'+mid+'<i class="tcl">'+cor+'</i><i class="tcr">'+cor+'</i></div>';
 }
 function tnDraw(R,id,n){
   var S=R.S,H=R.H,r=[];
