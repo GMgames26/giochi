@@ -257,13 +257,15 @@ html:has(#app.sc),html:has(#app.sc) body{background:#0d3a2e}
 .tng{display:flex;flex-direction:column;height:100%;min-height:0}
 .tc{--w:62px;width:var(--w);aspect-ratio:2/3;background-size:100% 100%;position:relative;flex:none;border-radius:calc(var(--w)*.11);filter:drop-shadow(0 2px 3px rgba(0,0,0,.45));user-select:none;-webkit-user-select:none}
 .tc.big{--w:104px}
-.tcm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;color:var(--cc);font-size:calc(var(--w)*.62);font-weight:900;line-height:1}
-.tcm.u{text-decoration:underline;text-decoration-thickness:calc(var(--w)*.05);text-underline-offset:calc(var(--w)*.04)}
+.tcm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;color:#fff;font-size:calc(var(--w)*.92);font-weight:900;line-height:1;text-shadow:0 calc(var(--w)*.02) calc(var(--w)*.04) rgba(0,0,0,.4)}
+.tcm.u{text-decoration:underline;text-decoration-thickness:calc(var(--w)*.06);text-underline-offset:calc(var(--w)*.05)}
 .tcl u,.tcr u{text-decoration:underline}
-.tcm.s{font-size:calc(var(--w)*.33)}
-.tcm svg{display:block}
-.tcp4{position:absolute;font-size:calc(var(--w)*.22);color:#fff;font-weight:900;-webkit-text-stroke:calc(var(--w)*.025) #222;paint-order:stroke fill}
-.tcl,.tcr{position:absolute;font-style:normal;font-weight:900;font-size:calc(var(--w)*.2);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6);line-height:1}
+.tcm.s{font-size:calc(var(--w)*.6)}
+.tcm svg{display:block;filter:drop-shadow(0 calc(var(--w)*.02) calc(var(--w)*.03) rgba(0,0,0,.4))}
+.tnq{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;border:calc(var(--w)*.03) solid #fff;border-radius:calc(var(--w)*.05);overflow:hidden;box-sizing:border-box}
+.tnq i{display:block}
+.tcp4{position:absolute;font-size:calc(var(--w)*.5);color:#fff;font-weight:900;-webkit-text-stroke:calc(var(--w)*.04) #111;paint-order:stroke fill;text-shadow:none}
+.tcl,.tcr{position:absolute;font-style:normal;font-weight:900;font-size:calc(var(--w)*.2);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6);line-height:1;display:flex}
 .tcl{left:10%;top:5%}.tcr{right:10%;bottom:5%;transform:rotate(180deg)}
 .tnst{display:flex;gap:6px;overflow-x:auto;flex:none;padding:2px 0 6px}
 .tnp{flex:none;font-size:12px;font-weight:700;border:1.5px solid var(--bd);border-radius:14px;padding:4px 10px;color:var(--mu)}
@@ -869,7 +871,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="19/12 · 14:30";
+var APPV="19/12 · 14:50";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -10341,20 +10343,21 @@ function tnDeck(){var d=[];for(var c=0;c<4;c++){d.push(c*20);for(var k=1;k<=12;k
 function tnVal(n){var k=tnk(n);return k<10?k:(k<13?20:50)}
 function tnNm(n){var c=tnc(n),k=tnk(n);if(c===4)return k===13?"Jolly":"Jolly +4";var t=k<10?String(k):(k===10?"Stop":(k===11?"Cambio giro":"+2"));return t+" "+TNCN[c].toLowerCase()}
 function tnOK(S,n){return tnc(n)===4||tnc(n)===S.col||tnk(n)===tnk(S.top)}
-function tnSym(k){
-  var w='width:calc(var(--w)*.4);height:calc(var(--w)*.4)';
-  if(k===10)return '<svg viewBox="0 0 24 24" style="'+w+'" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>';
-  if(k===11)return '<svg viewBox="0 0 24 24" style="'+w+'" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg>';
-  var q='<path d="M12 12V2a10 10 0 0 1 10 10z" fill="#286ee1"/><path d="M12 12h10a10 10 0 0 1-10 10z" fill="#f0b01a"/><path d="M12 12v10A10 10 0 0 1 2 12z" fill="#24a056"/><path d="M12 12H2A10 10 0 0 1 12 2z" fill="#e03438"/>';
-  if(k===13)return '<svg viewBox="0 0 24 24" style="width:calc(var(--w)*.46);height:calc(var(--w)*.46)">'+q+'</svg>';
-  return '<svg viewBox="0 0 24 24" style="width:calc(var(--w)*.5);height:calc(var(--w)*.5);opacity:.95">'+q+'</svg><b class="tcp4">+4</b>';
+function tnSym(k,sz){
+  var w='width:calc(var(--w)*'+sz+');height:calc(var(--w)*'+sz+')';
+  if(k===10)return '<svg viewBox="0 0 24 24" style="'+w+'" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>';
+  return '<svg viewBox="0 0 24 24" style="'+w+'" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg>';
 }
+function tnQuad(wd,ht){return '<span class="tnq" style="width:calc(var(--w)*'+wd+');height:calc(var(--w)*'+ht+')"><i style="background:#e03438"></i><i style="background:#286ee1"></i><i style="background:#24a056"></i><i style="background:#f0b01a"></i></span>'}
 function tnCd(n,cls,attr){
   var c=tnc(n),k=tnk(n),mid,cor;
-  var u=(k===6||k===9)?' u':'';if(k<10){mid='<b class="tcm'+u+'">'+k+'</b>';cor=u?'<u>'+k+'</u>':k}
+  if(c===4){
+    mid='<span class="tcm">'+tnQuad(.62,.44)+(k===14?'<b class="tcp4">+4</b>':'')+'</span>';
+    cor=k===14?'+4':tnQuad(.2,.14);
+  }else if(k<10){var u=(k===6||k===9)?' u':'';mid='<b class="tcm'+u+'">'+k+'</b>';cor=u?'<u>'+k+'</u>':k}
   else if(k===12){mid='<b class="tcm s">+2</b>';cor="+2"}
-  else{mid='<span class="tcm">'+tnSym(k)+'</span>';cor=k===10?"⊘":(k===11?"⇄":(k===13?"★":"+4"))}
-  return '<div class="tc '+(cls||'')+'" style="background-image:url(carte/q_'+TNF[c]+'.webp);--cc:'+(c===3?'#c98300':TNC[c])+'" '+(attr||'')+'>'+mid+'<i class="tcl">'+cor+'</i><i class="tcr">'+cor+'</i></div>';
+  else{mid='<span class="tcm">'+tnSym(k,.66)+'</span>';cor=tnSym(k,.2)}
+  return '<div class="tc '+(cls||'')+'" style="background-image:url(carte/q_'+TNF[c]+'.webp)" '+(attr||'')+'>'+mid+'<i class="tcl">'+cor+'</i><i class="tcr">'+cor+'</i></div>';
 }
 function tnDraw(R,id,n){
   var S=R.S,H=R.H,r=[];
