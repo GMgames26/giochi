@@ -999,7 +999,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="19/12 · 18:30";
+var APPV="19/12 · 18:45";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -1240,7 +1240,7 @@ var HCAT=[
  {id:"sol",ic:"ti-user",cl:"coral",n:"Da solo",d:"Roguelike e giochi in single player",g:["mon_open","rch","lmh","pkh","sch"]}
 ];
 function hubBtns(){
-  var h='<button class="gm gold" data-a="go" data-v="mth"><i class="ti ti-building-skyscraper"></i><div><b>Mattone</b><span>Compra, costruisci, riscuoti gli affitti: l’ultimo che non fallisce vince</span></div></button>'+
+  var h='<button class="gm gold" data-a="go" data-v="mth"><i class="ti ti-building-skyscraper"></i><div><b>Manipoli</b><span>Compra, costruisci, riscuoti gli affitti: l’ultimo che non fallisce vince</span></div></button>'+
   '<button class="gm viol" data-a="go" data-v="vnh"><i class="ti ti-building-castle"></i><div><b>Villa Nebbia</b><span>Un delitto nella villa: chi, con cosa e dove? Indizi e deduzione</span></div></button>'+
   '<button class="gm mint" data-a="go" data-v="imp"><i class="ti ti-mask"></i><div><b>Impostore</b><span>Scopri chi non conosce la parola</span></div></button>'+
   '<button class="gm sky" data-a="go" data-v="ncc"><i class="ti ti-pencil"></i><div><b>Nomi, cose, città</b><span>Una lettera, tante categorie, vince il più veloce</span></div></button>'+
@@ -11403,7 +11403,7 @@ function mtCan(S,id,a){
   if(a.type==="unmort")return !!S.mg[sq]&&S.cash[id]>=Math.ceil(b.p/2*1.1);
   return false;
 }
-var MT=mkRoom({k:"mt",g:"mt",pfx:"mtn-",pm:6,min:2,icon:"ti-building-skyscraper",title:"Mattone",sub:"Compra, costruisci e fai fallire gli altri",cfg0:{cash:1500,laps:50},
+var MT=mkRoom({k:"mt",g:"mt",pfx:"mtn-",pm:6,min:2,icon:"ti-building-skyscraper",title:"Manipoli",sub:"Compra, costruisci e fai fallire gli altri",cfg0:{cash:1500,laps:50},
   newH:function(){return {botAt:0,dk:[[],[]]}},
   newS:function(){return {rn:0,ord:[],cash:{},pos:{},own:[],hs:[],mg:[],jail:{},gf:{},out:{},cur:0,st:"",dd:null,dv:0,dbl:0,mv:false,goJ:false,debt:null,auc:null,tr:null,cd:null,log:"",winner:null,turns:0}},
   chips:function(S){return '<span class="chip">Capitale '+S.cfg.cash+' €</span><span class="chip">'+(S.cfg.laps?S.cfg.laps+' giri':'senza limite')+'</span>'},
@@ -11619,7 +11619,7 @@ function mtBoard(S,pk){
     if(p===10){if(S.jail[id]){var jk=cnt.j=(cnt.j||0);cnt.j++;cnt[p]--;jx=q.x+22+(jk%3)*7;jy=q.y+17+Math.floor(jk/3)*8}else{var vk=cnt.v=(cnt.v||0);cnt.v++;cnt[p]--;jx=q.x+7+(vk%2)*8;jy=q.y+31-Math.floor(vk/2)*9}}
     h+='<g transform="translate('+jx+' '+jy+')"><g class="mtpw'+(cur?' cur':'')+'" filter="url(#mtsh)"><ellipse cx="0" cy="3.4" rx="4" ry="1.7" fill="'+MTCOL[ix]+'"/><path d="M-3.4 3.2Q-3 -2 0 -2.2Q3 -2 3.4 3.2Z" fill="'+MTCOL[ix]+'"/><circle cx="0" cy="-4.2" r="2.9" fill="'+MTCOL[ix]+'"/><ellipse cx="0" cy="3.4" rx="4" ry="1.7" fill="url(#mtpw)"/><path d="M-3.4 3.2Q-3 -2 0 -2.2Q3 -2 3.4 3.2Z" fill="url(#mtpw)"/><circle cx="0" cy="-4.2" r="2.9" fill="url(#mtpw)"/>'+(S.jail[id]?'<path d="M-4 -7V4M0 -7V4M4 -7V4" stroke="#111" stroke-width="1"/>':'')+'</g></g>';
   });
-  h+='<text x="165" y="118" class="mtti">MATTONE</text><text x="165" y="132" class="mtsu">compra · costruisci · riscuoti</text>';
+  h+='<text x="165" y="118" class="mtti">MANIPOLI</text><text x="165" y="132" class="mtsu">compra · costruisci · riscuoti</text>';
   if(pk){h+='<text x="165" y="170" class="mtsu" style="font-size:11px">Tocca le proprietà</text><text x="165" y="184" class="mtsu" style="font-size:11px">da scambiare</text>';return h+'</svg>'}
   if(S.dd){
     var key=S.rn||0,fresh=U.mtdk!==key;U.mtdk=key;
@@ -11689,7 +11689,7 @@ function mtSheet(R,S){
   return "";
 }
 function mtView(R,host){
-  var S=R.S,hd=R.hdr("Mattone");
+  var S=R.S,hd=R.hdr("Manipoli");
   if(!S.ord.length)return hd;
   var me=ME.id,cur=S.ord[S.cur],mine=cur===me&&S.phase==="play"&&!S.out[me];
   var pl=S.ord.map(function(id,ix){return '<span class="mtpl'+(id===cur?' on':'')+(S.out[id]?' dead':'')+'" style="--c:'+MTCOL[ix]+'"><i></i>'+esc(R.name(id))+' <b>'+S.cash[id]+'</b></span>'}).join("");
