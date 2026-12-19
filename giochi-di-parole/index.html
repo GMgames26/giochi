@@ -993,7 +993,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="19/12 · 22:00";
+var APPV="19/12 · 17:50";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -11560,8 +11560,8 @@ function mtPips(v){
 function mtHouse(x,y,hotel){
   return hotel?'<g transform="translate('+x+' '+y+')"><path d="M0 7V3L4 0L8 3V7Z" fill="#e5484d" stroke="#7a1d20" stroke-width=".6"/><rect x="3" y="4" width="2" height="3" fill="#fff6"/></g>':'<g transform="translate('+x+' '+y+')"><path d="M0 5.5V2.6L2.7 0.6L5.4 2.6V5.5Z" fill="#34c27a" stroke="#14683f" stroke-width=".5"/></g>';
 }
-function mtBoard(S){
-  var h='<svg class="mtsv" viewBox="-1 -1 332 332"><defs>'+
+function mtBoard(S,pk){
+  var h='<svg class="mtsv"'+(pk?' style="max-height:48dvh"':'')+' viewBox="-1 -1 332 332"><defs>'+
   '<linearGradient id="mtag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fd18c"/><stop offset="1" stop-color="#1a8a50"/></linearGradient>'+
   '<radialGradient id="mtfe" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#2f6a52"/><stop offset="1" stop-color="#1b3f31"/></radialGradient>'+
   '<linearGradient id="mtgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>'+
@@ -11577,7 +11577,8 @@ function mtBoard(S){
     if(corner){lw=40;lh=40;tf='translate('+q.x+' '+q.y+')'}
     else{lw=q.s==="b"||q.s==="t"?q.w:q.h;lh=40;
       tf=q.s==="b"?'translate('+q.x+' '+q.y+')':q.s==="t"?'translate('+(q.x+q.w)+' '+(q.y+q.h)+') rotate(180)':q.s==="l"?'translate('+(q.x+40)+' '+q.y+') rotate(90)':'translate('+q.x+' '+(q.y+q.h)+') rotate(-90)'}
-    h+='<g data-a="mt_sq" data-v="'+i+'" class="mtcl" transform="'+tf+'"><rect width="'+lw+'" height="'+lh+'" class="mtsq" rx=".8"/>';
+    var pkOn=pk&&pk.ok(i),pkSel=pk&&pk.sel(i),pkA=pk?(pkOn?' data-a="mt_tt" data-v="'+(o===ME.id?'gi':'ri')+':'+i+'"':''):' data-a="mt_sq" data-v="'+i+'"';
+    h+='<g'+pkA+' class="mtcl" transform="'+tf+'"'+(pk&&!pkOn?' opacity=".3"':'')+'><rect width="'+lw+'" height="'+lh+'" class="mtsq" rx=".8"/>';
     if(S.mg[i])h+='<rect width="'+lw+'" height="'+lh+'" fill="url(#mtmg)" opacity=".85"/>';
     var cx=lw/2;
     if(corner){
@@ -11601,17 +11602,19 @@ function mtBoard(S){
       if(b.t==="tx")h+='<text x="'+cx+'" y="38" class="mtpr">'+b.p+'</text>';
       if(o)h+='<rect x="-.4" y="-5" width="'+(lw+.8)+'" height="5" rx="1" fill="'+oc+'" stroke="#fff" stroke-width=".8"/>';
     }
+    if(pkSel)h+='<rect x="1" y="1" width="'+(lw-2)+'" height="'+(lh-2)+'" rx="1.5" fill="#2fbf71" fill-opacity=".28" stroke="#0f8a4a" stroke-width="2.4"/><circle cx="'+(lw-8)+'" cy="9" r="6" fill="#0f8a4a" stroke="#fff" stroke-width="1"/><path d="M'+(lw-11)+' 9L'+(lw-8.5)+' 12L'+(lw-4.5)+' 6.5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>';
     h+='</g>';
   }
   // pedine
   var cnt={};
-  S.ord.forEach(function(id,ix){
+  if(!pk)S.ord.forEach(function(id,ix){
     if(S.out[id])return;var p=S.pos[id],q=MTSQ(p),k=cnt[p]=(cnt[p]||0);cnt[p]++;
     var jx=q.x+q.w/2-7+(k%3)*7.5,jy=q.y+q.h/2+4+Math.floor(k/3)*8,cur=S.ord[S.cur]===id;
     if(p===10){if(S.jail[id]){var jk=cnt.j=(cnt.j||0);cnt.j++;cnt[p]--;jx=q.x+22+(jk%3)*7;jy=q.y+17+Math.floor(jk/3)*8}else{var vk=cnt.v=(cnt.v||0);cnt.v++;cnt[p]--;jx=q.x+7+(vk%2)*8;jy=q.y+31-Math.floor(vk/2)*9}}
     h+='<g transform="translate('+jx+' '+jy+')"><g class="mtpw'+(cur?' cur':'')+'" filter="url(#mtsh)"><ellipse cx="0" cy="3.4" rx="4" ry="1.7" fill="'+MTCOL[ix]+'"/><path d="M-3.4 3.2Q-3 -2 0 -2.2Q3 -2 3.4 3.2Z" fill="'+MTCOL[ix]+'"/><circle cx="0" cy="-4.2" r="2.9" fill="'+MTCOL[ix]+'"/><ellipse cx="0" cy="3.4" rx="4" ry="1.7" fill="url(#mtpw)"/><path d="M-3.4 3.2Q-3 -2 0 -2.2Q3 -2 3.4 3.2Z" fill="url(#mtpw)"/><circle cx="0" cy="-4.2" r="2.9" fill="url(#mtpw)"/>'+(S.jail[id]?'<path d="M-4 -7V4M0 -7V4M4 -7V4" stroke="#111" stroke-width="1"/>':'')+'</g></g>';
   });
   h+='<text x="165" y="118" class="mtti">MATTONE</text><text x="165" y="132" class="mtsu">compra · costruisci · riscuoti</text>';
+  if(pk){h+='<text x="165" y="170" class="mtsu" style="font-size:11px">Tocca le proprietà</text><text x="165" y="184" class="mtsu" style="font-size:11px">da scambiare</text>';return h+'</svg>'}
   if(S.dd){
     var key=S.rn||0,fresh=U.mtdk!==key;U.mtdk=key;
     h+='<g class="mtdc'+(fresh?' roll':'')+'"><g transform="translate(145 170)"><g class="mtdv"><rect x="-17" y="-17" width="34" height="34" rx="7" class="mtdi"/><g class="mtpp">'+mtPips(S.dd[0])+'</g></g></g><g transform="translate(185 170)"><g class="mtdv"><rect x="-17" y="-17" width="34" height="34" rx="7" class="mtdi"/><g class="mtpp">'+mtPips(S.dd[1])+'</g></g></g></g>';
@@ -11654,9 +11657,11 @@ function mtSheet(R,S){
     var others=S.ord.filter(function(x){return x!==me&&!S.out[x]});
     var h2='<h2 style="margin:0">Proponi uno scambio</h2><p class="hint">Con chi</p><div class="vnchs">'+others.map(function(x){return '<button class="vnch'+(T.to===x?' on':'')+'" data-a="mt_tt" data-v="to:'+x+'">'+esc(R.name(x))+'</button>'}).join("")+'</div>';
     if(T.to){
-      var mk=function(who,key){var r='';MTB.forEach(function(b,i){if(S.own[i]===who&&(b.t!=="p"||MTSET[b.g].every(function(j){return S.hs[j]===0})))r+='<button class="vnch'+((T[key]||[]).indexOf(i)>=0?' on':'')+'" data-a="mt_tt" data-v="'+key+':'+i+'">'+esc(b.n)+'</button>'});return r||'<span class="sub">Nessuna proprietà scambiabile</span>'};
-      h2+='<p class="hint">Dai</p><div class="vnchs">'+mk(me,"gi")+'</div><div class="mtst2"><button class="vnch" data-a="mt_tt" data-v="gc:-50">−50</button><b>'+(T.gc||0)+' €</b><button class="vnch" data-a="mt_tt" data-v="gc:50">+50</button></div>';
-      h2+='<p class="hint">Ricevi da '+esc(R.name(T.to))+'</p><div class="vnchs">'+mk(T.to,"ri")+'</div><div class="mtst2"><button class="vnch" data-a="mt_tt" data-v="rc:-50">−50</button><b>'+(T.rc||0)+' €</b><button class="vnch" data-a="mt_tt" data-v="rc:50">+50</button></div>';
+      var tradable=function(i){var b=MTB[i],w=S.own[i];return (w===me||w===T.to)&&!S.out[w]&&(b.t!=="p"||MTSET[b.g].every(function(j){return S.hs[j]===0}))};
+      var nm=function(l){return l.length?l.map(function(i){return '<b>'+esc(MTB[i].n)+'</b>'}).join(", "):'<span class="sub">niente</span>'};
+      h2+='<p class="hint">Tocca sulla plancia le proprietà: le tue da dare, quelle di '+esc(R.name(T.to))+' da ricevere. Le caselle spente non sono scambiabili.</p>'+mtBoard(S,{ok:tradable,sel:function(i){return (T.gi||[]).indexOf(i)>=0||(T.ri||[]).indexOf(i)>=0}});
+      h2+='<p class="sub" style="margin:6px 0 2px">Dai: '+nm(T.gi||[])+'</p><div class="mtst2"><button class="vnch" data-a="mt_tt" data-v="gc:-50">−50</button><b>'+(T.gc||0)+' €</b><button class="vnch" data-a="mt_tt" data-v="gc:50">+50</button></div>';
+      h2+='<p class="sub" style="margin:6px 0 2px">Ricevi da '+esc(R.name(T.to))+': '+nm(T.ri||[])+'</p><div class="mtst2"><button class="vnch" data-a="mt_tt" data-v="rc:-50">−50</button><b>'+(T.rc||0)+' €</b><button class="vnch" data-a="mt_tt" data-v="rc:50">+50</button></div>';
       h2+='<button class="btn" data-a="mt_tsend" style="margin-top:10px">Invia proposta</button>';
     }
     return head+h2+foot;
