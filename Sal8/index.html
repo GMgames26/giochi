@@ -391,6 +391,7 @@ html:has(#app.sc),html:has(#app.sc) body{background:#0d3a2e}
 .mtbt{width:100%;display:flex;gap:5px;flex-wrap:wrap}
 .mtst2{display:flex;align-items:center;gap:12px;margin-top:6px}.mtst2 b{min-width:64px;text-align:center}
 .vnfr{fill:#2b2340;stroke:#f2c230;stroke-width:1.2}
+.vnch.k{opacity:.42;text-decoration:line-through}.vnch.sl{border-color:#f2d12a}
 .vngl{fill:none;stroke:rgba(255,255,255,.3);stroke-width:.5}
 .vnce{fill:#e9e3d3;stroke:#b9b09a;stroke-width:.5}.vnce.b{fill:#ddd5c1}
 .vnrm{stroke:#2b2340;stroke-width:1.8}
@@ -999,7 +1000,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="19/12 · 19:30";
+var APPV="19/12 · 19:50";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -11134,7 +11135,16 @@ function vnBoard(S,mine,rc){
 }
 function vnSheet(R,S){
   var o=U.vno;if(!o)return "";
-  var mk=function(arr,key,sel){return arr.map(function(c){var on=sel===c;return '<button class="vnch'+(on?' on':'')+'" data-a="vn_sel" data-v="'+key+':'+c+'">'+esc(vnCn(c))+'</button>'}).join("")};
+  var nt0=U.vnn||{},myh=S.hands[ME.id]||[];
+  var vst=function(c){
+    if(myh.indexOf(c)>=0)return "h";
+    var oth=S.ord.filter(function(x){return x!==ME.id});
+    if(oth.some(function(x){return nt0[c+":"+x]==="✓"}))return "y";
+    if(oth.length&&oth.every(function(x){return nt0[c+":"+x]==="✗"}))return "s";
+    return "";
+  };
+  var mk=function(arr,key,sel){return arr.map(function(c){var on=sel===c,st=vst(c);return '<button class="vnch'+(on?' on':'')+(st==="h"||st==="y"?' k':st==="s"?' sl':'')+'" data-a="vn_sel" data-v="'+key+':'+c+'">'+(st==="h"?'🃏 ':st==="y"?'✓ ':st==="s"?'⭐ ':'')+esc(vnCn(c))+'</button>'}).join("")};
+  var leg='<p class="sub" style="margin:2px 0 6px;font-size:12px">🃏 carta che hai in mano · ✓ la ha già un altro giocatore · ⭐ nessun altro la ha: potrebbe essere la soluzione. Le carte in grigio sono già escluse.</p>';
   var head='<div class="cqmo"><div class="cqsh">',foot='</div></div>';
   var tabs='<div class="vnr" style="margin-bottom:8px"><button class="btn sm'+(o==="note"?'':' o')+'" data-a="vn_note" style="margin:0">Taccuino</button><button class="btn sm'+(o==="hist"?'':' o')+'" data-a="vn_hist" style="margin:0">Ipotesi fatte</button><button class="btn o sm" data-a="vn_cl" style="margin:0;flex:none;width:44px">✕</button></div>';
   if(o==="note"){
@@ -11160,11 +11170,11 @@ function vnSheet(R,S){
   }
   if(o==="hyp"){
     var hy=U.vnh||{},pos=S.sp[S.sus[ME.id]]-256;
-    return head+'<h2 style="margin:0">Ipotesi in '+VNR[pos]+'</h2><p class="hint">Sospettato</p><div class="vnchs">'+mk([0,1,2,3,4,5],"hs",hy.s)+'</div><p class="hint">Arma</p><div class="vnchs">'+mk([6,7,8,9,10,11],"hw",hy.w)+'</div><button class="btn" data-a="vn_hok"'+(hy.s>=0&&hy.w>=6?'':' disabled')+' style="margin-top:12px">Fai l’ipotesi</button><button class="btn o" data-a="vn_cl">Annulla</button>'+foot;
+    return head+'<h2 style="margin:0">Ipotesi in '+VNR[pos]+'</h2>'+leg+'<p class="hint">Sospettato</p><div class="vnchs">'+mk([0,1,2,3,4,5],"hs",hy.s)+'</div><p class="hint">Arma</p><div class="vnchs">'+mk([6,7,8,9,10,11],"hw",hy.w)+'</div><button class="btn" data-a="vn_hok"'+(hy.s>=0&&hy.w>=6?'':' disabled')+' style="margin-top:12px">Fai l’ipotesi</button><button class="btn o" data-a="vn_cl">Annulla</button>'+foot;
   }
   if(o==="acc"){
     var ac=U.vna||{};
-    return head+'<h2 style="margin:0">Accusa finale</h2><p class="sub" style="margin:2px 0">Se sbagli sei eliminato!</p><p class="hint">Colpevole</p><div class="vnchs">'+mk([0,1,2,3,4,5],"as",ac.s)+'</div><p class="hint">Arma</p><div class="vnchs">'+mk([6,7,8,9,10,11],"aw",ac.w)+'</div><p class="hint">Stanza</p><div class="vnchs">'+mk([12,13,14,15,16,17,18,19,20],"ar",ac.r)+'</div><button class="btn" data-a="vn_aok"'+(ac.s>=0&&ac.w>=6&&ac.r>=12?'':' disabled')+' style="margin-top:12px">Accuso!</button><button class="btn o" data-a="vn_cl">Annulla</button>'+foot;
+    return head+'<h2 style="margin:0">Accusa finale</h2><p class="sub" style="margin:2px 0">Se sbagli sei eliminato!</p>'+leg+'<p class="hint">Colpevole</p><div class="vnchs">'+mk([0,1,2,3,4,5],"as",ac.s)+'</div><p class="hint">Arma</p><div class="vnchs">'+mk([6,7,8,9,10,11],"aw",ac.w)+'</div><p class="hint">Stanza</p><div class="vnchs">'+mk([12,13,14,15,16,17,18,19,20],"ar",ac.r)+'</div><button class="btn" data-a="vn_aok"'+(ac.s>=0&&ac.w>=6&&ac.r>=12?'':' disabled')+' style="margin-top:12px">Accuso!</button><button class="btn o" data-a="vn_cl">Annulla</button>'+foot;
   }
   return "";
   function head2(t){return '<div class="cqmo"><div class="cqsh" style="max-height:88dvh">'+t}
