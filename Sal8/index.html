@@ -999,7 +999,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="19/12 · 18:45";
+var APPV="19/12 · 19:10";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -10911,7 +10911,7 @@ var VNRC=["#d6a46a","#c98173","#7bb584","#9577b3","#d9b94f","#5f9bb0","#9a8066",
 var VNX0=[0,6,12],VNCS=21;
 var VNRM=[];for(var q=0;q<9;q++)VNRM.push({x:VNX0[q%3],y:VNX0[Math.floor(q/3)]});
 function vnRoomAt(x,y){for(var r=0;r<9;r++){var m=VNRM[r];if(x>=m.x&&x<m.x+4&&y>=m.y&&y<m.y+4)return r}return -1}
-var VNSIDES=[["r","b"],["l","r"],["l","b"],["t","b"],["t","b","l","r"],["t","b"],["t","r"],["l","r"],["t","l"]];
+var VNSIDES=[["r","b"],["l","r","b"],["l","b"],["t","b","r"],["t","b","l","r"],["t","b","l"],["t","r"],["t","l","r"],["t","l"]];
 var VNADJ={},VNRD=[];
 (function(){
   for(var y=0;y<16;y++)for(var x=0;x<16;x++){
@@ -10929,6 +10929,8 @@ var VNADJ={},VNRD=[];
 })();
 var VNSEC={256:264,264:256,258:262,262:258};
 var VNST=[80,5,79,10,160,175];
+var VNEU=[],VNEI=[],VNE=[];(function(){var e=[28,95.5,163,230.5,298,341.5,385,448.75,512.5,576.25,640,683.5,727,794.25,861.5,928.75,997];for(var i=0;i<17;i++){VNEU.push(i*VNCS);VNEI.push(e[i]*336/1024)}VNE=VNEU})();
+function vnPd(n){if(n>=256){var m=VNRM[n-256];return [(VNE[m.x]+VNE[m.x+4])/2,(VNE[m.y]+VNE[m.y+4])/2]}var x=n%16,y=Math.floor(n/16);return [(VNE[x]+VNE[x+1])/2,(VNE[y]+VNE[y+1])/2]}
 function vnPx(n){if(n>=256){var m=VNRM[n-256];return [(m.x+2)*VNCS,(m.y+2)*VNCS]}return [(n%16+.5)*VNCS,(Math.floor(n/16)+.5)*VNCS]}
 var VNIMG={b:false,p:[0,0,0,0,0,0]};
 (function(){
@@ -11090,7 +11092,7 @@ function tickVN(){
   R.reduce({type:"end",id:id});
 }
 function vnPawn(x,y,si,sc,cur,me){
-  if(VNIMG.p[si])return '<g transform="translate('+x+' '+y+')"><g class="vnpw'+(cur?' cur':'')+'"><ellipse cx="0" cy="1" rx="'+(7*sc)+'" ry="'+(3*sc)+'" fill="#000" opacity=".35"/><image href="carte/vn_p'+si+'.webp" x="'+(-11*sc)+'" y="'+(-24*sc)+'" width="'+(22*sc)+'" height="'+(26*sc)+'"/></g></g>';
+  if(VNIMG.p[si])return '<g transform="translate('+x+' '+y+')"><g class="vnpw'+(cur?' cur':'')+'"><ellipse cx="0" cy="1" rx="'+(7*sc)+'" ry="'+(3*sc)+'" fill="#000" opacity=".35"/><image href="carte/vn_p'+si+'.webp" x="'+(-7.2*sc)+'" y="'+(-25*sc)+'" width="'+(14.4*sc)+'" height="'+(26*sc)+'"/></g></g>';
   var c=VNSC[si];
   return '<g transform="translate('+x+' '+y+') scale('+sc+')"><g class="vnpw'+(cur?' cur':'')+'"><ellipse cx="0" cy="1.6" rx="6.2" ry="2.4" fill="#000" opacity=".35"/><ellipse cx="0" cy="-.2" rx="5.2" ry="2.1" fill="'+c+'"/><path d="M-3.8 -.4Q-3.4 -6.4 0 -7Q3.4 -6.4 3.8 -.4Z" fill="'+c+'"/><circle cx="0" cy="-9.6" r="3.6" fill="'+c+'"/><ellipse cx="0" cy="-.2" rx="5.2" ry="2.1" fill="url(#vnpw)"/><path d="M-3.8 -.4Q-3.4 -6.4 0 -7Q3.4 -6.4 3.8 -.4Z" fill="url(#vnpw)"/><circle cx="0" cy="-9.6" r="3.6" fill="url(#vnpw)"/>'+(cur?'<circle cx="0" cy="-9.6" r="4.6" fill="none" stroke="#fff" stroke-width=".9"/>':'')+(me?'<circle cx="0" cy="-12.5" r="1.4" fill="#fff"/>':'')+'</g></g>';
 }
@@ -11098,18 +11100,18 @@ function vnBoard(S,mine,rc){
   var Z=VNCS*16,h='<svg class="vnsv" viewBox="-3 -3 '+(Z+6)+' '+(Z+6)+'"><defs><radialGradient id="vnpw" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".45" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></radialGradient>'+
   '<pattern id="vnpq" width="10.5" height="10.5" patternUnits="userSpaceOnUse"><path d="M0 0H10.5V10.5" fill="none" stroke="#000" stroke-opacity=".13" stroke-width=".7"/></pattern></defs>'+
   '<rect x="-3" y="-3" width="'+(Z+6)+'" height="'+(Z+6)+'" rx="8" class="vnfr"/>';
-  var im=VNIMG.b;
+  var im=VNIMG.b;VNE=im?VNEI:VNEU;
   if(im)h+='<image href="carte/vn_board.webp" x="0" y="0" width="'+Z+'" height="'+Z+'" preserveAspectRatio="none"/>';
   else h+='<rect x="0" y="0" width="'+Z+'" height="'+Z+'" fill="#cfc7b6"/>';
-  for(var y=0;y<16;y++)for(var x=0;x<16;x++){if(vnRoomAt(x,y)>=0)continue;h+='<rect x="'+x*VNCS+'" y="'+y*VNCS+'" width="'+VNCS+'" height="'+VNCS+'" class="'+(im?'vngl':'vnce'+((x+y)%2?' b':''))+'"/>'}
+  for(var y=0;y<16;y++)for(var x=0;x<16;x++){if(vnRoomAt(x,y)>=0)continue;h+='<rect x="'+VNE[x]+'" y="'+VNE[y]+'" width="'+(VNE[x+1]-VNE[x])+'" height="'+(VNE[y+1]-VNE[y])+'" class="'+(im?'vngl':'vnce'+((x+y)%2?' b':''))+'"/>'}
   for(var r=0;r<9;r++){
-    var m=VNRM[r],rx=m.x*VNCS,ry=m.y*VNCS,rw=4*VNCS;
+    var m=VNRM[r],rx=VNE[m.x],ry=VNE[m.y],rw=VNE[m.x+4]-rx;
     if(!im){
       h+='<rect x="'+rx+'" y="'+ry+'" width="'+rw+'" height="'+rw+'" rx="3" fill="'+VNRC[r]+'" class="vnrm"/><rect x="'+rx+'" y="'+ry+'" width="'+rw+'" height="'+rw+'" rx="3" fill="url(#vnpq)"/>';
       h+='<text x="'+(rx+rw/2)+'" y="'+(ry+rw/2+10)+'" class="vnri">'+VNRE[r]+'</text>';
     }
-    h+='<text x="'+(rx+rw/2)+'" y="'+(ry+9)+'" class="vnrt">'+VNR[r]+'</text>';
-    VNSIDES[r].forEach(function(sd){
+    h+='<text x="'+(rx+rw/2)+'" y="'+(ry+(im?17:9))+'" class="vnrt">'+VNR[r]+'</text>';
+    if(!im)VNSIDES[r].forEach(function(sd){
       var dx=sd==="r"?rx+rw-1.5:sd==="l"?rx-1.5:sd==="b"?rx+2*VNCS+2:rx+VNCS+2,dy=sd==="b"?ry+rw-1.5:sd==="t"?ry-1.5:sd==="r"?ry+VNCS+2:ry+2*VNCS+2;
       var hz=sd==="b"||sd==="t";
       h+='<rect x="'+dx+'" y="'+dy+'" width="'+(hz?VNCS-4:3)+'" height="'+(hz?3:VNCS-4)+'" rx="1" class="vndr"/>';
@@ -11120,13 +11122,13 @@ function vnBoard(S,mine,rc){
   S.sp.forEach(function(n,si){
     var pid=null;for(var id in S.sus)if(S.sus[id]===si)pid=id;
     var cur=pid&&S.ord[S.cur]===pid,me=pid===ME.id,p,x,y;
-    if(n>=256){var m=VNRM[n-256],k=cnt[n]=(cnt[n]||0);cnt[n]++;x=m.x*VNCS+16+(k%3)*26;y=m.y*VNCS+52+Math.floor(k/3)*22}
-    else{p=vnPx(n);x=p[0];y=p[1]+6}
+    if(n>=256){var m=VNRM[n-256],k=cnt[n]=(cnt[n]||0);cnt[n]++;x=VNE[m.x]+16+(k%3)*26;y=VNE[m.y]+52+Math.floor(k/3)*22}
+    else{p=vnPd(n);x=p[0];y=p[1]+6}
     h+=vnPawn(x,y,si,n>=256?1.25:1,cur,me).replace('class="vnpw','class="'+(S.out[pid]?'vnout ':'')+'vnpw');
   });
   rc.forEach(function(n){
-    if(n>=256){var m=VNRM[n-256];h+='<rect x="'+m.x*VNCS+'" y="'+m.y*VNCS+'" width="'+4*VNCS+'" height="'+4*VNCS+'" rx="3" class="vnrch" data-a="vn_mv" data-v="'+n+'"/>'}
-    else{var p=vnPx(n);h+='<rect x="'+(p[0]-VNCS/2)+'" y="'+(p[1]-VNCS/2)+'" width="'+VNCS+'" height="'+VNCS+'" class="vnch2" data-a="vn_mv" data-v="'+n+'"/>'}
+    if(n>=256){var m=VNRM[n-256];h+='<rect x="'+VNE[m.x]+'" y="'+VNE[m.y]+'" width="'+(VNE[m.x+4]-VNE[m.x])+'" height="'+(VNE[m.y+4]-VNE[m.y])+'" rx="3" class="vnrch" data-a="vn_mv" data-v="'+n+'"/>'}
+    else{var cx=n%16,cy=Math.floor(n/16);h+='<rect x="'+(VNE[cx]+1)+'" y="'+(VNE[cy]+1)+'" width="'+(VNE[cx+1]-VNE[cx]-2)+'" height="'+(VNE[cy+1]-VNE[cy]-2)+'" rx="2" class="vnch2" data-a="vn_mv" data-v="'+n+'"/>'}
   });
   return h+'</svg>';
 }
