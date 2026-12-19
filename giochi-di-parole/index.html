@@ -871,7 +871,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="19/12 · 14:50";
+var APPV="19/12 · 15:05";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -10352,8 +10352,8 @@ function tnQuad(wd,ht){return '<span class="tnq" style="width:calc(var(--w)*'+wd
 function tnCd(n,cls,attr){
   var c=tnc(n),k=tnk(n),mid,cor;
   if(c===4){
-    mid='<span class="tcm">'+tnQuad(.62,.44)+(k===14?'<b class="tcp4">+4</b>':'')+'</span>';
-    cor=k===14?'+4':tnQuad(.2,.14);
+    mid='<span class="tcm">'+tnQuad(.68,.96)+(k===14?'<b class="tcp4">+4</b>':'')+'</span>';
+    cor=k===14?'+4':tnQuad(.15,.21);
   }else if(k<10){var u=(k===6||k===9)?' u':'';mid='<b class="tcm'+u+'">'+k+'</b>';cor=u?'<u>'+k+'</u>':k}
   else if(k===12){mid='<b class="tcm s">+2</b>';cor="+2"}
   else{mid='<span class="tcm">'+tnSym(k,.66)+'</span>';cor=tnSym(k,.2)}
