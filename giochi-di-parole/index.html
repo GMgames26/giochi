@@ -640,11 +640,17 @@ button.pl{cursor:pointer;color:var(--tx);font:inherit;font-weight:600}
 .kbd{display:flex;justify-content:center;gap:18px;margin:10px 0 4px}
 .kpile{width:72px;background:none;border:0;padding:0;color:var(--mu);font:inherit;font-size:11px;font-weight:700;text-align:center}
 .kpile small{display:block;margin-top:4px}
-.khand{position:relative;height:104px;margin:0;--cw:58px}
+.khand{position:relative;height:calc(var(--cw)*1.4 + 72px);margin:0;--cw:80px;flex:none}
+.khr{position:absolute;left:0;right:0;height:calc(var(--cw)*1.4)}.khr.r1{bottom:56px;z-index:1}.khr.r2{bottom:0;z-index:2}
 .khand .kh{position:absolute;bottom:0;width:var(--cw);left:calc(min(var(--cw),(100% - var(--cw))/var(--nm))*var(--i));z-index:var(--i)}
 .kgm{flex:1;display:flex;flex-direction:column;min-height:0;gap:6px}
 #app.car:has(.kgm){height:100dvh;min-height:0;overflow:hidden;padding-top:10px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
-.kgm .kbd{margin:0;gap:14px;align-items:center}.kgm .kpile{width:54px}
+.kgm .kbd{margin:0;gap:26px;align-items:flex-start;justify-content:center;height:132px;flex:none}.kgm .kpile{width:84px}.kgm .kpile small{height:16px;line-height:16px;margin-top:3px}.kgm .kpile .kc{width:84px}
+.kgm .kpile .kf.pick,.kgm .kpile .kc.pick{outline:3px solid var(--ac);box-shadow:0 0 12px 1px var(--ac)}
+.kopp{display:flex;gap:6px;overflow-x:auto;white-space:nowrap;height:30px;align-items:center;flex:none;scrollbar-width:none}.kopp::-webkit-scrollbar{display:none}.kopp .chip{flex:none;margin:0}
+.kinfo{height:50px;overflow:hidden;text-align:center;flex:none}.kinfo b{display:block;color:var(--ac);font-size:13px;line-height:18px;height:18px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.kinfo span{display:block;color:var(--mu);font-size:11.5px;line-height:15px;height:30px;overflow:hidden;margin-top:2px}
+.kgm .kctl{flex:none;height:42px}.kgm .kctl .btn{flex:1;min-height:42px}.kgm .kctl .btn.kund{flex:none;width:92px}
+.ksort{flex:none;height:32px}.ksort button.sk{flex:none;padding:6px 8px;color:var(--mu)}
 .kgm .kctl .btn{margin:0;min-height:40px}
 .kgm .kctl{gap:6px}
 .ksort{display:flex;gap:5px;align-items:center;font-size:11px;color:var(--mu)}
@@ -652,11 +658,13 @@ button.pl{cursor:pointer;color:var(--tx);font:inherit;font-weight:600}
 .ksort button.on{border-color:var(--ac);color:var(--ac)}
 .kh{background:none;border:0;padding:0;transition:transform .1s}
 .kh.sel{transform:translateY(-16px);outline:2px solid var(--ac);border-radius:6px}
-.kh.nw{outline:2px dashed var(--mu);border-radius:6px}
+.kh.nw{outline:3px solid #ffd54a;border-radius:8px;box-shadow:0 0 14px 3px rgba(255,213,74,.85);transform:translateY(-12px)}
+.kh.nw::after{content:"Nuova";position:absolute;left:2px;top:3px;background:#ffd54a;color:#3a2a00;font-size:10px;font-weight:800;padding:1px 5px;border-radius:7px;line-height:13px}
+.kh.sel.nw{transform:translateY(-16px)}
 .ktab{display:flex;flex-wrap:wrap;gap:8px 6px;flex:1;min-height:0;overflow:auto;align-content:flex-start;-webkit-overflow-scrolling:touch}
-.km{display:flex;padding:4px;border:1.5px solid var(--bd);border-radius:8px;background:var(--sf);cursor:pointer}
+.km{display:flex;padding:5px;border:1.5px solid var(--bd);border-radius:8px;background:var(--sf);cursor:pointer}
 .km.st{border-style:dashed;border-color:var(--ac)}
-.kmc{position:relative;width:42px;margin-right:-20px}
+.kmc{position:relative;width:58px;margin-right:-28px}
 .kmc:last-child{margin-right:0}
 .kmc.j b{position:absolute;left:2px;bottom:2px;font-size:9px;background:#6c3fb5;color:#fff;border-radius:3px;padding:0 2px}
 .btab{--tw:min(84px,21vw);flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly}
@@ -785,7 +793,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="19/12 · 08:10";
+var APPV="19/12 · 08:40";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -2489,32 +2497,37 @@ function vKGame(){
     var opp=K.players.filter(function(p){return p.id!==ME.id}).map(function(p){return '<span class="chip'+(p.id===cur?' ac':'')+'">'+esc(p.name)+' · '+(K.counts[p.id]||0)+(K.opened[p.id]?' ✓':'')+'</span>'}).join(" ");
     var tbl='';
     smelds.forEach(function(m,i){tbl+=kMeldHtml(m,i,i>=K.melds.length||false)});
-    var canDraw=mine&&K.step==="draw";
+    var canDraw=mine&&K.step==="draw",canPlay=mine&&K.step==="play";
     var board='<div class="kbd"><button class="kpile" data-a="kdraw" data-v="stock"'+(canDraw?'':' disabled')+'>'+fback(canDraw?'pick':'')+'<small>Mazzo '+K.stockN+'</small></button>'+
       '<button class="kpile" data-a="kdraw" data-v="disc"'+(canDraw&&K.dtop?'':' disabled')+'>'+(K.dtop?kcard(K.dtop,canDraw?'pick':''):'<div class="kf" style="opacity:.2"></div>')+'<small>Scarto '+K.discN+'</small></button></div>';
     var info=mine?(K.step==="draw"?'Tocca a te: pesca dal mazzo o prendi lo scarto':'Tocca a te: cala, attacca e scarta'):'Tocca a '+esc(kname(cur));
-    var h='',sm=U.ksort||"n",oh=kOrd(shand,sm);
-    oh.forEach(function(c,i){h+='<button class="kh'+(sel.indexOf(c)>=0?' sel':'')+(c===K.drawn&&mine?' nw':'')+'" style="--i:'+i+'" data-a="ksel" data-v="'+c+'">'+kcard(c)+'</button>'});
-    var srt='<div class="ksort"><span>Ordina</span>'+[["n","Numero"],["s","Seme"],["m","Misto"]].map(function(o){return '<button data-a="ksort" data-v="'+o[0]+'"'+(sm===o[0]?' class="on"':'')+'>'+o[1]+'</button>'}).join("")+'</div>';
-    var openInfo='';
-    if(mine&&K.step==="play"&&!K.opened[ME.id]){openInfo='<p class="hint mid" style="margin:4px 0">Apertura: '+(st.err?0:st.openPts)+' / 40 punti'+(K.fromDisc?' (hai preso lo scarto: devi aprire)':'')+'</p>'}
+    /* carta appena pescata: dal mazzo la ricavo confrontando la mano prima e dopo la pesca */
+    var cnt=function(arr){var m={};arr.forEach(function(c){m[c]=(m[c]||0)+1});return m};
+    if(!mine||K.step==="draw"){U.knw=null;U.kbase=mine?cnt(hand):null}
+    else if(U.kbase&&!K.fromDisc){var cc=cnt(hand),f=null;Object.keys(cc).forEach(function(c){if(f===null&&cc[c]>(U.kbase[c]||0))f=c});if(f!==null){U.knw=f;U.kbase=null}}
+    var newC=mine&&K.step==="play"?(K.fromDisc?K.drawn:U.knw):null;
+    var h='',sm=U.ksort||"n",oh=kOrd(shand,sm),newDone=false;
+    var n1=oh.length>8?Math.ceil(oh.length/2):oh.length,rowsA=n1===oh.length?[oh]:[oh.slice(0,n1),oh.slice(n1)];
+    rowsA.forEach(function(r,ri){
+      var hh='';
+      r.forEach(function(c,i){var isNew=!newDone&&newC&&String(c)===String(newC);if(isNew)newDone=true;hh+='<button class="kh'+(sel.indexOf(c)>=0?' sel':'')+(isNew?' nw':'')+'" style="--i:'+i+'" data-a="ksel" data-v="'+c+'">'+kcard(c)+'</button>'});
+      h+='<div class="khr '+(rowsA.length===1||ri===1?'r2':'r1')+'" style="--nm:'+Math.max(1,r.length-1)+'">'+hh+'</div>'});
+    var srt='<div class="ksort"><span>Ordina</span>'+[["n","Numero"],["s","Seme"],["m","Misto"]].map(function(o){return '<button data-a="ksort" data-v="'+o[0]+'"'+(sm===o[0]?' class="on"':'')+'>'+o[1]+'</button>'}).join("")+(host&&!mine?'<button data-a="kskip" class="sk">Salta turno</button>':'')+'</div>';
     var er=(K.er&&K.er[ME.id])||U.kerr||'';
-    var ctl='';
-    if(mine&&K.step==="play"){
-      var ncl=shand.length===0;
-      ctl='<div class="kctl"><button class="btn o sm" data-a="kcala"'+(sel.length>=3?'':' disabled')+'>Cala ('+sel.length+')</button>'+
-        (ncl?'<button class="btn sm" data-a="kclose">Chiudi la mano</button>':'<button class="btn sm" data-a="kdiscard"'+(sel.length===1?'':' disabled')+'>Scarta</button>')+'</div>'+
-        '<div class="kctl">'+(ops.length?'<button class="btn o sm" data-a="kclear">Annulla mosse</button>':'')+(K.fromDisc?'<button class="btn o sm" data-a="kundo">Annulla pesca</button>':'')+'</div>'+
-        '';
-    }
-    var mt=mine&&K.step==="play"&&!openInfo?'<p class="hint mid" style="margin:0">Seleziona le carte: Cala per una combinazione, tocca il tavolo per attaccare.</p>':'';
-    return '<div class="kgm">'+hdr('Round '+K.round)+'<div style="line-height:1.9">'+opp+'</div>'+
+    var sec='';
+    if(er)sec='<span style="color:#ff8a8a">'+esc(er)+'</span>';
+    else if(canPlay&&!K.opened[ME.id])sec='Apertura: '+(st.err?0:st.openPts)+' / 40 punti'+(K.fromDisc?' (hai preso lo scarto: devi aprire)':'');
+    else if(K.msg)sec=esc(K.msg);
+    else if(canPlay)sec='Seleziona le carte: Cala per una combinazione, tocca il tavolo per attaccare.';
+    var ncl=shand.length===0;
+    var ctl='<div class="kctl"><button class="btn o sm" data-a="kcala"'+(canPlay&&sel.length>=3?'':' disabled')+'>Cala ('+sel.length+')</button>'+
+      (ncl&&canPlay?'<button class="btn sm" data-a="kclose">Chiudi la mano</button>':'<button class="btn sm" data-a="kdiscard"'+(canPlay&&sel.length===1?'':' disabled')+'>Scarta</button>')+
+      '<button class="btn o sm kund" data-a="kundo2"'+(canPlay&&(ops.length||K.fromDisc)?'':' disabled')+'>Annulla</button></div>';
+    return '<div class="kgm">'+hdr('Round '+K.round)+'<div class="kopp">'+opp+'</div>'+
       '<div class="ktab">'+(tbl||'<p class="hint mid" style="margin:10px 0;width:100%">Nessuna combinazione sul tavolo</p>')+'</div>'+
       board+
-      '<p class="sub" style="margin:0;color:var(--ac);font-weight:700;text-align:center;font-size:13px">'+info+'</p>'+
-      (K.msg?'<p class="hint mid" style="margin:0">'+esc(K.msg)+'</p>':'')+openInfo+(er?'<p class="err" style="margin:0;text-align:center">'+esc(er)+'</p>':'')+mt+ctl+
-      (host&&!mine?'<button class="btn o sm" style="margin:0" data-a="kskip">Salta il turno di '+esc(kname(cur))+'</button>':'')+srt+
-      '<div class="khand" style="--nm:'+Math.max(1,oh.length-1)+'">'+h+'</div></div>';
+      '<div class="kinfo"><b>'+info+'</b><span>'+sec+'</span></div>'+ctl+srt+
+      '<div class="khand">'+h+'</div></div>';
   case "roundend":
     var rs=K.rs||{pen:{}},order=K.players.slice().sort(function(a,b){return (K.tot[a.id]||0)-(K.tot[b.id]||0)});
     var rows=order.map(function(p){return '<div class="pl'+(p.id===ME.id?' on':'')+'"><span>'+esc(p.name)+(p.id===rs.w?' <small>ha chiuso</small>':'')+'</span><span><b style="color:var(--ac)">+'+(rs.pen[p.id]||0)+'</b> <small>tot. '+(K.tot[p.id]||0)+'</small></span></div>'}).join("");
@@ -2562,6 +2575,7 @@ document.addEventListener("click",function(e){
     case "kstart":ksend("start");break;
     case "kdraw":ksend("draw",{src:v});break;
     case "kundo":ksend("undo");break;
+    case "kundo2":if((U.kops||[]).length){U.kops=[];U.ksel=[];U.kerr="";render()}else ksend("undo");break;
     case "ksel":
       U.ksel=U.ksel||[];var ix=U.ksel.indexOf(v);if(ix>=0)U.ksel.splice(ix,1);else U.ksel.push(v);U.kerr="";render();break;
     case "kcala":if((U.ksel||[]).length<3){U.kerr="Seleziona almeno 3 carte";render();break}kPlayStage({t:"m",cards:(U.ksel||[]).slice()});break;
