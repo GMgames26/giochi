@@ -1063,7 +1063,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="20/12 · 23:35";
+var APPV="20/12 · 23:50";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -7323,7 +7323,7 @@ var BU=mkRoom({k:"bu",g:"bu",pfx:"bur-",pm:4,min:2,icon:"ti-diamond",title:"Burr
   chips:function(S){return '<span class="chip">fino a '+S.cfg.target+'</span>'+(S.players.length===3?' <span class="chip">Servono 2 o 4 giocatori</span>':'')},
   newView:function(R){return '<div class="row"><p class="lbl">Punteggio finale</p><p class="hint">Vince la squadra che raggiunge per prima questo totale a fine mano.</p>'+R.seg("target",[505,1005,2005],function(v){return v})+'</div>'},
   rules:['Si gioca in 2 giocatori oppure in 4 a squadre di 2 (il compagno è seduto di fronte). Due mazzi francesi più 4 jolly: ognuno riceve 11 carte, ci sono due pozzetti da 11 carte e una carta scoperta avvia lo scarto.',
-    'Nel tuo turno pesca una carta dal mazzo oppure prendi tutto lo scarto (ma devi usare subito la carta in cima in una combinazione). Poi cala le combinazioni che vuoi, attacca carte a quelle della tua squadra e scarta una carta.',
+    'Nel tuo turno pesca una carta dal mazzo oppure prendi tutto lo scarto (non sei obbligato a usare subito la carta in cima). Poi cala le combinazioni che vuoi, attacca carte a quelle della tua squadra e scarta una carta.',
     'Combinazioni: tris (almeno 3 carte dello stesso valore) o scale (almeno 3 carte consecutive dello stesso seme, asso basso o alto). Ogni combinazione può contenere una sola matta: un jolly oppure un 2 fuori posto. Il 2 del seme giusto al suo posto in una scala vale come carta normale.',
     'Per la prima apertura la tua squadra deve calare combinazioni da almeno 50 punti (90 se ha già 1500 punti). Valori: jolly 30, 2 vale 20, asso 15, dall’8 al re 10, dal 3 al 7 5.',
     'Con 7 o più carte una combinazione è un burraco: pulito (senza matta) vale 200, sporco 100.',
@@ -7381,7 +7381,6 @@ function buTurn(R,id,ops,d){
   if(!Array.isArray(ops))ops=[];
   if(ops.length>40)return "Troppe mosse";
   sim=buSim(hand,tm.m,ops);if(sim.err)return sim.err;
-  if(S.from&&!ops.some(function(o){return o.c.indexOf(S.from)>=0}))return "Devi usare la carta presa dallo scarto";
   if(!tm.m.length&&ops.length){need=buNeed(S.sc[ti]);if(sim.pts<need)return "Per aprire servono "+need+" punti (ne hai "+sim.pts+")"}
   h=sim.hand;bur=buBurN(sim.melds);
   function commit(newHand,discard,closing){
@@ -7505,7 +7504,7 @@ function buView(R,host){
   var canDraw=mine&&S.step==="draw";
   var board='<div class="kbd"><button class="kpile" data-a="bu_draw" data-v="stock"'+(canDraw?'':' disabled')+'>'+fback(canDraw?'pick':'')+'<small>Mazzo '+S.stockN+'</small></button>'+
     '<button class="kpile" data-a="bu_draw" data-v="disc"'+(canDraw&&top?'':' disabled')+'>'+(top?kcard(top,canDraw?'pick':''):'<div class="kf" style="opacity:.2"></div>')+'<small>Scarto '+S.disc.length+'</small></button></div>';
-  var info=mine?(S.step==="draw"?'Tocca a te: pesca o prendi lo scarto':(S.from?'Hai preso lo scarto: usa la carta evidenziata':'Tocca a te: cala, attacca e scarta')):'Tocca a '+esc(R.name(S.cur));
+  var info=mine?(S.step==="draw"?'Tocca a te: pesca o prendi lo scarto':(S.from?'Hai preso lo scarto: cala, attacca e scarta':'Tocca a te: cala, attacca e scarta')):'Tocca a '+esc(R.name(S.cur));
   var er=(S.er&&S.er[id])||U.buer||"";
   var open=mine&&S.step==="play"&&!tm.m.length?'<p class="hint mid" style="margin:0">Apertura: '+(sim&&!sim.err?sim.pts:0)+' / '+buNeed(S.sc[ti])+' punti</p>':'';
   var ctl='';
@@ -7513,7 +7512,7 @@ function buView(R,host){
     var ops=U.buo||[],emp=h.length===0;
     ctl='<div class="kctl"><button class="btn o sm" data-a="bu_cala"'+(sel.length>=3?'':' disabled')+'>Cala ('+sel.length+')</button>'+
       (emp?'<button class="btn sm" data-a="bu_close">'+(tm.poz?'Chiudi la mano':'Prendi il pozzetto')+'</button>':'<button class="btn sm" data-a="bu_disc"'+(sel.length===1?'':' disabled')+'>Scarta</button>')+'</div>'+
-      '<div class="kctl">'+(ops.length?'<button class="btn o sm" data-a="bu_clear">Annulla mosse</button>':'')+(S.from?'<button class="btn o sm" data-a="bu_undo">Annulla pesca</button>':'')+'</div>';
+      '<div class="kctl">'+(ops.length?'<button class="btn o sm" data-a="bu_clear">Annulla mosse</button>':'')+'</div>';
   }
   return '<div class="kgm cgm">'+hdr+'<div style="line-height:1.9">'+chips+'</div><div style="line-height:1.9">'+cnt+'</div>'+
     '<div class="cgt">'+(theirs?'<div class="cgl">Loro</div>'+theirs:'')+'<div class="cgl">Noi</div>'+ours+'</div>'+board+
