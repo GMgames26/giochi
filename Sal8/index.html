@@ -1063,7 +1063,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="20/12 · 23:50";
+var APPV="21/12 · 00:10";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -2800,12 +2800,12 @@ function vKGame(){
     var cnt=function(arr){var m={};arr.forEach(function(c){m[c]=(m[c]||0)+1});return m};
     if(!mine||K.step==="draw"){U.knw=null;U.kbase=mine?cnt(hand):null}
     else if(U.kbase&&!K.fromDisc){var cc=cnt(hand),f=null;Object.keys(cc).forEach(function(c){if(f===null&&cc[c]>(U.kbase[c]||0))f=c});if(f!==null){U.knw=f;U.kbase=null}}
-    var newC=mine&&K.step==="play"?(K.fromDisc?K.drawn:U.knw):null;
+    var newC=mine&&K.step==="play"?(K.fromDisc?K.drawn:U.knw):null;window._nwCur=newC!=null?"k"+newC:"";
     var h='',sm=U.ksort||"n",oh=kOrd(shand,sm),newDone=false;
     var rowsA=[oh];
     rowsA.forEach(function(r,ri){
       var hh='';
-      r.forEach(function(c,i){var isNew=!newDone&&newC&&String(c)===String(newC);if(isNew)newDone=true;hh+='<button class="kh'+(sel.indexOf(c)>=0?' sel':'')+(isNew?' nw':'')+'" style="--i:'+i+'" data-a="ksel" data-v="'+c+'">'+kcard(c)+'</button>'});
+      r.forEach(function(c,i){var isNew=!newDone&&newC&&U.nwOff!=="k"+newC&&String(c)===String(newC);if(isNew)newDone=true;hh+='<button class="kh'+(sel.indexOf(c)>=0?' sel':'')+(isNew?' nw':'')+'" style="--i:'+i+'" data-a="ksel" data-v="'+c+'">'+kcard(c)+'</button>'});
       h+='<div class="khr '+(rowsA.length===1||ri===1?'r2':'r1')+'" style="--nm:'+Math.max(1,r.length-1)+'">'+hh+'</div>'});
     var srt='<div class="ksort"><span>Ordina</span>'+[["n","Numero"],["s","Seme"],["m","Misto"]].map(function(o){return '<button data-a="ksort" data-v="'+o[0]+'"'+(sm===o[0]?' class="on"':'')+'>'+o[1]+'</button>'}).join("")+(host&&!mine?'<button data-a="kskip" class="sk">Salta turno</button>':'')+'</div>';
     var er=(K.er&&K.er[ME.id])||U.kerr||'';
@@ -7130,8 +7130,8 @@ function cgBtn(id,sel,act,extra){
   return '<'+tag+' class="cgc'+(sel&&sel.indexOf(id)>=0?' sel':'')+(extra||'')+'"'+(act?' data-a="'+act+'" data-v="'+id+'"':'')+'>'+kcard(id)+'</'+tag+'>';
 }
 function cgHand(h,sel,act,mode,nw){
-  var a=kOrd(h,mode||"n");
-  return '<div class="cgh" style="--n:'+a.length+'">'+a.map(function(c){return cgBtn(c,sel,act,c===nw?' nw':'')}).join("")+'</div>';
+  var a=kOrd(h,mode||"n"),on=nw&&U.nwOff!=="c"+nw;window._nwCur=nw?"c"+nw:"";
+  return '<div class="cgh" style="--n:'+a.length+'">'+a.map(function(c){return cgBtn(c,sel,act,on&&c===nw?' nw':'')}).join("")+'</div>';
 }
 function cgSort(pf){
   var sm=U.cgsort||"n";
@@ -11446,6 +11446,8 @@ TX.vHome=function(){return _txvh().replace('<button class="btn" data-a="tx_new">
 
 
 (function(){var _r=render,last="";render=function(){var scr=U.screen,ok=(scr==="mvg"||scr==="bug")&&scr===last,t=document.querySelector(".cgt"),ap=document.getElementById("app"),st=ok&&t?t.scrollTop:0,sa=ok&&ap?ap.scrollTop:0,sw=ok?window.pageYOffset:0;_r.apply(this,arguments);last=U.screen;if(ok){var t2=document.querySelector(".cgt"),ap2=document.getElementById("app");if(t2&&st)t2.scrollTop=st;if(ap2&&sa)ap2.scrollTop=sa;if(sw)window.scrollTo(0,sw)}}})();
+
+document.addEventListener("click",function(e){var t=e.target&&e.target.closest?e.target.closest(".cgh .cgc,.kh"):null;if(t&&window._nwCur&&U.nwOff!==window._nwCur)U.nwOff=window._nwCur},true);
 
 /* ===== LAMPI ===== */
 var LM={lv:1,lives:3,ph:"home",n:3,tg:[],ok:{},bad:{},best:+(ls("gdp_lmb")||0),tm:0};
