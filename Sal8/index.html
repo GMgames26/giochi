@@ -898,16 +898,16 @@ button.pl{cursor:pointer;color:var(--tx);font:inherit;font-weight:600}
 .cgp.ok{border-color:#3f8f55}.cgp.bad{border-color:#ef4444}.cgp.nw{border-style:dashed;border-color:var(--ac)}
 .cgp.bu{padding-bottom:13px}
 .cgb{position:absolute;left:6px;bottom:0;font-size:9px;font-weight:700;color:var(--ac);line-height:13px}
-.cgc{position:relative;width:40px;margin:0;padding:0;border:0;background:none;display:block;flex:none;transition:transform .08s}
-.cgp .cgc+.cgc{margin-left:-15px}
+.cgc{position:relative;width:46px;margin:0;padding:0;border:0;background:none;display:block;flex:none;transition:transform .08s}
+.cgp .cgc+.cgc{margin-left:-18px}
 .cgc.sel{transform:translateY(-7px)}.cgc.sel .kc{outline:2px solid var(--ac)}
 .cgc.nw{z-index:3}.cgh .cgc.nw{transform:translateY(-9px)}.cgc.nw .kc{outline:3px solid #fbbf24;outline-offset:0;box-shadow:0 0 12px 2px rgba(251,191,36,.85)}.cgh .cgc.nw:after{content:"NUOVA";position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);background:#fbbf24;color:#3b2a05;font-size:8px;font-weight:800;line-height:11px;padding:0 4px;border-radius:6px;letter-spacing:.3px}
 .cgc.wl .kc{outline:1.5px solid #8b5cf6}
-.cgp.sm .cgc{width:28px}.cgp.sm .cgc+.cgc{margin-left:-15px}
-.cgadd{width:30px;height:44px;margin-left:8px;border:1.5px dashed var(--ac);border-radius:8px;background:none;color:var(--ac);font:inherit;font-size:20px;font-weight:700;padding:0;flex:none}
+.cgp.sm .cgc{width:32px}.cgp.sm .cgc+.cgc{margin-left:-17px}
+.cgadd.off{visibility:hidden;pointer-events:none}.cgadd{width:34px;height:56px;margin-left:8px;border:1.5px dashed var(--ac);border-radius:8px;background:none;color:var(--ac);font:inherit;font-size:20px;font-weight:700;padding:0;flex:none}
 .cgl{width:100%;font-size:11px;font-weight:700;color:var(--mu);margin:2px 0 -2px}
-.cgh{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 0;padding:10px 6px 2px;max-height:185px;overflow-y:auto;flex:none}
-.cgh .cgc{width:54px;margin-right:-28px}
+.cgh{display:flex;flex-wrap:nowrap;justify-content:center;padding:12px 6px 14px;flex:none}
+.cgh .cgc{width:54px;flex:none;margin-right:calc(min(28px,(100% - 54px)/max(var(--n) - 1,1)) - 54px)}.cgh .cgc:last-child{margin-right:0}
 .kbd{display:flex;justify-content:center;gap:18px;margin:10px 0 4px}
 .kpile{width:72px;background:none;border:0;padding:0;color:var(--mu);font:inherit;font-size:11px;font-weight:700;text-align:center}
 .kpile small{display:block;margin-top:4px}
@@ -1063,7 +1063,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="20/12 · 22:10";
+var APPV="20/12 · 22:40";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -7131,7 +7131,7 @@ function cgBtn(id,sel,act,extra){
 }
 function cgHand(h,sel,act,mode,nw){
   var a=kOrd(h,mode||"n");
-  return '<div class="cgh">'+a.map(function(c){return cgBtn(c,sel,act,c===nw?' nw':'')}).join("")+'</div>';
+  return '<div class="cgh" style="--n:'+a.length+'">'+a.map(function(c){return cgBtn(c,sel,act,c===nw?' nw':'')}).join("")+'</div>';
 }
 function cgSort(pf){
   var sm=U.cgsort||"n";
@@ -7139,7 +7139,7 @@ function cgSort(pf){
 }
 var MV=mkRoom({k:"mv",g:"mv",pfx:"mac-",pm:6,min:2,icon:"ti-puzzle",title:"Machiavelli",sub:"Sistema le carte sul tavolo e svuota la mano",cfg0:{rounds:1},
   newH:function(){return {stock:[],botAt:0}},
-  newS:function(){return {rn:0,tn:0,cur:"",hands:{},table:[],stockN:0,sc:{},pass:0,msg:"",rs:null,starter:0,drawn:"",er:{}}},
+  newS:function(){return {rn:0,tn:0,cur:"",hands:{},table:[],stockN:0,sc:{},pass:0,msg:"",rs:null,starter:0,drawn:"",drm:{},er:{}}},
   chips:function(S){return '<span class="chip">'+S.cfg.rounds+' round</span>'},
   newView:function(R){return '<div class="row"><p class="lbl">Numero di round</p><p class="hint">A fine round chi ha carte in mano prende penalità. Vince chi ne ha meno.</p>'+R.seg("rounds",[1,3,5],function(v){return v})+'</div>'},
   rules:['Si gioca con due mazzi francesi e quattro jolly. Ognuno riceve 13 carte, il resto è il mazzo. Lo scopo è restare senza carte in mano.',
@@ -7156,7 +7156,7 @@ var MV=mkRoom({k:"mv",g:"mv",pfx:"mac-",pm:6,min:2,icon:"ti-puzzle",title:"Machi
     if(a.type==="skip")id=S.cur;
     hand=S.hands[id];
     if(a.type==="draw"||a.type==="skip"){
-      if(H.stock.length){var c=H.stock.pop();hand.push(c);S.stockN=H.stock.length;S.drawn=c;S.pass=0;S.msg=R.name(id)+" ha pescato"}
+      if(H.stock.length){var c=H.stock.pop();hand.push(c);S.stockN=H.stock.length;S.drawn=c;S.drm=S.drm||{};S.drm[id]=c;S.pass=0;S.msg=R.name(id)+" ha pescato"}
       else{S.pass++;S.msg=R.name(id)+" passa (mazzo finito)";if(S.pass>=S.players.length){mvEnd(R,"");return}}
       mvNext(R);
     }else if(a.type==="end"){
@@ -7184,7 +7184,7 @@ var MV=mkRoom({k:"mv",g:"mv",pfx:"mac-",pm:6,min:2,icon:"ti-puzzle",title:"Machi
 function mvDeal(R){
   var S=R.S,H=R.H,ids=S.players.map(function(p){return p.id}),d=shuffle(newDeck());
   S.rn++;S.tn=0;S.hands={};ids.forEach(function(i){S.hands[i]=d.splice(0,13)});
-  H.stock=d;S.stockN=d.length;S.table=[];S.pass=0;S.rs=null;S.msg="";S.er={};S.drawn="";
+  H.stock=d;S.stockN=d.length;S.table=[];S.pass=0;S.rs=null;S.msg="";S.er={};S.drawn="";S.drm={};
   S.starter=(S.starter+1)%ids.length;S.cur=ids[S.starter];S.phase="turn";H.botAt=Date.now()+1800;R.bump();
 }
 function mvNext(R){
@@ -7258,7 +7258,7 @@ function mvView(R,host){
   var opp=S.players.filter(function(p){return p.id!==id}).map(function(p){return '<span class="chip'+(p.id===S.cur?' ac':'')+'">'+esc(p.name)+' · '+(S.hands[p.id]||[]).length+'</span>'}).join(" ");
   var tbl=t.map(function(g,gi){
     var ok=cgAn(g,false);if(!ok)bad++;
-    return '<div class="cgp '+(ok?'ok':'bad')+'">'+(ok?ok.cs:g).map(function(c){return cgBtn(c,sel,mine?'mv_sel':'')}).join("")+(mine&&sel.length?'<button class="cgadd" data-a="mv_to" data-v="'+gi+'">+</button>':'')+'</div>';
+    return '<div class="cgp '+(ok?'ok':'bad')+'">'+(ok?ok.cs:g).map(function(c){return cgBtn(c,sel,mine?'mv_sel':'')}).join("")+(mine?'<button class="cgadd'+(sel.length?'':' off')+'" data-a="mv_to" data-v="'+gi+'"'+(sel.length?'':' tabindex="-1"')+'>+</button>':'')+'</div>';
   }).join("");
   var er=(S.er&&S.er[id])||"";
   var info=mine?'Tocca a te: cala carte, riorganizza il tavolo o pesca':'Tocca a '+esc(R.name(S.cur));
@@ -7273,7 +7273,7 @@ function mvView(R,host){
     (S.msg?'<p class="hint mid" style="margin:0">'+esc(S.msg)+'</p>':'')+
     (mine&&bad?'<p class="hint mid" style="margin:0;color:#f87171">'+bad+(bad===1?' gruppo non valido':' gruppi non validi')+'</p>':'')+
     (er?'<p class="err" style="margin:0;text-align:center">'+esc(er)+'</p>':'')+ctl+(host&&!mine&&S.phase==="turn"?'<button class="btn o sm" style="margin:0" data-a="mv_skip">Salta il turno di '+esc(R.name(S.cur))+'</button>':'')+cgSort('mv')+
-    cgHand(h,sel,mine?'mv_sel':'',U.cgsort,S.drawn&&S.cur===id?S.drawn:"")+'</div>';
+    cgHand(h,sel,mine?'mv_sel':'',U.cgsort,(S.drm&&S.drm[id])||"")+'</div>';
 }
 MV.click_=MV.click;
 MV.click=function(a,b){
