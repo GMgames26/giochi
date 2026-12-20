@@ -1063,7 +1063,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="20/12 · 23:15";
+var APPV="20/12 · 23:35";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -11445,6 +11445,8 @@ TX.click=function(a,b){
 var _txvh=TX.vHome;
 TX.vHome=function(){return _txvh().replace('<button class="btn" data-a="tx_new">','<button class="btn" data-a="go" data-v="txc">Carriera (da solo, contro il computer)</button><button class="btn o" data-a="tx_new">')};
 
+
+(function(){var _r=render,last="";render=function(){var scr=U.screen,ok=(scr==="mvg"||scr==="bug")&&scr===last,t=document.querySelector(".cgt"),ap=document.getElementById("app"),st=ok&&t?t.scrollTop:0,sa=ok&&ap?ap.scrollTop:0,sw=ok?window.pageYOffset:0;_r.apply(this,arguments);last=U.screen;if(ok){var t2=document.querySelector(".cgt"),ap2=document.getElementById("app");if(t2&&st)t2.scrollTop=st;if(ap2&&sa)ap2.scrollTop=sa;if(sw)window.scrollTo(0,sw)}}})();
 
 /* ===== LAMPI ===== */
 var LM={lv:1,lives:3,ph:"home",n:3,tg:[],ok:{},bad:{},best:+(ls("gdp_lmb")||0),tm:0};
