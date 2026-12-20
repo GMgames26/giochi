@@ -895,7 +895,7 @@ button.pl{cursor:pointer;color:var(--tx);font:inherit;font-weight:600}
 .kb.pick,.kc.pick{outline:2px solid var(--ac)}
 .cgm .cgt{flex:1;min-height:0;overflow:auto;display:flex;flex-wrap:wrap;gap:8px 6px;align-content:flex-start;-webkit-overflow-scrolling:touch}
 .cgp{display:flex;align-items:center;padding:4px 5px;border:1.5px solid var(--bd);border-radius:8px;background:var(--sf);position:relative}
-.cgp.ok{border-color:#3f8f55}.cgp.bad{border-color:#ef4444}.cgp.nw{border-style:dashed;border-color:var(--ac)}
+.cgp.ok,.cgp.bad{width:calc(50% - 3px);box-sizing:border-box;flex:none}.cgp.ok .cgc+.cgc,.cgp.bad .cgc+.cgc{margin-left:calc(max(11px,min(28px,(100% - 98px)/max(var(--n) - 1,1))) - 46px)}.cgp.ok{border-color:#3f8f55}.cgp.bad{border-color:#ef4444}.cgp.nw{border-style:dashed;border-color:var(--ac)}
 .cgp.bu{padding-bottom:13px}
 .cgb{position:absolute;left:6px;bottom:0;font-size:9px;font-weight:700;color:var(--ac);line-height:13px}
 .cgc{position:relative;width:46px;margin:0;padding:0;border:0;background:none;display:block;flex:none;transition:transform .08s}
@@ -1063,7 +1063,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="20/12 · 22:55";
+var APPV="20/12 · 23:15";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -7258,7 +7258,7 @@ function mvView(R,host){
   var opp=S.players.filter(function(p){return p.id!==id}).map(function(p){return '<span class="chip'+(p.id===S.cur?' ac':'')+'">'+esc(p.name)+' · '+(S.hands[p.id]||[]).length+'</span>'}).join(" ");
   var tbl=t.map(function(g,gi){
     var ok=cgAn(g,false);if(!ok)bad++;
-    return '<div class="cgp '+(ok?'ok':'bad')+'">'+(ok?ok.cs:g).map(function(c){return cgBtn(c,sel,mine?'mv_sel':'')}).join("")+(mine?'<button class="cgadd'+(sel.length?'':' off')+'" data-a="mv_to" data-v="'+gi+'"'+(sel.length?'':' tabindex="-1"')+'>+</button>':'')+'</div>';
+    return '<div class="cgp '+(ok?'ok':'bad')+'" style="--n:'+(ok?ok.cs:g).length+'">'+(ok?ok.cs:g).map(function(c){return cgBtn(c,sel,mine?'mv_sel':'')}).join("")+'<button class="cgadd'+(mine&&sel.length?'':' off')+'"'+(mine&&sel.length?' data-a="mv_to" data-v="'+gi+'"':' tabindex="-1"')+'>+</button>'+'</div>';
   }).join("");
   var er=(S.er&&S.er[id])||"";
   var info=mine?'Tocca a te: cala carte, riorganizza il tavolo o pesca':'Tocca a '+esc(R.name(S.cur));
