@@ -156,8 +156,39 @@
   @media (orientation:portrait) and (max-width:700px){
     .rotate-hint{ display:flex; position:fixed; inset:0; z-index:25; background:#240d14; color:#f1e6d2; align-items:center; justify-content:center; text-align:center; padding:30px; font-size:17px; }
   }
+
+  /* ---------------- SCHERMATE STANZA (stile Sal8) ---------------- */
+  #app.s8{ --sf:#2a1720; --bd:#4a2a36; --tx:#f7e9ea; --mu:#c19aa4; --ac:#ff8a70; --on:#2a0d06;
+    max-width:460px; margin:0 auto; padding:8px 8px 24px; overflow-y:auto; color:var(--tx); font-size:15px; font-family:'Quicksand',ui-rounded,system-ui,sans-serif; font-weight:500; }
+  body.s8body{ background:#1c0f14; }
+  #app.s8 > *{ flex-shrink:0; }
+  #app.s8 .top{ display:flex; align-items:center; min-height:40px; margin-bottom:8px; color:var(--mu); font-size:13px; }
+  #app.s8 .ic{ background:none; border:0; color:var(--mu); font-size:24px; padding:6px; }
+  #app.s8 h1, #app.s8 h2{ font-family:inherit; font-weight:700; text-align:center; letter-spacing:0; }
+  #app.s8 h1{ font-size:30px; margin:6px 0 2px; }
+  #app.s8 h2{ font-size:20px; margin:0 0 6px; }
+  #app.s8 .sub{ color:var(--mu); font-size:13px; text-align:center; margin:0 0 12px; }
+  #app.s8 .hint{ font-size:12px; color:var(--mu); margin:8px 0 0; }
+  #app.s8 .mid{ text-align:center; }
+  #app.s8 .big-ic{ font-size:44px; text-align:center; }
+  #app.s8 .btn{ width:100%; min-height:50px; border-radius:16px; border:0; background:var(--ac); color:var(--on); font-weight:700; font-size:16px; margin-top:10px; }
+  #app.s8 .btn.o{ background:none; border:1.5px solid var(--bd); color:var(--tx); }
+  #app.s8 .btn.sm{ min-height:40px; font-size:14px; border-radius:12px; width:auto; padding:0 16px; margin:0; }
+  #app.s8 .inp{ width:100%; height:50px; border-radius:14px; border:1.5px solid var(--bd); background:var(--sf); color:var(--tx); font:inherit; font-size:17px; padding:0 14px; margin-top:8px; outline:none; }
+  #app.s8 .inp:focus{ border-color:var(--ac); }
+  #app.s8 .inp.cd{ text-align:center; font-size:26px; letter-spacing:6px; text-transform:uppercase; }
+  #app.s8 .code{ font-family:inherit; font-size:44px; font-weight:700; letter-spacing:6px; color:var(--ac); text-align:center; margin:0; }
+  #app.s8 .chip{ display:inline-block; border:1.5px solid var(--ac); color:var(--ac); border-radius:20px; padding:3px 10px; font-size:12px; font-weight:700; }
+  #app.s8 .pl{ display:flex; align-items:center; justify-content:space-between; background:var(--sf); color:var(--tx); border:1.5px solid var(--bd); border-radius:14px; padding:10px 12px; margin-bottom:7px; font-weight:600; font-size:15px; width:100%; text-align:left; }
+  #app.s8 .pl.on{ border-color:var(--ac); color:var(--ac); }
+  #app.s8 .pl small{ color:var(--mu); font-weight:500; font-size:11px; }
+  #app.s8 .card{ background:var(--sf); border:1.5px solid var(--bd); border-radius:18px; padding:14px; margin-bottom:10px; font-size:14px; }
+  #app.s8 .err{ color:#ff9d9d; font-size:12px; text-align:center; min-height:16px; margin-top:6px; }
+  .powers{ display:flex; flex-direction:column; gap:3px; flex-shrink:0; }
+  .powers .power-btn{ border-color:var(--felt-ring); font-weight:700; white-space:nowrap; }
   .start-title{ text-align:center; font-family:var(--font-display); font-size:15px; color:var(--accent); margin:0 0 6px; }
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Jost:wght@400;500;600&display=swap">
 
 <div id="app"></div>
@@ -348,7 +379,8 @@ function newGame(seed, controlMap){
       livello:1, hand:[], equip:{arma:null, armatura:null, accessorio:null}, classe:null,
       potenzaPenalty:0, potenzaPenaltyScadeAlTurno:-1,
       noHelpNextCombat:false, skipNextDoorDraw:false,
-      usedCharPowerThisGame:false, usedCharPowerThisTurn:false, usedClassPowerThisTurn:false
+      usedCharPowerThisGame:false, usedCharPowerThisTurn:false, usedClassPowerThisTurn:false,
+      usedSingle:0, extraSingle:0
     };
   });
 
@@ -370,6 +402,7 @@ function newGame(seed, controlMap){
     pendingAutoBonus: 0, pendingForzaPct: 0, pendingDebolezzaPct: 0,
     pendingPlayedCards: [],
     pendingThreat: null,
+    canSecondDraw: false, stealFor: null,
     log: [],
     winner: null
   };
@@ -608,7 +641,10 @@ function resolveCombat(state){
     log(state, player.nome+' sconfigge '+monster.nome+'! (Potenza '+potenza+' vs Livello '+livelloMostro+') +1 Livello, pesca '+nTesori+' Tesori.');
 
     var charDef = CHARACTERS.filter(function(cd){return cd.id===player.charId;})[0];
-    if(charDef && charDef.suVittoria){
+    // chi gioca a mano usa il tasto del potere; l'IA ruba da sola
+    if(charDef && charDef.suVittoria && player.controlledBy!=='ai'){
+      if(otherPlayers(state).some(function(p){return p.hand.length>0;})) state.stealFor = player.id;
+    } else if(charDef && charDef.suVittoria){
       var targets = otherPlayers(state).filter(function(p){return p.hand.length>0;});
       if(targets.length>0){
         var t = pickRandom(targets, state.rng);
@@ -652,16 +688,31 @@ function discardRandomToLimit(state, player){
 function endTurn(state){
   var player = activePlayer(state);
   if(state.turnNumber > player.potenzaPenaltyScadeAlTurno){ player.potenzaPenalty = 0; }
-  player.usedCharPowerThisTurn = false;
-  player.usedClassPowerThisTurn = false;
+  // i limiti "una volta a turno" valgono per tutti e ripartono a ogni turno
+  state.players.forEach(function(p){ p.usedCharPowerThisTurn = false; p.usedClassPowerThisTurn = false; p.usedSingle = 0; p.extraSingle = 0; });
+  state.canSecondDraw = false; state.stealFor = null;
   state.currentPlayerIndex = (state.currentPlayerIndex+1) % state.players.length;
   if(state.currentPlayerIndex===0) state.turnNumber++;
   state.phase = 'turn-start';
+}
+// una sola carta Uso Singolo per turno a testa (Manolo, col suo potere, due)
+function canSingle(p){ return (p.usedSingle||0) < 1 + (p.extraSingle||0); }
+function spendSingle(p){ p.usedSingle = (p.usedSingle||0) + 1; }
+// seconda carta Porta, coperta: va in mano qualunque sia, Mostri compresi
+function drawSecond(state){
+  if(!state.canSecondDraw || state.phase!=='resolved') return false;
+  var card = drawPorta(state);
+  state.canSecondDraw = false;
+  if(!card) return false;
+  activePlayer(state).hand.push(card);
+  log(state, activePlayer(state).nome+' pesca una seconda carta Porta, coperta.');
+  return true;
 }
 function startTurn(state){
   if(state.phase==='game-over') return;
   var player = activePlayer(state);
   state.lastDoorReveal = null;
+  state.canSecondDraw = false;
   if(player.skipNextDoorDraw){
     player.skipNextDoorDraw = false;
     log(state, player.nome+' salta la pesca dal Mazzo Porta questo turno.');
@@ -671,6 +722,7 @@ function startTurn(state){
   }
   var card = drawPorta(state);
   if(!card){ state.phase='resolved'; return; }
+  state.canSecondDraw = card.tipo!=='mostro';
   if(card.tipo==='mostro'){
     startCombat(state, card);
   } else if(card.tipo==='maledizione'){
@@ -755,9 +807,11 @@ function classeMagoScartaPesca(state, player){
 }
 
 function playAutoCard(state, card){
+  if(!canSingle(activePlayer(state))) return false;
   if(state.phase!=='combat' || card.sotto!=='auto') return false;
   var player = activePlayer(state);
   if(!removeOne(player.hand, card)) return false;
+  spendSingle(player);
   state.pendingAutoBonus += card.bonus;
   state.scartiTesori.push(card);
   state.pendingPlayedCards.push({card:card, by:player.nome});
@@ -765,10 +819,12 @@ function playAutoCard(state, card){
   return true;
 }
 function playAiutoCard(state, helper, card){
+  if(!canSingle(helper)) return false;
   if(state.phase!=='combat' || card.sotto!=='aiuto') return false;
   var player = activePlayer(state);
   if(player.noHelpNextCombat){ return false; }
   if(!removeOne(helper.hand, card)) return false;
+  spendSingle(helper);
   state.pendingAiutoDaAltri += card.bonus;
   state.scartiTesori.push(card);
   state.pendingPlayedCards.push({card:card, by:helper.nome});
@@ -776,8 +832,10 @@ function playAiutoCard(state, helper, card){
   return true;
 }
 function playSabotaggioCard(state, saboteur, card){
+  if(!canSingle(saboteur)) return false;
   if(state.phase!=='combat' || card.sotto!=='sabotaggio') return false;
   if(!removeOne(saboteur.hand, card)) return false;
+  spendSingle(saboteur);
   state.pendingSabotaggio += card.bonus;
   state.scartiTesori.push(card);
   state.pendingPlayedCards.push({card:card, by:saboteur.nome});
@@ -813,7 +871,9 @@ function playPozioneDebolezzaSuMostro(state, player, card){
   return true;
 }
 function playImprevisto1(state, caster, card, target, slotChoice){
+  if(!canSingle(caster)) return false;
   if(!removeOne(caster.hand, card)) return false;
+  spendSingle(caster);
   state.scartiTesori.push(card);
   if(slotChoice && target.equip[slotChoice]){
     log(state, caster.nome+' gioca '+card.nome+': '+target.nome+' scarta '+target.equip[slotChoice].nome+' (a scelta di '+caster.nome+').');
@@ -825,7 +885,9 @@ function playImprevisto1(state, caster, card, target, slotChoice){
   return true;
 }
 function playImprevisto2(state, caster, card, target){
+  if(!canSingle(caster)) return false;
   if(!removeOne(caster.hand, card)) return false;
+  spendSingle(caster);
   state.scartiTesori.push(card);
   var owned = SLOTS.map(function(s){ return {slot:s, card:target.equip[s]}; }).filter(function(x){ return x.card; });
   if(owned.length===0){ log(state, caster.nome+' gioca '+card.nome+' ma '+target.nome+' non ha nulla da scartare.'); return true; }
@@ -837,8 +899,10 @@ function playImprevisto2(state, caster, card, target){
   return true;
 }
 function playImprevisto3(state, player, card){
+  if(!canSingle(player)) return false;
   if(state.phase!=='combat') return false;
   if(!removeOne(player.hand, card)) return false;
+  spendSingle(player);
   state.scartiTesori.push(card);
   var oldMonster = state.pendingMonster;
   log(state, player.nome+' gioca '+card.nome+': scarta '+oldMonster.nome+' e cerca un nuovo Mostro.');
@@ -860,9 +924,11 @@ function playImprevisto3(state, player, card){
   return true;
 }
 function playImprevisto4(state, caster, card, monsterCard){
+  if(!canSingle(caster)) return false;
   if(state.phase!=='combat') return false;
   if(!removeOne(caster.hand, card)) return false;
   if(!removeOne(caster.hand, monsterCard)) { caster.hand.push(card); return false; }
+  spendSingle(caster);
   state.scartiTesori.push(card);
   state.pendingDoubleMonster = monsterCard;
   state.pendingPlayedCards.push({card:card, by:caster.nome});
@@ -870,8 +936,10 @@ function playImprevisto4(state, caster, card, monsterCard){
   return true;
 }
 function playImprevisto5(state, player, card){
+  if(!canSingle(player)) return false;
   if(state.phase!=='combat') return false;
   if(!removeOne(player.hand, card)) return false;
+  spendSingle(player);
   state.scartiTesori.push(card);
   var oldMonster = state.pendingMonster;
   var oldDouble = state.pendingDoubleMonster;
@@ -904,15 +972,27 @@ function playImprevisto5(state, player, card){
   }
   return true;
 }
-function useCharacterPower(state, player){
-  var charDef = CHARACTERS.filter(function(cd){return cd.id===player.charId;})[0];
-  if(!charDef) return false;
-  if(charDef.poterePerPartita){
-    if(player.usedCharPowerThisGame) return false;
-    if(state.phase!=='combat') return false;
+function useCharacterPower(state, player, target){
+  if(player.charId==='char-ubaldo'){
+    if(player.usedCharPowerThisGame || state.phase!=='combat' || activePlayer(state)!==player || state.pendingSabotaggio<=0) return false;
     player.usedCharPowerThisGame = true;
     state.pendingSabotaggio = 0;
     log(state, player.nome+' usa il suo potere: annulla ogni Sabotaggio su questo combattimento.');
+    return true;
+  }
+  if(player.charId==='char-manolo'){
+    if(player.usedCharPowerThisTurn) return false;
+    player.usedCharPowerThisTurn = true; player.extraSingle = 1;
+    log(state, player.nome+' usa il suo potere: una carta Uso Singolo in più in questo turno.');
+    return true;
+  }
+  if(player.charId==='char-coniglio'){
+    if(state.stealFor!==player.id || !target || target===player || !target.hand.length) return false;
+    var idx = Math.floor(state.rng()*target.hand.length);
+    var c = target.hand.splice(idx,1)[0];
+    player.hand.push(c);
+    state.stealFor = null;
+    log(state, player.nome+' usa il suo potere e ruba una carta a '+target.nome+'.');
     return true;
   }
   return false;
@@ -939,7 +1019,7 @@ window.GAME = {
   playPozioneDebolezzaSuMostro: playPozioneDebolezzaSuMostro,
   playImprevisto1: playImprevisto1, playImprevisto2: playImprevisto2, playImprevisto3: playImprevisto3,
   playImprevisto4: playImprevisto4, playImprevisto5: playImprevisto5,
-  useCharacterPower: useCharacterPower,
+  useCharacterPower: useCharacterPower, canSingle: canSingle, drawSecond: drawSecond,
   discardRandomToLimit: discardRandomToLimit, endTurn: endTurn,
   equipValue: equipValue, drawTesoro: drawTesoro, drawPorta: drawPorta
 };
@@ -1019,12 +1099,16 @@ function aiAutoResolveThreat(state){
   if(state.phase!=='threat-pending' || !state.pendingThreat) return;
   G.resolveThreat(state, aiDecideThreatCancel(state.pendingThreat));
 }
+// se serve, Manolo IA spende il potere per giocare una seconda carta
+function aiCanSingle(state, p){ return G.canSingle(p) || (p.charId==='char-manolo' && G.useCharacterPower(state, p)); }
 function aiTryToWinCombat(state, player){
   aiEquipAll(state, player);
+  var short = G.currentCombatLivelloMostro(state) - G.currentCombatPotenza(state);
+  if(player.charId==='char-ubaldo' && short>0 && state.pendingSabotaggio>=short) G.useCharacterPower(state, player);
   var tries = 0;
   while(G.currentCombatPotenza(state) < G.currentCombatLivelloMostro(state) && tries<12){
     var autos = player.hand.filter(function(c){return c.tipo==='usoSingolo'&&c.sotto==='auto';}).sort(function(a,b){return a.bonus-b.bonus;});
-    if(autos.length>0){ G.playAutoCard(state, autos[0]); tries++; continue; }
+    if(autos.length>0 && aiCanSingle(state, player)){ G.playAutoCard(state, autos[0]); tries++; continue; }
     var poz = player.hand.filter(function(c){return c.tipo==='benedizione' && c.sotto==='pozione_forza';});
     if(poz.length>0){ G.playPozioneForza(state, player, poz[0]); tries++; continue; }
     var pozDeb = player.hand.filter(function(c){return c.tipo==='benedizione' && c.sotto==='pozione_debolezza';});
@@ -1033,7 +1117,7 @@ function aiTryToWinCombat(state, player){
   }
   if(G.currentCombatPotenza(state) < G.currentCombatLivelloMostro(state)){
     var cambia = player.hand.filter(function(c){return c.tipo==='usoSingolo' && c.sotto==='imprevisto3';})[0];
-    if(cambia){ G.playImprevisto3(state, player, cambia); }
+    if(cambia && aiCanSingle(state, player)){ G.playImprevisto3(state, player, cambia); }
   }
 }
 function aiHandleOwnCombat(state, player){
@@ -1057,7 +1141,7 @@ function aiMaybeSabotage(state, saboteur){
     if(shortfall < 0) break; // il combattente perderebbe gia'
     if(Math.random() > willingness) break;
     var pick = sab.shift();
-    if(!pick) break;
+    if(!pick || !aiCanSingle(state, saboteur)) break;
     G.playSabotaggioCard(state, saboteur, pick);
   }
 }
@@ -1082,6 +1166,7 @@ function runFullTurn(state, player){
     aiResolveThreatForSelf(state, player);
   }
   if(state.phase==='game-over') return;
+  G.drawSecond(state);
   aiMaybeCurseLeader(state, player);
   if(state.phase==='threat-pending') aiAutoResolveThreat(state);
   if(state.phase==='game-over') return;
@@ -1248,7 +1333,7 @@ function serialize(s){
     pendingPotenzaOverride:s.pendingPotenzaOverride, pendingCombatHalvedReward:s.pendingCombatHalvedReward,
     pendingAutoBonus:s.pendingAutoBonus, pendingForzaPct:s.pendingForzaPct, pendingDebolezzaPct:s.pendingDebolezzaPct,
     pendingPlayedCards: (s.pendingPlayedCards||[]).map(function(pc){ return {id:pc.card.id, by:pc.by}; }),
-    threatReturnPhase: s.threatReturnPhase||null,
+    threatReturnPhase: s.threatReturnPhase||null, canSecondDraw: !!s.canSecondDraw, stealFor: s.stealFor||null,
     pendingThreat: s.pendingThreat ? JSON.parse(JSON.stringify(s.pendingThreat, function(k,v){ return k==='curseCard' ? (v?v.id:null) : v; })) : null,
     winner: s.winner ? s.winner.id : null,
     log: s.log,
@@ -1260,7 +1345,7 @@ function serialize(s){
         classe: p.classe?p.classe.id:null,
         potenzaPenalty:p.potenzaPenalty, potenzaPenaltyScadeAlTurno:p.potenzaPenaltyScadeAlTurno,
         noHelpNextCombat:p.noHelpNextCombat, skipNextDoorDraw:p.skipNextDoorDraw,
-        usedCharPowerThisGame:p.usedCharPowerThisGame, usedCharPowerThisTurn:p.usedCharPowerThisTurn, usedClassPowerThisTurn:p.usedClassPowerThisTurn
+        usedCharPowerThisGame:p.usedCharPowerThisGame, usedCharPowerThisTurn:p.usedCharPowerThisTurn, usedClassPowerThisTurn:p.usedClassPowerThisTurn, usedSingle:p.usedSingle||0, extraSingle:p.extraSingle||0
       };
     })
   };
@@ -1283,7 +1368,7 @@ function deserialize(d){
     pendingAutoBonus:d.pendingAutoBonus||0, pendingForzaPct:d.pendingForzaPct||0, pendingDebolezzaPct:d.pendingDebolezzaPct||0,
     pendingPlayedCards: (d.pendingPlayedCards||[]).map(function(pc){ return {card:byId[pc.id], by:pc.by}; }).filter(function(x){return x.card;}),
     pendingThreat: d.pendingThreat ? Object.assign({}, d.pendingThreat, {curseCard: d.pendingThreat.curseCardId?byId[d.pendingThreat.curseCardId]:null}) : null,
-    threatReturnPhase: d.threatReturnPhase||null,
+    threatReturnPhase: d.threatReturnPhase||null, canSecondDraw: !!d.canSecondDraw, stealFor: d.stealFor||null,
     log: d.log||[], winner:null,
     players: d.players.map(function(p){
       return {
@@ -1293,7 +1378,7 @@ function deserialize(d){
         classe: p.classe?byId[p.classe]:null,
         potenzaPenalty:p.potenzaPenalty, potenzaPenaltyScadeAlTurno:p.potenzaPenaltyScadeAlTurno,
         noHelpNextCombat:!!p.noHelpNextCombat, skipNextDoorDraw:!!p.skipNextDoorDraw,
-        usedCharPowerThisGame:!!p.usedCharPowerThisGame, usedCharPowerThisTurn:!!p.usedCharPowerThisTurn, usedClassPowerThisTurn:!!p.usedClassPowerThisTurn
+        usedCharPowerThisGame:!!p.usedCharPowerThisGame, usedCharPowerThisTurn:!!p.usedCharPowerThisTurn, usedClassPowerThisTurn:!!p.usedClassPowerThisTurn, usedSingle:p.usedSingle||0, extraSingle:p.extraSingle||0
       };
     })
   };
@@ -1325,7 +1410,8 @@ function waitingFor(){
   if(!online || !state || state.phase!=='combat') return [];
   var fighter = G.activePlayer(state), done = passes();
   return state.players.filter(function(p){
-    return p!==fighter && p.controlledBy!=='ai' && !done[p.id] && p.hand.some(function(c){ return cardActions(p,c); });
+    var manolo = p.charId==='char-manolo' && !p.usedCharPowerThisTurn && !G.canSingle(p) && p.hand.some(function(c){ return c.tipo==='usoSingolo' && (c.sotto==='aiuto'||c.sotto==='sabotaggio'||c.sotto==='imprevisto3'||c.sotto==='imprevisto5'); });
+    return p!==fighter && p.controlledBy!=='ai' && !done[p.id] && (manolo || p.hand.some(function(c){ return cardActions(p,c); }));
   });
 }
 
@@ -1487,42 +1573,13 @@ function leaveOnline(){
 
 // ---------- schermate ----------
 function nameInput(){
-  var i=el('input',{maxlength:'12', placeholder:'Il tuo nome', 'aria-label':'Il tuo nome', oninput:function(e){ ME.name=e.target.value.trim().slice(0,12); store('localStorage','gdp_name',ME.name); }});
+  var i=el('input',{class:'inp', maxlength:'12', placeholder:'Come ti chiami?', 'aria-label':'Il tuo nome', oninput:function(e){ ME.name=e.target.value.trim().slice(0,12); store('localStorage','gdp_name',ME.name); }});
   i.value=ME.name; return i;
 }
-function renderRoomPanel(){
-  var box=el('div',{class:'panel'}), w=el('div',{class:'lobby'});
-  box.appendChild(w);
-  if(screen==='join'){
-    var cd=el('input',{maxlength:'4', placeholder:'Codice stanza', 'aria-label':'Codice stanza', autocapitalize:'characters', autocomplete:'off', oninput:function(e){ codeTyped=e.target.value; }});
-    cd.value=codeTyped;
-    [el('div',{class:'start-title'},['Entra in una stanza']), nameInput(), cd, el('div',{class:'err'},[err]),
-     el('button',{class:'primary', onclick:joinRoom},['Entra']),
-     el('button',{onclick:function(){ err=''; screen='home'; render(); }},['Indietro'])].forEach(function(n){ w.appendChild(n); });
-    return box;
-  }
-  var mine=mySeat(), n=online.seats.length;
-  var add=function(x){ if(x) w.appendChild(x); };
-  add(el('div',{class:'start-title'},['Codice stanza']));
-  add(el('p',{class:'code'},[online.code]));
-  if(!mine){
-    add(el('div',{},[n>=3 || state ? 'La stanza è piena o la partita è già iniziata.' : 'Connessione alla stanza…']));
-  } else {
-    add(el('div',{},['Scegli il personaggio · '+n+'/3 giocatori']));
-    G.CHARACTERS.forEach(function(c,i){
-      var x=online.seats.filter(function(q){return q.char===i;})[0];
-      add(el('button',{class:x&&x.id===ME.id?'primary':'', onclick:function(){
-        if(x) return;
-        if(online.host){ mine.char=i; sync(); render(); } else online.net.emit('act',{id:ME.id,type:'char',args:{char:i}});
-      }},[c.nome+' · '+(x ? x.name+(x.id===ME.id?' (tu)':'') : 'libero (computer)')]));
-    });
-    if(online.net && online.net.kind==='local') add(el('div',{class:'err'},['Senza collegamento: entrano solo altre schede di questo browser.']));
-    add(online.host ? el('button',{class:'primary', onclick:startOnlineMatch},[n>1?'Avvia partita':'Avvia contro il computer'])
-                    : el('div',{class:'wait-note'},['In attesa che l’host avvii la partita…']));
-  }
-  add(el('button',{onclick:leaveOnline},['Esci']));
-  return box;
-}
+function go(to){ err=''; screen=to; render(); }
+function topBack(run){ return el('div',{class:'top'},[el('button',{class:'ic', 'aria-label':'Indietro', onclick:run},['←'])]); }
+function btn(label, run, cls){ return el('button',{class:'btn'+(cls?' '+cls:''), onclick:run},[label]); }
+function sub_(t){ return el('p',{class:'sub'},[t]); }
 function renderOnlineControls(){
   var box=el('div',{class:'center-controls'}), add=function(x){ if(x) box.appendChild(x); };
   var mine=state.players[myIndex()], act=G.activePlayer(state), myTurn=mine===act;
@@ -1552,7 +1609,7 @@ function renderOnlineControls(){
     add(renderResolvedHuman());
   }
   var last=state.log[state.log.length-1];
-  if(last) add(el('div',{class:'wait-note'},[last.msg]));
+  if(last && state.phase!=='combat') add(el('div',{class:'wait-note'},[last.msg]));
   return box;
 }
 
@@ -1700,6 +1757,7 @@ function aiStep_afterDoor(){
   var player = aiTurn.player;
   if(state.phase==='game-over'){ aiTurn=null; render(); trySave(); return; }
   aiTurn.statusText = player.nome+' (IA) valuta le sue mosse...';
+  G.drawSecond(state);
   AI.aiMaybeCurseLeader(state, player);
   render(); trySave();
   if(state.phase==='game-over'){ aiTurn=null; render(); trySave(); return; }
@@ -1735,10 +1793,13 @@ function aiStep_finishTurn(){
 function render(){
   var app = document.getElementById('app');
   app.innerHTML = '';
-  app.appendChild(el('button',{class:'gear-btn', title:'Impostazioni', onclick:openSettings},['⚙']));
+  app.className=''; document.body.className='';
+  var inMenu = !state || (online && !online.seats.some(function(x){ return x.id===ME.id; }));
+  if(!inMenu) app.appendChild(el('button',{class:'gear-btn', title:'Impostazioni', onclick:openSettings},['⚙']));
 
   if(!state || (online && !online.seats.some(function(x){ return x.id===ME.id; }))){
-    app.appendChild(el('div',{class:'start-wrap'},[renderStartScreen()]));
+    app.className='s8'; document.body.className='s8body';
+    renderStartScreen().forEach(function(n){ if(n) app.appendChild(n); });
     if(modal) app.appendChild(renderModal());
     return;
   }
@@ -1770,39 +1831,56 @@ function openSettings(){
 }
 
 function renderStartScreen(){
-  if(screen==='join' || screen==='room') return renderRoomPanel();
-  var p = el('div',{class:'panel'},[
-    el('div',{class:'start-title'},['Munchkin Sticker']),
-    el('div',{class:'mode-pick'},[
-      el('div',{class:'mode-card'},[
-        el('h3',{},['Online con gli amici']),
-        el('p',{},['Ognuno dal proprio telefono, con un codice stanza. I posti liberi li prende il computer.']),
-        nameInput(),
-        el('div',{class:'err'},[err]),
-        el('div',{class:'btn-row'},[
-          OWN ? el('button',{class:'primary', onclick:createRoom},['Crea stanza']) : null,
-          el('button',{onclick:function(){ err=''; screen='join'; render(); }},['Entra con un codice']),
-          savedRoom() ? el('button',{onclick:resumeRoom},['Riprendi stanza '+savedRoom().code]) : null
-        ])
-      ]),
-      el('div',{class:'mode-card'},[
-        el('h3',{},['Pass-and-play']),
-        el('p',{},['In 3 sullo stesso schermo: Ubaldo, Manolo e Coniglio Cattivo giocati tutti da persone, passandovi il dispositivo a turno.']),
-        el('button',{class:'primary', onclick:function(){ startNewGame({0:'human',1:'human',2:'human'}); }},['Gioca in 3'])
-      ]),
-      el('div',{class:'mode-card'},[
-        el('h3',{},['Singolo giocatore']),
-        el('p',{},['Scegli il tuo personaggio: gli altri due saranno controllati dal computer.']),
-        el('div',{class:'char-pick'}, G.CHARACTERS.map(function(c, idx){
-          return el('button',{onclick:function(){
-            var map = {}; G.CHARACTERS.forEach(function(cc,i){ map[i] = i===idx ? 'human' : 'ai'; });
-            startNewGame(map);
-          }},[c.nome]);
-        }))
-      ])
-    ])
-  ]);
-  return p;
+  var w=[];
+  if(screen==='join'){
+    var cd=el('input',{class:'inp cd', maxlength:'4', placeholder:'K7QM', 'aria-label':'Codice stanza', autocapitalize:'characters', autocomplete:'off', oninput:function(e){ codeTyped=e.target.value; }});
+    cd.value=codeTyped;
+    w=[topBack(function(){ go('home'); }), el('h2',{},['Entra con un codice']), sub_('Chiedi il codice a chi ha creato la stanza'),
+       el('p',{class:'hint'},['Il tuo nome']), nameInput(), cd, el('div',{class:'err'},[err]), btn('Entra', joinRoom)];
+  } else if(screen==='rules'){
+    w=[topBack(function(){ go('home'); }), el('h2',{},['Regole']), el('div',{class:'card'},[
+      'Si parte da Livello 1: vince chi arriva a Livello 10, e l’ultimo livello si fa solo battendo un Mostro.',
+      'Nel tuo turno peschi una carta Porta scoperta. Se è un Mostro lo combatti; altrimenti puoi pescarne una seconda, coperta, che finisce in mano.',
+      'Batti il Mostro se la tua Potenza è almeno pari al suo Livello. Gli altri possono aiutarti o sabotarti.',
+      'Puoi giocare una sola carta Uso Singolo per turno. A fine turno tieni al massimo 7 carte.',
+      'Poteri: Ubaldo annulla i Sabotaggi (una volta a partita), Manolo gioca un Uso Singolo in più, Coniglio Cattivo ruba una carta quando vince.'
+    ].map(function(t){ return el('p',{},[t]); }))];
+  } else if(screen==='solo'){
+    w=[topBack(function(){ go('home'); }), el('h2',{},['Un solo telefono']), sub_('In 3 passandovi il telefono, oppure da solo contro il computer'),
+      btn('In 3 sullo stesso telefono', function(){ screen='home'; startNewGame({0:'human',1:'human',2:'human'}); })].concat(
+      [el('p',{class:'hint mid'},['Oppure da solo, con il personaggio:'])], G.CHARACTERS.map(function(c, idx){
+        return btn(c.nome, function(){ var map={}; G.CHARACTERS.forEach(function(x,i){ map[i]= i===idx?'human':'ai'; }); screen='home'; startNewGame(map); }, 'o');
+      }));
+  } else if(screen==='room'){
+    var mine=mySeat(), n=online.seats.length;
+    w=[topBack(leaveOnline)];
+    if(!mine){
+      w.push(el('h2',{},[n>=3 || state ? 'Non puoi entrare' : 'Connessione alla stanza…']), sub_(n>=3 || state ? 'La stanza è piena o la partita è già iniziata.' : 'Codice '+online.code));
+    } else {
+      w.push(el('p',{class:'sub', style:'margin:0'},['Codice stanza']), el('p',{class:'code'},[online.code]),
+        el('div',{class:'mid', style:'margin:8px 0 12px'},[btn('Copia codice', function(){ try{ navigator.clipboard.writeText(online.code); }catch(e){} }, 'o sm')]),
+        el('div',{style:'margin-bottom:10px'},[el('span',{class:'chip'},[n+'/3 giocatori'])]),
+        el('p',{class:'hint', style:'margin:0 0 6px'},['Scegli il personaggio']));
+      G.CHARACTERS.forEach(function(c,i){
+        var x=online.seats.filter(function(q){return q.char===i;})[0];
+        w.push(el('button',{class:'pl'+(x&&x.id===ME.id?' on':''), onclick:function(){
+          if(x) return;
+          if(online.host){ mine.char=i; sync(); render(); } else online.net.emit('act',{id:ME.id,type:'char',args:{char:i}});
+        }},[el('span',{},[c.nome]), el('small',{},[x ? x.name+(x.id===ME.id?' (tu)':'')+(x.id===online.hostId||(online.host&&x.id===ME.id)?' · host':'') : 'computer'])]));
+      });
+      if(online.net && online.net.kind==='local') w.push(el('p',{class:'hint mid'},['Modalità locale: entrano solo altre schede di questo browser.']));
+      w.push(online.host ? btn('Avvia partita', startOnlineMatch) : sub_('In attesa che l’host avvii la partita…'));
+    }
+  } else {
+    w=[topBack(function(){ location.href='../'; }), el('div',{class:'big-ic'},['⚔️']), el('h1',{},['Munchkin Sticker']), sub_('Mostri, tesori e dispetti, ognuno dal proprio telefono'),
+      el('p',{class:'hint'},['Il tuo nome']), nameInput(), el('div',{class:'err'},[err]),
+      OWN ? btn('+ Nuova partita', createRoom) : null,
+      btn('Entra con un codice', function(){ go('join'); }, 'o'),
+      savedRoom() ? btn('Riprendi stanza '+savedRoom().code, resumeRoom, 'o') : null,
+      btn('Gioca su un solo telefono', function(){ go('solo'); }, 'o'),
+      btn('Regole', function(){ go('rules'); }, 'o')];
+  }
+  return w;
 }
 
 function controlledLabel(p){ return p.controlledBy==='ai' ? el('span',{class:'tag ai'},['IA']) : null; }
@@ -1897,6 +1975,7 @@ function renderBoard(){
     isActive?el('span',{class:'tag turn', style:'margin-left:4px;'},['TURNO']):null
   ]));
   bottomRow.appendChild(el('div',{class:'bottom-campo'}, campoRow(p)));
+  if(p.controlledBy!=='ai') bottomRow.appendChild(powerButtons(p));
 
   var handWrap = el('div',{class:'bottom-hand-area'});
   if(p.controlledBy==='ai'){
@@ -1923,6 +2002,7 @@ function cardActions(player, card){
   if(!state) return null;
   var active = player===G.activePlayer(state), ph = state.phase, t = card.tipo, k = card.sotto;
   function a(type,label){ return {type:type,label:label}; }
+  if(t==='usoSingolo' && !G.canSingle(player)) return null;
   if(ph==='combat'){
     if(t==='usoSingolo' && k==='imprevisto3') return a('imp3','Cambia Mostro');
     if(t==='usoSingolo' && k==='imprevisto5') return a('imp5','Reset Combattimento');
@@ -1952,6 +2032,28 @@ function cardActions(player, card){
   if(t==='usoSingolo' && k==='imprevisto1') return a('imp1','Gioca contro...');
   if(t==='usoSingolo' && k==='imprevisto2') return a('imp2','Gioca contro...');
   return null;
+}
+function powerButtons(p){
+  var box = el('div',{class:'powers'});
+  var active = p===G.activePlayer(state), over = state.phase==='game-over';
+  function btn(label, on, run){
+    var at = {class:'small power-btn', onclick:run};
+    if(!on || over) at.disabled = '';
+    box.appendChild(el('button', at, [label]));
+  }
+  if(p.charId==='char-ubaldo') btn(p.usedCharPowerThisGame ? '⚡ Potere usato' : '⚡ Annulla Sabotaggi',
+    !p.usedCharPowerThisGame && state.phase==='combat' && active && state.pendingSabotaggio>0, function(){ doAct(p,'power'); });
+  if(p.charId==='char-manolo') btn(p.usedCharPowerThisTurn ? '⚡ Potere usato' : '⚡ Uso Singolo +1',
+    !p.usedCharPowerThisTurn, function(){ doAct(p,'power'); });
+  if(p.charId==='char-coniglio') btn('⚡ Ruba una carta', state.stealFor===p.id, function(){
+    modal = { title:'A chi rubi una carta a caso?', choices: state.players.filter(function(t){ return t.id!==p.id && t.hand.length; }).map(function(t){
+      return { label:t.nome, onClick:function(){ modal=null; doAct(me(p),'power',{target:t.id}); render(); } };
+    })};
+    render();
+  });
+  if(p.classe && p.classe.scartaPescaQta) btn('🔮 '+p.classe.nome,
+    active && !aiTurn && !p.usedClassPowerThisTurn && p.hand.length>0 && (state.phase==='turn-start'||state.phase==='resolved'), function(){ doAct(p,'mago'); });
+  return box;
 }
 function handCardWithAction(player, card){
   var act = cardActions(player, card);
@@ -1986,6 +2088,14 @@ function applyAct(player, type, args){
     if(!active || ph!=='combat' || aiTurn) return;
     if(online && waitingFor().length) return;
     G.resolveCombat(state);
+  } else if(type==='draw2'){
+    if(!active || aiTurn) return;
+    G.drawSecond(state);
+  } else if(type==='power'){
+    G.useCharacterPower(state, player, state.players.filter(function(p){ return p.id===args.target; })[0]);
+  } else if(type==='mago'){
+    if(!active || aiTurn || (ph!=='turn-start' && ph!=='resolved')) return;
+    G.classeMagoScartaPesca(state, player);
   } else if(type==='pass'){
     if(!online || ph!=='combat') return;
     passes()[player.id] = 1;
@@ -2079,6 +2189,7 @@ function renderResolvedHuman(){
   var over = player.hand.length > G.HAND_LIMIT;
   return el('div',{class:'center-controls'},[
     over ? el('div',{class:'status-line'},['Hai '+player.hand.length+' carte (limite '+G.HAND_LIMIT+'). Gioca ancora qualcosa o scarta.']) : null,
+    state.canSecondDraw ? el('button',{class:'primary small', onclick:function(){ doAct(player,'draw2'); }},['Pesca 2ª carta Porta (coperta)']) : null,
     el('div',{class:'btn-row'},[
       over ? el('button',{class:'danger small', onclick:function(){ doAct(player,'discard'); }},['Scarta a caso']) : null,
       !over ? el('button',{class:'primary small', onclick:function(){ doAct(player,'endTurn'); }},['Fine turno →']) : null
