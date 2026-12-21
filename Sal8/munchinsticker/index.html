@@ -1,7 +1,8 @@
 <!doctype html>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<title>La Congrega degli Sticker</title>
+<title>Munchkin Sticker</title>
 <meta name="claude:search" content="Gioco di carte in stile Munchkin per 3 giocatori, giocabile in pass-and-play su un solo schermo oppure in singolo giocatore contro due avversari controllati dall'IA. Tavolo unico fisso (pensato per telefono in orizzontale, senza scroll ne' zoom) con i due mazzi al centro, mani degli avversari coperte, equipaggiamento in vista. Si combattono Mobsticker di Livello 1-30 confrontando la Potenza, si equipaggia Arma/Armatura/Accessorio, si pescano Maledizioni e Benedizioni, si corre a Livello 10 per vincere. Durante il turno di un avversario controllato dal PC, il gioco avanza da solo un passo alla volta e chiede con un popup se vuoi intervenire quando hai una carta utile in mano.">
 <style>
   :root{ color-scheme: dark; }
@@ -16,7 +17,7 @@
     --bg:#240d14; --ink:#2a1d0c; --ink-dim:#5a4a34;
     --panel-bg:#efe6d4; --panel-border:#c9b78e; --panel-bg2:#e4d8bc;
     --accent:#006784; --accent-ink:#ffffff;
-    --table-grad: radial-gradient(ellipse at center, #5c2430 0%, #3a1620 55%, #240d14 100%);
+    --table-bg:#3a1620;
     --card-bg:#efe6d4; --card-ink:#2a1d0c; --card-ink-dim:#5a4a34;
     --card-back: repeating-linear-gradient(45deg, #3a1420, #3a1420 6px, #4a1c2c 6px, #4a1c2c 12px);
     --border-mostro:#006784; --border-maledizione:#550000; --border-benedizione:#a9823e;
@@ -48,7 +49,7 @@
 
   /* ---------------- TAVOLO UNICO (fisso, pensato per telefono in orizzontale) ---------------- */
   .table-board{
-    background: var(--table-grad); border:1px solid var(--felt-ring); border-radius:14px;
+    background: var(--table-bg); border:1px solid var(--felt-ring); border-radius:14px;
     padding:5px 7px; flex:1 1 auto; min-height:0;
     display:grid; grid-template-columns: 1fr 1.6fr 1fr; grid-template-rows: 1fr auto; gap:2px 6px;
     color:#f1e6d2; overflow:hidden;
@@ -145,11 +146,22 @@
 
   .start-wrap{ flex:1; display:flex; align-items:center; justify-content:center; min-height:0; }
   .start-wrap .panel{ max-width:560px; max-height:94dvh; overflow-y:auto; background:var(--panel-bg); border:1px solid var(--panel-border); border-radius:10px; padding:10px; color:var(--card-ink); }
+  .code{ font-family:var(--font-display); font-size:30px; letter-spacing:.2em; text-align:center; margin:0; color:var(--accent); }
+  .lobby{ width:340px; max-width:100%; display:flex; flex-direction:column; gap:6px; text-align:center; }
+  .lobby input{ font:inherit; font-size:16px; padding:6px 8px; border-radius:7px; border:1px solid var(--panel-border); text-align:center; background:#fff; color:var(--card-ink); }
+  .lobby button{ font-size:13px; padding:7px 10px; }
+  .err{ color:var(--red); font-size:11px; }
+  .wait-note{ font-size:9.5px; color:#cbb89a; text-align:center; }
+  .rotate-hint{ display:none; }
+  @media (orientation:portrait) and (max-width:700px){
+    .rotate-hint{ display:flex; position:fixed; inset:0; z-index:25; background:#240d14; color:#f1e6d2; align-items:center; justify-content:center; text-align:center; padding:30px; font-size:17px; }
+  }
   .start-title{ text-align:center; font-family:var(--font-display); font-size:15px; color:var(--accent); margin:0 0 6px; }
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Jost:wght@400;500;600&display=swap">
 
 <div id="app"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
 /* =========================================================================
@@ -548,7 +560,8 @@ function resolveThreat(state, cancel){
     if(t.curseCard) state.scartiPorta.push(t.curseCard);
   }
   state.pendingThreat = null;
-  state.phase = 'resolved';
+  state.phase = state.threatReturnPhase || 'resolved';
+  state.threatReturnPhase = null;
 }
 
 function startCombat(state, monster){
@@ -980,7 +993,7 @@ function aiMaybeCurseLeader(state, player){
   if(targets.length===0) return;
   var leader = targets.slice().sort(function(a,b){ return b.livello-a.livello; })[0];
   curses.forEach(function(c){
-    if(state.phase==='game-over') return;
+    if(state.phase==='game-over' || state.phase==='threat-pending') return;
     if(state.rng_chance ? state.rng_chance() : Math.random() < 0.45){
       G.playMaledizioneFromHand(state, player, c, leader);
     }
@@ -1116,6 +1129,7 @@ var modal = null;            // { title, choices:[{label,onClick}], cancelLabel?
 var previewCard = null;      // carta in mano ingrandita al centro (click-to-enlarge)
 var aiTurn = null;           // { player, statusText } mentre un'IA sta giocando il proprio turno
 var AI_STEP_DELAY = 650;
+var gen = 0;                 // cambia a ogni nuova partita: ferma i passi IA rimasti in coda
 
 function fanTransform(index, total, maxAngle){
   maxAngle = maxAngle || 10;
@@ -1206,7 +1220,10 @@ function emptySlot(size, label){
   return el('div',{class:'cardface empty-slot size-'+size},[el('div',{class:'cf-meta'},[label])]);
 }
 
-function trySave(){ try{ localStorage.setItem('congrega-save-v2', JSON.stringify(serialize(state))); }catch(e){} }
+function trySave(){
+  if(online){ if(online.host) sync(); return; }
+  try{ localStorage.setItem('congrega-save-v2', JSON.stringify(serialize(state))); }catch(e){}
+}
 function tryLoad(){ try{ var raw = localStorage.getItem('congrega-save-v2'); if(!raw) return null; return deserialize(JSON.parse(raw)); }catch(e){ return null; } }
 
 function allCardsById(){
@@ -1231,6 +1248,7 @@ function serialize(s){
     pendingPotenzaOverride:s.pendingPotenzaOverride, pendingCombatHalvedReward:s.pendingCombatHalvedReward,
     pendingAutoBonus:s.pendingAutoBonus, pendingForzaPct:s.pendingForzaPct, pendingDebolezzaPct:s.pendingDebolezzaPct,
     pendingPlayedCards: (s.pendingPlayedCards||[]).map(function(pc){ return {id:pc.card.id, by:pc.by}; }),
+    threatReturnPhase: s.threatReturnPhase||null,
     pendingThreat: s.pendingThreat ? JSON.parse(JSON.stringify(s.pendingThreat, function(k,v){ return k==='curseCard' ? (v?v.id:null) : v; })) : null,
     winner: s.winner ? s.winner.id : null,
     log: s.log,
@@ -1265,6 +1283,7 @@ function deserialize(d){
     pendingAutoBonus:d.pendingAutoBonus||0, pendingForzaPct:d.pendingForzaPct||0, pendingDebolezzaPct:d.pendingDebolezzaPct||0,
     pendingPlayedCards: (d.pendingPlayedCards||[]).map(function(pc){ return {card:byId[pc.id], by:pc.by}; }).filter(function(x){return x.card;}),
     pendingThreat: d.pendingThreat ? Object.assign({}, d.pendingThreat, {curseCard: d.pendingThreat.curseCardId?byId[d.pendingThreat.curseCardId]:null}) : null,
+    threatReturnPhase: d.threatReturnPhase||null,
     log: d.log||[], winner:null,
     players: d.players.map(function(p){
       return {
@@ -1282,7 +1301,263 @@ function deserialize(d){
   return s;
 }
 
+// ---------------------------------------------------------------------
+// PARTITA ONLINE: stesse stanze degli altri giochi di Sal8 (codice di 4
+// caratteri). L'host tiene la partita e la manda a tutti; gli ospiti
+// inviano solo le proprie mosse.
+// ---------------------------------------------------------------------
+var OWN_HASH='c943224bc5b42fc6c26d2790aed1fa05168b8bb6ece678f48321748b7d25cd4d';
+var SB_URL='https://mzzglpuptusvonmksshb.supabase.co', SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im16emdscHVwdHVzdm9ubWtzc2hiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyODA4MDEsImV4cCI6MjExMjg1NjgwMX0._FOWspwO0BVPMTHyOkz7bNmMZtUmKlRUxVw0ZRCgoP0';
+function store(s,k,v){ try{ if(v===undefined) return window[s].getItem(k); if(v===null) window[s].removeItem(k); else window[s].setItem(k,v); }catch(e){ return null; } }
+var OWN = store('localStorage','gdp_own')===OWN_HASH;
+var ME = { id: store('sessionStorage','gdp_id') || Math.random().toString(36).slice(2,8), name:(store('localStorage','gdp_name')||'').slice(0,12) };
+store('sessionStorage','gdp_id',ME.id);
+var online = null;   // { host, code, net, v, seats:[{id,name,char,seen}], passKey, passes }
+var screen = 'home', err = '', codeTyped = '', timers = [];
+
+function me(fallback){ var i=myIndex(); return (online && state && i>=0) ? state.players[i] : (state ? state.players.filter(function(p){return p.id===fallback.id;})[0] : fallback); }
+function mySeat(){ return online && online.seats.filter(function(x){return x.id===ME.id;})[0]; }
+function myIndex(){ var s=mySeat(); return s ? s.char : -1; }
+function combatKey(){ return [state.turnNumber, state.currentPlayerIndex, state.pendingMonster&&state.pendingMonster.id, state.pendingDoubleMonster&&state.pendingDoubleMonster.id, state.pendingPlayedCards.length].join('|'); }
+// chi ha passato vale solo finché nel combattimento non cambia nulla
+function passes(){ var k=combatKey(); if(online.passKey!==k){ online.passKey=k; online.passes={}; online.waitSince=Date.now(); } return online.passes; }
+function waitingFor(){
+  if(!online || !state || state.phase!=='combat') return [];
+  var fighter = G.activePlayer(state), done = passes();
+  return state.players.filter(function(p){
+    return p!==fighter && p.controlledBy!=='ai' && !done[p.id] && p.hand.some(function(c){ return cardActions(p,c); });
+  });
+}
+
+function openNet(code){
+  var name='gdp-mnk-'+code.toLowerCase(), hs={};
+  var deliver=function(m){ if(m && hs[m.t]) hs[m.t](m.d); };
+  return new Promise(function(done){
+    function local(){
+      if(!window.BroadcastChannel){ done(null); return; }
+      var bc=new BroadcastChannel(name); bc.onmessage=function(e){ deliver(e.data); };
+      done({kind:'local', emit:function(t,d){ bc.postMessage({t:t,d:d}); }, on:function(t,f){ hs[t]=f; }, close:function(){ bc.close(); }});
+    }
+    if(!window.supabase){ local(); return; }
+    var sb=window.__sb||(window.__sb=window.supabase.createClient(SB_URL,SB_KEY));
+    var ch=sb.channel(name,{config:{broadcast:{self:false,ack:false}}}), finished=false;
+    ch.on('broadcast',{event:'m'},function(p){ deliver(p.payload); });
+    var fail=function(){ if(finished) return; finished=true; try{ sb.removeChannel(ch); }catch(e){} local(); };
+    var to=setTimeout(fail,7000);
+    ch.subscribe(function(st){
+      if(st==='SUBSCRIBED' && !finished){ finished=true; clearTimeout(to);
+        done({kind:'online', emit:function(t,d){ ch.send({type:'broadcast',event:'m',payload:{t:t,d:d}}); }, on:function(t,f){ hs[t]=f; }, close:function(){ try{ sb.removeChannel(ch); }catch(e){} }});
+      } else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'||st==='CLOSED'){ clearTimeout(to); fail(); }
+    });
+  });
+}
+function stopTimers(){ timers.forEach(clearInterval); timers=[]; }
+
+// ---------- host ----------
+function snapshot(){
+  var S = serialize(state); if(S) S.log = S.log.slice(-6);
+  return { code:online.code, hostId:ME.id, v:online.v, t:Date.now(), seats:online.seats, S:S,
+    status: aiTurn ? aiTurn.statusText : '', ai: !!aiTurn,
+    waiting: waitingFor().map(function(p){return p.id;}), since: online.waitSince||0 };
+}
+function broadcast(){ if(online && online.host && online.net){ var d=snapshot(); online.net.emit('state',d); store('localStorage','mnk-room',JSON.stringify(d)); } }
+function sync(){ online.v++; broadcast(); }
+function savedRoom(){ if(!OWN) return null; try{ var d=JSON.parse(store('localStorage','mnk-room')||'null'); return d && Date.now()-d.t < 12*3600000 ? d : null; }catch(e){ return null; } }
+function hostListen(){
+  online.net.on('hello',onHello);
+  online.net.on('ping',function(d){ var x=d&&online.seats.filter(function(q){return q.id===d.id;})[0]; if(x) x.seen=Date.now(); });
+  online.net.on('act',function(d){
+    if(!d) return;
+    var seat=online.seats.filter(function(q){return q.id===d.id;})[0]; if(!seat) return;
+    seat.seen=Date.now();
+    if(d.type==='leave'){ if(state) toAI(seat.char); else { online.seats.splice(online.seats.indexOf(seat),1); sync(); render(); } return; }
+    if(d.type==='char'){ var c=+d.args.char; if(!state && (c===0||c===1||c===2) && !online.seats.some(function(q){return q.char===c;})){ seat.char=c; sync(); render(); } return; }
+    if(state) applyAct(state.players[seat.char], d.type, d.args||{});
+  });
+  timers.push(setInterval(function(){ broadcast(); if(state && state.phase==='combat') render(); },2000));
+}
+function onHello(d){
+  if(!d||!d.id) return;
+  var name=String(d.name||'Giocatore').slice(0,12);
+  var x=online.seats.filter(function(q){return q.id===d.id;})[0];
+  // chi ha chiuso l'app rientra con lo stesso nome al suo vecchio posto
+  if(!x && state) x=online.seats.filter(function(q){return q.id!==ME.id && q.name===name && Date.now()-(q.seen||0)>12000;})[0];
+  if(x){ x.id=d.id; x.name=name; x.seen=Date.now(); if(state){ state.players[x.char].controlledBy='human'; } }
+  else if(!state && online.seats.length<3){
+    var free=[0,1,2].filter(function(c){ return !online.seats.some(function(q){return q.char===c;}); })[0];
+    online.seats.push({id:d.id, name:name, char:free, seen:Date.now()});
+  }
+  sync(); render();
+}
+function toAI(i){
+  var p=state.players[i]; if(p.controlledBy==='ai') return;
+  p.controlledBy='ai';
+  if(G.activePlayer(state)===p && !aiTurn && state.phase!=='turn-start' && state.phase!=='game-over'){
+    aiTurn={player:p, statusText:p.nome+' (IA) continua il turno...'};
+    if(state.phase==='combat') aiTurn.waitingCombat=true;
+    else if(state.phase==='threat-pending') aiTurn.threatNext=function(){ scheduleAiStep(aiStep_afterDoor); };
+    else scheduleAiStep(aiStep_afterDoor);
+  }
+  settle();
+}
+async function createRoom(){
+  if(!OWN) return;
+  if(!ME.name){ err='Scrivi il tuo nome'; render(); return; }
+  var a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789', code='Y0';
+  while(code.length<4) code+=a[Math.floor(Math.random()*a.length)];
+  gen++; aiTurn=null; state=null; err='';
+  online={host:true, code:code, net:null, v:1, seats:[{id:ME.id,name:ME.name,char:0}]};
+  screen='room'; render();
+  var o=online, net=await openNet(code);
+  if(online!==o){ if(net) net.close(); return; }
+  if(!net){ online=null; screen='home'; err='Connessione non riuscita'; render(); return; }
+  o.net=net; hostListen(); sync(); render();
+}
+async function resumeRoom(){
+  var d=savedRoom(); if(!d) return;
+  gen++; aiTurn=null; state=null; err='';
+  d.seats[0].id=ME.id;
+  online={host:true, code:d.code, net:null, v:d.v+1, seats:d.seats};
+  screen='room'; render();
+  var o=online, net=await openNet(d.code);
+  if(online!==o){ if(net) net.close(); return; }
+  if(!net){ online=null; screen='home'; err='Connessione non riuscita'; render(); return; }
+  o.net=net; hostListen();
+  if(d.S){
+    state=deserialize(d.S); state.players[o.seats[0].char].controlledBy='human';
+    var p=G.activePlayer(state);
+    if(p.controlledBy==='ai' && state.phase!=='turn-start' && state.phase!=='game-over'){ p.controlledBy='human'; toAI(state.players.indexOf(p)); return; }
+  }
+  if(state) settle(); else { sync(); render(); }
+}
+function startOnlineMatch(){
+  var map={};
+  for(var c=0;c<3;c++) map[c] = online.seats.some(function(x){return x.char===c;}) ? 'human' : 'ai';
+  gen++; aiTurn=null; modal=null; previewCard=null;
+  state=G.newGame(Date.now(), map);
+  state.players.forEach(function(p,i){ var x=online.seats.filter(function(q){return q.char===i;})[0]; p.giocatore = x ? x.name : 'Computer'; });
+  G.dealStartingHands(state);
+  settle();
+}
+
+// ---------- ospite ----------
+async function joinRoom(){
+  var code=(codeTyped||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(!ME.name){ err='Scrivi il tuo nome'; render(); return; }
+  if(code.length!==4){ err='Il codice ha 4 caratteri'; render(); return; }
+  gen++; aiTurn=null; state=null; err='';
+  online={host:false, code:code, net:null, v:0, seats:[]};
+  screen='room'; render();
+  var o=online, net=await openNet(code);
+  if(online!==o){ if(net) net.close(); return; }
+  if(!net){ online=null; screen='join'; err='Connessione non riuscita'; render(); return; }
+  o.net=net;
+  net.on('state',function(d){
+    if(online!==o || !d || d.code!==o.code) return;
+    o.got=true;
+    if(d.closed){ endOnline('L’host ha chiuso la stanza.'); return; }
+    if(d.v<=o.v) return;
+    o.v=d.v; o.hostId=d.hostId; o.seats=d.seats; o.status=d.status; o.ai=d.ai; o.waiting=d.waiting||[];
+    state=d.S?deserialize(d.S):null;
+    if(state && state.phase!=='combat' && state.phase!=='turn-start' && state.phase!=='resolved') modal=null;
+    render();
+  });
+  var hi=function(){ net.emit('hello',{id:ME.id,name:ME.name}); }, tries=0;
+  hi();
+  timers.push(setInterval(function(){
+    if(mySeat()){ net.emit('ping',{id:ME.id}); return; }
+    if(++tries>8 && !o.got){ endOnline('Stanza non trovata. Controlla il codice.'); return; }
+    hi();
+  },1500));
+}
+function endOnline(msg){
+  stopTimers(); gen++;
+  if(online && online.net) online.net.close();
+  online=null; state=null; aiTurn=null; modal=null; previewCard=null;
+  err=msg||''; screen=msg?'join':'home';
+  boot(null);
+}
+function leaveOnline(){
+  if(online && online.net){
+    if(online.host){ online.net.emit('state',{code:online.code, closed:true}); store('localStorage','mnk-room',null); }
+    else online.net.emit('act',{id:ME.id,type:'leave'});
+  }
+  endOnline('');
+}
+
+// ---------- schermate ----------
+function nameInput(){
+  var i=el('input',{maxlength:'12', placeholder:'Il tuo nome', 'aria-label':'Il tuo nome', oninput:function(e){ ME.name=e.target.value.trim().slice(0,12); store('localStorage','gdp_name',ME.name); }});
+  i.value=ME.name; return i;
+}
+function renderRoomPanel(){
+  var box=el('div',{class:'panel'}), w=el('div',{class:'lobby'});
+  box.appendChild(w);
+  if(screen==='join'){
+    var cd=el('input',{maxlength:'4', placeholder:'Codice stanza', 'aria-label':'Codice stanza', autocapitalize:'characters', autocomplete:'off', oninput:function(e){ codeTyped=e.target.value; }});
+    cd.value=codeTyped;
+    [el('div',{class:'start-title'},['Entra in una stanza']), nameInput(), cd, el('div',{class:'err'},[err]),
+     el('button',{class:'primary', onclick:joinRoom},['Entra']),
+     el('button',{onclick:function(){ err=''; screen='home'; render(); }},['Indietro'])].forEach(function(n){ w.appendChild(n); });
+    return box;
+  }
+  var mine=mySeat(), n=online.seats.length;
+  var add=function(x){ if(x) w.appendChild(x); };
+  add(el('div',{class:'start-title'},['Codice stanza']));
+  add(el('p',{class:'code'},[online.code]));
+  if(!mine){
+    add(el('div',{},[n>=3 || state ? 'La stanza è piena o la partita è già iniziata.' : 'Connessione alla stanza…']));
+  } else {
+    add(el('div',{},['Scegli il personaggio · '+n+'/3 giocatori']));
+    G.CHARACTERS.forEach(function(c,i){
+      var x=online.seats.filter(function(q){return q.char===i;})[0];
+      add(el('button',{class:x&&x.id===ME.id?'primary':'', onclick:function(){
+        if(x) return;
+        if(online.host){ mine.char=i; sync(); render(); } else online.net.emit('act',{id:ME.id,type:'char',args:{char:i}});
+      }},[c.nome+' · '+(x ? x.name+(x.id===ME.id?' (tu)':'') : 'libero (computer)')]));
+    });
+    if(online.net && online.net.kind==='local') add(el('div',{class:'err'},['Senza collegamento: entrano solo altre schede di questo browser.']));
+    add(online.host ? el('button',{class:'primary', onclick:startOnlineMatch},[n>1?'Avvia partita':'Avvia contro il computer'])
+                    : el('div',{class:'wait-note'},['In attesa che l’host avvii la partita…']));
+  }
+  add(el('button',{onclick:leaveOnline},['Esci']));
+  return box;
+}
+function renderOnlineControls(){
+  var box=el('div',{class:'center-controls'}), add=function(x){ if(x) box.appendChild(x); };
+  var mine=state.players[myIndex()], act=G.activePlayer(state), myTurn=mine===act;
+  var aiOn=online.host ? !!aiTurn : online.ai, status=online.host ? (aiTurn&&aiTurn.statusText) : online.status;
+  var note=function(t){ add(el('div',{class:'status-line'},[t])); };
+  if(state.phase==='combat'){
+    var waiting=online.host ? waitingFor() : state.players.filter(function(p){ return (online.waiting||[]).indexOf(p.id)>=0; });
+    var c=renderCombatControlsHuman(); c.querySelector('.btn-row').remove();
+    if(!myTurn) c.querySelectorAll('.status-line')[0].textContent = c.querySelectorAll('.status-line')[0].textContent==='Vinceresti.' ? act.nome+' sta vincendo.' : act.nome+' sta perdendo.';
+    add(c);
+    if(waiting.indexOf(mine)>=0) add(el('button',{class:'primary small', onclick:function(){ doAct(mine,'pass'); }},['Non intervengo']));
+    else if(waiting.length) add(el('div',{class:'wait-note'},['In attesa di '+waiting.map(function(p){return p.giocatore;}).join(' e ')+'…']));
+    if(myTurn && !aiOn) add(el('button',Object.assign({class:'primary small', onclick:function(){ doAct(mine,'resolve'); }}, waiting.length?{disabled:''}:{}),['Risolvi Combattimento']));
+    if(online.host && waiting.length && Date.now()-(online.waitSince||0)>20000) add(el('button',{class:'small', onclick:function(){ doAct(mine,'skipWait'); }},['Non aspettare']));
+  } else if(state.phase==='threat-pending'){
+    var t=state.pendingThreat, ownerId=t.cancelOwnerId||t.player;
+    var owner=state.players.filter(function(p){return p.id===ownerId;})[0];
+    if(owner===mine){ var th=renderThreatHuman(); if(t.player!==mine.id) th.querySelector('h2').textContent='Puoi aiutare'; add(th); }
+    else note('In attesa di '+owner.giocatore+'…');
+  } else if(aiOn){
+    note(status||'...');
+  } else if(!myTurn){
+    note('Turno di '+act.nome+' ('+act.giocatore+')');
+  } else if(state.phase==='turn-start'){
+    add(renderTurnStartHuman());
+  } else {
+    add(renderResolvedHuman());
+  }
+  var last=state.log[state.log.length-1];
+  if(last) add(el('div',{class:'wait-note'},[last.msg]));
+  return box;
+}
+
 function startNewGame(controlMap){
+  gen++;
   state = G.newGame(Date.now(), controlMap);
   G.dealStartingHands(state);
   aiTurn = null;
@@ -1294,7 +1569,7 @@ function startNewGame(controlMap){
 // ---------------------------------------------------------------------
 // MACCHINA A PASSI PER I TURNI DELLE IA
 // ---------------------------------------------------------------------
-function scheduleAiStep(fn, delay){ setTimeout(fn, delay==null?AI_STEP_DELAY:delay); }
+function scheduleAiStep(fn, delay){ var g=gen; setTimeout(function(){ if(g===gen) fn(); }, delay==null?AI_STEP_DELAY:delay); }
 
 function maybeStartAiTurn(){
   if(!state || state.phase!=='turn-start' || aiTurn) return;
@@ -1336,6 +1611,7 @@ function humanInterveneOptionsForAiCombat(){
 function offerCombatIntervene(){
   if(!aiTurn || state.phase!=='combat'){ scheduleAiStep(aiStep_resolveAiCombat, 0); return; }
   var fighter = G.activePlayer(state);
+  if(online){ aiTurn.waitingCombat = true; aiTurn.statusText = fighter.nome+' (IA) affronta '+state.pendingMonster.nome+'.'; settle(); return; }
   var opts = humanInterveneOptionsForAiCombat();
   if(opts.length===0){
     aiTurn.statusText = fighter.nome+' (IA) sta per affrontare '+state.pendingMonster.nome+'...';
@@ -1359,6 +1635,11 @@ function offerThreatCancelOrAuto(nextStepFn){
   var threatened = state.players.filter(function(p){return p.id===t.player;})[0];
   var ownerId = t.cancelOwnerId || t.player;
   var owner = state.players.filter(function(p){return p.id===ownerId;})[0];
+  if(online && owner && owner.controlledBy!=='ai'){
+    if(aiTurn){ aiTurn.threatNext = nextStepFn; aiTurn.statusText = threatened.nome+' ha subito '+(t.kind==='guaio'?'un Guaio':'una Maledizione')+'...'; }
+    render(); sync();
+    return;
+  }
   if(owner && owner.controlledBy!=='ai'){
     var card = owner.hand.filter(function(c){return c.id===t.cancelCardId;})[0];
     var kindLabel = t.kind==='guaio' ? 'un Guaio' : 'una Maledizione';
@@ -1384,7 +1665,7 @@ function aiStep_drawDoor(){
   G.startTurn(state);
   AI.reactToCombatStart(state);
   render(); trySave();
-  if(state.phase==='game-over'){ aiTurn=null; return; }
+  if(state.phase==='game-over'){ aiTurn=null; render(); trySave(); return; }
   if(state.phase==='combat'){
     scheduleAiStep(offerCombatIntervene);
   } else if(state.phase==='threat-pending'){
@@ -1400,11 +1681,13 @@ function aiStep_resolveAiCombat(){
   if(state.phase!=='combat'){ scheduleAiStep(aiStep_afterDoor, 0); return; }
   AI.aiTryToWinCombat(state, player);
   render(); trySave();
+  // se l'IA ha giocato carte, le persone possono rispondere prima della risoluzione
+  if(online && state.phase==='combat' && waitingFor().length){ aiTurn.waitingCombat = true; settle(); return; }
   if(state.phase==='combat'){
     G.resolveCombat(state);
     render(); trySave();
   }
-  if(state.phase==='game-over'){ aiTurn=null; return; }
+  if(state.phase==='game-over'){ aiTurn=null; render(); trySave(); return; }
   if(state.phase==='threat-pending'){
     offerThreatCancelOrAuto(function(){ scheduleAiStep(aiStep_afterDoor); });
   } else {
@@ -1415,11 +1698,11 @@ function aiStep_resolveAiCombat(){
 function aiStep_afterDoor(){
   if(!aiTurn) return;
   var player = aiTurn.player;
-  if(state.phase==='game-over'){ aiTurn=null; return; }
+  if(state.phase==='game-over'){ aiTurn=null; render(); trySave(); return; }
   aiTurn.statusText = player.nome+' (IA) valuta le sue mosse...';
   AI.aiMaybeCurseLeader(state, player);
   render(); trySave();
-  if(state.phase==='game-over'){ aiTurn=null; return; }
+  if(state.phase==='game-over'){ aiTurn=null; render(); trySave(); return; }
   if(state.phase==='threat-pending'){
     offerThreatCancelOrAuto(function(){ scheduleAiStep(aiStep_finishTurn); });
   } else {
@@ -1430,14 +1713,14 @@ function aiStep_afterDoor(){
 function aiStep_finishTurn(){
   if(!aiTurn) return;
   var player = aiTurn.player;
-  if(state.phase==='game-over'){ aiTurn=null; return; }
+  if(state.phase==='game-over'){ aiTurn=null; render(); trySave(); return; }
   aiTurn.statusText = player.nome+' (IA) conclude il turno...';
   AI.aiEquipAll(state, player);
   AI.aiAdoptBestClass(state, player);
   AI.aiUseClassPower(state, player);
   AI.aiPlayLevelUps(state, player);
   render(); trySave();
-  if(state.phase==='game-over'){ aiTurn=null; return; }
+  if(state.phase==='game-over'){ aiTurn=null; render(); trySave(); return; }
   AI.aiPlayPescaDue(state, player);
   G.discardRandomToLimit(state, player);
   G.endTurn(state);
@@ -1454,37 +1737,54 @@ function render(){
   app.innerHTML = '';
   app.appendChild(el('button',{class:'gear-btn', title:'Impostazioni', onclick:openSettings},['⚙']));
 
-  if(!state){
+  if(!state || (online && !online.seats.some(function(x){ return x.id===ME.id; }))){
     app.appendChild(el('div',{class:'start-wrap'},[renderStartScreen()]));
     if(modal) app.appendChild(renderModal());
     return;
   }
 
   app.appendChild(renderBoard());
+  app.appendChild(el('div',{class:'rotate-hint'},['📱 Gira il telefono in orizzontale per giocare']));
 
   if(modal) app.appendChild(renderModal());
   else if(previewCard) app.appendChild(renderCardPreview());
 }
 
 function openSettings(){
-  modal = {
-    title: 'Impostazioni',
-    cancelLabel: 'Chiudi',
-    choices: state ? [
-      { label:'Ricomincia partita', onClick:function(){
-        modal=null; aiTurn=null; state=null;
-        try{ localStorage.removeItem('congrega-save-v2'); }catch(e){}
-        render();
-      } }
-    ] : []
-  };
+  var choices = [];
+  if(online){
+    if(online.host && state) state.players.forEach(function(p, i){
+      if(p.controlledBy!=='ai' && i!==myIndex()) choices.push({ label:'Fai giocare il computer al posto di '+p.giocatore, onClick:function(){ modal=null; toAI(i); } });
+    });
+    choices.push({ label: online.host ? 'Chiudi la stanza' : 'Esci dalla stanza', onClick:function(){ modal=null; leaveOnline(); } });
+  } else if(state){
+    choices.push({ label:'Ricomincia partita', onClick:function(){
+      gen++; modal=null; aiTurn=null; state=null;
+      try{ localStorage.removeItem('congrega-save-v2'); }catch(e){}
+      render();
+    } });
+  }
+  choices.push({ label:'Torna a Sal8', onClick:function(){ location.href='../'; } });
+  modal = { title:'Impostazioni', cancelLabel:'Chiudi', choices: choices };
   render();
 }
 
 function renderStartScreen(){
+  if(screen==='join' || screen==='room') return renderRoomPanel();
   var p = el('div',{class:'panel'},[
-    el('div',{class:'start-title'},['La Congrega degli Sticker']),
+    el('div',{class:'start-title'},['Munchkin Sticker']),
     el('div',{class:'mode-pick'},[
+      el('div',{class:'mode-card'},[
+        el('h3',{},['Online con gli amici']),
+        el('p',{},['Ognuno dal proprio telefono, con un codice stanza. I posti liberi li prende il computer.']),
+        nameInput(),
+        el('div',{class:'err'},[err]),
+        el('div',{class:'btn-row'},[
+          OWN ? el('button',{class:'primary', onclick:createRoom},['Crea stanza']) : null,
+          el('button',{onclick:function(){ err=''; screen='join'; render(); }},['Entra con un codice']),
+          savedRoom() ? el('button',{onclick:resumeRoom},['Riprendi stanza '+savedRoom().code]) : null
+        ])
+      ]),
       el('div',{class:'mode-card'},[
         el('h3',{},['Pass-and-play']),
         el('p',{},['In 3 sullo stesso schermo: Ubaldo, Manolo e Coniglio Cattivo giocati tutti da persone, passandovi il dispositivo a turno.']),
@@ -1510,8 +1810,13 @@ function controlledLabel(p){ return p.controlledBy==='ai' ? el('span',{class:'ta
 function potenzaOf(p){ return G.computeBasePotenza(state, p, {monsterLivello: state.pendingMonster?state.pendingMonster.livello:0}); }
 
 function getBoardLayout(){
+  var bottom;
+  if(online){
+    var i = myIndex(); if(i<0) i=0;
+    return { bottom: state.players[i], left: state.players[(i+1)%3], right: state.players[(i+2)%3] };
+  }
   var humans = state.players.filter(function(p){ return p.controlledBy!=='ai'; });
-  var bottom = humans.length===1 ? humans[0] : G.activePlayer(state);
+  bottom = humans.length===1 ? humans[0] : G.activePlayer(state);
   var others = state.players.filter(function(p){ return p!==bottom; });
   return { bottom: bottom, left: others[0], right: others[1] };
 }
@@ -1614,43 +1919,146 @@ function renderBoard(){
   return board;
 }
 
-function handCardWithAction(player, card){
-  var action = null, label = null;
-  var isActive = player===G.activePlayer(state);
-  if(state.phase==='combat' && isActive){
-    if(card.tipo==='equipaggiamento'){ label='Equip.'; action=function(){ G.equipCard(state, player, card); render(); trySave(); }; }
-    else if(card.tipo==='usoSingolo' && card.sotto==='auto'){ label='Gioca'; action=function(){ G.playAutoCard(state, card); render(); trySave(); }; }
-    else if(card.tipo==='benedizione' && card.sotto==='pozione_forza'){ label='Gioca'; action=function(){ G.playPozioneForza(state, player, card); render(); trySave(); }; }
-    else if(card.tipo==='benedizione' && card.sotto==='pozione_debolezza'){ label='Sul Mostro'; action=function(){ G.playPozioneDebolezzaSuMostro(state, player, card); render(); trySave(); }; }
-  } else if(state.phase==='combat' && !isActive){
-    if(card.tipo==='usoSingolo' && card.sotto==='aiuto'){ label='Aiuta'; action=function(){ G.playAiutoCard(state, player, card); render(); trySave(); }; }
-    else if(card.tipo==='usoSingolo' && card.sotto==='sabotaggio'){ label='Sabota'; action=function(){ G.playSabotaggioCard(state, player, card); render(); trySave(); }; }
-    else if(card.tipo==='benedizione' && card.sotto==='pozione_debolezza'){ label='Contro il turno'; action=function(){ G.playPozioneDebolezzaSuAltri(state, player, card); render(); trySave(); }; }
-    else if(card.tipo==='usoSingolo' && card.sotto==='imprevisto4'){ label='Doppio Mostro'; action=function(){ openImprevisto4Modal(player, card); }; }
-  } else if(state.phase==='turn-start' || state.phase==='resolved'){
-    if(card.tipo==='equipaggiamento'){ label='Equip.'; action=function(){ G.equipCard(state, player, card); render(); trySave(); }; }
-    else if(card.tipo==='classe'){ label='Adotta'; action=function(){ G.equipClass(state, player, card); render(); trySave(); }; }
-    else if(card.tipo==='saliDiLivello'){ label='Gioca'; action=function(){ G.playSaliDiLivello(state, player, card); render(); trySave(); }; }
-    else if(card.tipo==='maledizione'){ label='Gioca contro...'; action=function(){ openTargetModal(player, card); }; }
-    else if(card.tipo==='benedizione' && card.sotto==='pesca_due'){ label='Gioca'; action=function(){ G.playBenedizionePescaDue(state, player, card); render(); trySave(); }; }
-    else if(card.tipo==='benedizione' && card.sotto==='recupera_equip'){ label='Gioca'; action=function(){ openRecuperaEquipModal(player, card); }; }
-    else if(card.tipo==='usoSingolo' && card.sotto==='imprevisto1'){ label='Gioca contro...'; action=function(){ openImprevisto1Modal(player, card); }; }
-    else if(card.tipo==='usoSingolo' && card.sotto==='imprevisto2'){ label='Gioca contro...'; action=function(){ openImprevisto2Modal(player, card); }; }
+function cardActions(player, card){
+  if(!state) return null;
+  var active = player===G.activePlayer(state), ph = state.phase, t = card.tipo, k = card.sotto;
+  function a(type,label){ return {type:type,label:label}; }
+  if(ph==='combat'){
+    if(t==='usoSingolo' && k==='imprevisto3') return a('imp3','Cambia Mostro');
+    if(t==='usoSingolo' && k==='imprevisto5') return a('imp5','Reset Combattimento');
+    if(active){
+      if(t==='equipaggiamento') return a('equip','Equip.');
+      if(t==='usoSingolo' && k==='auto') return a('auto','Gioca');
+      if(t==='benedizione' && k==='pozione_forza') return a('forza','Gioca');
+      if(t==='benedizione' && k==='pozione_debolezza') return a('debMostro','Sul Mostro');
+    } else {
+      if(t==='usoSingolo' && k==='aiuto' && !G.activePlayer(state).noHelpNextCombat) return a('aiuto','Aiuta');
+      if(t==='usoSingolo' && k==='sabotaggio') return a('sabota','Sabota');
+      if(t==='benedizione' && k==='pozione_debolezza') return a('debAltri','Contro il turno');
+      if(t==='usoSingolo' && k==='imprevisto4' && player.hand.some(function(c){return c.tipo==='mostro';})) return a('imp4','Doppio Mostro');
+    }
+    return null;
   }
-  if(!action && state.phase==='combat' && card.tipo==='usoSingolo' && card.sotto==='imprevisto3'){ label='Cambia Mostro'; action=function(){ G.playImprevisto3(state, player, card); render(); trySave(); }; }
-  if(!action && state.phase==='combat' && card.tipo==='usoSingolo' && card.sotto==='imprevisto5'){ label='Reset Combattimento'; action=function(){ G.playImprevisto5(state, player, card); render(); trySave(); }; }
+  if(ph!=='turn-start' && ph!=='resolved') return null;
+  // online, fuori dal proprio turno: solo le carte "in qualsiasi momento"
+  var mine = !online || active;
+  if(t==='benedizione' && k==='pesca_due') return a('pescaDue','Gioca');
+  if(t==='benedizione' && k==='recupera_equip') return a('recupera','Gioca');
+  if(!mine) return null;
+  if(t==='equipaggiamento') return a('equip','Equip.');
+  if(t==='classe') return a('classe','Adotta');
+  if(t==='saliDiLivello') return a('levelup','Gioca');
+  if(t==='maledizione') return a('curse','Gioca contro...');
+  if(t==='usoSingolo' && k==='imprevisto1') return a('imp1','Gioca contro...');
+  if(t==='usoSingolo' && k==='imprevisto2') return a('imp2','Gioca contro...');
+  return null;
+}
+function handCardWithAction(player, card){
+  var act = cardActions(player, card);
   var wrap = el('div',{class:'card-with-action'},[cardFace(card,'hand')]);
-  if(action) wrap.appendChild(el('button',{class:'small', onclick:action},[label]));
+  if(act) wrap.appendChild(el('button',{class:'small', onclick:function(){
+    if(act.type==='curse' || act.type==='imp2') openTargetModal(player, card, act.type);
+    else if(act.type==='imp1') openImprevisto1Modal(player, card);
+    else if(act.type==='imp4') openImprevisto4Modal(player, card);
+    else if(act.type==='recupera') openRecuperaEquipModal(player, card);
+    else doAct(player, act.type, {card:card.id});
+  }},[act.label]));
   return wrap;
 }
 
+// ---------------------------------------------------------------------
+// AZIONI: in locale e sull'host si applicano subito, dall'ospite si inviano
+// ---------------------------------------------------------------------
+function doAct(player, type, args){
+  args = args || {};
+  if(online && !online.host){ online.net.emit('act', {id:ME.id, type:type, args:args}); return; }
+  applyAct(player, type, args);
+}
+function applyAct(player, type, args){
+  if(!state || !player) return;
+  var active = player===G.activePlayer(state), ph = state.phase;
+  var find = function(arr,id){ return arr.filter(function(c){ return c.id===id; })[0]; };
+  var other = function(id){ return state.players.filter(function(p){ return p.id===id && p!==player; })[0]; };
+  if(type==='draw'){
+    if(!active || ph!=='turn-start' || aiTurn) return;
+    G.startTurn(state); AI.reactToCombatStart(state);
+  } else if(type==='resolve'){
+    if(!active || ph!=='combat' || aiTurn) return;
+    if(online && waitingFor().length) return;
+    G.resolveCombat(state);
+  } else if(type==='pass'){
+    if(!online || ph!=='combat') return;
+    passes()[player.id] = 1;
+  } else if(type==='skipWait'){
+    if(!online || ph!=='combat') return;
+    waitingFor().forEach(function(p){ passes()[p.id] = 1; });
+  } else if(type==='threat'){
+    var t = state.pendingThreat;
+    if(ph!=='threat-pending' || !t) return;
+    if(online && (t.cancelOwnerId||t.player)!==player.id) return;
+    G.resolveThreat(state, !!args.cancel);
+  } else if(type==='discard'){
+    if(!active || ph!=='resolved') return;
+    G.discardRandomToLimit(state, player);
+  } else if(type==='endTurn'){
+    if(!active || ph!=='resolved' || aiTurn || player.hand.length>G.HAND_LIMIT) return;
+    G.endTurn(state);
+  } else {
+    var card = find(player.hand, args.card);
+    if(!card) return;
+    var allowed = cardActions(player, card);
+    if(!allowed || allowed.type!==type) return;
+    var tgt = other(args.target), back = ph;
+    if(type==='equip') G.equipCard(state, player, card);
+    else if(type==='classe') G.equipClass(state, player, card);
+    else if(type==='levelup') G.playSaliDiLivello(state, player, card);
+    else if(type==='curse' && tgt) G.playMaledizioneFromHand(state, player, card, tgt);
+    else if(type==='pescaDue') G.playBenedizionePescaDue(state, player, card);
+    else if(type==='recupera'){ var eq=find(state.scartiTesori, args.equip); if(eq) G.playBenedizioneRecuperaEquip(state, player, card, eq); }
+    else if(type==='auto') G.playAutoCard(state, card);
+    else if(type==='forza') G.playPozioneForza(state, player, card);
+    else if(type==='debMostro') G.playPozioneDebolezzaSuMostro(state, player, card);
+    else if(type==='aiuto') G.playAiutoCard(state, player, card);
+    else if(type==='sabota') G.playSabotaggioCard(state, player, card);
+    else if(type==='debAltri') G.playPozioneDebolezzaSuAltri(state, player, card);
+    else if(type==='imp1' && tgt) G.playImprevisto1(state, player, card, tgt, args.slot||null);
+    else if(type==='imp2' && tgt) G.playImprevisto2(state, player, card, tgt);
+    else if(type==='imp3') G.playImprevisto3(state, player, card);
+    else if(type==='imp4'){ var m=find(player.hand, args.monster); if(m) G.playImprevisto4(state, player, card, m); }
+    else if(type==='imp5') G.playImprevisto5(state, player, card);
+    if(type==='curse' && state.phase==='threat-pending') state.threatReturnPhase = back;
+  }
+  settle();
+}
+// dopo ogni azione: l'IA decide le sue minacce, il turno IA riprende, si salva
+function settle(){
+  var t = state.pendingThreat;
+  if(state.phase==='threat-pending' && t){
+    var owner = state.players.filter(function(p){ return p.id===(t.cancelOwnerId||t.player); })[0];
+    if(owner && owner.controlledBy==='ai') AI.aiAutoResolveThreat(state);
+  }
+  if(aiTurn){
+    if(aiTurn.waitingCombat && (state.phase!=='combat' || !waitingFor().length)){
+      aiTurn.waitingCombat = false;
+      if(state.phase==='combat') scheduleAiStep(aiStep_resolveAiCombat);
+      else if(state.phase==='threat-pending') offerThreatCancelOrAuto(function(){ scheduleAiStep(aiStep_afterDoor); });
+      else scheduleAiStep(aiStep_afterDoor);
+    } else if(aiTurn.threatNext && state.phase!=='threat-pending'){
+      var next = aiTurn.threatNext; aiTurn.threatNext = null; next();
+    }
+  }
+  render(); trySave();
+  if(state && state.phase==='turn-start') maybeStartAiTurn();
+}
+
 function renderPhaseControls(){
+  if(state.phase==='game-over') return renderGameOver();
+  if(online) return renderOnlineControls();
   if(aiTurn){
     return el('div',{class:'center-controls'},[
       el('div',{class:'status-line'},[aiTurn.statusText||'...'])
     ]);
   }
-  if(state.phase==='game-over') return renderGameOver();
   if(state.phase==='turn-start') return renderTurnStartHuman();
   if(state.phase==='combat') return renderCombatControlsHuman();
   if(state.phase==='threat-pending') return renderThreatHuman();
@@ -1662,7 +2070,7 @@ function renderTurnStartHuman(){
   var player = G.activePlayer(state);
   return el('div',{class:'center-controls'},[
     el('h2',{},['Turno di '+player.nome]),
-    el('button',{class:'primary small', onclick:function(){ G.startTurn(state); AI.reactToCombatStart(state); render(); trySave(); }},['Pesca dal Mazzo Porta'])
+    el('button',{class:'primary small', onclick:function(){ doAct(G.activePlayer(state),'draw'); }},['Pesca dal Mazzo Porta'])
   ]);
 }
 
@@ -1672,8 +2080,8 @@ function renderResolvedHuman(){
   return el('div',{class:'center-controls'},[
     over ? el('div',{class:'status-line'},['Hai '+player.hand.length+' carte (limite '+G.HAND_LIMIT+'). Gioca ancora qualcosa o scarta.']) : null,
     el('div',{class:'btn-row'},[
-      over ? el('button',{class:'danger small', onclick:function(){ G.discardRandomToLimit(state, player); render(); trySave(); }},['Scarta a caso']) : null,
-      !over ? el('button',{class:'primary small', onclick:function(){ G.endTurn(state); render(); trySave(); maybeStartAiTurn(); }},['Fine turno →']) : null
+      over ? el('button',{class:'danger small', onclick:function(){ doAct(player,'discard'); }},['Scarta a caso']) : null,
+      !over ? el('button',{class:'primary small', onclick:function(){ doAct(player,'endTurn'); }},['Fine turno →']) : null
     ])
   ]);
 }
@@ -1690,8 +2098,8 @@ function renderThreatHuman(){
     el('h2',{},[titolo]),
     el('div',{class:'status-line'},[player.nome+' puo’ giocare '+(cancelCard?cancelCard.nome+ownerNote:'una carta')+' per annullarlo, oppure subirlo.']),
     el('div',{class:'btn-row'},[
-      el('button',{class:'primary small', onclick:function(){ G.resolveThreat(state, true); render(); trySave(); }},['Annulla']),
-      el('button',{class:'danger small', onclick:function(){ G.resolveThreat(state, false); render(); trySave(); }},['Subisci'])
+      el('button',{class:'primary small', onclick:function(){ doAct(owner,'threat',{cancel:true}); }},['Annulla']),
+      el('button',{class:'danger small', onclick:function(){ doAct(owner,'threat',{cancel:false}); }},['Subisci'])
     ])
   ]);
 }
@@ -1709,51 +2117,46 @@ function renderCombatControlsHuman(){
       el('div',{},[el('div',{class:'num theirs'},[String(livelloEff)]), el('div',{class:'label'},['Mostro'])])
     ]),
     el('div',{class:'status-line', style:'color:'+(vincerebbe?'#8fe0a8':'#f0a0a0')+';font-weight:600;'},[vincerebbe ? 'Vinceresti.' : 'Perderesti.']),
-    el('div',{class:'btn-row'},[el('button',{class:'primary small', onclick:function(){ G.resolveCombat(state); render(); trySave(); }},['Risolvi Combattimento'])])
+    el('div',{class:'btn-row'},[el('button',{class:'primary small', onclick:function(){ doAct(player,'resolve'); }},['Risolvi Combattimento'])])
   ]);
 }
 
 function renderGameOver(){
   return el('div',{class:'center-controls'},[
     el('h2',{},['Partita finita']),
-    el('div',{class:'status-line', style:'font-size:13px;color:var(--accent);font-family:var(--font-display);'},[state.winner.nome+' ha vinto raggiungendo Livello '+G.LEVEL_TO_WIN+'!']),
-    el('button',{class:'primary small', onclick:function(){ state=null; aiTurn=null; render(); try{localStorage.removeItem('congrega-save-v2');}catch(e){} }},['Gioca ancora'])
+    el('div',{class:'status-line', style:'font-size:13px;color:#6fd0e8;font-family:var(--font-display);'},[state.winner.nome+' ha vinto raggiungendo Livello '+G.LEVEL_TO_WIN+'!']),
+    !online ? el('button',{class:'primary small', onclick:function(){ gen++; state=null; aiTurn=null; render(); try{localStorage.removeItem('congrega-save-v2');}catch(e){} }},['Gioca ancora'])
+      : online.host ? el('button',{class:'primary small', onclick:startOnlineMatch},['Rivincita'])
+      : el('div',{class:'wait-note'},['In attesa dell’host per la rivincita…']),
+    online ? el('button',{class:'small', onclick:leaveOnline},['Esci dalla stanza']) : null
   ]);
 }
 
-function openTargetModal(caster, card){
-  modal = { title:'Contro chi giochi '+card.nome+'?', choices: state.players.filter(function(p){return p!==caster;}).map(function(t){
-    return {label:t.nome, onClick:function(){ G.playMaledizioneFromHand(state, caster, card, t); modal=null; render(); trySave(); }};
+function openTargetModal(caster, card, type){
+  modal = { title:'Contro chi giochi '+card.nome+'?', choices: state.players.filter(function(p){return p.id!==caster.id;}).map(function(t){
+    return {label:t.nome, onClick:function(){ modal=null; doAct(me(caster), type, {card:card.id, target:t.id}); render(); }};
   })};
   render();
 }
 function openImprevisto1Modal(caster, card){
-  var targets = state.players.filter(function(p){return p!==caster;});
-  modal = { title:'Contro chi giochi '+card.nome+'?', choices: targets.map(function(t){
+  modal = { title:'Contro chi giochi '+card.nome+'?', choices: state.players.filter(function(p){return p.id!==caster.id;}).map(function(t){
     return {label:t.nome, onClick:function(){ openImprevisto1SlotModal(caster, card, t); }};
   })};
   render();
 }
 function openImprevisto1SlotModal(caster, card, target){
   var owned = G.SLOTS.filter(function(s){ return target.equip[s]; });
-  if(owned.length===0){ G.playImprevisto1(state, caster, card, target, null); modal=null; render(); trySave(); return; }
+  if(owned.length===0){ modal=null; doAct(me(caster),'imp1',{card:card.id, target:target.id}); render(); return; }
   modal = { title:'Quale oggetto di '+target.nome+' fai scartare?', choices: owned.map(function(s){
-    return {label: target.equip[s].nome+' ('+G.SLOT_LABELS[s]+')', onClick:function(){ G.playImprevisto1(state, caster, card, target, s); modal=null; render(); trySave(); }};
+    return {label: target.equip[s].nome+' ('+G.SLOT_LABELS[s]+')', onClick:function(){ modal=null; doAct(me(caster),'imp1',{card:card.id, target:target.id, slot:s}); render(); }};
   })};
   render();
 }
-function openImprevisto2Modal(caster, card){
-  var targets = state.players.filter(function(p){return p!==caster;});
-  modal = { title:'Contro chi giochi '+card.nome+'?', choices: targets.map(function(t){
-    return {label:t.nome, onClick:function(){ G.playImprevisto2(state, caster, card, t); modal=null; render(); trySave(); }};
-  })};
-  render();
-}
+
 function openImprevisto4Modal(caster, card){
   var monsters = caster.hand.filter(function(c){return c.tipo==='mostro';});
-  if(monsters.length===0){ modal={title:'Nessun Mostro in mano', choices:[{label:'OK', onClick:function(){modal=null; render();}}]}; render(); return; }
   modal = { title:'Quale Mostro aggiungi al combattimento?', choices: monsters.map(function(m){
-    return {label:m.nome+' (Livello '+m.livello+')', onClick:function(){ G.playImprevisto4(state, caster, card, m); modal=null; render(); trySave(); }};
+    return {label:m.nome+' (Livello '+m.livello+')', onClick:function(){ modal=null; doAct(me(caster),'imp4',{card:card.id, monster:m.id}); render(); }};
   })};
   render();
 }
@@ -1761,7 +2164,7 @@ function openRecuperaEquipModal(player, card){
   var options = state.scartiTesori.filter(function(c){return c.tipo==='equipaggiamento';});
   if(options.length===0){ modal={title:'Nessun Equipaggiamento negli scarti', choices:[{label:'OK', onClick:function(){modal=null; render();}}]}; render(); return; }
   modal = { title:'Quale Equipaggiamento recuperi?', choices: options.map(function(c){
-    return {label:c.nome+' (+'+c.bonus+')', onClick:function(){ G.playBenedizioneRecuperaEquip(state, player, card, c); modal=null; render(); trySave(); }};
+    return {label:c.nome+' (+'+c.bonus+')', onClick:function(){ modal=null; doAct(me(player),'recupera',{card:card.id, equip:c.id}); render(); }};
   })};
   render();
 }
@@ -1782,16 +2185,24 @@ function renderModal(){
 function boot(initialData){
   if(initialData && initialData.state){ state = deserialize(initialData.state); }
   else { var loaded = tryLoad(); if(loaded) state = loaded; }
+  // chi sta entrando in una stanza vede il menu, non la vecchia partita locale
+  if(screen!=='home' || savedRoom()) state=null;
   render();
   maybeStartAiTurn();
 }
-function snapshotForHot(){ return { state: state ? serialize(state) : null }; }
+function snapshotForHot(){ return { state: state && !online ? serialize(state) : null }; }
+var invite = new URLSearchParams(location.search).get('code');
+if(invite){
+  codeTyped = invite.toUpperCase().slice(0,4); screen='join';
+  try{ history.replaceState(null,'',location.pathname); }catch(e){}
+}
 try{
   if(window.claude && window.claude.hot){
     window.claude.hot.snapshot(snapshotForHot);
     if(window.claude.hot.ready) window.claude.hot.ready(boot); else boot(window.claude.hot.data);
   } else { boot(null); }
 }catch(e){ boot(null); }
+if(invite && ME.name) joinRoom();
 
 })();
 </script>

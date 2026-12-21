@@ -1113,7 +1113,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="22/12 · 00:10";
+var APPV="22/12 · 00:30";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -1159,7 +1159,7 @@ function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionSt
 var LOGO8='<svg class="logo8" viewBox="0 0 170 170" role="img" aria-label="Sal8"><rect width="170" height="170" rx="36" fill="#1f2a44"/><text x="28" y="62" font-size="44" fill="#fdf6e6" font-weight="700" style="font-family:Quicksand,sans-serif">Sal</text><g transform="rotate(-8 124 46)"><rect x="102" y="24" width="44" height="44" rx="10" fill="#fdf6e6"/><text x="124" y="62" text-anchor="middle" font-size="44" fill="#1f2a44" font-weight="700" style="font-family:Quicksand,sans-serif">8</text></g><rect x="30" y="86" width="110" height="62" rx="16" fill="#d98e2c"/><rect x="38" y="91" width="45" height="32" rx="11" fill="#f4b860"/><rect x="87" y="91" width="45" height="32" rx="11" fill="#f4b860"/><rect x="30" y="118" width="53" height="22" rx="8" fill="#f9c97a"/><rect x="87" y="118" width="53" height="22" rx="8" fill="#f9c97a"/><rect x="24" y="136" width="122" height="12" rx="6" fill="#c07a22"/><rect x="14" y="98" width="28" height="48" rx="13" fill="#e8a23c"/><rect x="128" y="98" width="28" height="48" rx="13" fill="#e8a23c"/><rect x="18" y="101" width="20" height="9" rx="4.5" fill="#f4b860"/><rect x="132" y="101" width="20" height="9" rx="4.5" fill="#f4b860"/><rect x="30" y="148" width="9" height="11" rx="2.5" fill="#c07a22"/><rect x="131" y="148" width="9" height="11" rx="2.5" fill="#c07a22"/></svg>';
 var OWN_SALT="sal8-v1",OWN_HASH="c943224bc5b42fc6c26d2790aed1fa05168b8bb6ece678f48321748b7d25cd4d";
 var OWN=false;try{OWN=localStorage.getItem("gdp_own")===OWN_HASH}catch(e){}
-var GC2={"trg-":"M0","cnq-":"Q0","tnt-":"R0","dvc-":"T0","vnb-":"U0","mtn-":"V0","tbl-":"W0","txh-":"X0"};
+var GC2={"trg-":"M0","cnq-":"Q0","tnt-":"R0","dvc-":"T0","vnb-":"U0","mtn-":"V0","tbl-":"W0","txh-":"X0","mnk-":"Y0"};
 var GCL={"bur-":"4","mac-":"5","imp-":"A","ncc-":"B","tab-":"C","s40-":"D","bri-":"E","wor-":"F","sca-":"G","dam-":"H","for-":"J","tri-":"K","nav-":"L","gob-":"M","sap-":"N","skb-":"P","idv-":"Q","ldd-":"R","sco-":"S","tre-":"T","set-":"U","mem-":"V","hgm-":"W","lup-":"X","pro-":"Y","mop-":"Z","cup-":"2","say-":"3","yog-":"6","mis-":"7","agt-":"8","wav-":"9","tvb-":"I","rnk-":"O","cer-":"1","vis-":"0"};
 var ME={id:ss("gdp_id")||rid(),name:(ls("gdp_name")||"").slice(0,12)};
 ss("gdp_id",ME.id);
@@ -1348,7 +1348,7 @@ function back(a,v){return '<button class="ic" data-a="'+a+'"'+(v?' data-v="'+v+'
 var HCAT=[
  {id:"par",ic:"ti-confetti",cl:"pink",n:"Party con gli amici",d:"Bluff, voti e risate: si gioca insieme dal vivo",g:["vnh","imp","lph","pbh","mph","syh","tlh","rkh","cph","ygh","dvh","tbh","wvh","mih","vsh","idh"]},
  {id:"par2",ic:"ti-abc",cl:"sky",n:"Parole e indizi",d:"Indovina, associa, completa",g:["ncc","tab","wor","cnh","mkh","sdh","hgh","skh"]},
- {id:"car",ic:"ti-cards",cl:"gold",n:"Carte",d:"Scala 40, Burraco, Briscola, Tinte e altri",g:["car","tnh","txh"]},
+ {id:"car",ic:"ti-cards",cl:"gold",n:"Carte",d:"Scala 40, Burraco, Briscola, Tinte e altri",g:["car","mnk_open","tnh","txh"]},
  {id:"str",ic:"ti-chess",cl:"viol",n:"Strategia e tavolo",d:"Conquista, Perudo, scacchi, memory",g:["mth","cqh","ldh","tav","mmh"]},
  {id:"qz",ic:"ti-bolt",cl:"mint",n:"Quiz e logica",d:"Rapidità e cervello",g:["qzh","suh"]},
  {id:"sol",ic:"ti-user",cl:"coral",n:"Da solo",d:"Roguelike e giochi in single player",g:["mon_open","rch","lmh","pkh","sch","ich","zqh"]}
@@ -1359,6 +1359,7 @@ function hubBtns(){
   '<button class="gm mint" data-a="go" data-v="imp"><i class="ti ti-mask"></i><div><b>Impostore</b><span>Scopri chi non conosce la parola</span></div></button>'+
   '<button class="gm sky" data-a="go" data-v="ncc"><i class="ti ti-pencil"></i><div><b>Nomi, cose, città</b><span>Una lettera, tante categorie, vince il più veloce</span></div></button>'+
   '<button class="gm coral" data-a="go" data-v="tab"><i class="ti ti-forbid"></i><div><b>Taboo</b><span>Fai indovinare la parola senza dirla</span></div></button>'+
+  '<button class="gm coral" data-a="mnk_open"><i class="ti ti-sword"></i><div><b>Munchkin Sticker</b><span>Mostri, tesori e dispetti: il primo a Livello 10 vince</span></div></button>'+
   '<button class="gm gold" data-a="go" data-v="car"><i class="ti ti-cards"></i><div><b>Carte</b><span>Scala 40 e altri giochi di carte</span></div></button>'+
   '<button class="gm viol" data-a="go" data-v="wor"><i class="ti ti-abc"></i><div><b>Parola in codice</b><span>Indovina la parola nascosta prima degli altri</span></div></button>'+
   '<button class="gm tea" data-a="go" data-v="idh"><i class="ti ti-help-circle"></i><div><b>Indovina</b><span>Numeri o personaggi: tutti vedono, tranne te</span></div></button>'+
@@ -1582,7 +1583,7 @@ document.addEventListener("click",function(e){
   switch(a){
     case "go":U.screen=v;U.err="";render();break;
     case "hcat":U.cat=v;U.screen="cat";render();break;
-    case "mon_open":monOpen();break;case "mon_close":monClose();break;
+    case "mnk_open":if(OWN)location.href="munchinsticker/";break;case "mon_open":monOpen();break;case "mon_close":monClose();break;
     case "stp":var lim={max:[3,20],turns:[1,4],rounds:[1,10]}[k];cfg[k]=Math.min(lim[1],Math.max(lim[0],cfg[k]+(+v)));ls("gdp_cfg",JSON.stringify(cfg));render();break;
     case "set":cfg[k]=+v;ls("gdp_cfg",JSON.stringify(cfg));render();break;
     case "tog":cfg[k]=!cfg[k];ls("gdp_cfg",JSON.stringify(cfg));render();break;
@@ -14127,7 +14128,7 @@ function gJoin(){
   U.code=code;U.err="";
   Object.keys(GBK).forEach(function(k){if(GBK[k].pfx===pfx)U.tg=k});
   Object.keys(CGK).forEach(function(k){if(CGK[k].pfx===pfx)U.cg=k});
-  var J={"mtn-":function(){MT.join()},"tbl-":function(){TB.join()},"txh-":function(){TX.join()},"vnb-":function(){VN.join()},"dvc-":function(){DV.join()},"tnt-":function(){TN.join()},"cnq-":function(){CQ.join()},"imp-":joinGame,"ncc-":joinN,"tab-":joinT,"s40-":joinK,"bri-":joinB,"wor-":joinW,"sap-":joinS,"skb-":joinSK,"idv-":joinI,"ldd-":joinL,"mem-":function(){MM.join()},"hgm-":function(){HG.join()},"lup-":function(){LP.join()},"pro-":function(){PB.join()},"mop-":function(){MP.join()},"cup-":function(){CP.join()},"say-":function(){SY.join()},"bur-":function(){BU.join()},"mac-":function(){MV.join()},"yog-":function(){YG.join()},"mis-":function(){MI.join()},"agt-":function(){CN.join()},"wav-":function(){WV.join()},"tvb-":function(){TL.join()},"rnk-":function(){RK.join()},"cer-":function(){QZ.join()},"vis-":function(){VS.join()},"trg-":function(){MK.join()}};
+  var J={"mnk-":function(){location.href="munchinsticker/?code="+code},"mtn-":function(){MT.join()},"tbl-":function(){TB.join()},"txh-":function(){TX.join()},"vnb-":function(){VN.join()},"dvc-":function(){DV.join()},"tnt-":function(){TN.join()},"cnq-":function(){CQ.join()},"imp-":joinGame,"ncc-":joinN,"tab-":joinT,"s40-":joinK,"bri-":joinB,"wor-":joinW,"sap-":joinS,"skb-":joinSK,"idv-":joinI,"ldd-":joinL,"mem-":function(){MM.join()},"hgm-":function(){HG.join()},"lup-":function(){LP.join()},"pro-":function(){PB.join()},"mop-":function(){MP.join()},"cup-":function(){CP.join()},"say-":function(){SY.join()},"bur-":function(){BU.join()},"mac-":function(){MV.join()},"yog-":function(){YG.join()},"mis-":function(){MI.join()},"agt-":function(){CN.join()},"wav-":function(){WV.join()},"tvb-":function(){TL.join()},"rnk-":function(){RK.join()},"cer-":function(){QZ.join()},"vis-":function(){VS.join()},"trg-":function(){MK.join()}};
   var f=J[pfx]||(GBK&&Object.keys(GBK).some(function(k){return GBK[k].pfx===pfx})?joinG:joinC);
   f();
 }
