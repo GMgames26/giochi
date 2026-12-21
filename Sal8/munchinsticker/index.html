@@ -152,10 +152,6 @@
   .lobby button{ font-size:13px; padding:7px 10px; }
   .err{ color:var(--red); font-size:11px; }
   .wait-note{ font-size:9.5px; color:#cbb89a; text-align:center; }
-  .rotate-hint{ display:none; }
-  @media (orientation:portrait) and (max-width:700px){
-    .rotate-hint{ display:flex; position:fixed; inset:0; z-index:25; background:#240d14; color:#f1e6d2; align-items:center; justify-content:center; text-align:center; padding:30px; font-size:17px; }
-  }
 
   /* ---------------- SCHERMATE STANZA (stile Sal8) ---------------- */
   #app.s8{ --sf:#2a1720; --bd:#4a2a36; --tx:#f7e9ea; --mu:#c19aa4; --ac:#ff8a70; --on:#2a0d06;
@@ -187,6 +183,60 @@
   .powers{ display:flex; flex-direction:column; gap:3px; flex-shrink:0; }
   .powers .power-btn{ border-color:var(--felt-ring); font-weight:700; white-space:nowrap; }
   .start-title{ text-align:center; font-family:var(--font-display); font-size:15px; color:var(--accent); margin:0 0 6px; }
+
+  /* ---- TAVOLO IN VERTICALE: carta gigante ---- */
+  .v2{ flex:1; min-height:0; width:100%; max-width:430px; margin:0 auto; display:flex; flex-direction:column; gap:7px; padding:8px 8px calc(6px + env(safe-area-inset-bottom)); color:#f7e9ea; background:var(--table-bg); overflow:hidden; }
+  .v2-opps{ display:flex; gap:8px; padding-right:32px; flex-shrink:0; }
+  .v2-opp{ flex:1; min-width:0; background:#3b1d27; border:1.5px solid #6b3a48; border-radius:12px; padding:5px 8px; }
+  .v2-opp.turn{ border-color:#ff8a70; }
+  .v2-opp b{ font-size:13px; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .v2-opp span{ font-size:11px; color:#d3b4bc; display:block; }
+  .v2-ic{ display:flex; gap:4px; margin-top:3px; min-height:22px; }
+  .v2-ic button{ width:26px; height:22px; padding:0; font-size:13px; background:#2a1218; }
+  .v2-stage{ flex:1; min-height:110px; container-type:size; display:flex; align-items:center; justify-content:center; gap:8px; }
+  .v2-stage .cardface.size-big{ --h:min(100cqh, 300px, 90cqw); height:var(--h); width:calc(var(--h) * .76); flex:none; padding:8px 6px; border-width:4px; border-radius:14px; }
+  .v2-stage .size-big .cf-title{ font-size:calc(var(--h) * .065); }
+  .v2-stage .size-big .cf-icon{ font-size:calc(var(--h) * .3); }
+  .v2-stage .size-big .cf-meta{ font-size:calc(var(--h) * .048); }
+  .v2-stage .size-big .cf-effect{ font-size:calc(var(--h) * .048); }
+  .v2-deck{ width:92px; height:128px; border:2px solid #8a5a66; border-radius:12px; background:var(--card-back); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; font-size:36px; }
+  .v2-deck small{ font-size:11px; color:#f7e9ea; }
+  .v2-side{ display:flex; flex-direction:column; gap:4px; }
+  .v2-ctl{ flex-shrink:0; display:flex; flex-direction:column; gap:6px; }
+  .v2-ctl .center-controls{ gap:6px; }
+  .v2-ctl h2{ font-size:12px; }
+  .v2-ctl .power-compare{ justify-content:center; gap:28px; margin:0; }
+  .v2-ctl .power-compare .num{ font-size:34px; line-height:1.1; text-align:center; }
+  .v2-ctl .power-compare .label, .v2-ctl .vs{ font-size:11px; }
+  .v2-ctl button{ min-height:44px; font-size:14px; border-radius:12px; padding:0 14px; }
+  .v2-ctl .btn-row{ margin:0; width:100%; gap:8px; }
+  .v2-ctl .btn-row button, .v2-ctl .center-controls > button{ flex:1; }
+  .v2-ctl .center-controls > button{ flex:none; width:100%; }
+  .v2-ctl .powers{ flex-direction:row; justify-content:center; gap:8px; }
+  .v2-ctl .powers button{ color:#ffd27a; border:2px solid #e0a93e; background:#3b1d27; }
+  .v2 button.primary{ background:#ff8a70; border-color:#ff8a70; color:#2a0d06; }
+  @media (orientation:portrait) and (max-height:680px){
+    .v2{ gap:4px; }
+    .v2-stage{ min-height:70px; }
+    .v2-ctl, .v2-ctl .center-controls{ gap:4px; }
+    .v2-ctl button{ min-height:36px; }
+    .v2-ctl .power-compare .num{ font-size:26px; }
+    .v2 .v2-slot{ height:36px; }
+    .v2-slot i{ font-size:14px; }
+    .v2-hand{ min-height:108px; padding-top:8px; }
+    .v2-hand .cardface.size-hand{ height:96px; }
+  }
+  .v2-slots{ display:flex; gap:8px; justify-content:center; flex-shrink:0; }
+  .v2-slot{ flex:1; max-width:90px; height:44px; border:1.5px dashed #6b3a48; border-radius:8px; background:transparent; color:#d3b4bc; font-size:10px; padding:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .v2-slot.full{ border-style:solid; background:#3b1d27; color:#f7e9ea; font-weight:700; font-size:11px; }
+  .v2-slot i{ font-style:normal; font-size:17px; line-height:1.1; }
+  .v2-me{ font-size:12px; font-weight:700; flex-shrink:0; }
+  .v2-hand{ display:flex; justify-content:center; flex-shrink:0; padding:10px 4px 2px; min-height:118px; }
+  .v2-hand .cardface.size-hand{ width:68px; height:104px; flex:none; border-width:2.5px; }
+  .v2-hand .cardface.playable{ box-shadow:0 0 0 2px #ffd27a; position:relative; top:-8px; }
+  .v2-hand .cf-title{ font-size:9px; }
+  .v2-hand .cf-icon{ font-size:23px; }
+  .v2-hand .cf-meta, .v2-hand .cf-effect{ font-size:7px; }
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Jost:wght@400;500;600&display=swap">
@@ -1294,7 +1344,11 @@ function renderCardPreview(){
   var box = el('div',{class:'card-preview-box'},[
     cardFace(card,'preview')
   ]);
-  box.appendChild(el('button',{class:'small', onclick:function(){ previewCard=null; render(); }},['Chiudi']));
+  var owner = state && getBoardLayout().bottom;
+  var mine = owner && owner.hand.filter(function(c){ return c.id===card.id; })[0];
+  var act = owner && owner.controlledBy!=='ai' && state.phase!=='game-over' && mine ? cardActions(owner, mine) : null;
+  if(act) box.appendChild(el('button',{class:'primary', style:'min-height:44px;min-width:170px;font-size:15px;', onclick:function(){ previewCard=null; runCardAction(owner, mine, act); render(); }},[act.label]));
+  box.appendChild(el('button',{class:'small', style:'min-height:40px;min-width:170px;', onclick:function(){ previewCard=null; render(); }},['Chiudi']));
   bg.appendChild(box);
   return bg;
 }
@@ -1804,8 +1858,7 @@ function render(){
     return;
   }
 
-  app.appendChild(renderBoard());
-  app.appendChild(el('div',{class:'rotate-hint'},['📱 Gira il telefono in orizzontale per giocare']));
+  app.appendChild(window.innerHeight>window.innerWidth ? renderBoardPortrait() : renderBoard());
 
   if(modal) app.appendChild(renderModal());
   else if(previewCard) app.appendChild(renderCardPreview());
@@ -1959,6 +2012,71 @@ function renderCenterDecks(){
   return wrap;
 }
 
+function peek(card){ return function(){ if(modal) return; previewCard=card; render(); }; }
+function renderBoardPortrait(){
+  var layout = getBoardLayout(), p = layout.bottom;
+  var over = state.phase==='game-over';
+  var root = el('div',{class:'v2'});
+  var opps = el('div',{class:'v2-opps'});
+  [layout.left, layout.right].forEach(function(o){
+    var turn = o===G.activePlayer(state) && !over;
+    var ic = el('div',{class:'v2-ic'});
+    G.SLOTS.map(function(s){ return o.equip[s]; }).concat([o.classe]).forEach(function(c){
+      if(c) ic.appendChild(el('button',{'aria-label':c.nome, onclick:peek(c)},[iconFor(c)]));
+    });
+    opps.appendChild(el('div',{class:'v2-opp'+(turn?' turn':'')},[
+      el('b',{},[o.nome+(turn?' · turno':'')+(o.controlledBy==='ai'?' (IA)':'')]),
+      el('span',{},['Liv. '+o.livello+' · Pot. '+potenzaOf(o)+' · 🂠 '+o.hand.length]), ic
+    ]));
+  });
+  root.appendChild(opps);
+
+  var stage = el('div',{class:'v2-stage'});
+  function big(card){ var c=cardFace(card,'big'); c.addEventListener('click', peek(card)); return c; }
+  var side = el('div',{class:'v2-side'});
+  if(state.phase==='combat' && state.pendingMonster){
+    stage.appendChild(big(state.pendingMonster));
+    if(state.pendingDoubleMonster) side.appendChild(cardFace(state.pendingDoubleMonster,'mini'));
+    state.pendingPlayedCards.forEach(function(pc){ side.appendChild(cardFace(pc.card,'mini')); });
+    if(side.childNodes.length) stage.appendChild(side);
+  } else if(state.lastDoorReveal){
+    stage.appendChild(big(state.lastDoorReveal));
+  } else {
+    stage.appendChild(el('div',{class:'v2-deck'},['🚪', el('small',{},['Porta '+state.mazzoPorta.length])]));
+    stage.appendChild(el('div',{class:'v2-deck'},['💎', el('small',{},['Tesori '+state.mazzoTesori.length])]));
+  }
+  root.appendChild(stage);
+
+  var ctl = el('div',{class:'v2-ctl'}, [renderPhaseControls()]);
+  if(p.controlledBy!=='ai'){ var pw = powerButtons(p); if(pw.childNodes.length) ctl.appendChild(pw); }
+  root.appendChild(ctl);
+
+  var slots = el('div',{class:'v2-slots'});
+  G.SLOTS.map(function(s){ return [p.equip[s], G.SLOT_LABELS[s]]; }).concat([[p.classe,'Classe']]).forEach(function(x){
+    var c = x[0];
+    slots.appendChild(c ? el('button',{class:'v2-slot full','aria-label':c.nome, onclick:peek(c)},[el('i',{},[iconFor(c)]), c.tipo==='classe' ? c.nome : '+'+c.bonus])
+      : el('div',{class:'v2-slot'},[x[1]]));
+  });
+  root.appendChild(slots);
+  root.appendChild(el('div',{class:'v2-me'},[p.nome+' · Liv. '+p.livello+'/'+G.LEVEL_TO_WIN+' · Pot. '+potenzaOf(p)+(p===G.activePlayer(state)&&!over?' · tocca a te':'')]));
+
+  var hand = el('div',{class:'v2-hand'});
+  if(p.controlledBy==='ai') hand.appendChild(renderHandBackFan(p.hand.length,'🃏'));
+  else {
+    var n = p.hand.length, width = Math.min(window.innerWidth, 430) - 28;
+    var overlap = n>1 ? Math.max(4 - 0, Math.ceil((n*68 - width)/(n-1))) : 0;
+    if(n*68 <= width) overlap = -4;
+    p.hand.forEach(function(card, i){
+      var c = cardFace(card,'hand');
+      if(cardActions(p, card) && !over) c.classList.add('playable');
+      if(i>0) c.style.marginLeft = (-overlap)+'px';
+      hand.appendChild(c);
+    });
+  }
+  root.appendChild(hand);
+  return root;
+}
+window.addEventListener('resize', function(){ if(document.querySelector('.v2,.table-board')) render(); });
 function renderBoard(){
   var layout = getBoardLayout();
   var board = el('div',{class:'table-board'});
@@ -2058,14 +2176,15 @@ function powerButtons(p){
 function handCardWithAction(player, card){
   var act = cardActions(player, card);
   var wrap = el('div',{class:'card-with-action'},[cardFace(card,'hand')]);
-  if(act) wrap.appendChild(el('button',{class:'small', onclick:function(){
+  if(act) wrap.appendChild(el('button',{class:'small', onclick:function(){ runCardAction(player, card, act); }},[act.label]));
+  return wrap;
+}
+function runCardAction(player, card, act){
     if(act.type==='curse' || act.type==='imp2') openTargetModal(player, card, act.type);
     else if(act.type==='imp1') openImprevisto1Modal(player, card);
     else if(act.type==='imp4') openImprevisto4Modal(player, card);
     else if(act.type==='recupera') openRecuperaEquipModal(player, card);
     else doAct(player, act.type, {card:card.id});
-  }},[act.label]));
-  return wrap;
 }
 
 // ---------------------------------------------------------------------
