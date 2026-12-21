@@ -926,7 +926,7 @@ button.pl{cursor:pointer;color:var(--tx);font:inherit;font-weight:600}
 .cgh{display:flex;flex-wrap:nowrap;justify-content:center;padding:12px 6px 14px;flex:none}
 .cgh .cgc{width:54px;flex:none;margin-right:calc(min(28px,(100% - 54px)/max(var(--n) - 1,1)) - 54px)}.cgh .cgc:last-child{margin-right:0}
 .kbd{display:flex;justify-content:center;gap:18px;margin:10px 0 4px}
-.kpile{width:72px;background:none;border:0;padding:0;color:var(--mu);font:inherit;font-size:11px;font-weight:700;text-align:center}
+.bdis{display:flex;flex-wrap:wrap;justify-content:center;padding:4px 14px 0 4px;margin:2px 0 4px;max-height:96px;overflow-y:auto}.bdis .kc{width:30px;margin:0 -14px 2px 0;border-radius:4px;box-shadow:1px 0 2px rgba(0,0,0,.5);flex:none}.kpile{width:72px;background:none;border:0;padding:0;color:var(--mu);font:inherit;font-size:11px;font-weight:700;text-align:center}
 .kpile small{display:block;margin-top:4px}
 .khand{position:relative;height:calc(var(--cw)*1.4 + 18px);margin:0 -14px;--cw:74px;flex:none}
 .khr{position:absolute;left:0;right:0;height:calc(var(--cw)*1.4)}.khr.r1{bottom:56px;z-index:1}.khr.r2{bottom:0;z-index:2}
@@ -1080,7 +1080,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="21/12 · 09:10";
+var APPV="21/12 · 09:30";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -7521,7 +7521,8 @@ function buView(R,host){
   var top=S.disc.length?S.disc[S.disc.length-1]:"";
   var canDraw=mine&&S.step==="draw";
   var board='<div class="kbd"><button class="kpile" data-a="bu_draw" data-v="stock"'+(canDraw?'':' disabled')+'>'+fback(canDraw?'pick':'')+'<small>Mazzo '+S.stockN+'</small></button>'+
-    '<button class="kpile" data-a="bu_draw" data-v="disc"'+(canDraw&&top?'':' disabled')+'>'+(top?kcard(top,canDraw?'pick':''):'<div class="kf" style="opacity:.2"></div>')+'<small>Scarto '+S.disc.length+'</small></button></div>';
+    '<button class="kpile" data-a="bu_draw" data-v="disc"'+(canDraw&&top?'':' disabled')+'>'+(top?kcard(top,canDraw?'pick':''):'<div class="kf" style="opacity:.2"></div>')+'<small>Scarto '+S.disc.length+'</small></button></div>'+
+    (S.disc.length?'<div class="bdis" style="--n:'+S.disc.length+'">'+S.disc.map(function(c){return kcard(c)}).join("")+'</div>':'');
   var info=mine?(S.step==="draw"?'Tocca a te: pesca o prendi lo scarto':(S.from?'Hai preso lo scarto: cala, attacca e scarta':'Tocca a te: cala, attacca e scarta')):'Tocca a '+esc(R.name(S.cur));
   var er=(S.er&&S.er[id])||U.buer||"";
   var open=mine&&S.step==="play"&&!tm.m.length?'<p class="hint mid" style="margin:0">Apertura: '+(sim&&!sim.err?sim.pts:0)+' / '+buNeed(S.sc[ti])+' punti</p>':'';
