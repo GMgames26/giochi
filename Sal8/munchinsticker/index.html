@@ -1,0 +1,1797 @@
+<!doctype html>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>La Congrega degli Sticker</title>
+<meta name="claude:search" content="Gioco di carte in stile Munchkin per 3 giocatori, giocabile in pass-and-play su un solo schermo oppure in singolo giocatore contro due avversari controllati dall'IA. Tavolo unico fisso (pensato per telefono in orizzontale, senza scroll ne' zoom) con i due mazzi al centro, mani degli avversari coperte, equipaggiamento in vista. Si combattono Mobsticker di Livello 1-30 confrontando la Potenza, si equipaggia Arma/Armatura/Accessorio, si pescano Maledizioni e Benedizioni, si corre a Livello 10 per vincere. Durante il turno di un avversario controllato dal PC, il gioco avanza da solo un passo alla volta e chiede con un popup se vuoi intervenire quando hai una carta utile in mano.">
+<style>
+  :root{ color-scheme: dark; }
+  *{box-sizing:border-box;}
+  html,body{height:100%; overflow:hidden; overscroll-behavior:none;}
+  html{touch-action:manipulation;}
+  body{
+    margin:0; font-size:13px; line-height:1.3;
+    font-family:'Jost', system-ui, sans-serif;
+    padding: max(5px, env(safe-area-inset-top,0px)) max(5px, env(safe-area-inset-right,0px)) max(5px, env(safe-area-inset-bottom,0px)) max(5px, env(safe-area-inset-left,0px));
+    background: #240d14; color:#2a1d0c;
+    --bg:#240d14; --ink:#2a1d0c; --ink-dim:#5a4a34;
+    --panel-bg:#efe6d4; --panel-border:#c9b78e; --panel-bg2:#e4d8bc;
+    --accent:#006784; --accent-ink:#ffffff;
+    --table-grad: radial-gradient(ellipse at center, #5c2430 0%, #3a1620 55%, #240d14 100%);
+    --card-bg:#efe6d4; --card-ink:#2a1d0c; --card-ink-dim:#5a4a34;
+    --card-back: repeating-linear-gradient(45deg, #3a1420, #3a1420 6px, #4a1c2c 6px, #4a1c2c 12px);
+    --border-mostro:#006784; --border-maledizione:#550000; --border-benedizione:#a9823e;
+    --border-classe:#5b3a8a; --border-equip:#2f6b3a; --border-usoSingolo:#8a3a1e;
+    --border-anti:#00707a; --border-levelup:#2e5a8a;
+    --font-display:'Baloo 2', sans-serif; --font-body:'Jost', sans-serif;
+    --red:#7a2a2a; --green:#2f6b3a; --felt-ring:#c9a227;
+  }
+  h1,h2,h3,.display{ font-family: var(--font-display); letter-spacing:.02em; }
+  #app{ height:100%; width:100%; display:flex; flex-direction:column; position:relative; padding:2px; }
+
+  .gear-btn{ position:absolute; top:3px; right:3px; z-index:30; width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:14px; padding:0; line-height:1; }
+
+  button{
+    font-family:inherit; font-size:11.5px; cursor:pointer; border-radius:7px; border:1px solid var(--panel-border);
+    background:var(--panel-bg2); color:var(--ink); padding:4px 8px; transition:border-color .15s;
+  }
+  button:hover{ border-color:var(--accent); }
+  button:disabled{ opacity:.35; cursor:not-allowed; }
+  button.primary{ background:var(--accent); color:var(--accent-ink); border-color:var(--accent); font-weight:700; }
+  button.primary:hover{ filter:brightness(1.08); }
+  button.danger{ border-color:var(--red); color:var(--red); }
+  button.small{ padding:3px 7px; font-size:10px; }
+  .btn-row{ display:flex; gap:5px; flex-wrap:wrap; justify-content:center; margin-top:3px; }
+
+  .tag{ font-size:7px; padding:1px 4px; border-radius:16px; font-weight:700; }
+  .tag.turn{ background:var(--accent); color:var(--accent-ink); }
+  .tag.ai{ background:#6b4a52; color:#e9dfd1; }
+
+  /* ---------------- TAVOLO UNICO (fisso, pensato per telefono in orizzontale) ---------------- */
+  .table-board{
+    background: var(--table-grad); border:1px solid var(--felt-ring); border-radius:14px;
+    padding:5px 7px; flex:1 1 auto; min-height:0;
+    display:grid; grid-template-columns: 1fr 1.6fr 1fr; grid-template-rows: 1fr auto; gap:2px 6px;
+    color:#f1e6d2; overflow:hidden;
+  }
+  .board-corner{ display:flex; flex-direction:column; gap:4px; min-width:0; align-items:flex-start; justify-content:center; height:100%; }
+  .board-corner.right{ align-items:flex-end; text-align:right; }
+  .corner-name{ font-family:var(--font-display); font-weight:700; font-size:12px; color:#f1e6d2; display:flex; gap:3px; align-items:center; flex-wrap:wrap; }
+  .board-corner.right .corner-name{ justify-content:flex-end; }
+  .corner-name .who{ font-weight:400; color:#cbb89a; font-size:9.5px; }
+  .corner-stat{ color:#cbb89a; font-size:9.5px; }
+  .corner-count{ color:#cbb89a; font-size:8px; }
+  .campo-box{ border:1.5px dashed #6b4a52; border-radius:7px; padding:3px; display:flex; gap:3px; flex-wrap:wrap; margin-top:2px; }
+  .campo-box.right{ justify-content:flex-end; }
+
+  .board-center{ grid-column:2; grid-row:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; min-height:0; height:100%; overflow:hidden; }
+  .board-reveal{ display:flex; flex-direction:column; align-items:center; gap:2px; }
+  .board-reveal .reveal-label{ font-size:8.5px; color:#cbb89a; text-transform:uppercase; letter-spacing:.05em; }
+  .board-decks{ display:flex; gap:16px; align-items:flex-start; justify-content:center; }
+  .deck-cluster{ display:flex; flex-direction:column; align-items:center; gap:2px; }
+  .deck-cluster .pair{ display:flex; gap:6px; align-items:flex-end; }
+  .deck-label{ font-size:8.5px; color:#cbb89a; text-transform:uppercase; letter-spacing:.03em; text-align:center; }
+  .played-row{ display:flex; gap:3px; flex-wrap:wrap; justify-content:center; }
+  .status-line{ font-size:12px; color:#f1e6d2; text-align:center; max-width:100%; }
+  .center-controls{ display:flex; flex-direction:column; align-items:center; gap:4px; width:100%; }
+  .center-controls h2{ font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:#cbb89a; margin:0; }
+
+  .bottom-row{ grid-column:1/-1; grid-row:2; display:flex; align-items:center; gap:6px; min-height:0; }
+  .bottom-label{ font-family:var(--font-display); font-size:10px; color:#f1e6d2; white-space:nowrap; flex-shrink:0; }
+  .bottom-label .who{ font-weight:400; color:#cbb89a; font-size:8.5px; }
+  .bottom-campo{ border:1.5px solid var(--accent); border-radius:7px; padding:2px 5px; display:flex; gap:3px; align-items:center; background:rgba(0,0,0,.14); flex-shrink:0; }
+  .bottom-hand-area{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; align-items:center; }
+  .hand-fan{ display:flex; justify-content:center; }
+  .hidden-hand-note{ font-size:8px; color:#cbb89a; }
+
+  /* ---------------- CARTE ---------------- */
+  .cardface{
+    border-radius:6px; border:2.2px solid #888; background:var(--card-bg); color:var(--card-ink);
+    display:flex; flex-direction:column; justify-content:space-between; padding:2px; position:relative;
+    box-shadow:0 1px 3px rgba(0,0,0,.35); flex-shrink:0;
+  }
+  .cardface .cf-title{ font-family:var(--font-display); font-size:7px; text-align:center; line-height:1.08; min-height:1.7em; display:flex; align-items:center; justify-content:center; }
+  .cardface.size-hand .cf-title{ font-size:7.8px; font-weight:800; }
+  .cardface.size-hand{ cursor:pointer; }
+  .cardface .cf-icon{ flex:1; display:flex; align-items:center; justify-content:center; font-size:14px; }
+  .cardface .cf-meta{ font-size:5.5px; color:var(--card-ink-dim); text-align:center; text-transform:uppercase; letter-spacing:.02em; }
+  .cardface .cf-effect{ font-size:5.5px; color:var(--card-ink); text-align:center; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; line-height:1.1; }
+
+  .cardface.size-mini{ width:40px; height:56px; }
+  .cardface.size-mini .cf-icon{ font-size:13px; }
+  .cardface.size-mini .cf-title{ font-size:5.8px; min-height:1.4em; }
+  .cardface.size-mini .cf-effect{ display:none; }
+  .cardface.size-hand{ width:58px; height:81px; }
+  .cardface.size-big{ width:128px; height:178px; }
+  .cardface.size-big .cf-title{ font-size:13px; min-height:2em; }
+  .cardface.size-big .cf-icon{ font-size:33px; }
+  .cardface.size-big .cf-effect{ font-size:9.5px; -webkit-line-clamp:3; }
+  .cardface.size-preview{ width:min(44vw, 210px); height:calc(min(44vw, 210px) * 1.364); }
+  .cardface.size-preview .cf-title{ font-size:16px; min-height:2.3em; }
+  .cardface.size-preview .cf-icon{ font-size:42px; }
+  .cardface.size-preview .cf-meta{ font-size:10px; }
+  .cardface.size-preview .cf-effect{ font-size:11px; -webkit-line-clamp:5; }
+
+  .cardface.back{ background:var(--card-back); display:flex; align-items:center; justify-content:center; }
+  .cardface.back .cf-back-icon{ font-size:1.1em; opacity:.7; }
+  .cardface.empty-slot{ border-style:dashed; border-color:#6b4a52; background:transparent; display:flex; align-items:center; justify-content:center; }
+  .cardface.empty-slot .cf-meta{ font-size:4.5px; color:#8a6a72; }
+
+  .cf-mostro{ border-color:var(--border-mostro); } .cf-maledizione{ border-color:var(--border-maledizione); }
+  .cf-benedizione{ border-color:var(--border-benedizione); } .cf-classe{ border-color:var(--border-classe); }
+  .cf-equipaggiamento{ border-color:var(--border-equip); } .cf-usoSingolo{ border-color:var(--border-usoSingolo); }
+  .cf-antiMaledizione{ border-color:var(--border-anti); } .cf-saliDiLivello{ border-color:var(--border-levelup); }
+
+  .card-with-action{ display:flex; flex-direction:column; align-items:center; gap:1px; position:relative; }
+  .card-with-action button{ position:relative; z-index:5; }
+
+  .power-compare{ display:flex; justify-content:space-around; align-items:center; margin:1px 0; width:100%; }
+  .power-compare .num{ font-family:var(--font-display); font-size:17px; }
+  .power-compare .label{ font-size:7px; color:#cbb89a; text-align:center; text-transform:uppercase; letter-spacing:.03em;}
+  .power-compare .mine{ color:#6fd0e8; } .power-compare .theirs{ color:#e88a8a; }
+  .vs{ text-align:center; font-family:var(--font-display); color:#cbb89a; font-size:8px; }
+
+  .modal-bg{ position:fixed; inset:0; background:rgba(0,0,0,.6); display:flex; align-items:center; justify-content:center; z-index:50; padding:10px; }
+  .modal{ background:var(--panel-bg); border:1px solid var(--accent); border-radius:10px; padding:10px; max-width:94vw; width:320px; max-height:88dvh; overflow-y:auto; color:var(--card-ink); }
+  .modal h3{ margin:0 0 7px; font-size:12.5px; color:var(--accent); }
+  .choice-list{ display:flex; flex-direction:column; gap:4px; }
+  .choice-list button{ text-align:left; width:100%; }
+  .card-preview-box{ display:flex; flex-direction:column; align-items:center; gap:7px; }
+
+  .mode-pick{ display:flex; gap:6px; flex-wrap:wrap; justify-content:center; }
+  .mode-card{ flex:1; min-width:140px; max-width:220px; background:var(--panel-bg2); border:1px solid var(--panel-border); border-radius:9px; padding:7px; }
+  .mode-card h3{ margin:0 0 3px; font-size:11.5px; }
+  .mode-card p{ font-size:9.5px; color:var(--ink-dim); }
+  .char-pick{ display:flex; gap:5px; flex-wrap:wrap; justify-content:center; }
+
+  .start-wrap{ flex:1; display:flex; align-items:center; justify-content:center; min-height:0; }
+  .start-wrap .panel{ max-width:560px; max-height:94dvh; overflow-y:auto; background:var(--panel-bg); border:1px solid var(--panel-border); border-radius:10px; padding:10px; color:var(--card-ink); }
+  .start-title{ text-align:center; font-family:var(--font-display); font-size:15px; color:var(--accent); margin:0 0 6px; }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Jost:wght@400;500;600&display=swap">
+
+<div id="app"></div>
+
+<script>
+/* =========================================================================
+   LA CONGREGA DEGLI STICKER — motore di gioco (funzioni pure, nessuna
+   chiamata al DOM: testabile automaticamente fuori dal browser).
+   ========================================================================= */
+(function(){
+"use strict";
+
+var STARTING_HAND_SIZE = 7;
+var HAND_LIMIT = 7;
+var LEVEL_TO_WIN = 10;
+var BASE_POTENZA = 3;
+
+var SLOTS = ['arma','armatura','accessorio'];
+var SLOT_LABELS = {arma:'Arma', armatura:'Armatura', accessorio:'Accessorio'};
+
+function fasciaDiLivello(lv){
+  if(lv<=10) return 1;
+  if(lv<=20) return 2;
+  if(lv<=29) return 3;
+  return 4;
+}
+var FASCIA_TESORI = {1:1, 2:2, 3:3, 4:4};
+
+function buildMonsters(){
+  var arr = [];
+  var specialNames = {5:'Pollice in Giu', 11:'Giovann-IPA', 17:'Pollice in Su', 18:'Emarados'};
+  for(var lv=1; lv<=30; lv++){
+    arr.push({ id:'mostro-'+lv, tipo:'mostro', nome: specialNames[lv] || ('Mobsticker di Livello '+lv), livello:lv, fascia:fasciaDiLivello(lv) });
+  }
+  return arr;
+}
+
+var GUAIO_LIEVE = [
+  {code:'discard_random', n:1, label:'Scarta 1 carta a caso dalla mano.'},
+  {code:'lose_power', n:2, label:'Perdi 2 Potenza fino al tuo prossimo turno.'},
+  {code:'lose_power', n:3, label:'Perdi 3 Potenza fino al tuo prossimo turno.'},
+  {code:'give_random_card_to_left', label:"Dai una carta a caso della mano al giocatore alla tua sinistra."},
+  {code:'no_help_next_combat', label:"Nel tuo prossimo combattimento nessuno puo' aiutarti."},
+  {code:'discard_equipped_random', label:"Scarta un oggetto equipaggiato a caso (se ne hai)."}
+];
+var GUAIO_MEDIO = [
+  {code:'discard_random', n:2, label:'Scarta 2 carte a caso dalla mano.'},
+  {code:'discard_equipped_best', label:"Scarti l'oggetto equipaggiato di maggior valore (se ne hai)."},
+  {code:'skip_next_door_draw', label:'Al tuo prossimo turno non peschi dal Mazzo Porta.'},
+  {code:'give_random_cards_to_right', n:2, label:'Dai 2 carte a caso della mano al giocatore alla tua destra.'}
+];
+var GUAIO_GRAVE = [
+  {code:'discard_all_hand', label:'Scarta tutta la mano.'},
+  {code:'discard_two_equipped_best', label:"Scarti i 2 oggetti equipaggiati di maggior valore (se ne hai)."},
+  {code:'lose_level', n:1, label:'Perdi 1 Livello (minimo 1).'}
+];
+function rollGuaioByFascia(fascia, rng){
+  var picks = [];
+  if(fascia===1) picks.push(pickRandom(GUAIO_LIEVE, rng));
+  else if(fascia===2) picks.push(pickRandom(GUAIO_MEDIO, rng));
+  else if(fascia===3) picks.push(pickRandom(GUAIO_GRAVE, rng));
+  else { picks.push(pickRandom(GUAIO_GRAVE, rng)); picks.push(pickRandom(GUAIO_LIEVE, rng)); }
+  return picks;
+}
+
+function buildMaledizioni(){
+  return [
+    {id:'mal-1', tipo:'maledizione', nome:'Maledizione 1', effetto:{code:'discard_random', n:1, label:'Scarta una carta dalla mano.'}},
+    {id:'mal-2', tipo:'maledizione', nome:'Maledizione 2', effetto:{code:'discard_random', n:2, label:'Scarta 2 carte dalla mano.'}},
+    {id:'mal-3', tipo:'maledizione', nome:'Maledizione 3', effetto:{code:'discard_all_hand', label:'Scarta tutta la mano.'}},
+    {id:'mal-4', tipo:'maledizione', nome:'Maledizione 4', effetto:{code:'lose_level', n:1, label:'Perdi 1 Livello (minimo 1).'}},
+    {id:'mal-5', tipo:'maledizione', nome:'Maledizione 5', effetto:{code:'lose_level', n:1, label:'Perdi 1 Livello (minimo 1).'}},
+    {id:'mal-6', tipo:'maledizione', nome:'Maledizione 6', effetto:{code:'discard_equipped_best', label:"Scarti l'oggetto equipaggiato che ti da' il bonus maggiore (se ne hai)."}},
+    {id:'mal-7', tipo:'maledizione', nome:'Maledizione 7', effetto:{code:'give_random_card_to_left', label:"Dai una carta a caso della mano al giocatore alla tua sinistra."}},
+    {id:'mal-8', tipo:'maledizione', nome:'Maledizione 8', effetto:{code:'give_random_cards_to_right', n:1, label:"Dai una carta a caso della mano al giocatore alla tua destra."}}
+  ];
+}
+
+function buildBenedizioni(){
+  return [
+    {id:'ben-1', tipo:'benedizione', sotto:'annulla_guaio', nome:'Amuleto Protettivo I', effetto:"Gioca per annullare un Guaio appena subito: il tuo, oppure quello di un altro giocatore che vuoi aiutare. Se si combatte insieme e il Guaio toccherebbe a entrambi, annulla solo per uno dei due."},
+    {id:'ben-2', tipo:'benedizione', sotto:'annulla_guaio', nome:'Amuleto Protettivo II', effetto:"Gioca per annullare un Guaio appena subito: il tuo, oppure quello di un altro giocatore che vuoi aiutare. Se si combatte insieme e il Guaio toccherebbe a entrambi, annulla solo per uno dei due."},
+    {id:'ben-3', tipo:'benedizione', sotto:'pesca_due', nome:'Scrigno Fortunato I', effetto:'Gioca in qualsiasi momento: pesca 2 carte dal Mazzo Tesori.'},
+    {id:'ben-4', tipo:'benedizione', sotto:'pesca_due', nome:'Scrigno Fortunato II', effetto:'Gioca in qualsiasi momento: pesca 2 carte dal Mazzo Tesori.'},
+    {id:'ben-5', tipo:'benedizione', sotto:'recupera_equip', nome:'Mano dal Passato I', effetto:'Gioca in qualsiasi momento: prendi un Equipaggiamento a scelta dagli scarti Tesori.'},
+    {id:'ben-6', tipo:'benedizione', sotto:'recupera_equip', nome:'Mano dal Passato II', effetto:'Gioca in qualsiasi momento: prendi un Equipaggiamento a scelta dagli scarti Tesori.'},
+    {id:'ben-7', tipo:'benedizione', sotto:'pozione_forza', nome:'Pozione di Forza +50%', effetto:'Gioca in combattimento (tuo o per aiutare): +50% Potenza (arrotondato per eccesso) per quel combattimento.'},
+    {id:'ben-8', tipo:'benedizione', sotto:'pozione_debolezza', nome:'Pozione di Debolezza -50%', effetto:"Doppio uso: (A) contro un altro giocatore, -50% Potenza nel suo combattimento. (B) sul TUO combattimento: -50% Livello Mostro ma ricompensa dimezzata se vinci."}
+  ];
+}
+
+function buildClassi(){
+  return [
+    {id:'cls-guerriero', tipo:'classe', livelloClasse:1, nome:'Guerriero', potenzaBonusAltoLivello:3, sogliaAltoLivello:15,
+      effetto:'+3 Potenza contro Mobsticker di Livello 15 o superiore.'},
+    {id:'cls-mago', tipo:'classe', livelloClasse:1, nome:'Mago', scartaPescaQta:1,
+      effetto:'1 volta a turno: scarta 1 carta a caso per pescare 1 dal Mazzo Tesori.'},
+    {id:'cls-ladro', tipo:'classe', livelloClasse:1, nome:'Ladro', pescaExtraVittoria:1,
+      effetto:'Vittoria: pesca 1 Tesoro extra.'},
+    {id:'cls-chierico', tipo:'classe', livelloClasse:1, nome:'Chierico', riduzioneGuaio:1,
+      effetto:'Guaio: riduci la gravita’ di 1 livello.'},
+    {id:'cls-guerriero-leg', tipo:'classe', livelloClasse:2, nome:'Guerriero Leggendario', potenzaBonusAltoLivello:6, sogliaAltoLivello:15,
+      effetto:'+6 Potenza contro Mobsticker di Livello 15 o superiore.'},
+    {id:'cls-arcimago', tipo:'classe', livelloClasse:2, nome:'Arcimago', scartaPescaQta:2,
+      effetto:'1 volta a turno: scarta 1 carta a caso per pescare 2 dal Mazzo Tesori.'},
+    {id:'cls-assassino', tipo:'classe', livelloClasse:2, nome:'Assassino', pescaExtraVittoria:2,
+      effetto:'Vittoria: pesca 2 Tesori extra.'},
+    {id:'cls-sommo', tipo:'classe', livelloClasse:2, nome:'Sommo Sacerdote', riduzioneGuaio:2,
+      effetto:'Guaio: riduci la gravita’ di 2 livelli.'}
+  ];
+}
+
+var EQUIP_TIERS = [
+  {nome:'Comune', bonus:2, perSlot:4}, {nome:'Robusta', bonus:5, perSlot:3},
+  {nome:'Pregiata', bonus:9, perSlot:2}, {nome:'Leggendaria', bonus:15, perSlot:1}
+];
+function buildEquipaggiamento(){
+  var arr = []; var counter=1;
+  SLOTS.forEach(function(slot){
+    EQUIP_TIERS.forEach(function(tier){
+      for(var i=1;i<=tier.perSlot;i++){
+        arr.push({ id:'equip-'+counter, tipo:'equipaggiamento', slot:slot, rarita:tier.nome, bonus:tier.bonus,
+          nome: SLOT_LABELS[slot] + ' ' + tier.nome + (tier.perSlot>1 ? ' '+i : '') });
+        counter++;
+      }
+    });
+  });
+  return arr;
+}
+
+function buildUsoSingolo(){
+  var arr = []; var vals=[5,5,8,8,10]; var counter=1;
+  vals.forEach(function(v){ arr.push({id:'us-auto-'+counter, tipo:'usoSingolo', sotto:'auto', bonus:v, nome:'Scatto d’Impeto +'+v, effetto:'Nel TUO combattimento: +'+v+' Potenza.'}); counter++; });
+  vals.forEach(function(v){ arr.push({id:'us-aiuto-'+counter, tipo:'usoSingolo', sotto:'aiuto', bonus:v, nome:'Mano Amica +'+v, effetto:'Aiuta un altro giocatore: +'+v+' Potenza per lui.'}); counter++; });
+  vals.forEach(function(v){ arr.push({id:'us-sabot-'+counter, tipo:'usoSingolo', sotto:'sabotaggio', bonus:v, nome:'Intralcio +'+v, effetto:'Il Mostro diventa +'+v+' piu’ difficile.'}); counter++; });
+  arr.push({id:'us-imprev-1', tipo:'usoSingolo', sotto:'imprevisto1', nome:'Imprevisto 1', effetto:"Scarta un equipaggiamento in uso di un avversario, a tua scelta."});
+  arr.push({id:'us-imprev-2', tipo:'usoSingolo', sotto:'imprevisto2', nome:'Imprevisto 2', effetto:"Un avversario scarta un equipaggiamento in uso a sua scelta."});
+  arr.push({id:'us-imprev-3', tipo:'usoSingolo', sotto:'imprevisto3', nome:'Imprevisto 3', effetto:"Scarta il Mostro in combattimento (il tuo o di un avversario) e pesca carte Porta finche' non esce un altro Mostro, che va combattuto subito."});
+  arr.push({id:'us-imprev-4', tipo:'usoSingolo', sotto:'imprevisto4', nome:'Imprevisto 4', effetto:"Aggiungi al combattimento di un avversario un Mostro dalla tua mano. Se vinto, il vincitore prende i tesori di entrambi."});
+  arr.push({id:'us-imprev-5', tipo:'usoSingolo', sotto:'imprevisto5', nome:'Imprevisto 5', effetto:"Scarta tutte le carte giocate finora nel combattimento in corso, Mostro compreso. Pesca una nuova carta Porta."});
+  return arr;
+}
+
+function buildAntiMaledizione(){
+  return [
+    {id:'anti-1', tipo:'antiMaledizione', nome:'Scudo Benedetto I', effetto:'Gioca per annullare una Maledizione.'},
+    {id:'anti-2', tipo:'antiMaledizione', nome:'Scudo Benedetto II', effetto:'Gioca per annullare una Maledizione.'}
+  ];
+}
+function buildSaliDiLivello(){
+  var arr=[];
+  for(var i=1;i<=4;i++) arr.push({id:'lvlup-'+i, tipo:'saliDiLivello', nome:'Balzo in Avanti', effetto:"Sali di 1 livello. Non puo' essere usata per vincere la partita."});
+  return arr;
+}
+
+function buildCharacters(){
+  return [
+    {id:'char-ubaldo', nome:'Ubaldo', giocatore:'Giovanni', potere:"1 volta a partita: annulla ogni Sabotaggio sul tuo combattimento.", poterePerPartita:1},
+    {id:'char-manolo', nome:'Manolo', giocatore:'Cristian', potere:'1 volta a turno: gioca una carta Uso Singolo in piu’.', perTurno:true},
+    {id:'char-coniglio', nome:'Coniglio Cattivo', giocatore:'Emanuele', potere:'Vittoria: ruba una carta a caso a un altro giocatore.', suVittoria:true}
+  ];
+}
+
+function makeRng(seed){
+  var s = seed>>>0 || 123456789;
+  return function(){ s ^= s<<13; s^=s>>>17; s^=s<<5; s>>>=0; return s/4294967296; };
+}
+function shuffle(arr, rng){
+  var a = arr.slice();
+  for(var i=a.length-1;i>0;i--){ var j=Math.floor(rng()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+function pickRandom(arr, rng){ return arr[Math.floor(rng()*arr.length)]; }
+function removeOne(arr, item){ var i=arr.indexOf(item); if(i>=0) arr.splice(i,1); return i>=0; }
+
+var CHARACTERS = buildCharacters();
+
+function newGame(seed, controlMap){
+  var rng = makeRng(seed || Date.now());
+  var mazzoPorta = shuffle([].concat(buildMonsters(), buildMaledizioni(), buildBenedizioni(), buildClassi()), rng);
+  var mazzoTesori = shuffle([].concat(buildEquipaggiamento(), buildUsoSingolo(), buildAntiMaledizione(), buildSaliDiLivello()), rng);
+
+  var players = CHARACTERS.map(function(c, idx){
+    return {
+      id:'p'+idx, charId:c.id, nome:c.nome, giocatore:c.giocatore,
+      controlledBy: (controlMap && controlMap[idx]) || 'human',
+      livello:1, hand:[], equip:{arma:null, armatura:null, accessorio:null}, classe:null,
+      potenzaPenalty:0, potenzaPenaltyScadeAlTurno:-1,
+      noHelpNextCombat:false, skipNextDoorDraw:false,
+      usedCharPowerThisGame:false, usedCharPowerThisTurn:false, usedClassPowerThisTurn:false
+    };
+  });
+
+  var state = {
+    rng: rng, seed: seed,
+    mazzoPorta: mazzoPorta, scartiPorta: [],
+    mazzoTesori: mazzoTesori, scartiTesori: [],
+    players: players,
+    turnNumber: 1,
+    currentPlayerIndex: 0,
+    phase: 'turn-start',   // turn-start | combat | threat-pending | resolved | game-over
+    pendingMonster: null,
+    pendingDoubleMonster: null,
+    lastDoorReveal: null,
+    pendingSabotaggio: 0,
+    pendingAiutoDaAltri: 0,
+    pendingPotenzaOverride: null,
+    pendingCombatHalvedReward: false,
+    pendingAutoBonus: 0, pendingForzaPct: 0, pendingDebolezzaPct: 0,
+    pendingPlayedCards: [],
+    pendingThreat: null,
+    log: [],
+    winner: null
+  };
+  return state;
+}
+
+function log(state, msg){ state.log.push({turno:state.turnNumber, msg:msg}); }
+function activePlayer(state){ return state.players[state.currentPlayerIndex]; }
+function otherPlayers(state){ return state.players.filter(function(p,i){ return i!==state.currentPlayerIndex; }); }
+function neighborLeft(state, p){ var i=state.players.indexOf(p); return state.players[(i+1)%state.players.length]; }
+function neighborRight(state, p){ var i=state.players.indexOf(p); return state.players[(i-1+state.players.length)%state.players.length]; }
+
+function reshuffleIfEmpty(deck, discard, rng){
+  if(deck.length===0 && discard.length>0){
+    var moved = shuffle(discard, rng);
+    discard.length = 0;
+    moved.forEach(function(c){ deck.push(c); });
+  }
+}
+function drawPorta(state){ reshuffleIfEmpty(state.mazzoPorta, state.scartiPorta, state.rng); return state.mazzoPorta.pop(); }
+function drawTesoro(state){ reshuffleIfEmpty(state.mazzoTesori, state.scartiTesori, state.rng); return state.mazzoTesori.pop(); }
+
+function dealStartingHands(state){
+  state.players.forEach(function(p){
+    for(var i=0;i<STARTING_HAND_SIZE;i++){
+      var fromPorta = i%2===0;
+      var card = fromPorta ? drawPorta(state) : drawTesoro(state);
+      while(card && card.tipo==='mostro'){
+        state.mazzoPorta.unshift(card);
+        card = drawTesoro(state);
+      }
+      if(card) p.hand.push(card);
+    }
+  });
+}
+
+function equipValue(card){ return card && card.tipo==='equipaggiamento' ? card.bonus : 0; }
+
+function computeBasePotenza(state, player, opts){
+  opts = opts || {};
+  var tot = BASE_POTENZA;
+  SLOTS.forEach(function(s){ tot += equipValue(player.equip[s]); });
+  if(player.classe && player.classe.potenzaBonusAltoLivello && opts.monsterLivello>=player.classe.sogliaAltoLivello){
+    tot += player.classe.potenzaBonusAltoLivello;
+  }
+  if(state.turnNumber <= player.potenzaPenaltyScadeAlTurno){ tot -= player.potenzaPenalty; }
+  return tot;
+}
+
+function discardBestEquipped(state, player, howMany){
+  var items = SLOTS.map(function(s){ return {slot:s, card:player.equip[s]}; }).filter(function(x){ return x.card; });
+  items.sort(function(a,b){ return equipValue(b.card)-equipValue(a.card); });
+  var n = Math.min(howMany, items.length);
+  for(var i=0;i<n;i++){
+    state.scartiTesori.push(items[i].card);
+    player.equip[items[i].slot] = null;
+    log(state, player.nome+' scarta '+items[i].card.nome+' (obbligato).');
+  }
+}
+
+function applyAtomicEffect(state, player, eff){
+  switch(eff.code){
+    case 'discard_random':
+      for(var i=0;i<eff.n;i++){
+        if(player.hand.length===0) break;
+        var idx = Math.floor(state.rng()*player.hand.length);
+        var card = player.hand.splice(idx,1)[0];
+        pushToCorrectDiscard(state, card);
+        log(state, player.nome+' scarta '+card.nome+'.');
+      }
+      break;
+    case 'lose_power':
+      player.potenzaPenalty = eff.n; player.potenzaPenaltyScadeAlTurno = state.turnNumber;
+      log(state, player.nome+' perde '+eff.n+' Potenza fino al suo prossimo turno.');
+      break;
+    case 'give_random_card_to_left': {
+      if(player.hand.length===0) break;
+      var target = neighborLeft(state, player);
+      var idx2 = Math.floor(state.rng()*player.hand.length);
+      var c2 = player.hand.splice(idx2,1)[0];
+      target.hand.push(c2);
+      log(state, player.nome+' da’ '+c2.nome+' a '+target.nome+'.');
+      break;
+    }
+    case 'give_random_cards_to_right': {
+      var target2 = neighborRight(state, player);
+      for(var j=0;j<eff.n;j++){
+        if(player.hand.length===0) break;
+        var idx3 = Math.floor(state.rng()*player.hand.length);
+        var c3 = player.hand.splice(idx3,1)[0];
+        target2.hand.push(c3);
+        log(state, player.nome+' da’ '+c3.nome+' a '+target2.nome+'.');
+      }
+      break;
+    }
+    case 'no_help_next_combat':
+      player.noHelpNextCombat = true;
+      log(state, player.nome+' non potra’ ricevere aiuto nel prossimo combattimento.');
+      break;
+    case 'discard_equipped_random': {
+      var owned = SLOTS.filter(function(s){ return player.equip[s]; });
+      if(owned.length>0){
+        var slot = pickRandom(owned, state.rng);
+        state.scartiTesori.push(player.equip[slot]);
+        log(state, player.nome+' scarta '+player.equip[slot].nome+' (obbligato).');
+        player.equip[slot] = null;
+      }
+      break;
+    }
+    case 'discard_equipped_best': discardBestEquipped(state, player, 1); break;
+    case 'discard_two_equipped_best': discardBestEquipped(state, player, 2); break;
+    case 'skip_next_door_draw':
+      player.skipNextDoorDraw = true;
+      log(state, player.nome+' non peschera’ dal Mazzo Porta al suo prossimo turno.');
+      break;
+    case 'discard_all_hand':
+      player.hand.forEach(function(c){ pushToCorrectDiscard(state, c); });
+      log(state, player.nome+' scarta tutta la mano ('+player.hand.length+' carte).');
+      player.hand = [];
+      break;
+    case 'lose_level':
+      player.livello = Math.max(1, player.livello - eff.n);
+      log(state, player.nome+' perde '+eff.n+' Livello (ora Livello '+player.livello+').');
+      break;
+  }
+}
+function pushToCorrectDiscard(state, card){
+  var portaTypes = {mostro:1, maledizione:1, benedizione:1, classe:1};
+  if(portaTypes[card.tipo]) state.scartiPorta.push(card); else state.scartiTesori.push(card);
+}
+function severityOfGuaioPicks(fascia){ if(fascia===4) return 3; return fascia; }
+
+function applyGuaio(state, player, picks, severity){
+  var riduzione = (player.classe && player.classe.riduzioneGuaio) || 0;
+  var effectiveSeverity = Math.max(0, severity - riduzione);
+  if(effectiveSeverity===0){
+    log(state, player.nome+' subisce un Guaio ma la sua Classe lo annulla completamente.');
+    return;
+  }
+  var toApply = picks.slice();
+  if(riduzione>0 && toApply.length>1){ toApply = toApply.slice(0, Math.max(1, toApply.length-riduzione)); }
+  toApply.forEach(function(eff){ applyAtomicEffect(state, player, eff); });
+}
+
+// ---------------- minaccia annullabile (Anti-Maledizione / Annulla Guaio) ----------------
+function maybeThreatensCancel(state, player, kind, payload){
+  if(kind==='guaio'){
+    var ownCard = player.hand.filter(function(c){return c.tipo==='benedizione' && c.sotto==='annulla_guaio';})[0];
+    var helperCard = null, helperPlayer = null;
+    if(!ownCard){
+      state.players.forEach(function(p){
+        if(p!==player && !helperCard){
+          var hc = p.hand.filter(function(c){return c.tipo==='benedizione' && c.sotto==='annulla_guaio';})[0];
+          if(hc){ helperCard = hc; helperPlayer = p; }
+        }
+      });
+    }
+    var card = ownCard || helperCard;
+    if(card){ state.phase='threat-pending'; state.pendingThreat={kind:'guaio', player:player.id, picks:payload.picks, severity:payload.severity, cancelCardId:card.id, cancelOwnerId:(ownCard?player.id:helperPlayer.id)}; return true; }
+  } else if(kind==='maledizione'){
+    var card2 = player.hand.filter(function(c){return c.tipo==='antiMaledizione';})[0];
+    if(card2){ state.phase='threat-pending'; state.pendingThreat={kind:'maledizione', player:player.id, effect:payload.effect, curseCardId: payload.curseCard?payload.curseCard.id:null, curseCard:payload.curseCard, cancelCardId:card2.id}; return true; }
+  }
+  return false;
+}
+function resolveThreat(state, cancel){
+  var t = state.pendingThreat;
+  if(!t) return;
+  var player = state.players.filter(function(p){return p.id===t.player;})[0];
+  if(t.kind==='guaio'){
+    var ownerId = t.cancelOwnerId || t.player;
+    var owner = state.players.filter(function(p){return p.id===ownerId;})[0];
+    var cancelCard = owner.hand.filter(function(c){return c.id===t.cancelCardId;})[0];
+    if(cancel && cancelCard){
+      removeOne(owner.hand, cancelCard); state.scartiPorta.push(cancelCard);
+      log(state, owner.nome+' gioca '+cancelCard.nome+' e annulla il Guaio di '+player.nome+'!');
+    } else {
+      applyGuaio(state, player, t.picks, t.severity);
+    }
+  } else if(t.kind==='maledizione'){
+    var cancelCard2 = player.hand.filter(function(c){return c.id===t.cancelCardId;})[0];
+    if(cancel && cancelCard2){
+      removeOne(player.hand, cancelCard2); state.scartiTesori.push(cancelCard2);
+      log(state, player.nome+' gioca '+cancelCard2.nome+' e annulla la Maledizione!');
+    } else {
+      applyAtomicEffect(state, player, t.effect);
+    }
+    if(t.curseCard) state.scartiPorta.push(t.curseCard);
+  }
+  state.pendingThreat = null;
+  state.phase = 'resolved';
+}
+
+function startCombat(state, monster){
+  state.pendingMonster = monster;
+  state.pendingDoubleMonster = null;
+  state.pendingSabotaggio = 0; state.pendingAiutoDaAltri = 0;
+  state.pendingPotenzaOverride = null; state.pendingCombatHalvedReward = false;
+  state.pendingAutoBonus = 0; state.pendingForzaPct = 0; state.pendingDebolezzaPct = 0;
+  state.pendingPlayedCards = [];
+  state.phase = 'combat';
+  log(state, activePlayer(state).nome+' incontra '+monster.nome+' (Livello '+monster.livello+')!');
+}
+function currentCombatPotenza(state){
+  var player = activePlayer(state);
+  var base = computeBasePotenza(state, player, {monsterLivello: state.pendingMonster.livello});
+  var tot = base + state.pendingAutoBonus + state.pendingAiutoDaAltri;
+  if(state.pendingForzaPct>0) tot = Math.ceil(tot * (1 + state.pendingForzaPct/100));
+  if(state.pendingDebolezzaPct>0) tot = Math.floor(tot * (1 - state.pendingDebolezzaPct/100));
+  return Math.max(0, tot);
+}
+function currentCombatLivelloMostro(state){
+  var lv = state.pendingMonster.livello + state.pendingSabotaggio;
+  if(state.pendingDoubleMonster) lv += state.pendingDoubleMonster.livello;
+  if(state.pendingPotenzaOverride==='dimezza_mostro') lv = Math.floor(lv/2);
+  return Math.max(1, lv);
+}
+function returnMonsterToDeck(state, monster){ state.scartiPorta.push(monster); }
+
+function resolveCombat(state){
+  var player = activePlayer(state);
+  var potenza = currentCombatPotenza(state);
+  var livelloMostro = currentCombatLivelloMostro(state);
+  var vinto = potenza >= livelloMostro;
+  var monster = state.pendingMonster;
+  var lossPicks = null, lossSeverity = null;
+
+  if(vinto){
+    var nTesori = FASCIA_TESORI[monster.fascia];
+    if(state.pendingDoubleMonster) nTesori += FASCIA_TESORI[state.pendingDoubleMonster.fascia];
+    if(player.classe && player.classe.pescaExtraVittoria) nTesori += player.classe.pescaExtraVittoria;
+    if(state.pendingCombatHalvedReward) nTesori = Math.floor(nTesori/2);
+    for(var i=0;i<nTesori;i++){ var c = drawTesoro(state); if(c) player.hand.push(c); }
+    if(player.livello < LEVEL_TO_WIN) player.livello++;
+    log(state, player.nome+' sconfigge '+monster.nome+'! (Potenza '+potenza+' vs Livello '+livelloMostro+') +1 Livello, pesca '+nTesori+' Tesori.');
+
+    var charDef = CHARACTERS.filter(function(cd){return cd.id===player.charId;})[0];
+    if(charDef && charDef.suVittoria){
+      var targets = otherPlayers(state).filter(function(p){return p.hand.length>0;});
+      if(targets.length>0){
+        var t = pickRandom(targets, state.rng);
+        var idx = Math.floor(state.rng()*t.hand.length);
+        var stolen = t.hand.splice(idx,1)[0];
+        player.hand.push(stolen);
+        log(state, player.nome+' usa il suo potere e ruba '+stolen.nome+' da '+t.nome+'.');
+      }
+    }
+    if(player.livello>=LEVEL_TO_WIN){ state.winner = player; state.phase='game-over'; log(state, player.nome+' raggiunge Livello '+LEVEL_TO_WIN+' e VINCE LA PARTITA!'); }
+  } else {
+    var fasciaGuaio = monster.fascia;
+    if(state.pendingDoubleMonster && state.pendingDoubleMonster.fascia > fasciaGuaio) fasciaGuaio = state.pendingDoubleMonster.fascia;
+    lossPicks = rollGuaioByFascia(fasciaGuaio, state.rng);
+    lossSeverity = severityOfGuaioPicks(fasciaGuaio);
+    log(state, player.nome+' viene sconfitto da '+monster.nome+(state.pendingDoubleMonster?(' e '+state.pendingDoubleMonster.nome):'')+'! (Potenza '+potenza+' vs Livello '+livelloMostro+')');
+  }
+
+  returnMonsterToDeck(state, monster);
+  if(state.pendingDoubleMonster){ returnMonsterToDeck(state, state.pendingDoubleMonster); state.pendingDoubleMonster = null; }
+  state.pendingMonster = null;
+
+  if(!vinto){
+    if(!maybeThreatensCancel(state, player, 'guaio', {picks:lossPicks, severity:lossSeverity})){
+      applyGuaio(state, player, lossPicks, lossSeverity);
+      state.phase = 'resolved';
+    }
+  } else if(state.phase !== 'game-over'){
+    state.phase = 'resolved';
+  }
+}
+
+function discardRandomToLimit(state, player){
+  while(player.hand.length>HAND_LIMIT){
+    var idx = Math.floor(state.rng()*player.hand.length);
+    var c = player.hand.splice(idx,1)[0];
+    pushToCorrectDiscard(state, c);
+    log(state, player.nome+' scarta '+c.nome+' per limite mano.');
+  }
+}
+function endTurn(state){
+  var player = activePlayer(state);
+  if(state.turnNumber > player.potenzaPenaltyScadeAlTurno){ player.potenzaPenalty = 0; }
+  player.usedCharPowerThisTurn = false;
+  player.usedClassPowerThisTurn = false;
+  state.currentPlayerIndex = (state.currentPlayerIndex+1) % state.players.length;
+  if(state.currentPlayerIndex===0) state.turnNumber++;
+  state.phase = 'turn-start';
+}
+function startTurn(state){
+  if(state.phase==='game-over') return;
+  var player = activePlayer(state);
+  state.lastDoorReveal = null;
+  if(player.skipNextDoorDraw){
+    player.skipNextDoorDraw = false;
+    log(state, player.nome+' salta la pesca dal Mazzo Porta questo turno.');
+    discardRandomToLimit(state, player);
+    state.phase='resolved';
+    return;
+  }
+  var card = drawPorta(state);
+  if(!card){ state.phase='resolved'; return; }
+  if(card.tipo==='mostro'){
+    startCombat(state, card);
+  } else if(card.tipo==='maledizione'){
+    state.lastDoorReveal = card;
+    log(state, player.nome+' pesca una carta Porta: '+card.nome+'. Effetto immediato!');
+    if(!maybeThreatensCancel(state, player, 'maledizione', {effect:card.effetto, curseCard:card})){
+      applyAtomicEffect(state, player, card.effetto);
+      state.scartiPorta.push(card);
+      state.phase = 'resolved';
+    }
+  } else {
+    player.hand.push(card);
+    log(state, player.nome+' pesca una carta Porta: '+card.nome+' (va in mano).');
+    state.phase = 'resolved';
+  }
+}
+
+function equipCard(state, player, card){
+  if(card.tipo!=='equipaggiamento') return false;
+  if(!removeOne(player.hand, card)) return false;
+  if(player.equip[card.slot]) state.scartiTesori.push(player.equip[card.slot]);
+  player.equip[card.slot] = card;
+  log(state, player.nome+' equipaggia '+card.nome+' ('+SLOT_LABELS[card.slot]+').');
+  return true;
+}
+function equipClass(state, player, card){
+  if(card.tipo!=='classe') return false;
+  if(!removeOne(player.hand, card)) return false;
+  if(player.classe) state.scartiPorta.push(player.classe);
+  player.classe = card;
+  log(state, player.nome+' adotta la Classe: '+card.nome+'.');
+  return true;
+}
+function playSaliDiLivello(state, player, card){
+  if(card.tipo!=='saliDiLivello') return false;
+  if(player.livello >= LEVEL_TO_WIN-1){
+    log(state, player.nome+' non puo\' giocare '+card.nome+': non puo\' essere usata per vincere la partita (serve sconfiggere un Mostro per arrivare a Livello '+LEVEL_TO_WIN+').');
+    return false;
+  }
+  if(!removeOne(player.hand, card)) return false;
+  player.livello = player.livello + 1;
+  state.scartiTesori.push(card);
+  log(state, player.nome+' gioca '+card.nome+': sale a Livello '+player.livello+'.');
+  return true;
+}
+function playMaledizioneFromHand(state, caster, card, target){
+  if(card.tipo!=='maledizione') return false;
+  if(!removeOne(caster.hand, card)) return false;
+  log(state, caster.nome+' gioca '+card.nome+' contro '+target.nome+'!');
+  if(!maybeThreatensCancel(state, target, 'maledizione', {effect:card.effetto, curseCard:card})){
+    applyAtomicEffect(state, target, card.effetto);
+    state.scartiPorta.push(card);
+  }
+  return true;
+}
+function playBenedizionePescaDue(state, player, card){
+  if(!removeOne(player.hand, card)) return false;
+  state.scartiPorta.push(card);
+  for(var i=0;i<2;i++){ var c=drawTesoro(state); if(c) player.hand.push(c); }
+  log(state, player.nome+' gioca '+card.nome+': pesca 2 Tesori.');
+  return true;
+}
+function playBenedizioneRecuperaEquip(state, player, card, equipChoice){
+  if(!removeOne(player.hand, card)) return false;
+  if(!removeOne(state.scartiTesori, equipChoice)) { player.hand.push(card); return false; }
+  state.scartiPorta.push(card);
+  player.hand.push(equipChoice);
+  log(state, player.nome+' gioca '+card.nome+' e recupera '+equipChoice.nome+' dagli scarti.');
+  return true;
+}
+function classeMagoScartaPesca(state, player){
+  if(!player.classe || !player.classe.scartaPescaQta) return false;
+  if(player.usedClassPowerThisTurn) return false;
+  if(player.hand.length===0) return false;
+  var idx = Math.floor(state.rng()*player.hand.length);
+  var discarded = player.hand.splice(idx,1)[0];
+  pushToCorrectDiscard(state, discarded);
+  for(var i=0;i<player.classe.scartaPescaQta;i++){ var c=drawTesoro(state); if(c) player.hand.push(c); }
+  player.usedClassPowerThisTurn = true;
+  log(state, player.nome+' usa il potere di '+player.classe.nome+': scarta '+discarded.nome+', pesca '+player.classe.scartaPescaQta+'.');
+  return true;
+}
+
+function playAutoCard(state, card){
+  if(state.phase!=='combat' || card.sotto!=='auto') return false;
+  var player = activePlayer(state);
+  if(!removeOne(player.hand, card)) return false;
+  state.pendingAutoBonus += card.bonus;
+  state.scartiTesori.push(card);
+  state.pendingPlayedCards.push({card:card, by:player.nome});
+  log(state, player.nome+' gioca '+card.nome+': +'+card.bonus+' Potenza.');
+  return true;
+}
+function playAiutoCard(state, helper, card){
+  if(state.phase!=='combat' || card.sotto!=='aiuto') return false;
+  var player = activePlayer(state);
+  if(player.noHelpNextCombat){ return false; }
+  if(!removeOne(helper.hand, card)) return false;
+  state.pendingAiutoDaAltri += card.bonus;
+  state.scartiTesori.push(card);
+  state.pendingPlayedCards.push({card:card, by:helper.nome});
+  log(state, helper.nome+' aiuta '+player.nome+' con '+card.nome+': +'+card.bonus+' Potenza.');
+  return true;
+}
+function playSabotaggioCard(state, saboteur, card){
+  if(state.phase!=='combat' || card.sotto!=='sabotaggio') return false;
+  if(!removeOne(saboteur.hand, card)) return false;
+  state.pendingSabotaggio += card.bonus;
+  state.scartiTesori.push(card);
+  state.pendingPlayedCards.push({card:card, by:saboteur.nome});
+  log(state, saboteur.nome+' sabota con '+card.nome+': il Mostro e’ +'+card.bonus+' piu’ difficile.');
+  return true;
+}
+function playPozioneForza(state, who, card){
+  if(state.phase!=='combat') return false;
+  if(!removeOne(who.hand, card)) return false;
+  state.pendingForzaPct += 50;
+  state.scartiPorta.push(card);
+  state.pendingPlayedCards.push({card:card, by:who.nome});
+  log(state, who.nome+' gioca '+card.nome+': +50% Potenza per questo combattimento.');
+  return true;
+}
+function playPozioneDebolezzaSuAltri(state, saboteur, card){
+  if(state.phase!=='combat') return false;
+  if(!removeOne(saboteur.hand, card)) return false;
+  state.pendingDebolezzaPct += 50;
+  state.scartiPorta.push(card);
+  state.pendingPlayedCards.push({card:card, by:saboteur.nome});
+  log(state, saboteur.nome+' gioca '+card.nome+' contro '+activePlayer(state).nome+': -50% Potenza per questo combattimento.');
+  return true;
+}
+function playPozioneDebolezzaSuMostro(state, player, card){
+  if(state.phase!=='combat' || activePlayer(state)!==player) return false;
+  if(!removeOne(player.hand, card)) return false;
+  state.pendingPotenzaOverride = 'dimezza_mostro';
+  state.pendingCombatHalvedReward = true;
+  state.scartiPorta.push(card);
+  state.pendingPlayedCards.push({card:card, by:player.nome});
+  log(state, player.nome+' gioca '+card.nome+' sul Mostro: Livello dimezzato, ricompensa dimezzata.');
+  return true;
+}
+function playImprevisto1(state, caster, card, target, slotChoice){
+  if(!removeOne(caster.hand, card)) return false;
+  state.scartiTesori.push(card);
+  if(slotChoice && target.equip[slotChoice]){
+    log(state, caster.nome+' gioca '+card.nome+': '+target.nome+' scarta '+target.equip[slotChoice].nome+' (a scelta di '+caster.nome+').');
+    state.scartiTesori.push(target.equip[slotChoice]);
+    target.equip[slotChoice] = null;
+  } else {
+    log(state, caster.nome+' gioca '+card.nome+' ma '+target.nome+' non ha nulla da scartare.');
+  }
+  return true;
+}
+function playImprevisto2(state, caster, card, target){
+  if(!removeOne(caster.hand, card)) return false;
+  state.scartiTesori.push(card);
+  var owned = SLOTS.map(function(s){ return {slot:s, card:target.equip[s]}; }).filter(function(x){ return x.card; });
+  if(owned.length===0){ log(state, caster.nome+' gioca '+card.nome+' ma '+target.nome+' non ha nulla da scartare.'); return true; }
+  owned.sort(function(a,b){ return equipValue(a.card)-equipValue(b.card); });
+  var pick = owned[0];
+  state.scartiTesori.push(pick.card);
+  target.equip[pick.slot] = null;
+  log(state, caster.nome+' gioca '+card.nome+': '+target.nome+' sceglie di scartare '+pick.card.nome+'.');
+  return true;
+}
+function playImprevisto3(state, player, card){
+  if(state.phase!=='combat') return false;
+  if(!removeOne(player.hand, card)) return false;
+  state.scartiTesori.push(card);
+  var oldMonster = state.pendingMonster;
+  log(state, player.nome+' gioca '+card.nome+': scarta '+oldMonster.nome+' e cerca un nuovo Mostro.');
+  state.scartiPorta.push(oldMonster);
+  var found = null, guard = 0;
+  while(!found && guard<200){
+    guard++;
+    var c = drawPorta(state);
+    if(!c) break;
+    if(c.tipo==='mostro'){ found = c; } else { state.scartiPorta.push(c); log(state, 'Scartata nel frattempo: '+c.nome+'.'); }
+  }
+  if(found){
+    startCombat(state, found);
+  } else {
+    log(state, 'Il Mazzo Porta e\' vuoto: il combattimento finisce senza un nuovo Mostro.');
+    state.pendingMonster = null;
+    state.phase = 'resolved';
+  }
+  return true;
+}
+function playImprevisto4(state, caster, card, monsterCard){
+  if(state.phase!=='combat') return false;
+  if(!removeOne(caster.hand, card)) return false;
+  if(!removeOne(caster.hand, monsterCard)) { caster.hand.push(card); return false; }
+  state.scartiTesori.push(card);
+  state.pendingDoubleMonster = monsterCard;
+  state.pendingPlayedCards.push({card:card, by:caster.nome});
+  log(state, caster.nome+' gioca '+card.nome+': aggiunge '+monsterCard.nome+' (Livello '+monsterCard.livello+') al combattimento!');
+  return true;
+}
+function playImprevisto5(state, player, card){
+  if(state.phase!=='combat') return false;
+  if(!removeOne(player.hand, card)) return false;
+  state.scartiTesori.push(card);
+  var oldMonster = state.pendingMonster;
+  var oldDouble = state.pendingDoubleMonster;
+  log(state, player.nome+' gioca '+card.nome+': annulla tutti gli effetti giocati finora e scarta '+oldMonster.nome+(oldDouble?(' e '+oldDouble.nome):'')+'.');
+  state.scartiPorta.push(oldMonster);
+  if(oldDouble) state.scartiPorta.push(oldDouble);
+  state.pendingMonster = null; state.pendingDoubleMonster = null;
+  state.pendingSabotaggio = 0; state.pendingAiutoDaAltri = 0;
+  state.pendingPotenzaOverride = null; state.pendingCombatHalvedReward = false;
+  state.pendingAutoBonus = 0; state.pendingForzaPct = 0; state.pendingDebolezzaPct = 0;
+  state.pendingPlayedCards = [];
+  state.lastDoorReveal = null;
+  var activeP = activePlayer(state);
+  var newCard = drawPorta(state);
+  if(!newCard){ state.phase = 'resolved'; return true; }
+  if(newCard.tipo==='mostro'){
+    startCombat(state, newCard);
+  } else if(newCard.tipo==='maledizione'){
+    state.lastDoorReveal = newCard;
+    log(state, activeP.nome+' pesca una carta Porta: '+newCard.nome+'. Effetto immediato!');
+    if(!maybeThreatensCancel(state, activeP, 'maledizione', {effect:newCard.effetto, curseCard:newCard})){
+      applyAtomicEffect(state, activeP, newCard.effetto);
+      state.scartiPorta.push(newCard);
+      state.phase = 'resolved';
+    }
+  } else {
+    activeP.hand.push(newCard);
+    log(state, activeP.nome+' pesca una carta Porta: '+newCard.nome+' (va in mano).');
+    state.phase = 'resolved';
+  }
+  return true;
+}
+function useCharacterPower(state, player){
+  var charDef = CHARACTERS.filter(function(cd){return cd.id===player.charId;})[0];
+  if(!charDef) return false;
+  if(charDef.poterePerPartita){
+    if(player.usedCharPowerThisGame) return false;
+    if(state.phase!=='combat') return false;
+    player.usedCharPowerThisGame = true;
+    state.pendingSabotaggio = 0;
+    log(state, player.nome+' usa il suo potere: annulla ogni Sabotaggio su questo combattimento.');
+    return true;
+  }
+  return false;
+}
+
+window.GAME = {
+  STARTING_HAND_SIZE: STARTING_HAND_SIZE, HAND_LIMIT: HAND_LIMIT, LEVEL_TO_WIN: LEVEL_TO_WIN, BASE_POTENZA: BASE_POTENZA,
+  SLOTS: SLOTS, SLOT_LABELS: SLOT_LABELS, CHARACTERS: CHARACTERS,
+  buildMonsters: buildMonsters, buildMaledizioni: buildMaledizioni, buildBenedizioni: buildBenedizioni,
+  buildClassi: buildClassi, buildEquipaggiamento: buildEquipaggiamento, buildUsoSingolo: buildUsoSingolo,
+  buildAntiMaledizione: buildAntiMaledizione, buildSaliDiLivello: buildSaliDiLivello,
+  fasciaDiLivello: fasciaDiLivello,
+  newGame: newGame, dealStartingHands: dealStartingHands,
+  activePlayer: activePlayer, otherPlayers: otherPlayers,
+  startTurn: startTurn, startCombat: startCombat, resolveCombat: resolveCombat, resolveThreat: resolveThreat,
+  currentCombatPotenza: currentCombatPotenza, currentCombatLivelloMostro: currentCombatLivelloMostro,
+  computeBasePotenza: computeBasePotenza,
+  equipCard: equipCard, equipClass: equipClass, playSaliDiLivello: playSaliDiLivello,
+  playMaledizioneFromHand: playMaledizioneFromHand,
+  playBenedizionePescaDue: playBenedizionePescaDue, playBenedizioneRecuperaEquip: playBenedizioneRecuperaEquip,
+  classeMagoScartaPesca: classeMagoScartaPesca,
+  playAutoCard: playAutoCard, playAiutoCard: playAiutoCard, playSabotaggioCard: playSabotaggioCard,
+  playPozioneForza: playPozioneForza, playPozioneDebolezzaSuAltri: playPozioneDebolezzaSuAltri,
+  playPozioneDebolezzaSuMostro: playPozioneDebolezzaSuMostro,
+  playImprevisto1: playImprevisto1, playImprevisto2: playImprevisto2, playImprevisto3: playImprevisto3,
+  playImprevisto4: playImprevisto4, playImprevisto5: playImprevisto5,
+  useCharacterPower: useCharacterPower,
+  discardRandomToLimit: discardRandomToLimit, endTurn: endTurn,
+  equipValue: equipValue, drawTesoro: drawTesoro, drawPorta: drawPorta
+};
+
+})();
+</script>
+
+<script>
+/* =========================================================================
+   IA — avversari controllati dal computer in modalita' singolo giocatore
+   (e, piu' in generale, per ogni giocatore con controlledBy:'ai').
+   Usa solo funzioni pubbliche di window.GAME: nessun accesso diretto allo
+   stato interno oltre a quello gia' esposto.
+   ========================================================================= */
+(function(){
+"use strict";
+var G = window.GAME;
+
+function aiEquipAll(state, player){
+  player.hand.filter(function(c){return c.tipo==='equipaggiamento';}).slice().forEach(function(c){ G.equipCard(state, player, c); });
+}
+function aiAdoptBestClass(state, player){
+  var best = null;
+  player.hand.filter(function(c){return c.tipo==='classe';}).forEach(function(c){
+    if(!player.classe || (c.livelloClasse||1) > (player.classe.livelloClasse||0)){
+      if(!best || (c.livelloClasse||1) > (best.livelloClasse||1)) best = c;
+    }
+  });
+  if(best) G.equipClass(state, player, best);
+}
+function aiUseClassPower(state, player){
+  if(player.classe && player.classe.scartaPescaQta && player.hand.length>1){
+    G.classeMagoScartaPesca(state, player);
+  }
+}
+function aiPlayLevelUps(state, player){
+  player.hand.filter(function(c){return c.tipo==='saliDiLivello';}).slice().forEach(function(c){
+    if(state.phase==='game-over') return;
+    G.playSaliDiLivello(state, player, c);
+  });
+}
+function aiPlayPescaDue(state, player){
+  player.hand.filter(function(c){return c.tipo==='benedizione' && c.sotto==='pesca_due';}).slice().forEach(function(c){
+    G.playBenedizionePescaDue(state, player, c);
+  });
+}
+function aiMaybeCurseLeader(state, player){
+  var curses = player.hand.filter(function(c){return c.tipo==='maledizione';});
+  if(curses.length===0) return;
+  var targets = G.otherPlayers ? state.players.filter(function(p){return p!==player;}) : [];
+  if(targets.length===0) return;
+  var leader = targets.slice().sort(function(a,b){ return b.livello-a.livello; })[0];
+  curses.forEach(function(c){
+    if(state.phase==='game-over') return;
+    if(state.rng_chance ? state.rng_chance() : Math.random() < 0.45){
+      G.playMaledizioneFromHand(state, player, c, leader);
+    }
+  });
+}
+function aiDecideThreatCancel(t){
+  if(t.kind==='guaio'){
+    if(t.severity>=3) return true; if(t.severity===2) return Math.random()<0.5; return false;
+  } else if(t.kind==='maledizione'){
+    var sev = (t.effect && t.effect.n>=1 && (t.effect.code==='lose_level' || t.effect.code==='discard_all_hand')) ? 3 : 1;
+    return sev>=3 ? true : Math.random()<0.3;
+  }
+  return false;
+}
+function aiResolveThreatForSelf(state, player){
+  if(state.phase!=='threat-pending' || !state.pendingThreat || state.pendingThreat.player!==player.id) return;
+  G.resolveThreat(state, aiDecideThreatCancel(state.pendingThreat));
+}
+// risolve qualunque minaccia pendente usando l'euristica IA, a prescindere da
+// chi sia il giocatore minacciato (usata quando chi deve decidere e' un'IA
+// diversa dal giocatore di turno, es. un'altra IA minacciata da una Maledizione).
+function aiAutoResolveThreat(state){
+  if(state.phase!=='threat-pending' || !state.pendingThreat) return;
+  G.resolveThreat(state, aiDecideThreatCancel(state.pendingThreat));
+}
+function aiTryToWinCombat(state, player){
+  aiEquipAll(state, player);
+  var tries = 0;
+  while(G.currentCombatPotenza(state) < G.currentCombatLivelloMostro(state) && tries<12){
+    var autos = player.hand.filter(function(c){return c.tipo==='usoSingolo'&&c.sotto==='auto';}).sort(function(a,b){return a.bonus-b.bonus;});
+    if(autos.length>0){ G.playAutoCard(state, autos[0]); tries++; continue; }
+    var poz = player.hand.filter(function(c){return c.tipo==='benedizione' && c.sotto==='pozione_forza';});
+    if(poz.length>0){ G.playPozioneForza(state, player, poz[0]); tries++; continue; }
+    var pozDeb = player.hand.filter(function(c){return c.tipo==='benedizione' && c.sotto==='pozione_debolezza';});
+    if(pozDeb.length>0){ G.playPozioneDebolezzaSuMostro(state, player, pozDeb[0]); tries++; continue; }
+    break;
+  }
+  if(G.currentCombatPotenza(state) < G.currentCombatLivelloMostro(state)){
+    var cambia = player.hand.filter(function(c){return c.tipo==='usoSingolo' && c.sotto==='imprevisto3';})[0];
+    if(cambia){ G.playImprevisto3(state, player, cambia); }
+  }
+}
+function aiHandleOwnCombat(state, player){
+  aiTryToWinCombat(state, player);
+  if(state.phase==='combat'){
+    G.resolveCombat(state);
+    if(state.phase==='threat-pending') aiResolveThreatForSelf(state, player);
+  }
+}
+function aiMaybeSabotage(state, saboteur){
+  if(state.phase!=='combat') return;
+  var fighter = G.activePlayer(state);
+  if(fighter===saboteur) return;
+  var sab = saboteur.hand.filter(function(c){return c.tipo==='usoSingolo' && c.sotto==='sabotaggio';}).sort(function(a,b){return a.bonus-b.bonus;});
+  if(sab.length===0) return;
+  var willingness = Math.min(0.85, (fighter.livello/G.LEVEL_TO_WIN) * 0.7 + 0.1);
+  var guard = 0;
+  while(guard<5){
+    guard++;
+    var shortfall = G.currentCombatPotenza(state) - G.currentCombatLivelloMostro(state);
+    if(shortfall < 0) break; // il combattente perderebbe gia'
+    if(Math.random() > willingness) break;
+    var pick = sab.shift();
+    if(!pick) break;
+    G.playSabotaggioCard(state, saboteur, pick);
+  }
+}
+// chiamata subito dopo ogni G.startTurn(): se e' iniziato un combattimento,
+// ogni IA che non sta combattendo decide se sabotare.
+function reactToCombatStart(state){
+  if(state.phase!=='combat') return;
+  state.players.forEach(function(p){
+    if(p.controlledBy==='ai') aiMaybeSabotage(state, p);
+  });
+}
+// esegue l'intero turno di un giocatore IA in una sola chiamata sincrona
+// (usata dai test/simulazioni automatiche; l'interfaccia vera usa invece
+// la macchina a passi definita nello script dell'interfaccia, cosi' da
+// lasciare all'umano la possibilita' di intervenire passo per passo).
+function runFullTurn(state, player){
+  G.startTurn(state);
+  reactToCombatStart(state);
+  if(state.phase==='combat'){
+    aiHandleOwnCombat(state, player);
+  } else if(state.phase==='threat-pending'){
+    aiResolveThreatForSelf(state, player);
+  }
+  if(state.phase==='game-over') return;
+  aiMaybeCurseLeader(state, player);
+  if(state.phase==='threat-pending') aiAutoResolveThreat(state);
+  if(state.phase==='game-over') return;
+  aiEquipAll(state, player);
+  aiAdoptBestClass(state, player);
+  aiUseClassPower(state, player);
+  aiPlayLevelUps(state, player);
+  if(state.phase==='game-over') return;
+  aiPlayPescaDue(state, player);
+  G.discardRandomToLimit(state, player);
+  G.endTurn(state);
+}
+
+window.AI = {
+  reactToCombatStart: reactToCombatStart,
+  runFullTurn: runFullTurn,
+  aiResolveThreatForSelf: aiResolveThreatForSelf,
+  aiAutoResolveThreat: aiAutoResolveThreat,
+  aiTryToWinCombat: aiTryToWinCombat,
+  aiHandleOwnCombat: aiHandleOwnCombat,
+  aiEquipAll: aiEquipAll,
+  aiAdoptBestClass: aiAdoptBestClass,
+  aiUseClassPower: aiUseClassPower,
+  aiPlayLevelUps: aiPlayLevelUps,
+  aiPlayPescaDue: aiPlayPescaDue,
+  aiMaybeCurseLeader: aiMaybeCurseLeader,
+  aiMaybeSabotage: aiMaybeSabotage
+};
+})();
+</script>
+
+<script>
+/* =========================================================================
+   INTERFACCIA: tavolo unico fisso (senza scroll ne' zoom, pensato per
+   telefono in orizzontale), carte disegnate, modalita' pass-and-play o
+   singolo giocatore con IA. I turni degli avversari IA avanzano da soli
+   un passo alla volta, con una pausa fra un passo e l'altro; quando in un
+   passo l'umano ha una carta giocabile per intervenire, compare un popup.
+   ========================================================================= */
+(function(){
+"use strict";
+var G = window.GAME, AI = window.AI;
+var state = null;
+var modal = null;            // { title, choices:[{label,onClick}], cancelLabel?, onCancel? }
+var previewCard = null;      // carta in mano ingrandita al centro (click-to-enlarge)
+var aiTurn = null;           // { player, statusText } mentre un'IA sta giocando il proprio turno
+var AI_STEP_DELAY = 650;
+
+function fanTransform(index, total, maxAngle){
+  maxAngle = maxAngle || 10;
+  if(total<=1) return '';
+  var mid = (total-1)/2;
+  var step = maxAngle/mid;
+  var angle = (index-mid)*step;
+  var lift = Math.round(Math.abs(index-mid)/mid*(maxAngle>8?6:4));
+  return 'rotate('+angle.toFixed(1)+'deg) translateY('+lift+'px)';
+}
+function renderHandBackFan(count, glyph){
+  var fan = el('div',{class:'hand-fan'});
+  var n = Math.min(count, 8);
+  for(var k=0;k<n;k++){
+    var back = cardBack('mini', glyph);
+    back.style.transform = fanTransform(k, n, 8);
+    back.style.zIndex = String(k+1);
+    if(k>0) back.style.marginLeft = '-16px';
+    fan.appendChild(back);
+  }
+  return fan;
+}
+
+var ICONS = {
+  mostro:'👹', maledizione:'💀', benedizione:'✨', classe:'🏵️',
+  equipaggiamento_arma:'⚔️', equipaggiamento_armatura:'🛡️', equipaggiamento_accessorio:'💍',
+  usoSingolo_auto:'💥', usoSingolo_aiuto:'🤝', usoSingolo_sabotaggio:'🎯',
+  usoSingolo_imprevisto1:'🗡️', usoSingolo_imprevisto2:'🙈', usoSingolo_imprevisto3:'🔄',
+  usoSingolo_imprevisto4:'👯', usoSingolo_imprevisto5:'♻️',
+  antiMaledizione:'🛡️', saliDiLivello:'⬆️'
+};
+function iconFor(card){
+  if(card.tipo==='equipaggiamento') return ICONS['equipaggiamento_'+card.slot];
+  if(card.tipo==='usoSingolo') return ICONS['usoSingolo_'+card.sotto] || '🃏';
+  return ICONS[card.tipo] || '🃏';
+}
+function effectTextOf(card){
+  if(card.tipo==='maledizione') return card.effetto.label;
+  return card.effetto || '';
+}
+function metaTextOf(card){
+  if(card.tipo==='equipaggiamento') return card.rarita+' · '+G.SLOT_LABELS[card.slot]+' +'+card.bonus;
+  if(card.tipo==='mostro') return 'Livello '+card.livello;
+  if(card.tipo==='classe') return 'Classe · Liv.'+(card.livelloClasse||1);
+  if(card.tipo==='usoSingolo') return {auto:'Scatto', aiuto:'Aiuto', sabotaggio:'Sabotaggio', imprevisto1:'Imprevisto', imprevisto2:'Imprevisto', imprevisto3:'Imprevisto', imprevisto4:'Imprevisto', imprevisto5:'Imprevisto'}[card.sotto] || '';
+  return '';
+}
+
+function el(tag, attrs, children){
+  var e = document.createElement(tag);
+  attrs = attrs||{};
+  Object.keys(attrs).forEach(function(k){
+    if(k==='class') e.className = attrs[k];
+    else if(k==='html') e.innerHTML = attrs[k];
+    else if(k.indexOf('on')===0) e.addEventListener(k.slice(2), attrs[k]);
+    else e.setAttribute(k, attrs[k]);
+  });
+  (children||[]).forEach(function(c){ if(c) e.appendChild(typeof c==='string'?document.createTextNode(c):c); });
+  return e;
+}
+
+function cardFace(card, size){
+  var attrs = {class:'cardface cf-'+card.tipo+' size-'+size};
+  if(size==='hand'){
+    attrs.onclick = function(e){ e.stopPropagation(); if(modal) return; previewCard = card; render(); };
+  }
+  return el('div', attrs,[
+    el('div',{class:'cf-title'},[card.nome]),
+    el('div',{class:'cf-icon'},[iconFor(card)]),
+    size!=='mini' ? el('div',{class:'cf-meta'},[metaTextOf(card)]) : null,
+    size!=='mini' ? el('div',{class:'cf-effect'},[effectTextOf(card)]) : null
+  ]);
+}
+function renderCardPreview(){
+  var card = previewCard;
+  var bg = el('div',{class:'modal-bg', onclick:function(e){ if(e.target===bg){ previewCard=null; render(); } }});
+  var box = el('div',{class:'card-preview-box'},[
+    cardFace(card,'preview')
+  ]);
+  box.appendChild(el('button',{class:'small', onclick:function(){ previewCard=null; render(); }},['Chiudi']));
+  bg.appendChild(box);
+  return bg;
+}
+function cardBack(size, glyph){
+  return el('div',{class:'cardface back size-'+size},[el('div',{class:'cf-back-icon'},[glyph||'❖'])]);
+}
+function emptySlot(size, label){
+  return el('div',{class:'cardface empty-slot size-'+size},[el('div',{class:'cf-meta'},[label])]);
+}
+
+function trySave(){ try{ localStorage.setItem('congrega-save-v2', JSON.stringify(serialize(state))); }catch(e){} }
+function tryLoad(){ try{ var raw = localStorage.getItem('congrega-save-v2'); if(!raw) return null; return deserialize(JSON.parse(raw)); }catch(e){ return null; } }
+
+function allCardsById(){
+  if(allCardsById._cache) return allCardsById._cache;
+  var all = [].concat(G.buildMonsters(), G.buildMaledizioni(), G.buildBenedizioni(), G.buildClassi(),
+    G.buildEquipaggiamento(), G.buildUsoSingolo(), G.buildAntiMaledizione(), G.buildSaliDiLivello());
+  var map = {}; all.forEach(function(c){ map[c.id]=c; });
+  allCardsById._cache = map;
+  return map;
+}
+function serialize(s){
+  if(!s) return null;
+  function ids(arr){ return arr.map(function(c){return c.id;}); }
+  return {
+    seed: s.seed, turnNumber:s.turnNumber, currentPlayerIndex:s.currentPlayerIndex, phase:s.phase,
+    mazzoPorta: ids(s.mazzoPorta), scartiPorta: ids(s.scartiPorta),
+    mazzoTesori: ids(s.mazzoTesori), scartiTesori: ids(s.scartiTesori),
+    pendingMonster: s.pendingMonster ? s.pendingMonster.id : null,
+    pendingDoubleMonster: s.pendingDoubleMonster ? s.pendingDoubleMonster.id : null,
+    lastDoorReveal: s.lastDoorReveal ? s.lastDoorReveal.id : null,
+    pendingSabotaggio:s.pendingSabotaggio, pendingAiutoDaAltri:s.pendingAiutoDaAltri,
+    pendingPotenzaOverride:s.pendingPotenzaOverride, pendingCombatHalvedReward:s.pendingCombatHalvedReward,
+    pendingAutoBonus:s.pendingAutoBonus, pendingForzaPct:s.pendingForzaPct, pendingDebolezzaPct:s.pendingDebolezzaPct,
+    pendingPlayedCards: (s.pendingPlayedCards||[]).map(function(pc){ return {id:pc.card.id, by:pc.by}; }),
+    pendingThreat: s.pendingThreat ? JSON.parse(JSON.stringify(s.pendingThreat, function(k,v){ return k==='curseCard' ? (v?v.id:null) : v; })) : null,
+    winner: s.winner ? s.winner.id : null,
+    log: s.log,
+    players: s.players.map(function(p){
+      return {
+        id:p.id, charId:p.charId, nome:p.nome, giocatore:p.giocatore, livello:p.livello, controlledBy:p.controlledBy,
+        hand: ids(p.hand),
+        equip:{arma:p.equip.arma?p.equip.arma.id:null, armatura:p.equip.armatura?p.equip.armatura.id:null, accessorio:p.equip.accessorio?p.equip.accessorio.id:null},
+        classe: p.classe?p.classe.id:null,
+        potenzaPenalty:p.potenzaPenalty, potenzaPenaltyScadeAlTurno:p.potenzaPenaltyScadeAlTurno,
+        noHelpNextCombat:p.noHelpNextCombat, skipNextDoorDraw:p.skipNextDoorDraw,
+        usedCharPowerThisGame:p.usedCharPowerThisGame, usedCharPowerThisTurn:p.usedCharPowerThisTurn, usedClassPowerThisTurn:p.usedClassPowerThisTurn
+      };
+    })
+  };
+}
+function deserialize(d){
+  if(!d) return null;
+  var byId = allCardsById();
+  function cards(arr){ return arr.map(function(id){return byId[id];}).filter(Boolean); }
+  function makeRngLocal(seed){ var s=seed>>>0||123456789; return function(){ s^=s<<13; s^=s>>>17; s^=s<<5; s>>>=0; return s/4294967296; }; }
+  var s = {
+    rng: makeRngLocal((d.seed||1)+d.turnNumber*7919+d.currentPlayerIndex*104729), seed:d.seed,
+    mazzoPorta: cards(d.mazzoPorta), scartiPorta: cards(d.scartiPorta),
+    mazzoTesori: cards(d.mazzoTesori), scartiTesori: cards(d.scartiTesori),
+    turnNumber:d.turnNumber, currentPlayerIndex:d.currentPlayerIndex, phase:d.phase,
+    pendingMonster: d.pendingMonster?byId[d.pendingMonster]:null,
+    pendingDoubleMonster: d.pendingDoubleMonster?byId[d.pendingDoubleMonster]:null,
+    lastDoorReveal: d.lastDoorReveal?byId[d.lastDoorReveal]:null,
+    pendingSabotaggio:d.pendingSabotaggio||0, pendingAiutoDaAltri:d.pendingAiutoDaAltri||0,
+    pendingPotenzaOverride:d.pendingPotenzaOverride||null, pendingCombatHalvedReward:!!d.pendingCombatHalvedReward,
+    pendingAutoBonus:d.pendingAutoBonus||0, pendingForzaPct:d.pendingForzaPct||0, pendingDebolezzaPct:d.pendingDebolezzaPct||0,
+    pendingPlayedCards: (d.pendingPlayedCards||[]).map(function(pc){ return {card:byId[pc.id], by:pc.by}; }).filter(function(x){return x.card;}),
+    pendingThreat: d.pendingThreat ? Object.assign({}, d.pendingThreat, {curseCard: d.pendingThreat.curseCardId?byId[d.pendingThreat.curseCardId]:null}) : null,
+    log: d.log||[], winner:null,
+    players: d.players.map(function(p){
+      return {
+        id:p.id, charId:p.charId, nome:p.nome, giocatore:p.giocatore, livello:p.livello, controlledBy:p.controlledBy||'human',
+        hand: cards(p.hand),
+        equip:{arma:p.equip.arma?byId[p.equip.arma]:null, armatura:p.equip.armatura?byId[p.equip.armatura]:null, accessorio:p.equip.accessorio?byId[p.equip.accessorio]:null},
+        classe: p.classe?byId[p.classe]:null,
+        potenzaPenalty:p.potenzaPenalty, potenzaPenaltyScadeAlTurno:p.potenzaPenaltyScadeAlTurno,
+        noHelpNextCombat:!!p.noHelpNextCombat, skipNextDoorDraw:!!p.skipNextDoorDraw,
+        usedCharPowerThisGame:!!p.usedCharPowerThisGame, usedCharPowerThisTurn:!!p.usedCharPowerThisTurn, usedClassPowerThisTurn:!!p.usedClassPowerThisTurn
+      };
+    })
+  };
+  if(d.winner) s.winner = s.players.filter(function(p){return p.id===d.winner;})[0] || null;
+  return s;
+}
+
+function startNewGame(controlMap){
+  state = G.newGame(Date.now(), controlMap);
+  G.dealStartingHands(state);
+  aiTurn = null;
+  render();
+  trySave();
+  maybeStartAiTurn();
+}
+
+// ---------------------------------------------------------------------
+// MACCHINA A PASSI PER I TURNI DELLE IA
+// ---------------------------------------------------------------------
+function scheduleAiStep(fn, delay){ setTimeout(fn, delay==null?AI_STEP_DELAY:delay); }
+
+function maybeStartAiTurn(){
+  if(!state || state.phase!=='turn-start' || aiTurn) return;
+  var p = G.activePlayer(state);
+  if(p.controlledBy==='ai'){
+    aiTurn = { player: p, statusText: p.nome+' (IA) sta per giocare...' };
+    render();
+    scheduleAiStep(aiStep_drawDoor);
+  }
+}
+
+function humanInterveneOptionsForAiCombat(){
+  var fighter = G.activePlayer(state);
+  var opts = [];
+  state.players.forEach(function(p){
+    if(p===fighter || p.controlledBy==='ai') return;
+    p.hand.slice().forEach(function(c){
+      if(c.tipo==='usoSingolo' && c.sotto==='aiuto' && !fighter.noHelpNextCombat){
+        opts.push({ label:'Aiuta con '+c.nome+' (+'+c.bonus+' Potenza a '+fighter.nome+')', run:function(){ G.playAiutoCard(state, p, c); } });
+      } else if(c.tipo==='usoSingolo' && c.sotto==='sabotaggio'){
+        opts.push({ label:'Sabota con '+c.nome+' (Mostro +'+c.bonus+')', run:function(){ G.playSabotaggioCard(state, p, c); } });
+      } else if(c.tipo==='benedizione' && c.sotto==='pozione_debolezza'){
+        opts.push({ label:'Gioca '+c.nome+' contro '+fighter.nome+' (-50% Potenza)', run:function(){ G.playPozioneDebolezzaSuAltri(state, p, c); } });
+      } else if(c.tipo==='usoSingolo' && c.sotto==='imprevisto3'){
+        opts.push({ label:'Gioca '+c.nome+': cambia il Mostro di '+fighter.nome, run:function(){ G.playImprevisto3(state, p, c); } });
+      } else if(c.tipo==='usoSingolo' && c.sotto==='imprevisto5'){
+        opts.push({ label:'Gioca '+c.nome+': azzera il combattimento di '+fighter.nome, run:function(){ G.playImprevisto5(state, p, c); } });
+      } else if(c.tipo==='usoSingolo' && c.sotto==='imprevisto4'){
+        var myMonsters = p.hand.filter(function(mc){return mc.tipo==='mostro';});
+        if(myMonsters.length>0){
+          opts.push({ label:'Gioca '+c.nome+': aggiungi un Mostro al combattimento di '+fighter.nome, run:function(){ G.playImprevisto4(state, p, c, myMonsters[0]); } });
+        }
+      }
+    });
+  });
+  return opts;
+}
+
+function offerCombatIntervene(){
+  if(!aiTurn || state.phase!=='combat'){ scheduleAiStep(aiStep_resolveAiCombat, 0); return; }
+  var fighter = G.activePlayer(state);
+  var opts = humanInterveneOptionsForAiCombat();
+  if(opts.length===0){
+    aiTurn.statusText = fighter.nome+' (IA) sta per affrontare '+state.pendingMonster.nome+'...';
+    render();
+    scheduleAiStep(aiStep_resolveAiCombat);
+    return;
+  }
+  aiTurn.statusText = fighter.nome+' (IA) sta affrontando '+state.pendingMonster.nome+'.';
+  modal = {
+    title: 'Vuoi intervenire nel combattimento di '+fighter.nome+'?',
+    cancelLabel: 'Non intervenire',
+    choices: opts.map(function(o){ return { label:o.label, onClick:function(){ o.run(); modal=null; render(); trySave(); offerCombatIntervene(); } }; }),
+    onCancel: function(){ scheduleAiStep(aiStep_resolveAiCombat); }
+  };
+  render();
+}
+
+function offerThreatCancelOrAuto(nextStepFn){
+  var t = state.pendingThreat;
+  if(!t){ nextStepFn(); return; }
+  var threatened = state.players.filter(function(p){return p.id===t.player;})[0];
+  var ownerId = t.cancelOwnerId || t.player;
+  var owner = state.players.filter(function(p){return p.id===ownerId;})[0];
+  if(owner && owner.controlledBy!=='ai'){
+    var card = owner.hand.filter(function(c){return c.id===t.cancelCardId;})[0];
+    var kindLabel = t.kind==='guaio' ? 'un Guaio' : 'una Maledizione';
+    if(aiTurn) aiTurn.statusText = threatened.nome+' ha subito '+kindLabel+'...';
+    modal = {
+      title: threatened.nome+' ha subito '+kindLabel+'. Vuoi annullarlo'+(owner!==threatened?' con la carta di '+owner.nome:'')+'?',
+      cancelLabel: 'Non fare nulla',
+      choices: card ? [{ label:'Gioca '+card.nome, onClick:function(){ modal=null; G.resolveThreat(state, true); render(); trySave(); nextStepFn(); } }] : [],
+      onCancel: function(){ G.resolveThreat(state, false); render(); trySave(); nextStepFn(); }
+    };
+    render();
+  } else {
+    AI.aiAutoResolveThreat(state);
+    render(); trySave();
+    nextStepFn();
+  }
+}
+
+function aiStep_drawDoor(){
+  if(!aiTurn) return;
+  var player = aiTurn.player;
+  aiTurn.statusText = player.nome+' (IA) apre il Mazzo Porta...';
+  G.startTurn(state);
+  AI.reactToCombatStart(state);
+  render(); trySave();
+  if(state.phase==='game-over'){ aiTurn=null; return; }
+  if(state.phase==='combat'){
+    scheduleAiStep(offerCombatIntervene);
+  } else if(state.phase==='threat-pending'){
+    offerThreatCancelOrAuto(function(){ scheduleAiStep(aiStep_afterDoor); });
+  } else {
+    scheduleAiStep(aiStep_afterDoor);
+  }
+}
+
+function aiStep_resolveAiCombat(){
+  if(!aiTurn) return;
+  var player = aiTurn.player;
+  if(state.phase!=='combat'){ scheduleAiStep(aiStep_afterDoor, 0); return; }
+  AI.aiTryToWinCombat(state, player);
+  render(); trySave();
+  if(state.phase==='combat'){
+    G.resolveCombat(state);
+    render(); trySave();
+  }
+  if(state.phase==='game-over'){ aiTurn=null; return; }
+  if(state.phase==='threat-pending'){
+    offerThreatCancelOrAuto(function(){ scheduleAiStep(aiStep_afterDoor); });
+  } else {
+    scheduleAiStep(aiStep_afterDoor);
+  }
+}
+
+function aiStep_afterDoor(){
+  if(!aiTurn) return;
+  var player = aiTurn.player;
+  if(state.phase==='game-over'){ aiTurn=null; return; }
+  aiTurn.statusText = player.nome+' (IA) valuta le sue mosse...';
+  AI.aiMaybeCurseLeader(state, player);
+  render(); trySave();
+  if(state.phase==='game-over'){ aiTurn=null; return; }
+  if(state.phase==='threat-pending'){
+    offerThreatCancelOrAuto(function(){ scheduleAiStep(aiStep_finishTurn); });
+  } else {
+    scheduleAiStep(aiStep_finishTurn);
+  }
+}
+
+function aiStep_finishTurn(){
+  if(!aiTurn) return;
+  var player = aiTurn.player;
+  if(state.phase==='game-over'){ aiTurn=null; return; }
+  aiTurn.statusText = player.nome+' (IA) conclude il turno...';
+  AI.aiEquipAll(state, player);
+  AI.aiAdoptBestClass(state, player);
+  AI.aiUseClassPower(state, player);
+  AI.aiPlayLevelUps(state, player);
+  render(); trySave();
+  if(state.phase==='game-over'){ aiTurn=null; return; }
+  AI.aiPlayPescaDue(state, player);
+  G.discardRandomToLimit(state, player);
+  G.endTurn(state);
+  aiTurn = null;
+  render(); trySave();
+  scheduleAiStep(maybeStartAiTurn);
+}
+
+// ---------------------------------------------------------------------
+// RENDER
+// ---------------------------------------------------------------------
+function render(){
+  var app = document.getElementById('app');
+  app.innerHTML = '';
+  app.appendChild(el('button',{class:'gear-btn', title:'Impostazioni', onclick:openSettings},['⚙']));
+
+  if(!state){
+    app.appendChild(el('div',{class:'start-wrap'},[renderStartScreen()]));
+    if(modal) app.appendChild(renderModal());
+    return;
+  }
+
+  app.appendChild(renderBoard());
+
+  if(modal) app.appendChild(renderModal());
+  else if(previewCard) app.appendChild(renderCardPreview());
+}
+
+function openSettings(){
+  modal = {
+    title: 'Impostazioni',
+    cancelLabel: 'Chiudi',
+    choices: state ? [
+      { label:'Ricomincia partita', onClick:function(){
+        modal=null; aiTurn=null; state=null;
+        try{ localStorage.removeItem('congrega-save-v2'); }catch(e){}
+        render();
+      } }
+    ] : []
+  };
+  render();
+}
+
+function renderStartScreen(){
+  var p = el('div',{class:'panel'},[
+    el('div',{class:'start-title'},['La Congrega degli Sticker']),
+    el('div',{class:'mode-pick'},[
+      el('div',{class:'mode-card'},[
+        el('h3',{},['Pass-and-play']),
+        el('p',{},['In 3 sullo stesso schermo: Ubaldo, Manolo e Coniglio Cattivo giocati tutti da persone, passandovi il dispositivo a turno.']),
+        el('button',{class:'primary', onclick:function(){ startNewGame({0:'human',1:'human',2:'human'}); }},['Gioca in 3'])
+      ]),
+      el('div',{class:'mode-card'},[
+        el('h3',{},['Singolo giocatore']),
+        el('p',{},['Scegli il tuo personaggio: gli altri due saranno controllati dal computer.']),
+        el('div',{class:'char-pick'}, G.CHARACTERS.map(function(c, idx){
+          return el('button',{onclick:function(){
+            var map = {}; G.CHARACTERS.forEach(function(cc,i){ map[i] = i===idx ? 'human' : 'ai'; });
+            startNewGame(map);
+          }},[c.nome]);
+        }))
+      ])
+    ])
+  ]);
+  return p;
+}
+
+function controlledLabel(p){ return p.controlledBy==='ai' ? el('span',{class:'tag ai'},['IA']) : null; }
+
+function potenzaOf(p){ return G.computeBasePotenza(state, p, {monsterLivello: state.pendingMonster?state.pendingMonster.livello:0}); }
+
+function getBoardLayout(){
+  var humans = state.players.filter(function(p){ return p.controlledBy!=='ai'; });
+  var bottom = humans.length===1 ? humans[0] : G.activePlayer(state);
+  var others = state.players.filter(function(p){ return p!==bottom; });
+  return { bottom: bottom, left: others[0], right: others[1] };
+}
+
+function campoRow(p){
+  return G.SLOTS.map(function(s){
+    return p.equip[s] ? cardFace(p.equip[s],'mini') : emptySlot('mini', G.SLOT_LABELS[s]);
+  }).concat([ p.classe ? cardFace(p.classe,'mini') : emptySlot('mini','Classe') ]);
+}
+
+function renderOpponentCorner(p, side){
+  var isActive = p===G.activePlayer(state) && state.phase!=='game-over';
+  var corner = el('div',{class:'board-corner'+(side==='right'?' right':'')});
+  corner.appendChild(el('div',{class:'corner-name'},[
+    p.nome, el('span',{class:'who'},[' ('+p.giocatore+')']),
+    isActive?el('span',{class:'tag turn'},['TURNO']):null, controlledLabel(p)
+  ]));
+  corner.appendChild(el('div',{class:'corner-stat'},['Liv.'+p.livello+'/'+G.LEVEL_TO_WIN+' · Pot.'+potenzaOf(p)+' · '+p.hand.length+' carte']));
+  corner.appendChild(renderHandBackFan(p.hand.length, '🃏'));
+  corner.appendChild(el('div',{class:'campo-box'+(side==='right'?' right':'')}, campoRow(p)));
+  return corner;
+}
+
+function renderCenterDecks(){
+  var wrap = el('div',{class:'board-center'});
+  if(state.phase==='combat' && state.pendingMonster){
+    var reveal = el('div',{class:'board-reveal'});
+    reveal.appendChild(cardFace(state.pendingMonster,'big'));
+    if(state.pendingDoubleMonster) reveal.appendChild(cardFace(state.pendingDoubleMonster,'mini'));
+    wrap.appendChild(reveal);
+  } else if(state.lastDoorReveal){
+    var reveal2 = el('div',{class:'board-reveal'});
+    reveal2.appendChild(el('div',{class:'reveal-label'},['Appena pescata — la vedono tutti']));
+    reveal2.appendChild(cardFace(state.lastDoorReveal,'big'));
+    wrap.appendChild(reveal2);
+  } else {
+    var decks = el('div',{class:'board-decks'});
+    decks.appendChild(el('div',{class:'deck-cluster'},[
+      el('div',{class:'deck-label'},['Porta']),
+      el('div',{class:'pair'},[
+        state.mazzoPorta.length>0 ? cardBack('mini','🚪') : emptySlot('mini','vuoto'),
+        state.scartiPorta.length>0 ? cardFace(state.scartiPorta[state.scartiPorta.length-1],'mini') : emptySlot('mini','-')
+      ]),
+      el('div',{class:'deck-label'},[state.mazzoPorta.length+' · '+state.scartiPorta.length])
+    ]));
+    decks.appendChild(el('div',{class:'deck-cluster'},[
+      el('div',{class:'deck-label'},['Tesori']),
+      el('div',{class:'pair'},[
+        state.mazzoTesori.length>0 ? cardBack('mini','💎') : emptySlot('mini','vuoto'),
+        state.scartiTesori.length>0 ? cardFace(state.scartiTesori[state.scartiTesori.length-1],'mini') : emptySlot('mini','-')
+      ]),
+      el('div',{class:'deck-label'},[state.mazzoTesori.length+' · '+state.scartiTesori.length])
+    ]));
+    wrap.appendChild(decks);
+  }
+  if(state.phase==='combat' && state.pendingPlayedCards.length>0){
+    var pr = el('div',{class:'played-row'});
+    state.pendingPlayedCards.forEach(function(pc){ pr.appendChild(cardFace(pc.card,'mini')); });
+    wrap.appendChild(pr);
+  }
+  wrap.appendChild(renderPhaseControls());
+  return wrap;
+}
+
+function renderBoard(){
+  var layout = getBoardLayout();
+  var board = el('div',{class:'table-board'});
+
+  board.appendChild(renderOpponentCorner(layout.left, 'left'));
+  board.appendChild(renderCenterDecks());
+  board.appendChild(renderOpponentCorner(layout.right, 'right'));
+
+  var p = layout.bottom;
+  var isActive = p===G.activePlayer(state) && state.phase!=='game-over';
+  var bottomRow = el('div',{class:'bottom-row'});
+  bottomRow.appendChild(el('div',{class:'bottom-label'},[
+    el('b',{},[p.nome]), ' ', el('span',{class:'who'},['Liv.'+p.livello+'/'+G.LEVEL_TO_WIN+' · Pot.'+potenzaOf(p)]),
+    isActive?el('span',{class:'tag turn', style:'margin-left:4px;'},['TURNO']):null
+  ]));
+  bottomRow.appendChild(el('div',{class:'bottom-campo'}, campoRow(p)));
+
+  var handWrap = el('div',{class:'bottom-hand-area'});
+  if(p.controlledBy==='ai'){
+    handWrap.appendChild(renderHandBackFan(p.hand.length, '🃏'));
+  } else {
+    var fan3 = el('div',{class:'hand-fan'});
+    var totalHand = p.hand.length;
+    p.hand.forEach(function(card, idx){
+      var wrap = handCardWithAction(p, card);
+      wrap.style.transform = fanTransform(idx, totalHand, 6);
+      wrap.style.zIndex = String(idx+1);
+      if(idx>0) wrap.style.marginLeft = '-20px';
+      fan3.appendChild(wrap);
+    });
+    handWrap.appendChild(fan3);
+  }
+  bottomRow.appendChild(handWrap);
+  board.appendChild(bottomRow);
+
+  return board;
+}
+
+function handCardWithAction(player, card){
+  var action = null, label = null;
+  var isActive = player===G.activePlayer(state);
+  if(state.phase==='combat' && isActive){
+    if(card.tipo==='equipaggiamento'){ label='Equip.'; action=function(){ G.equipCard(state, player, card); render(); trySave(); }; }
+    else if(card.tipo==='usoSingolo' && card.sotto==='auto'){ label='Gioca'; action=function(){ G.playAutoCard(state, card); render(); trySave(); }; }
+    else if(card.tipo==='benedizione' && card.sotto==='pozione_forza'){ label='Gioca'; action=function(){ G.playPozioneForza(state, player, card); render(); trySave(); }; }
+    else if(card.tipo==='benedizione' && card.sotto==='pozione_debolezza'){ label='Sul Mostro'; action=function(){ G.playPozioneDebolezzaSuMostro(state, player, card); render(); trySave(); }; }
+  } else if(state.phase==='combat' && !isActive){
+    if(card.tipo==='usoSingolo' && card.sotto==='aiuto'){ label='Aiuta'; action=function(){ G.playAiutoCard(state, player, card); render(); trySave(); }; }
+    else if(card.tipo==='usoSingolo' && card.sotto==='sabotaggio'){ label='Sabota'; action=function(){ G.playSabotaggioCard(state, player, card); render(); trySave(); }; }
+    else if(card.tipo==='benedizione' && card.sotto==='pozione_debolezza'){ label='Contro il turno'; action=function(){ G.playPozioneDebolezzaSuAltri(state, player, card); render(); trySave(); }; }
+    else if(card.tipo==='usoSingolo' && card.sotto==='imprevisto4'){ label='Doppio Mostro'; action=function(){ openImprevisto4Modal(player, card); }; }
+  } else if(state.phase==='turn-start' || state.phase==='resolved'){
+    if(card.tipo==='equipaggiamento'){ label='Equip.'; action=function(){ G.equipCard(state, player, card); render(); trySave(); }; }
+    else if(card.tipo==='classe'){ label='Adotta'; action=function(){ G.equipClass(state, player, card); render(); trySave(); }; }
+    else if(card.tipo==='saliDiLivello'){ label='Gioca'; action=function(){ G.playSaliDiLivello(state, player, card); render(); trySave(); }; }
+    else if(card.tipo==='maledizione'){ label='Gioca contro...'; action=function(){ openTargetModal(player, card); }; }
+    else if(card.tipo==='benedizione' && card.sotto==='pesca_due'){ label='Gioca'; action=function(){ G.playBenedizionePescaDue(state, player, card); render(); trySave(); }; }
+    else if(card.tipo==='benedizione' && card.sotto==='recupera_equip'){ label='Gioca'; action=function(){ openRecuperaEquipModal(player, card); }; }
+    else if(card.tipo==='usoSingolo' && card.sotto==='imprevisto1'){ label='Gioca contro...'; action=function(){ openImprevisto1Modal(player, card); }; }
+    else if(card.tipo==='usoSingolo' && card.sotto==='imprevisto2'){ label='Gioca contro...'; action=function(){ openImprevisto2Modal(player, card); }; }
+  }
+  if(!action && state.phase==='combat' && card.tipo==='usoSingolo' && card.sotto==='imprevisto3'){ label='Cambia Mostro'; action=function(){ G.playImprevisto3(state, player, card); render(); trySave(); }; }
+  if(!action && state.phase==='combat' && card.tipo==='usoSingolo' && card.sotto==='imprevisto5'){ label='Reset Combattimento'; action=function(){ G.playImprevisto5(state, player, card); render(); trySave(); }; }
+  var wrap = el('div',{class:'card-with-action'},[cardFace(card,'hand')]);
+  if(action) wrap.appendChild(el('button',{class:'small', onclick:action},[label]));
+  return wrap;
+}
+
+function renderPhaseControls(){
+  if(aiTurn){
+    return el('div',{class:'center-controls'},[
+      el('div',{class:'status-line'},[aiTurn.statusText||'...'])
+    ]);
+  }
+  if(state.phase==='game-over') return renderGameOver();
+  if(state.phase==='turn-start') return renderTurnStartHuman();
+  if(state.phase==='combat') return renderCombatControlsHuman();
+  if(state.phase==='threat-pending') return renderThreatHuman();
+  if(state.phase==='resolved') return renderResolvedHuman();
+  return el('div',{class:'center-controls'});
+}
+
+function renderTurnStartHuman(){
+  var player = G.activePlayer(state);
+  return el('div',{class:'center-controls'},[
+    el('h2',{},['Turno di '+player.nome]),
+    el('button',{class:'primary small', onclick:function(){ G.startTurn(state); AI.reactToCombatStart(state); render(); trySave(); }},['Pesca dal Mazzo Porta'])
+  ]);
+}
+
+function renderResolvedHuman(){
+  var player = G.activePlayer(state);
+  var over = player.hand.length > G.HAND_LIMIT;
+  return el('div',{class:'center-controls'},[
+    over ? el('div',{class:'status-line'},['Hai '+player.hand.length+' carte (limite '+G.HAND_LIMIT+'). Gioca ancora qualcosa o scarta.']) : null,
+    el('div',{class:'btn-row'},[
+      over ? el('button',{class:'danger small', onclick:function(){ G.discardRandomToLimit(state, player); render(); trySave(); }},['Scarta a caso']) : null,
+      !over ? el('button',{class:'primary small', onclick:function(){ G.endTurn(state); render(); trySave(); maybeStartAiTurn(); }},['Fine turno →']) : null
+    ])
+  ]);
+}
+
+function renderThreatHuman(){
+  var t = state.pendingThreat;
+  var player = state.players.filter(function(p){return p.id===t.player;})[0];
+  var titolo = t.kind==='guaio' ? 'Hai subito un Guaio' : 'Hai subito una Maledizione';
+  var ownerId = t.cancelOwnerId || t.player;
+  var owner = state.players.filter(function(p){return p.id===ownerId;})[0];
+  var cancelCard = owner.hand.filter(function(c){return c.id===t.cancelCardId;})[0];
+  var ownerNote = (ownerId!==player.id && cancelCard) ? (' (di '+owner.nome+')') : '';
+  return el('div',{class:'center-controls'},[
+    el('h2',{},[titolo]),
+    el('div',{class:'status-line'},[player.nome+' puo’ giocare '+(cancelCard?cancelCard.nome+ownerNote:'una carta')+' per annullarlo, oppure subirlo.']),
+    el('div',{class:'btn-row'},[
+      el('button',{class:'primary small', onclick:function(){ G.resolveThreat(state, true); render(); trySave(); }},['Annulla']),
+      el('button',{class:'danger small', onclick:function(){ G.resolveThreat(state, false); render(); trySave(); }},['Subisci'])
+    ])
+  ]);
+}
+
+function renderCombatControlsHuman(){
+  var player = G.activePlayer(state);
+  var potenza = G.currentCombatPotenza(state);
+  var livelloEff = G.currentCombatLivelloMostro(state);
+  var vincerebbe = potenza>=livelloEff;
+
+  return el('div',{class:'center-controls'},[
+    el('div',{class:'power-compare'},[
+      el('div',{},[el('div',{class:'num mine'},[String(potenza)]), el('div',{class:'label'},['Potenza'])]),
+      el('div',{class:'vs'},['VS']),
+      el('div',{},[el('div',{class:'num theirs'},[String(livelloEff)]), el('div',{class:'label'},['Mostro'])])
+    ]),
+    el('div',{class:'status-line', style:'color:'+(vincerebbe?'#8fe0a8':'#f0a0a0')+';font-weight:600;'},[vincerebbe ? 'Vinceresti.' : 'Perderesti.']),
+    el('div',{class:'btn-row'},[el('button',{class:'primary small', onclick:function(){ G.resolveCombat(state); render(); trySave(); }},['Risolvi Combattimento'])])
+  ]);
+}
+
+function renderGameOver(){
+  return el('div',{class:'center-controls'},[
+    el('h2',{},['Partita finita']),
+    el('div',{class:'status-line', style:'font-size:13px;color:var(--accent);font-family:var(--font-display);'},[state.winner.nome+' ha vinto raggiungendo Livello '+G.LEVEL_TO_WIN+'!']),
+    el('button',{class:'primary small', onclick:function(){ state=null; aiTurn=null; render(); try{localStorage.removeItem('congrega-save-v2');}catch(e){} }},['Gioca ancora'])
+  ]);
+}
+
+function openTargetModal(caster, card){
+  modal = { title:'Contro chi giochi '+card.nome+'?', choices: state.players.filter(function(p){return p!==caster;}).map(function(t){
+    return {label:t.nome, onClick:function(){ G.playMaledizioneFromHand(state, caster, card, t); modal=null; render(); trySave(); }};
+  })};
+  render();
+}
+function openImprevisto1Modal(caster, card){
+  var targets = state.players.filter(function(p){return p!==caster;});
+  modal = { title:'Contro chi giochi '+card.nome+'?', choices: targets.map(function(t){
+    return {label:t.nome, onClick:function(){ openImprevisto1SlotModal(caster, card, t); }};
+  })};
+  render();
+}
+function openImprevisto1SlotModal(caster, card, target){
+  var owned = G.SLOTS.filter(function(s){ return target.equip[s]; });
+  if(owned.length===0){ G.playImprevisto1(state, caster, card, target, null); modal=null; render(); trySave(); return; }
+  modal = { title:'Quale oggetto di '+target.nome+' fai scartare?', choices: owned.map(function(s){
+    return {label: target.equip[s].nome+' ('+G.SLOT_LABELS[s]+')', onClick:function(){ G.playImprevisto1(state, caster, card, target, s); modal=null; render(); trySave(); }};
+  })};
+  render();
+}
+function openImprevisto2Modal(caster, card){
+  var targets = state.players.filter(function(p){return p!==caster;});
+  modal = { title:'Contro chi giochi '+card.nome+'?', choices: targets.map(function(t){
+    return {label:t.nome, onClick:function(){ G.playImprevisto2(state, caster, card, t); modal=null; render(); trySave(); }};
+  })};
+  render();
+}
+function openImprevisto4Modal(caster, card){
+  var monsters = caster.hand.filter(function(c){return c.tipo==='mostro';});
+  if(monsters.length===0){ modal={title:'Nessun Mostro in mano', choices:[{label:'OK', onClick:function(){modal=null; render();}}]}; render(); return; }
+  modal = { title:'Quale Mostro aggiungi al combattimento?', choices: monsters.map(function(m){
+    return {label:m.nome+' (Livello '+m.livello+')', onClick:function(){ G.playImprevisto4(state, caster, card, m); modal=null; render(); trySave(); }};
+  })};
+  render();
+}
+function openRecuperaEquipModal(player, card){
+  var options = state.scartiTesori.filter(function(c){return c.tipo==='equipaggiamento';});
+  if(options.length===0){ modal={title:'Nessun Equipaggiamento negli scarti', choices:[{label:'OK', onClick:function(){modal=null; render();}}]}; render(); return; }
+  modal = { title:'Quale Equipaggiamento recuperi?', choices: options.map(function(c){
+    return {label:c.nome+' (+'+c.bonus+')', onClick:function(){ G.playBenedizioneRecuperaEquip(state, player, card, c); modal=null; render(); trySave(); }};
+  })};
+  render();
+}
+
+function renderModal(){
+  var m = modal;
+  function doCancel(){ modal=null; render(); if(m.onCancel) m.onCancel(); }
+  var bg = el('div',{class:'modal-bg', onclick:function(e){ if(e.target===bg) doCancel(); }});
+  var box = el('div',{class:'modal'},[el('h3',{},[m.title])]);
+  var list = el('div',{class:'choice-list'});
+  (m.choices||[]).forEach(function(c){ list.appendChild(el('button',{onclick:c.onClick},[c.label])); });
+  box.appendChild(list);
+  box.appendChild(el('div',{class:'btn-row'},[el('button',{class:'small', onclick:doCancel},[m.cancelLabel||'Annulla'])]));
+  bg.appendChild(box);
+  return bg;
+}
+
+function boot(initialData){
+  if(initialData && initialData.state){ state = deserialize(initialData.state); }
+  else { var loaded = tryLoad(); if(loaded) state = loaded; }
+  render();
+  maybeStartAiTurn();
+}
+function snapshotForHot(){ return { state: state ? serialize(state) : null }; }
+try{
+  if(window.claude && window.claude.hot){
+    window.claude.hot.snapshot(snapshotForHot);
+    if(window.claude.hot.ready) window.claude.hot.ready(boot); else boot(window.claude.hot.data);
+  } else { boot(null); }
+}catch(e){ boot(null); }
+
+})();
+</script>
