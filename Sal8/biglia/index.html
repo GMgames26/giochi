@@ -65,7 +65,7 @@ try{var s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s&&s.stars) save=s;}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
 var $=function(id){return document.getElementById(id);};
 var cv=$('cv'),ctx=cv.getContext('2d');
-var n=0,W,H,floor,start,par,pos,paint,left,total,moves,anim=null,queued=null,done=false,T=0,M=10,CW=0,CH=0,clock=0,lastLit=-1e9,running=false,FADE=380;
+var n=0,W,H,floor,start,par,pos,paint,left,total,moves,anim=null,queued=null,done=false,T=0,M=10,CW=0,CH=0,clock=0,lastLit=-1e9,running=false,FADE=1;
 
 // un colore diverso a ogni livello (angolo aureo: due vicini non si somigliano mai)
 function hue(i){return Math.round((160+i*137.508)%360);}
@@ -121,16 +121,14 @@ function draw(now){
   var h=hue(n), R=Math.min(T*.5,26)+2, c=ctx;
   c.clearRect(0,0,CW,CH);
   c.save(); rr(c,M-6,M-6,W*T+12,H*T+12,R); c.fillStyle='hsl('+h+',28%,11%)'; c.fill(); c.clip();
-  var g=c.createLinearGradient(M,M,M+W*T,M+H*T);
-  g.addColorStop(0,'hsl('+(h+315)%360+',85%,68%)'); g.addColorStop(1,'hsl('+(h+75)%360+',80%,68%)');
+  var g='hsl('+h+',80%,66%)';
   c.fillStyle=g;
-  blob(c,function(x,y){var i=y*W+x; return inside(x,y)&&paint[i]!==undefined&&fade(i)>=1;},T*.46);
-  for(var k in paint){var i=+k,f=fade(i); if(f<1){var q=center(i),s=T*(.7+.3*f); c.globalAlpha=f; rr(c,q[0]-s/2,q[1]-s/2,s,s,s*.42); c.fill(); c.globalAlpha=1;}}
-  var p=center(pos);
+  blob(c,function(x,y){var i=y*W+x; return inside(x,y)&&paint[i]!==undefined;},T*.46);
+    var p=center(pos);
   if(anim){
     var a=center(anim.from), e=anim.e;
     p=[a[0]+anim.dx*anim.len*T*e, a[1]+anim.dy*anim.len*T*e];
-    c.strokeStyle=g; c.lineWidth=T*.94; c.lineCap='round'; c.beginPath(); c.moveTo(a[0],a[1]); c.lineTo(p[0],p[1]); c.stroke();
+    c.strokeStyle=g; c.lineWidth=T*.92; c.lineCap='round'; c.beginPath(); c.moveTo(a[0],a[1]); c.lineTo(p[0],p[1]); c.stroke();
   }
   // ostacoli scuri: i muri in fila diventano un'unica capsula
   c.fillStyle='#2c343b';
@@ -142,9 +140,9 @@ function draw(now){
   }
   c.restore();
   c.strokeStyle='hsl('+h+',95%,66%)'; c.lineWidth=2.5; rr(c,M-6,M-6,W*T+12,H*T+12,R); c.stroke();
-  var r=T*.34, rg=c.createRadialGradient(p[0]-r*.3,p[1]-r*.35,r*.05,p[0],p[1],r);
-  rg.addColorStop(0,'#fff'); rg.addColorStop(.6,'#f1f4f6'); rg.addColorStop(1,'#b9c4cc');
-  c.shadowColor='rgba(0,0,0,.55)'; c.shadowBlur=8; c.fillStyle=rg; c.beginPath(); c.arc(p[0],p[1],r,0,7); c.fill(); c.shadowBlur=0;
+  var r=T*.3;
+  c.fillStyle='#10161b'; c.beginPath(); c.arc(p[0],p[1],r,0,7); c.fill();
+  c.strokeStyle='#fff'; c.lineWidth=Math.max(2,T*.09); c.beginPath(); c.arc(p[0],p[1],r-c.lineWidth/2,0,7); c.stroke();
 }
 // un solo ciclo di animazione: scorrimento della biglia e colore che si accende
 function tick(ts){
@@ -160,7 +158,7 @@ function tick(ts){
     if(t>=1) anim=null;
   }
   draw(ts);
-  if(anim || ts-lastLit<FADE+50) run();
+  if(anim) run();
   if(me && !anim){
     if(!left) win();
     else if(queued!==null){var q=queued;queued=null;move(q);}
