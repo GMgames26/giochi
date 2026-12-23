@@ -1113,7 +1113,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="22/12 · 16:30";
+var APPV="23/12 · 12:30";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -12823,17 +12823,28 @@ function lpResolveNight(R){
   lpDay(R);
 }
 function lpDay(R){var S=R.S;S.phase="day";S.ext=0;S.endsAt=Date.now()+120000;U.lpt="";R.bump()}
-function lpVoteStart(R){var S=R.S;S.phase="vote";S.voted={};R.H.votes={};S.endsAt=Date.now()+90000;R.H.botAt=Date.now()+1500;U.lpt="";R.bump()}
+function lpVoteStart(R){var S=R.S;S.rd=1;S.phase="vote";S.voted={};R.H.votes={};S.endsAt=Date.now()+90000;R.H.botAt=Date.now()+1500;U.lpt="";R.bump()}
+function lpVoters(S){return S.rd===2?lpAlive(S).filter(function(p){return S.pl.indexOf(p.id)<0}):lpAlive(S)}
+function lpVote2(R){
+  var S=R.S,H=R.H;S.rd=2;S.phase="vote";S.voted={};H.votes={};S.endsAt=Date.now()+75000;H.botAt=Date.now()+1500;U.lpt="";
+  if(!lpVoters(S).length){lpResolveVote(R);return}
+  R.bump();
+}
+function lpPlead(R){var S=R.S;S.phase="aplead";S.pst=0;S.endsAt=Date.now()+30000;U.lpt="";lpBeep();R.bump()}
 function lpResolveVote(R){
-  var S=R.S,H=R.H,cnt={},mx=0;
-  lpAlive(S).forEach(function(p){cnt[p.id]=0});
-  Object.keys(H.votes).forEach(function(v){var t=H.votes[v];if(t!=="none"&&cnt[t]!==undefined)cnt[t]++});
-  Object.keys(cnt).forEach(function(id){mx=Math.max(mx,cnt[id])});
-  var top=Object.keys(cnt).filter(function(id){return cnt[id]===mx&&mx>0}),out=top.length===1?top[0]:"";
-  S.vres={cnt:cnt,by:Object.assign({},H.votes),out:out};
-  if(out){lpKill(R,out,"voto");H.lastOut={id:out,wolf:H.roles[out]==="lupo"}}
-  if(lpWin(R))return;
-  if(out&&H.roles[out]==="cacciatore"&&S.cfg.hunter){S.phase="hunter";S.hunter=out;S.after="vres";H.botAt=Date.now()+2000;R.bump();return}
+  var S=R.S,H=R.H,cnt={},ids=(S.rd===2?S.pl:lpAlive(S).map(function(p){return p.id}));
+  ids.forEach(function(id){cnt[id]=0});
+  Object.keys(H.votes).forEach(function(v){var t=H.votes[v];if(cnt[t]!==undefined)cnt[t]++});
+  var vr={cnt:cnt,by:Object.assign({},H.votes),out:"",fin:null,redo:false,coin:false,rd:S.rd||1};S.vres=vr;
+  if(S.rd===2){
+    var c0=cnt[ids[0]],c1=cnt[ids[1]];
+    if(c0===c1){vr.coin=true;vr.out=ids[Math.random()<.5?0:1]}else vr.out=c0>c1?ids[0]:ids[1];
+  }else{
+    var so=ids.slice().sort(function(x,y){return cnt[y]-cnt[x]}),thr=cnt[so[1]];
+    var above=so.filter(function(i){return cnt[i]>thr}),tie=so.filter(function(i){return cnt[i]===thr});
+    if(above.length+tie.length===2){vr.fin=above.concat(tie);S.pl=vr.fin}else vr.redo=true;
+  }
+  if(vr.out){lpKill(R,vr.out,"voto");H.lastOut={id:vr.out,wolf:H.roles[vr.out]==="lupo"};if(lpWin(R))return}
   S.phase="vres";R.bump();
 }
 function lpAct(R,a,host){
@@ -12851,10 +12862,12 @@ function lpAct(R,a,host){
     }
     H.night[a.id]=a.t;S.acted[a.id]=1;R.bump()}
   else if(a.type==="tovote"&&host&&S.phase==="day"){lpVoteStart(R)}
-  else if(a.type==="vote"&&S.phase==="vote"&&a.rn===S.rn&&S.alive[a.id]&&!S.voted[a.id]&&(a.t==="none"||S.alive[a.t])){
+  else if(a.type==="vote"&&S.phase==="vote"&&a.rn===S.rn&&S.alive[a.id]&&!S.voted[a.id]&&(S.rd===2?(S.pl.indexOf(a.id)<0&&S.pl.indexOf(a.t)>=0):S.alive[a.t])){
     H.votes[a.id]=a.t;S.voted[a.id]=1;
-    if(lpAlive(S).every(function(p){return S.voted[p.id]}))lpResolveVote(R);else R.bump();
+    if(lpVoters(S).every(function(p){return S.voted[p.id]}))lpResolveVote(R);else R.bump();
   }
+  else if(a.type==="pstart"&&host&&S.phase==="vres"&&S.vres&&S.vres.fin){lpPlead(R)}
+  else if(a.type==="revote"&&host&&S.phase==="vres"&&S.vres&&S.vres.redo){lpVoteStart(R)}
   else if(a.type==="hunt"&&S.phase==="hunter"&&a.id===S.hunter&&S.alive[a.t]){lpHunt(R,a.t)}
   else if(a.type==="next"&&host&&S.phase==="vres"&&a.rn===S.rn){lpNight(R)}
   else if(a.type==="dayok"&&host&&S.phase==="day"&&false){}
@@ -12898,20 +12911,22 @@ function tickLP(){
     if(now>=S.endsAt)lpVoteStart(R);
   }else if(S.phase==="vote"){
     if(now>=H.botAt){
-      var al2=lpAlive(S),b2=al2.filter(function(p){return p.bot&&!S.voted[p.id]})[0];
-      if(b2){H.botAt=now+600+Math.random()*1200;var o2=al2.filter(function(p){return p.id!==b2.id&&(H.roles[b2.id]!=="lupo"||H.roles[p.id]!=="lupo")}),tv=Math.random()<0.15?"none":o2[Math.floor(Math.random()*o2.length)].id;R.reduce({type:"vote",id:b2.id,t:tv,rn:S.rn})}
+      var al2=lpAlive(S),b2=lpVoters(S).filter(function(p){return p.bot&&!S.voted[p.id]})[0];
+      if(b2){H.botAt=now+600+Math.random()*1200;var o2=(S.rd===2?al2.filter(function(p){return S.pl.indexOf(p.id)>=0}):al2.filter(function(p){return p.id!==b2.id&&(H.roles[b2.id]!=="lupo"||H.roles[p.id]!=="lupo")})),tv=o2[Math.floor(Math.random()*o2.length)].id;R.reduce({type:"vote",id:b2.id,t:tv,rn:S.rn})}
     }
-    if(S.phase==="vote"&&now>=S.endsAt){lpAlive(S).forEach(function(p){if(!S.voted[p.id]){H.votes[p.id]="none";S.voted[p.id]=1}});lpResolveVote(R)}
+    if(S.phase==="vote"&&now>=S.endsAt){lpVoters(S).forEach(function(p){if(!S.voted[p.id]){H.votes[p.id]="none";S.voted[p.id]=1}});lpResolveVote(R)}
   }else if(S.phase==="hunter"){
     var hp=R.pl(S.hunter);
     if(hp&&hp.bot&&now>=H.botAt){var c2=lpAlive(S).filter(function(p){return p.id!==S.hunter});lpHunt(R,c2[Math.floor(Math.random()*c2.length)].id)}
+  }else if(S.phase==="aplead"){
+    if(now>=S.endsAt){if(S.pst===0){S.pst=1;S.endsAt=now+30000;lpBeep();R.bump()}else lpVote2(R)}
   }else if(S.phase==="vres"||S.phase==="role"){
     var hum=S.players.some(function(q){return !q.bot});
-    if(!hum){if(!R.auto)R.auto=now;if(now-R.auto>2500){R.auto=0;if(S.phase==="vres")lpNight(R);else lpNight(R)}}
+    if(!hum){if(!R.auto)R.auto=now;if(now-R.auto>2500){R.auto=0;if(S.phase==="vres"&&S.vres&&S.vres.fin)lpPlead(R);else if(S.phase==="vres"&&S.vres&&S.vres.redo)lpVoteStart(R);else lpNight(R)}}
   }
 }
 function lpTime(S){var left=Math.max(0,Math.round((S.endsAt+skew-Date.now())/1000));return String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0")}
-function lpTickTimer(){var e=$("#lpt"),S=LP.S;if(!S)return;if(S.narr===ME.id&&(S.phase==="nday"||(S.phase==="nplead"&&S.pst%2===1))){var left=Math.round((S.endsAt+skew-Date.now())/1000);if(left<=0&&U.lpbk!==S.endsAt){U.lpbk=S.endsAt;lpBeep()}}if(!e)return;if(S.phase==="day"||S.phase==="vote"||S.phase==="nday"||S.phase==="nplead")e.textContent=lpTime(S);else if(S.phase==="night"&&S.mode==="narr")e.textContent=Math.max(0,Math.ceil((S.stepEnd+skew-Date.now())/1000))+" s"}
+function lpTickTimer(){var e=$("#lpt"),S=LP.S;if(!S)return;if(S.narr===ME.id&&(S.phase==="nday"||(S.phase==="nplead"&&S.pst%2===1))){var left=Math.round((S.endsAt+skew-Date.now())/1000);if(left<=0&&U.lpbk!==S.endsAt){U.lpbk=S.endsAt;lpBeep()}}if(!e)return;if(S.phase==="day"||S.phase==="vote"||S.phase==="aplead"||S.phase==="nday"||S.phase==="nplead")e.textContent=lpTime(S);else if(S.phase==="night"&&S.mode==="narr")e.textContent=Math.max(0,Math.ceil((S.stepEnd+skew-Date.now())/1000))+" s"}
 setInterval(lpTickTimer,500);
 function lpPlayers(R,mode,dis,skip){
   var S=R.S;
@@ -12976,35 +12991,42 @@ function lpView(R,host){
     return R.hdr("Cacciatore")+'<div class="mid" style="margin-top:20px"><div class="lpr">🏹</div><h2>'+(mh?'Scegli chi portare con te':esc(R.name(S.hunter))+' è il Cacciatore!')+'</h2><p class="sub">'+(mh?'Ultimo colpo prima di uscire.':'Sta scegliendo chi portare con sé…')+'</p></div>'+
     (mh?lpPlayers(R,"lp_h",false,ME.id):"");
   }
-  var bar=function(t){return '<div class="lpbar"><b>'+t+'</b>'+((S.phase==="day"||S.phase==="vote")?'<span id="lpt">'+lpTime(S)+'</span>':'')+'</div>'};
+  var bar=function(t){return '<div class="lpbar"><b>'+t+'</b>'+((S.phase==="day"||S.phase==="vote"||S.phase==="aplead")?'<span id="lpt">'+lpTime(S)+'</span>':'')+'</div>'};
   if(S.phase==="day"){
     var dw=S.dawn,msg=dw.dead.length?dw.dead.map(function(id){return esc(R.name(id))}).join(" e ")+(dw.dead.length>1?' sono stati sbranati':' è stato sbranato')+' durante la notte.':(dw.saved?'Questa notte nessuno è morto: i lupi sono stati fermati!':'Questa notte nessuno è morto.');
     return R.hdr("Giorno "+S.rn)+bar("Discussione")+'<div class="idban me" style="margin:8px 0">'+msg+'</div>'+(S.hmsg?'<div class="idban" style="margin-bottom:6px">'+esc(S.hmsg)+'</div>':'')+
     lpPlayers(R,"none",true)+lpDeadList(S,R)+'<div class="grow"></div>'+(alive?'':'<p class="hint mid">Sei fuori dal gioco: guarda e non parlare.</p>')+meBtn+
     (host?'<button class="btn o" data-a="lp_plus"'+(S.ext?' disabled':'')+'>+1 minuto'+(S.ext?' (già usato)':'')+'</button><button class="btn" data-a="lp_day">Vai al voto</button>':'');
   }
+  if(S.phase==="aplead"){
+    var sp=S.pl[S.pst],other=S.pl[1-S.pst];
+    return R.hdr("Ballottaggio")+bar(esc(R.name(S.pl[0]))+' e '+esc(R.name(S.pl[1])))+'<div class="idban me" style="margin:8px 0">'+(sp===ME.id?'Tocca a te: hai 30 secondi per difenderti!':'Tocca a '+esc(R.name(sp))+': ha 30 secondi per difendersi.')+'</div>'+
+    '<p class="sub">'+(S.pst===0?'Poi parlerà '+esc(R.name(other))+'. ':'')+'Dopo la difesa si vota solo tra i due.</p>'+lpDeadList(S,R)+'<div class="grow"></div>'+meBtn;
+  }
   if(S.phase==="vote"){
-    var nv=Object.keys(S.voted).length,nl=lpAlive(S).length;
-    return R.hdr("Voto")+bar("Chi eliminare?")+
-    (alive?(S.voted[ME.id]?'<p class="sub">Hai votato. Aspetta gli altri…</p>':'<p class="sub" style="margin:0">Tocca chi vuoi eliminare</p>'):'<p class="sub">Sei fuori dal gioco.</p>')+
-    lpPlayers(R,"lp_v",S.voted[ME.id]||!alive)+
-    (alive&&!S.voted[ME.id]?'<button class="pl pbb" data-a="lp_v" data-v="none"><span>Nessuno</span><span></span></button>':'')+
-    '<div class="grow"></div><p class="hint mid">'+nv+'/'+nl+' hanno votato</p>'+meBtn;
+    var vt=lpVoters(S),nv=vt.filter(function(p){return S.voted[p.id]}).length,nl=vt.length,r2=S.rd===2,el=alive&&vt.some(function(p){return p.id===ME.id});
+    var lst=r2?S.pl.map(function(id){return '<button class="pl pbb'+(U.lpt===id?' sel':'')+'" data-a="lp_v" data-v="'+id+'"'+((S.voted[ME.id]||!el)?' disabled':'')+'><span>'+esc(R.name(id))+'</span><span></span></button>'}).join(""):lpPlayers(R,"lp_v",S.voted[ME.id]||!alive);
+    return R.hdr(r2?"Secondo voto":"Voto")+bar(r2?"Chi dei due?":"Chi eliminare?")+
+    (!alive?'<p class="sub">Sei fuori dal gioco.</p>':(r2&&!el?'<p class="sub">Sei al ballottaggio: stavolta non voti.</p>':(S.voted[ME.id]?'<p class="sub">Hai votato. Aspetta gli altri…</p>':'<p class="sub" style="margin:0">Tocca chi vuoi eliminare</p>')))+
+    lst+'<div class="grow"></div><p class="hint mid">'+nv+'/'+nl+' hanno votato</p>'+meBtn;
   }
   if(S.phase==="vres"){
     var vr=S.vres,rows=[];
     Object.keys(vr.cnt).sort(function(a,b){return vr.cnt[b]-vr.cnt[a]}).forEach(function(id){
       var vs=Object.keys(vr.by).filter(function(v){return vr.by[v]===id}).map(function(v){return esc(R.name(v))}).join(", ");
-      rows.push('<div class="pbr'+(vr.out===id?' win':'')+'"><div class="pbrh"><span>'+esc(R.name(id))+'</span><b>'+vr.cnt[id]+'</b></div>'+(vs?'<small>'+vs+'</small>':'')+'</div>')});
-    var od=vr.out?S.dead.filter(function(d){return d.id===vr.out})[0]:null;
-    return R.hdr("Risultato del voto")+'<div class="idban me" style="margin:8px 0">'+(vr.out?esc(R.name(vr.out))+' è stato eliminato'+(od&&od.role?': era '+LPR[od.role].e+' '+LPR[od.role].n+'.':'.'):'Nessuno viene eliminato (parità o nessun voto).')+'</div>'+(S.hmsg?'<div class="idban" style="margin-bottom:6px">'+esc(S.hmsg)+'</div>':'')+
-    rows.join("")+lpDeadList(S,R)+'<div class="grow"></div>'+meBtn+(host?'<button class="btn" data-a="lp_next" data-v="'+S.rn+'">Fai scendere la notte</button>':'<p class="sub">In attesa dell’host…</p>');
+      rows.push('<div class="pbr'+(vr.out===id||(vr.fin&&vr.fin.indexOf(id)>=0)?' win':'')+'"><div class="pbrh"><span>'+esc(R.name(id))+'</span><b>'+vr.cnt[id]+'</b></div>'+(vs?'<small>'+vs+'</small>':'')+'</div>')});
+    var od=vr.out?S.dead.filter(function(d){return d.id===vr.out})[0]:null,tx,btn;
+    if(vr.fin){tx=esc(R.name(vr.fin[0]))+' e '+esc(R.name(vr.fin[1]))+' vanno al ballottaggio.';btn=host?'<button class="btn" data-a="lp_pstart">Avvia il ballottaggio</button>':'<p class="sub">In attesa dell’host…</p>'}
+    else if(vr.redo){tx='Troppi pari merito: servono due finalisti. Si rifà il voto con tutti.';btn=host?'<button class="btn" data-a="lp_revote">Rifai il voto</button>':'<p class="sub">In attesa dell’host…</p>'}
+    else{tx=esc(R.name(vr.out))+' è stato eliminato'+(vr.coin?' (parità: ha deciso la moneta)':'')+(od&&od.role?': era '+LPR[od.role].e+' '+LPR[od.role].n+'.':'.');btn=host?'<button class="btn" data-a="lp_next" data-v="'+S.rn+'">Fai scendere la notte</button>':'<p class="sub">In attesa dell’host…</p>'}
+    return R.hdr("Risultato del voto")+'<div class="idban me" style="margin:8px 0">'+tx+'</div>'+(S.hmsg?'<div class="idban" style="margin-bottom:6px">'+esc(S.hmsg)+'</div>':'')+
+    rows.join("")+lpDeadList(S,R)+'<div class="grow"></div>'+meBtn+btn;
   }
   return top;
 }
 LP.click_=LP.click;
 LP.click=function(a,b){
-  if(a==="lp_start"||a==="lp_rematch"||a==="lp_ready"||a==="lp_next"||a==="lp_day"||a.indexOf("lp_n")===0||a==="lp_plus")lpUnlock();
+  if(a==="lp_start"||a==="lp_rematch"||a==="lp_ready"||a==="lp_next"||a==="lp_day"||a==="lp_pstart"||a==="lp_revote"||a.indexOf("lp_n")===0||a==="lp_plus")lpUnlock();
   if(LP.click_(a,b))return true;
   var S=LP.S,v=b.dataset.v;
   switch(a){
@@ -13028,6 +13050,8 @@ LP.click=function(a,b){
     case "lp_v":if(S&&S.phase==="vote"){U.lpt=v;LP.send("vote",{t:v,rn:S.rn})}return true;
     case "lp_h":if(S&&S.phase==="hunter")LP.send("hunt",{t:v});return true;
     case "lp_next":LP.send("next",{rn:+v});return true;
+    case "lp_pstart":LP.send("pstart");return true;
+    case "lp_revote":LP.send("revote");return true;
   }
   return false;
 };
@@ -13071,8 +13095,9 @@ function lpNAct(R,a,host){
     case "nvdone":
       if(S.phase==="nvote"){
         var arr=shuffle(lpAlive(S).map(function(p){return p.id}));arr.sort(function(x,y){return (S.vc[y]||0)-(S.vc[x]||0)});
-        S.cmsg=(arr.length>2&&(S.vc[arr[1]]||0)===(S.vc[arr[2]]||0))?"Parità per il secondo posto: il ballottaggio è stato sorteggiato.":"";
-        S.pl=[arr[0],arr[1]];S.pst=0;S.phase="nplead";S.vc={};R.bump();
+        var nv1=S.vc[arr[0]]||0,nv2=S.vc[arr[1]]||0,nv3=arr.length>2?(S.vc[arr[2]]||0):-1;
+        if(arr.length>2&&(nv2===nv3||nv1===nv3)){S.cmsg="Troppi pari merito: rifate il voto con tutti.";S.vc={};R.bump();return}
+        S.cmsg="";S.pl=[arr[0],arr[1]];S.pst=0;S.phase="nplead";S.vc={};R.bump();
       }else if(S.phase==="nvote2"){
         var c0=S.vc[S.pl[0]]||0,c1=S.vc[S.pl[1]]||0,out;
         if(c0===c1){out=S.pl[Math.random()<.5?0:1];S.cmsg="Parità: ha deciso la moneta."}else{out=c0>c1?S.pl[0]:S.pl[1];S.cmsg=""}
@@ -13119,7 +13144,7 @@ function lpNView(R,host){
     }
     if(S.phase==="nvote"){
       var tot=0;lpAlive(S).forEach(function(p){tot+=S.vc[p.id]||0});
-      return R.hdr("Voto")+'<p class="sub" style="margin:0 0 6px">Ognuno dice a voce chi vuole eliminare. Tocca + sul nome ogni volta che riceve un voto.</p>'+lpNCount(R,lpAlive(S).map(function(p){return p.id}),roles)+'<div class="grow"></div><p class="hint mid">'+tot+'/'+lpAlive(S).length+' voti contati</p><button class="btn" data-a="lp_nvd">Chiudi il voto</button>';
+      return R.hdr("Voto")+(S.cmsg?'<div class="idban" style="margin:6px 0">'+esc(S.cmsg)+'</div>':'')+'<p class="sub" style="margin:0 0 6px">Ognuno dice a voce chi vuole eliminare. Tocca + sul nome ogni volta che riceve un voto.</p>'+lpNCount(R,lpAlive(S).map(function(p){return p.id}),roles)+'<div class="grow"></div><p class="hint mid">'+tot+'/'+lpAlive(S).length+' voti contati</p><button class="btn" data-a="lp_nvd">Chiudi il voto</button>';
     }
     if(S.phase==="nplead"){
       var A=S.pl[0],B=S.pl[1],ps=S.pst,lab=["Avvia 30 secondi: "+R.name(A),"Avanti","Avvia 30 secondi: "+R.name(B),"Avanti","Vai al secondo voto"][ps];
