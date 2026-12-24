@@ -357,7 +357,7 @@ html:has(#app.sc),html:has(#app.sc) body{background:#0d3a2e}
 .vnseen{background:var(--sf);border:1.5px solid var(--ac);border-radius:14px;padding:12px;text-align:center;font-size:14px}
 .vnseen b{display:block;font-size:22px;color:var(--ac);margin-top:4px}
 #app.mt{--bg:#16221d;--sf:#203229;--bd:#37574a;--tx:#eef7f1;--mu:#9fc2b1;--ac:#f2c230;--on:#241a00;height:100dvh;min-height:0;overflow:hidden;padding:calc(30px + env(safe-area-inset-top)) 3px calc(8px + env(safe-area-inset-bottom))}
-.mtsv{width:100%;max-height:60dvh;display:block;flex:none;margin:4px auto 0}
+.mtsv{width:100vw;max-width:none;max-height:calc(100dvh - 250px);display:block;flex:none;margin:2px calc(50% - 50vw) 0}
 .mtsq{fill:#f4eedd;stroke:#8a7d62;stroke-width:.6}
 .mtcl{cursor:pointer}
 .mtst{stroke:#2a2418;stroke-width:.5}
@@ -458,7 +458,7 @@ html:has(#app.sc),html:has(#app.sc) body{background:#0d3a2e}
 .txt.img{background:#0f1317 url(carte/tx_tavolo.webp) center/100% 100% no-repeat;border-radius:14px}.txt.img:before{display:none}
 .txs{position:absolute;transform:translate(-50%,-50%);width:70px;text-align:center;z-index:2}
 .txs.off{opacity:.45}
-.txcs{height:34px;display:flex;justify-content:center;align-items:flex-end;gap:2px;margin-bottom:2px}
+.txcs{height:40px;display:flex;justify-content:center;align-items:flex-end;gap:2px;margin-bottom:2px}
 .txc{border-radius:4px;display:block;box-shadow:0 1px 3px rgba(0,0,0,.4)}
 .txav{position:relative;width:38px;height:38px;border-radius:50%;margin:0 auto;border:2px solid #fff;color:#fff;font-weight:700;font-size:17px;line-height:34px;text-shadow:0 1px 2px rgba(0,0,0,.4)}
 .txs.cur .txav{box-shadow:0 0 0 3px #fbbf24,0 0 12px #fbbf24}
@@ -469,7 +469,7 @@ html:has(#app.sc),html:has(#app.sc) body{background:#0d3a2e}
 .txmid{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);text-align:center;z-index:1}
 .txpot{color:#fff;font-size:13px;text-shadow:0 1px 2px #000;margin-bottom:6px}.txpot b{color:#ffe9a8}
 .txbd{display:flex;gap:4px;justify-content:center}
-.txsl{width:38px;height:54px;border:2px dashed rgba(255,255,255,.3);border-radius:5px;display:block}
+.txsl{width:46px;height:64px;border:2px dashed rgba(255,255,255,.3);border-radius:5px;display:block}
 .txme{display:flex;justify-content:center;align-items:center;gap:8px;margin:2px 0 0;flex-wrap:wrap}.txme.off{opacity:.45}
 .txme .txc{box-shadow:0 2px 8px rgba(0,0,0,.5)}
 .txhn{flex-basis:100%;text-align:center;font-size:12.5px;color:var(--mu)}.txhn b{color:var(--tx)}
@@ -1113,7 +1113,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="24/12 · 02:00";
+var APPV="24/12 · 02:30";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -11151,15 +11151,28 @@ function txFive(c5){
   var cnt={};rs.forEach(function(r){cnt[r]=(cnt[r]||0)+1});
   var g=Object.keys(cnt).map(function(r){return [cnt[r],+r]}).sort(function(a,b){return b[0]-a[0]||b[1]-a[1]});
   var tb=g.map(function(x){return x[1]});
-  if(st&&fl)return [8,st];
+  if(st&&fl){var v8=[8,st];v8.s=c5[0]%4;return v8}
   if(g[0][0]===4)return [7].concat(tb);
   if(g[0][0]===3&&g[1]&&g[1][0]===2)return [6].concat(tb);
-  if(fl)return [5].concat(rs);
+  if(fl){var v5=[5].concat(rs);v5.s=c5[0]%4;return v5}
   if(st)return [4,st];
   if(g[0][0]===3)return [3].concat(tb);
   if(g[0][0]===2&&g[1]&&g[1][0]===2)return [2].concat(tb);
   if(g[0][0]===2)return [1].concat(tb);
   return [0].concat(rs);
+}
+var TXRS={14:["Asso","Assi"],13:["Re","Re"],12:["Donna","Donne"],11:["Jack","Jack"],10:["Dieci","Dieci"],9:["Nove","Nove"],8:["Otto","Otto"],7:["Sette","Sette"],6:["Sei","Sei"],5:["Cinque","Cinque"],4:["Quattro","Quattro"],3:["Tre","Tre"],2:["Due","Due"]},TXSU=["fiori","quadri","cuori","picche"];
+function txDesc(v){
+  var t=v[0],pr=function(r){return (r===14||r===8)?"all’":(r===12?"alla ":"al ")},a=function(r){return TXRS[r][0]},m=function(r){return TXRS[r][1]};
+  if(t===0)return "Carta alta: "+a(v[1]);
+  if(t===1)return "Coppia di "+m(v[1]);
+  if(t===2)return "Doppia coppia: "+m(v[1])+" e "+m(v[2]);
+  if(t===3)return "Tris di "+m(v[1]);
+  if(t===4)return "Scala "+pr(v[1])+a(v[1]);
+  if(t===5)return "Colore di "+TXSU[v.s]+" ("+a(v[1])+" alto)";
+  if(t===6)return "Full: tris di "+m(v[1])+" e coppia di "+m(v[2]);
+  if(t===7)return "Poker di "+m(v[1]);
+  return v[1]===14?"Scala reale di "+TXSU[v.s]:"Scala colore di "+TXSU[v.s]+" "+pr(v[1])+a(v[1]);
 }
 function txCmp(a,b){for(var i=0;i<Math.max(a.length,b.length);i++){var d=(a[i]||0)-(b[i]||0);if(d)return d}return 0}
 function txBest(cs){
@@ -11251,7 +11264,7 @@ function txShow(R){
     el.forEach(function(id){var c=bs?txCmp(sc[id],bs):1;if(c>0){bs=sc[id];ws=[id]}else if(c===0)ws.push(id)});
     var sh=Math.floor(amt/ws.length),rm=amt-sh*ws.length;
     ws.forEach(function(id,i){S.ch[id]+=sh+(i<rm?1:0)});
-    res.push({amt:amt,w:ws,h:TXN[bs[0]]});prev=L;
+    res.push({amt:amt,w:ws,h:txDesc(bs)});prev=L;
   });
   var tot=txPot(S),got=0;res.forEach(function(r){got+=r.amt});
   if(tot>got&&res.length){var w0=res[res.length-1].w[0];S.ch[w0]+=tot-got;res[res.length-1].amt+=tot-got}
@@ -11319,17 +11332,17 @@ function txView(R,host){
     var id=S.ord[(mi+k)%n],p=TXPOS(k,n),x=p[0],y=p[1],inH=!S.out[id]&&!S.fold[id]&&S.st!=="";
     var cards="";
     if(inH&&!over){
-      if(S.show[id])cards=txImg(S.show[id][0],24)+txImg(S.show[id][1],24);
-      else if(id!==me)cards=txBk(22)+txBk(22);
+      if(S.show[id])cards=txImg(S.show[id][0],28)+txImg(S.show[id][1],28);
+      else if(id!==me)cards=txBk(26)+txBk(26);
     }
     var st=S.out[id]?"fuori":S.fold[id]?"passa":S.allin[id]?"ALL-IN":"";
     var bt=S.bet[id]>0?'<div class="txbt" style="left:'+(x+(50-x)*.38)+'%;top:'+(y+(46-y)*.38)+'%">'+S.bet[id]+'</div>':'';
     var dl=S.ord[S.dl]===id&&!over?'<i class="txd">D</i>':'';
     seats+='<div class="txs'+(id===curId?' cur':'')+(S.out[id]||S.fold[id]?' off':'')+'" style="left:'+x+'%;top:'+y+'%"><div class="txcs">'+cards+'</div><div class="txav" style="background:'+MMCOL[S.ord.indexOf(id)%MMCOL.length]+'">'+esc(R.name(id).charAt(0).toUpperCase())+dl+'</div><div class="txnm">'+esc(R.name(id))+(id===me?' (tu)':'')+'</div><div class="txch">'+(st?'<b>'+st+'</b>':S.ch[id])+'</div></div>'+bt;
   }
-  var bd="";for(var i=0;i<5;i++)bd+=S.board[i]!==undefined?txImg(S.board[i],38):'<span class="txsl"></span>';
+  var bd="";for(var i=0;i<5;i++)bd+=S.board[i]!==undefined?txImg(S.board[i],46):'<span class="txsl"></span>';
   var tbl='<div class="txt'+(TXIMG.t?' img':'')+'">'+seats+'<div class="txmid"><div class="txpot">Piatto <b>'+pot+'</b></div><div class="txbd">'+bd+'</div></div></div>';
-  var mine=hole&&!S.out[me]?'<div class="txme'+(S.fold[me]?' off':'')+'">'+txImg(hole[0],50)+txImg(hole[1],50)+(U.txo&&myTurn?'':'<div class="txhn">'+(S.board.length>=3&&!S.fold[me]?'Hai: <b>'+TXN[txBest(hole.concat(S.board))[0]]+'</b>':(S.fold[me]?'Hai passato':'Le tue carte'))+'</div>')+'</div>':'';
+  var mine=hole&&!S.out[me]?'<div class="txme'+(S.fold[me]?' off':'')+'">'+txImg(hole[0],58)+txImg(hole[1],58)+(U.txo&&myTurn?'':'<div class="txhn">'+(S.board.length>=3&&!S.fold[me]?'Hai: <b>'+txDesc(txBest(hole.concat(S.board)))+'</b>':(S.fold[me]?'Hai passato':'Le tue carte'))+'</div>')+'</div>':'';
   var info=(U.txo&&myTurn)?'':'<p class="txlg">'+esc(S.log||"")+'</p>';
   var ctl="";
   if(over&&S.camp)return tcOver(R,hd);
