@@ -1152,7 +1152,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="27/12 · 00:05";
+var APPV="27/12 · 00:15";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -12603,7 +12603,7 @@ function mtHouse(x,y,hotel){
 }
 function mtBoard(S,pk){
   var sc=Math.max(300,window.innerWidth)/332,hmax=Math.max(330,Math.min(440,Math.floor((window.innerHeight-268)/sc-2)));
-  MTHT=pk?330:hmax;var DY=(MTHT-330)/2;
+  MTHT=330;var DY=(MTHT-330)/2;
   var h='<svg class="mtsv"'+(pk?' style="max-height:48dvh"':'')+' viewBox="-1 -1 332 '+(MTHT+2)+'"><defs>'+
   '<linearGradient id="mtag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fd18c"/><stop offset="1" stop-color="#1a8a50"/></linearGradient>'+
   '<radialGradient id="mtfe" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#2f6a52"/><stop offset="1" stop-color="#1b3f31"/></radialGradient>'+
