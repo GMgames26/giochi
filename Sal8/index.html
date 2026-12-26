@@ -50,6 +50,9 @@ button.chip.on{background:var(--ac);color:#06201a;border-color:var(--ac)}
 .ngflash{position:fixed;left:0;top:0;width:100%;height:100%;z-index:60;pointer-events:none;box-shadow:inset 0 0 0 7px rgba(255,60,60,.95);animation:ngfl .6s ease-in-out infinite}
 @keyframes ngfl{0%,100%{background:rgba(255,40,40,0)}50%{background:rgba(255,40,40,.4)}}
 .ngr{z-index:61!important}
+.gmw{position:relative;margin-bottom:10px}.gmw .gm{margin-bottom:0;padding-right:58px}
+.fv{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:48px;height:48px;border:0;background:none;color:var(--mu);font-size:26px;line-height:1;padding:0}
+.fv.on{color:#ff6b8a}.fv:active{transform:translateY(-50%) scale(1.2)}
 </style>
 <style>*{touch-action:manipulation}html,body{-webkit-text-size-adjust:100%}</style><script>(function(){['gesturestart','gesturechange','gestureend'].forEach(function(g){document.addEventListener(g,function(e){e.preventDefault()})});document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false})})();</script></head>
 <body>
@@ -1147,7 +1150,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="26/12 · 20:10";
+var APPV="26/12 · 21:20";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -1438,16 +1441,21 @@ function hubBtns(){
   var m={};(h.match(/<button class="gm[\s\S]*?<\/button>/g)||[]).forEach(function(x){var k=(x.match(/data-v="([^"]+)"/)||x.match(/data-a="([^"]+)"/))[1];m[k]=x});
   return m;
 }
+var FAVK="sal8_fav";
+function favList(){try{var a=JSON.parse(ls(FAVK)||"[]");return Array.isArray(a)?a:[]}catch(e){return []}}
+function favWrap(k,html){var on=favList().indexOf(k)>=0;return '<div class="gmw">'+html+'<button class="fv'+(on?' on':'')+'" data-a="fav" data-v="'+k+'" aria-label="'+(on?'Togli dai preferiti':'Aggiungi ai preferiti')+'">'+(on?'♥':'♡')+'</button></div>'}
 function vHub(){
-  var m=hubBtns();
+  var m=hubBtns(),fv=favList().filter(function(k){return m[k]});
   return '<div style="height:12px"></div><h1 style="margin:0;text-align:center">'+LOGO8+'</h1><p class="sub" style="text-align:center">Da giocare con gli amici, ognuno dal proprio telefono</p>'+
+  '<p class="mpt" style="margin:10px 0 6px">♥ Preferiti</p>'+(fv.length?fv.map(function(k){return favWrap(k,m[k])}).join(""):'<p class="hint" style="margin:0 0 12px">Tocca il cuoricino accanto a un gioco per metterlo qui, in cima.</p>')+
+  '<p class="mpt" style="margin:10px 0 6px">Tutti i giochi</p>'+
   HCAT.map(function(c){var n=c.g.filter(function(k){return m[k]}).length;
     return '<button class="gm '+c.cl+'" data-a="hcat" data-v="'+c.id+'"><i class="ti '+c.ic+'"></i><div><b>'+c.n+'</b><span>'+n+' giochi · '+c.d+'</span></div></button>'}).join("")+
 '<p class="mid" style="margin:14px 0 4px"><button class="btn o sm" style="width:auto;padding:0 16px;margin:0" data-a="gt_lock">Blocca app su questo telefono</button></p>';
 }
 function vCat(){
   var c=HCAT.filter(function(x){return x.id===U.cat})[0]||HCAT[0],m=hubBtns();
-  return topbar(back("go","hub"),"")+'<h2 style="margin:6px 0 2px">'+c.n+'</h2><p class="sub" style="margin-top:0">'+c.d+'</p>'+c.g.map(function(k){return m[k]||""}).join("");
+  return topbar(back("go","hub"),"")+'<h2 style="margin:6px 0 2px">'+c.n+'</h2><p class="sub" style="margin-top:0">'+c.d+'</p>'+c.g.map(function(k){return m[k]?favWrap(k,m[k]):""}).join("");
 }
 function vImp(){
   return topbar(back("go","hub"),"")+
@@ -1631,6 +1639,7 @@ document.addEventListener("click",function(e){
   switch(a){
     case "go":U.screen=v;U.err="";render();break;
     case "hcat":U.cat=v;U.screen="cat";render();break;
+    case "fav":var fl=favList(),fi=fl.indexOf(v);if(fi>=0)fl.splice(fi,1);else fl.push(v);ls(FAVK,JSON.stringify(fl));render();break;
     case "mnk_open":if(OWN)location.href="munchinsticker/";break;case "blg_open":if(OWN)location.href="biglia/";break;case "mon_open":monOpen();break;case "mon_close":monClose();break;
     case "stp":var lim={max:[3,20],turns:[1,4],rounds:[1,10]}[k];cfg[k]=Math.min(lim[1],Math.max(lim[0],cfg[k]+(+v)));ls("gdp_cfg",JSON.stringify(cfg));render();break;
     case "set":cfg[k]=+v;ls("gdp_cfg",JSON.stringify(cfg));render();break;
@@ -4851,7 +4860,7 @@ function sdBotAct(){
 }
 function sdBid(id,n){
   if(SD.phase!=="bid"||SD.players[SD.turn].id!==id)return;
-  n=Math.floor(+n);if(!(n>=1&&n<=30)||(SD.bid&&n<=SD.bid.n))return;
+  n=Math.floor(+n);if(!(n>=1&&n<=999)||(SD.bid&&n<=SD.bid.n))return;
   SD.bid={n:n,by:id};SD.msg=sdName(id)+" sa dirne "+n;
   if(!sdNextTurn(sdIdx(id))){sdToProve();return}
   SDH.botAt=Date.now()+1200;sdBump();
@@ -4991,7 +5000,7 @@ document.addEventListener("click",function(e){
     case "sd_rmbot":sdSend("rmbot",{bid:v});break;
     case "sd_start":sdSend("start");break;
     case "sd_rematch":sdSend("rematch");break;
-    case "sd_n":U.sdn=Math.min(30,Math.max(1,U.sdn+(+v)));render();break;
+    case "sd_n":U.sdn=Math.min(999,Math.max(1,U.sdn+(+v)));render();break;
     case "sd_bid":sdSend("bid",{n:U.sdn});break;
     case "sd_pass":sdSend("pass");break;
     case "sd_go":sdSend("go");break;
