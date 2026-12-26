@@ -1147,7 +1147,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="26/12 · 19:50";
+var APPV="26/12 · 20:10";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -7684,10 +7684,12 @@ function ygRefresh(S,H,u,ui){
   }
   return false;
 }
-function ygOut(R,ui,why){
+function ygOut(R,ui,why,by){
   var S=R.S,u=S.units[ui];if(!u||u.out)return;
-  u.out=1;u.c=[];u.h=[];S.last={k:"out",u:ui,w:why||""};
+  u.out=1;u.c=[];u.h=[];S.last={k:"out",u:ui,w:why||"",by:by||""};
+  if(!S.log)S.log=[];S.log.push({u:ui,w:why||"",by:by||""});
 }
+function ygWhy(S,l){return l.w==="nodeck"?"nessuna sfida compatibile con le sue posizioni":l.w==="self"?"si è ritirato da solo":"segnalato da "+esc(l.by||"un giocatore")}
 function ygTurn(R,ui){
   /* assegna il turno a ui; chi non può giocare è eliminato */
   var S=R.S,H=R.H,guard=0;
@@ -7717,7 +7719,7 @@ var YG=mkRoom({k:"yg",g:"yg",pfx:"yog-",pm:20,min:3,icon:"ti-yoga",title:"Yogi",
       ps.forEach(function(p,i){us[i%k].m.push(p.id)});
     }else{ps.forEach(function(p){us.push({m:[p.id],c:[],h:[],out:0})})}
     us.forEach(function(u){u.n=u.m.map(function(id){return R.name(id)}).join(" + ");u.bot=u.m.every(function(id){return R.pl(id).bot})?1:0});
-    S.units=us;S.win=-1;S.last=null;S.tn=0;
+    S.units=us;S.win=-1;S.last=null;S.tn=0;S.log=[];
     H.deck=shuffle(YGC.map(function(x,i){return i}));
     if(c.mode==="sad")us.forEach(function(u){u.h=[H.deck.pop(),H.deck.pop()].filter(function(x){return x!==undefined})});
     S.phase="play";
@@ -7740,7 +7742,7 @@ var YG=mkRoom({k:"yg",g:"yg",pfx:"yog-",pm:20,min:3,icon:"ti-yoga",title:"Yogi",
       ygTurn(R,to);
     }else if(a.type==="out"){
       var tu=+a.u;if(!S.units[tu]||S.units[tu].out)return;
-      var wasCur=tu===S.cur;ygOut(R,tu,"foul");
+      var wasCur=tu===S.cur,rb=S.units[me]?S.units[me].n:"";ygOut(R,tu,tu===me?"self":"foul",tu===me?"":rb);
       if(ygAlive(S).length<=1||wasCur)ygTurn(R,wasCur?ygNext(S,tu):S.cur);else R.bump();
     }
   },
@@ -7752,14 +7754,14 @@ function ygLast(S){
   var t=function(c){return '“'+esc(YGC[c])+'”'};
   if(l.k==="got")return '<b>'+esc(ygUname(S,l.u))+'</b> pesca: '+t(l.c);
   if(l.k==="give")return '<b>'+esc(ygUname(S,l.u))+'</b> dà a <b>'+esc(ygUname(S,l.to))+'</b>: '+t(l.c);
-  return '<b>'+esc(ygUname(S,l.u))+'</b> è fuori'+(l.w==="nodeck"?' (niente da giocare)':'');
+  return '<b>'+esc(ygUname(S,l.u))+'</b> è fuori ('+ygWhy(S,l)+')';
 }
 function ygView(R,host){
   var S=R.S,mi=ygU(S,ME.id),mu=S.units[mi],sad=S.cfg.mode==="sad";
   if(S.phase==="over"){
     var w=S.units[S.win];
-    return R.hdr("Yogi")+'<div class="mid" style="margin-top:10px"><i class="ti ti-trophy" style="font-size:48px;color:var(--ac)"></i></div><h2>'+(w?esc(w.n)+(w.m.length>1?' vincono!':' vince!'):'Nessun vincitore')+'</h2><p class="sub">L’ultimo rimasto è il vero yogi.</p>'+
-    S.units.map(function(u,i){return '<div class="pl'+(i===S.win?' on':'')+'"><span>'+esc(u.n)+'</span><span>'+(i===S.win?'<small>in piedi</small>':'<small>fuori</small>')+'</span></div>'}).join("")+
+    return R.hdr("Yogi")+'<div class="mid" style="margin-top:10px"><i class="ti ti-trophy" style="font-size:48px;color:var(--ac)"></i></div><h2>'+(w?esc(w.n)+(w.m.length>1?' vincono!':' vince!'):'Nessun vincitore')+'</h2><p class="sub">Vince l’ultimo rimasto in piedi: gli altri sono stati eliminati uno dopo l’altro.</p>'+
+    S.units.map(function(u,i){var l=(S.log||[]).filter(function(x){return x.u===i})[0];return '<div class="pl'+(i===S.win?' on':'')+'"><span>'+esc(u.n)+'</span><span>'+(i===S.win?'<small>in piedi</small>':'<small>fuori'+(l?': '+ygWhy(S,l):'')+'</small>')+'</span></div>'}).join("")+
     '<div class="grow"></div>'+(host?'<button class="btn" data-a="yg_rematch">Nuova partita</button>':'<p class="sub">In attesa dell’host…</p>')+'<button class="btn o" data-a="yg_leave">Torna alla home</button>';
   }
   var cur=S.units[S.cur],mine=mi===S.cur&&!mu.out,h='';
@@ -7785,6 +7787,7 @@ function ygView(R,host){
     }
   }
   /* giocatori */
+  if(S.log&&S.log.length)h+='<p class="hint" style="margin:8px 0 0">Eliminati: '+S.log.map(function(l){return '<b>'+esc(ygUname(S,l.u))+'</b> ('+ygWhy(S,l)+')'}).join(' · ')+'</p>';
   h+='<p class="mpt" style="margin-top:12px">Giocatori</p>';
   h+=S.units.map(function(u,i){
     var open=U.ygx===i;
