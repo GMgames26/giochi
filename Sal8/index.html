@@ -1150,7 +1150,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="26/12 · 21:20";
+var APPV="26/12 · 21:35";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -1447,14 +1447,16 @@ function favWrap(k,html){var on=favList().indexOf(k)>=0;return '<div class="gmw"
 function vHub(){
   var m=hubBtns(),fv=favList().filter(function(k){return m[k]});
   return '<div style="height:12px"></div><h1 style="margin:0;text-align:center">'+LOGO8+'</h1><p class="sub" style="text-align:center">Da giocare con gli amici, ognuno dal proprio telefono</p>'+
-  '<p class="mpt" style="margin:10px 0 6px">♥ Preferiti</p>'+(fv.length?fv.map(function(k){return favWrap(k,m[k])}).join(""):'<p class="hint" style="margin:0 0 12px">Tocca il cuoricino accanto a un gioco per metterlo qui, in cima.</p>')+
-  '<p class="mpt" style="margin:10px 0 6px">Tutti i giochi</p>'+
+  '<button class="gm pink" data-a="hcat" data-v="fav"><i class="ti ti-heart"></i><div><b>I miei preferiti</b><span>'+(fv.length?fv.length+(fv.length===1?' gioco':' giochi')+' · quelli che hai segnato col cuore':'Nessuno ancora · tocca il cuoricino accanto a un gioco')+'</span></div></button>'+
   HCAT.map(function(c){var n=c.g.filter(function(k){return m[k]}).length;
     return '<button class="gm '+c.cl+'" data-a="hcat" data-v="'+c.id+'"><i class="ti '+c.ic+'"></i><div><b>'+c.n+'</b><span>'+n+' giochi · '+c.d+'</span></div></button>'}).join("")+
 '<p class="mid" style="margin:14px 0 4px"><button class="btn o sm" style="width:auto;padding:0 16px;margin:0" data-a="gt_lock">Blocca app su questo telefono</button></p>';
 }
 function vCat(){
-  var c=HCAT.filter(function(x){return x.id===U.cat})[0]||HCAT[0],m=hubBtns();
+  var m=hubBtns();
+  if(U.cat==="fav"){var fl=favList().filter(function(k){return m[k]});
+    return topbar(back("go","hub"),"")+'<h2 style="margin:6px 0 2px">♥ I miei preferiti</h2><p class="sub" style="margin-top:0">I giochi a cui hai messo il cuore</p>'+(fl.length?fl.map(function(k){return favWrap(k,m[k])}).join(""):'<p class="hint mid" style="margin-top:20px">Nessun preferito. Apri una categoria e tocca il ♡ accanto ai giochi che vuoi qui.</p>')}
+  var c=HCAT.filter(function(x){return x.id===U.cat})[0]||HCAT[0];
   return topbar(back("go","hub"),"")+'<h2 style="margin:6px 0 2px">'+c.n+'</h2><p class="sub" style="margin-top:0">'+c.d+'</p>'+c.g.map(function(k){return m[k]?favWrap(k,m[k]):""}).join("");
 }
 function vImp(){
