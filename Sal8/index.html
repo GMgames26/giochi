@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<meta name="theme-color" content="#1f2a44">
+<meta name="theme-color" content="#0e1214">
 <meta name="apple-mobile-web-app-title" content="Sal8">
 <meta name="claude:search" content="Raccolta di giochi di parole da fare con gli amici, ognuno sul proprio telefono e sincronizzati in tempo reale. Per ora c'è Impostore (ognuno riceve una parola segreta tranne l'impostore; si discute e si vota), Nomi, cose, città (una lettera a caso, categorie da compilare più in fretta degli altri, bandierina per contestare le parole), Taboo (a coppie: uno descrive la parola senza dire le parole vietate, il compagno indovina, gli avversari controllano). Stile scuro con font rotondo Quicksand e accento verde menta per Impostore. Simile a Spyfall o Undercover.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,7 +50,7 @@ button.chip.on{background:var(--ac);color:#06201a;border-color:var(--ac)}
 .ngflash{position:fixed;left:0;top:0;width:100%;height:100%;z-index:60;pointer-events:none;box-shadow:inset 0 0 0 7px rgba(255,60,60,.95);animation:ngfl .6s ease-in-out infinite}
 @keyframes ngfl{0%,100%{background:rgba(255,40,40,0)}50%{background:rgba(255,40,40,.4)}}
 .ngr{z-index:61!important}
-.gmw{position:relative;margin-bottom:10px}.gmw .gm{margin-bottom:0;padding-right:58px}
+.gmw{position:relative;margin-bottom:7px}.gmw .gm{margin-bottom:0;padding-right:58px}
 .fv{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:48px;height:48px;border:0;background:none;color:var(--mu);font-size:26px;line-height:1;padding:0}
 .fv.on{color:#ff6b8a}.fv:active{transform:translateY(-50%) scale(1.2)}
 html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -737,10 +737,10 @@ button.pl{cursor:pointer;color:var(--tx);font:inherit;font-weight:600}
 .bar div{height:100%;background:var(--ac);width:100%}
 .chip{display:inline-block;font-size:11px;font-weight:700;border:1.5px solid var(--bd);border-radius:20px;padding:3px 10px;color:var(--mu)}
 .chip.ac{border-color:var(--ac);color:var(--ac)}
-.gm{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--sf);border:1.5px solid var(--bd);border-radius:18px;padding:16px;margin-bottom:10px}
-.gm i{font-size:30px}
-.gm b{display:block;font-size:18px}
-.gm span{color:var(--mu);font-size:13px}
+.gm{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--sf);border:1.5px solid var(--bd);border-radius:16px;padding:11px 14px;margin-bottom:7px}
+.gm i{font-size:26px}
+.gm b{display:block;font-size:16.5px}
+.gm span{color:var(--mu);font-size:12px}
 .gm.mint{border-color:#1f3a32}
 .gm.mint i{color:#34d399}
 #app.ncc{--bg:#0a121c;--sf:#111c2a;--bd:#1c2e40;--tx:#e8f6ff;--mu:#7c9bb3;--ac:#38bdf8;--on:#04202f}
@@ -1154,7 +1154,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="27/12 · 13:25";
+var APPV="27/12 · 13:50";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -1597,7 +1597,7 @@ function render(){
   if(!OWN&&!GATE_OK.test(U.screen))U.screen=U.err?"gsj":"gst";
   var app=$("#app");app.className=U.screen==="hub"?"":(U.screen.indexOf("ncc")===0?"ncc":(U.screen.indexOf("tab")===0?"tab":((U.screen.indexOf("car")===0||U.screen.indexOf("s40")===0||U.screen.indexOf("bri")===0||U.screen.indexOf("cg")===0)?"car":(U.screen.indexOf("wor")===0?"wor":(U.screen==="tav"||/^tv/.test(U.screen)?"tav":"imp")))));
   if(U.screen.indexOf("sd")===0)app.className="sd";else if(/^sk[hnjrg]$/.test(U.screen))app.className="sk";if(/^id[hnjrg]$/.test(U.screen))app.className="idv";if(/^ld[hnjrg]$/.test(U.screen))app.className="ld";if(/^mm[hnjrg]$/.test(U.screen))app.className="mm";if(/^hg[hnjrg]$/.test(U.screen))app.className="hg";if(/^pb[hnjrg]$/.test(U.screen))app.className="pb";if(/^mp[hnjrg]$/.test(U.screen))app.className="mp";if(/^sy[hnjrg]$/.test(U.screen))app.className="sy";if(/^(bu|mv)[hnjrg]$/.test(U.screen))app.className="car";if(/^yg[hnjrg]$/.test(U.screen))app.className="yg";if(/^cp[hnjrg]$/.test(U.screen))app.className="cp";if(/^lp[hnjrg]$/.test(U.screen))app.className="lp";if(/^sc[hgra]$/.test(U.screen))app.className="sc";if(/^pk[hgr]$/.test(U.screen))app.className="pk";if(/^cn[hnjrg]$/.test(U.screen))app.className="cn";if(/^wv[hnjrg]$/.test(U.screen))app.className="wv";if(/^tl[hnjrg]$/.test(U.screen))app.className="tl";if(/^rk[hnjrg]$/.test(U.screen))app.className="rk";if(/^qz[hnjrg]$/.test(U.screen))app.className="qz";if(/^vs[hnjrg]$/.test(U.screen))app.className="vs";if(/^mk[hnjrg]$/.test(U.screen))app.className="mk";if(/^cq[hnjrg]$/.test(U.screen))app.className="cq";if(/^tn[hnjrg]$/.test(U.screen))app.className="tn";if(/^lm[hg]$/.test(U.screen))app.className="lm";if(/^dv[hnjrg]$/.test(U.screen))app.className="dv";if(/^vn[hnjrg]$/.test(U.screen))app.className="vn";if(/^mt[hnjrg]$/.test(U.screen))app.className="mt";if(/^rc[hg]$/.test(U.screen))app.className="rc";if(/^mi[hnjrg]$/.test(U.screen))app.className="mi";
-  try{var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute("content",app.className==="sc"?"#0d3a2e":(app.className==="pk"?"#1b6a4c":"#1f2a44"))}catch(e){}if(/^su[hg]$/.test(U.screen))app.className="su"+(SUC.theme==="chiaro"?" sul":"");if(U.screen==="gst"||U.screen==="gsj")app.className="";if(/^sk/.test(U.screen))skLoad();
+  if(/^su[hg]$/.test(U.screen))app.className="su"+(SUC.theme==="chiaro"?" sul":"");if(U.screen==="gst"||U.screen==="gsj")app.className="";if(/^sk/.test(U.screen))skLoad();
   var h="";
   switch(U.screen){
     case "gst":h=vGate();break;case "gsj":h=vGuest();break;
@@ -15282,5 +15282,8 @@ document.addEventListener("click",function(e){
 var fr=document.createElement("link");fr.rel="stylesheet";fr.href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&display=swap";document.head.appendChild(fr);var ti=document.createElement("link");ti.rel="stylesheet";ti.href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css";document.head.appendChild(ti);
 render();
 </script>
+<script>(function(){function h(c){var m=c.match(/\d+/g);return"#"+m.slice(0,3).map(function(n){return("0"+(+n).toString(16)).slice(-2)}).join("")}
+function sync(){try{var a=document.getElementById("app"),c=getComputedStyle(a).backgroundColor;if(!c||c.indexOf("rgb")!==0)return;var x=h(c),t=document.querySelector('meta[name="theme-color"]');if(t&&t.content!==x)t.setAttribute("content",x);document.documentElement.style.background=x;document.body.style.background=x}catch(e){}}
+function go(){var a=document.getElementById("app");if(!a)return setTimeout(go,200);new MutationObserver(sync).observe(a,{attributes:true,attributeFilter:["class","style"]});sync();setInterval(sync,1500)}go()})();</script>
 </body>
 </html>
