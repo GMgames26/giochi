@@ -12,7 +12,7 @@ html,body{margin:0;height:100%;background:#0b0f1a;color:#e8ecf6;font-family:-app
 #top{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
 .chip{background:#151b2e;border-radius:8px;padding:3px 6px;min-width:0}
 .chip b{display:block;font-size:13px;line-height:1.15;font-weight:600;white-space:nowrap;overflow:hidden}
-.chip i{display:block;font-style:normal;font-size:9.5px;line-height:1.1;color:#8d97b5;white-space:nowrap}
+.chip i{overflow:hidden;display:block;font-style:normal;font-size:9.5px;line-height:1.1;color:#8d97b5;white-space:nowrap}
 .bad{color:#ff8a7a}.good{color:#5fd38d}
 #bar2{display:flex;gap:4px;align-items:center;margin-top:5px}
 #goal{flex:1;background:#151b2e;border-radius:8px;padding:4px 8px;font-size:11.5px;line-height:1.25;min-width:0}
@@ -57,7 +57,7 @@ html,body{margin:0;height:100%;background:#0b0f1a;color:#e8ecf6;font-family:-app
 var $=function(s){return document.querySelector(s)};
 var HW=56,HH=28,MAP=26,DAY=8,LUNA=28;
 var IMG={},META={};
-var BASEV="27/12 · bz7";
+var BASEV="27/12 · bz8";
 /* ===== DATI ===== */
 var CATS=[["str","Strade"],["abi","Abitare"],["ris","Acqua e cibo"],["ene","Energia"],["ser","Servizi"],["alt","Altro"]];
 var B={
@@ -87,7 +87,7 @@ var STEPS=[
  {t:"Ora l'acqua. Le zone azzurre sono ghiaccio: costruisci un Estrattore di ghiaccio sopra di esse, vicino a una strada. Ogni edificio ha bisogno di lavoratori: partirà un reclutatore, passerà accanto alle case cercando coloni disoccupati e, quando li ha trovati, scomparirà.",o:"Costruisci un Estrattore di ghiaccio sul ghiaccio",c:function(){return cnt("ghiaccio")>=1},done:"Estrattore di ghiaccio costruito",s:function(){return staffed("ghiaccio")},w:"Un reclutatore cerca lavoratori tra i coloni…",dly:1.5,u:["ghiaccio"]},
  {t:"Il ghiaccio va trasformato: costruisci un Impianto idrico. Dà acqua e aria.",o:"Costruisci un Impianto idrico",c:function(){return cnt("idrico")>=1},done:"Impianto idrico costruito",s:function(){return staffed("idrico")},w:"Aspetta che l'impianto trovi i suoi lavoratori…",dly:1.5,u:["idrico"]},
  {t:"Serve il cibo: costruisci una Serra idroponica.",o:"Costruisci una Serra idroponica",c:function(){return cnt("serra")>=1},done:"Serra costruita",s:function(){return staffed("serra")},w:"Aspetta che la serra trovi i suoi lavoratori…",dly:2,u:["serra"]},
- {g:function(){return S.pops>=8},t:"La colonia cresce. Attenzione: la notte lunare dura 14 giorni e i pannelli si spengono. Costruisci delle Batterie, e aggiungi altri moduli abitativi e pannelli.",o:"Costruisci delle Batterie",c:function(){return cnt("batterie")>=1},done:"Batterie costruite",dly:3,u:["batterie"]},
+ {g:function(){return S.pops>=8},t:"La colonia cresce. Attenzione: la notte lunare dura 11 giorni e i pannelli si spengono. Costruisci delle Batterie, e aggiungi altri moduli abitativi e pannelli.",o:"Costruisci delle Batterie",c:function(){return cnt("batterie")>=1},done:"Batterie costruite",dly:3,u:["batterie"]},
  {g:function(){return S.pops>=12},t:"Servono scorte: costruisci un Magazzino. Poi pensa a un'altra serra e a un altro impianto idrico.",o:"Costruisci un Magazzino",c:function(){return cnt("magazzino")>=1},done:"Magazzino costruito",s:function(){return staffed("magazzino")},dly:3,u:["magazzino"]},
  {g:function(){return S.pops>=16},t:"I coloni si ammalano: costruisci un'Infermeria. Il medico passa a piedi lungo le strade e cura le case che incontra.",o:"Costruisci un'Infermeria",c:function(){return cnt("infermeria")>=1},done:"Infermeria costruita",s:function(){return staffed("infermeria")},dly:3,u:["infermeria"]},
  {g:function(){return S.pops>=18},t:"Per il morale servono svago e spirito: costruisci un Parco e, quando puoi, il Santuario della Terra.",o:"Costruisci un Parco",c:function(){return cnt("parco")>=1},done:"Parco costruito",dly:3,u:["parco","santuario"]},
@@ -139,7 +139,7 @@ var SIM={sun:1,eSat:1,pw:0,dem:0,jobs:0,work:0,cap:0,bcap:0,shortage:[],cov:{sal
 var POP=[],MINH=4,KEEP=3;
 function capEff(b){var c=MINH;if(b.svc&&S.t-(b.svc.sal===undefined?-99:b.svc.sal)<6)c+=2;if(b.svc&&S.t-(b.svc.svg===undefined?-99:b.svc.svg)<6)c+=1;if(b.svc&&S.t-(b.svc.spi===undefined?-99:b.svc.spi)<6)c+=1;return Math.min(B[b.id].cap,c)}
 function popup(b,t,c){var n=B[b.id].sz;POP.push({x:b.x+n/2,y:b.y+n/2,t:0,s:t,c:c||"#5fd38d"})}
-function sunAt(t){var p=((t%LUNA)+LUNA)%LUNA;if(p<.8)return p/.8;if(p<13.2)return 1;if(p<14)return (14-p)/.8;return 0}
+function sunAt(t){var p=((t%LUNA)+LUNA)%LUNA;if(p<.8)return p/.8;if(p<16)return 1;if(p<16.8)return (16.8-p)/.8;return 0}
 function isNight(){return SIM.sun<.2}
 function relEmp(h){
  var cap=Math.floor((h.occ||0)*.75);h.asg=h.asg||{};h.emp=h.emp||0;
@@ -462,11 +462,11 @@ function hud(){
  chip("cibo","Cibo",fmt(R.cibo),R.cibo<15?"bad":"","Cibo: "+fmt(R.cibo)+". Serve circa 1 al giorno per colono.");
  chip("ghi","Ghiaccio",fmt(R.ghiaccio),"","Ghiaccio: "+fmt(R.ghiaccio)+". Viene trasformato in acqua e aria dagli impianti idrici.");
  chip("met","Metalli",fmt(R.met),"","Metalli: servono per costruire. Dalla Terra ne arrivano 200 ogni 7 giorni.");
- chip("ene","Energia",(net>=0?"+":"")+net.toFixed(0)+"/g",SIM.eSat<.9?"bad":"","Energia: produzione "+SIM.pw.toFixed(0)+"/g, consumo "+SIM.dem.toFixed(0)+"/g ("+(isNight()?"notte":"giorno")+"). Batterie "+fmt(R.bat)+"/"+SIM.bcap+".");
+ chip("ene","Energia "+(net>=0?"+":"")+net.toFixed(0)+"/g",fmt(R.bat)+"/"+SIM.bcap,SIM.eSat<.9?"bad":"","Energia nelle batterie "+fmt(R.bat)+" su "+SIM.bcap+". Produzione "+SIM.pw.toFixed(0)+"/g, consumo "+SIM.dem.toFixed(0)+"/g ("+(isNight()?"notte":"giorno")+").");
  chip("col","Coloni",S.pops+"/"+(SIM.capH||0),"","Coloni "+S.pops+" su "+(SIM.capH||0)+" posti. Lavoratori assunti "+SIM.emp+" su "+SIM.jobs+" posti di lavoro.");
  chip("mor","Morale",mor+"%",mor<40?"bad":mor>=GOAL.mor?"good":"","Morale "+mor+"%. Aumenta con medico, svago e spiritualità vicino alle case, e con acqua, cibo e aria sufficienti.");
  chip("cre","Crediti",fmt(R.cred),"","Crediti: tasse dei lavoratori meno gli stipendi.");
- chip("gio","Giorno",1+Math.floor(S.t),"",(isNight()?"È notte lunare: i pannelli solari non producono.":"È giorno lunare.")+" Ciclo di 28 giorni.");
+ chip("gio","Giorno",1+Math.floor(S.t),"",(isNight()?"È notte lunare: i pannelli solari non producono.":"È giorno lunare.")+" Ciclo di 28 giorni: 17 di giorno e 11 di notte.");
  $("#top").innerHTML=h;
  $("#goal").innerHTML=goalText();
 }
