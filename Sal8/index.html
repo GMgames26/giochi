@@ -1154,7 +1154,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="27/12 · 18:20";
+var APPV="27/12 · 19:40";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -1400,7 +1400,7 @@ var HCAT=[
  {id:"car",ic:"ti-cards",cl:"gold",n:"Carte",d:"Scala 40, Burraco, Briscola, Tinte e altri",g:["car","mnk_open","tnh","txh"]},
  {id:"str",ic:"ti-chess",cl:"viol",n:"Strategia e tavolo",d:"Conquista, Perudo, scacchi, memory",g:["mth","cqh","ldh","tav","mmh"]},
  {id:"qz",ic:"ti-bolt",cl:"mint",n:"Quiz e logica",d:"Rapidità e cervello",g:["qzh","suh"]},
- {id:"sol",ic:"ti-user",cl:"coral",n:"Da solo",d:"Roguelike e giochi in single player",g:["bzr_open","blg_open","mon_open","rch","lmh","pkh","sch","ich","zqh","qdg","cbg","msg","g48","snk","blk","inv"]}
+ {id:"sol",ic:"ti-user",cl:"coral",n:"Da solo",d:"Roguelike e giochi in single player",g:["sdf_open","bzr_open","blg_open","mon_open","rch","lmh","pkh","sch","ich","zqh","qdg","cbg","msg","g48","snk","blk","inv"]}
 ];
 function hubBtns(){
   var h='<button class="gm gold" data-a="go" data-v="mth"><i class="ti ti-building-skyscraper"></i><div><b>Manipoli</b><span>Compra, costruisci, riscuoti gli affitti: l’ultimo che non fallisce vince</span></div></button>'+
@@ -1424,6 +1424,7 @@ function hubBtns(){
   '<button class="gm pink" data-a="go" data-v="cph"><i class="ti ti-cake"></i><div><b>Cupcake Time</b><span>Carte caotiche e minigiochi dal vivo: arriva a 10!</span></div></button>'+
   '<button class="gm coral" data-a="go" data-v="hgh"><i class="ti ti-skull"></i><div><b>Impiccato</b><span>Uno sceglie la parola, gli altri la indovinano</span></div></button>'+
   '<button class="gm sky" data-a="go" data-v="suh"><i class="ti ti-numbers"></i><div><b>Sudoku</b><span>3 livelli, appunti, massimo 3 errori</span></div></button>'+
+  '<button class="gm sky" data-a="sdf_open"><i class="ti ti-rocket"></i><div><b>Space Defense</b><span>Da solo: difendi il cancello dagli alieni con torri e soldati</span></div></button>'+
   '<button class="gm gold" data-a="bzr_open"><i class="ti ti-building-community"></i><div><b>Base Zero</b><span>Da solo: costruisci la prima colonia sulla Luna, fino a Marte</span></div></button>'+
   '<button class="gm sky" data-a="blg_open"><i class="ti ti-circle-filled"></i><div><b>Biglia Splash</b><span>Da solo: fai scivolare la biglia e colora tutto, 146 livelli</span></div></button>'+
   '<button class="gm viol" data-a="mon_open"><i class="ti ti-ghost-2"></i><div><b>Monarca delle Ombre</b><span>Da solo: gioco a turni, evoca ombre e sali di livello</span></div></button>'+
@@ -1657,7 +1658,7 @@ document.addEventListener("click",function(e){
     case "go":U.screen=v;U.err="";render();break;
     case "hcat":U.cat=v;U.screen="cat";render();break;
     case "fav":var fl=favList(),fi=fl.indexOf(v);if(fi>=0)fl.splice(fi,1);else fl.push(v);ls(FAVK,JSON.stringify(fl));render();break;
-    case "mnk_open":if(OWN)location.href="munchinsticker/";break;case "blg_open":if(OWN)location.href="biglia/";break;case "bzr_open":if(OWN)location.replace("basezero/?v="+Date.now());break;case "mon_open":monOpen();break;case "mon_close":monClose();break;
+    case "mnk_open":if(OWN)location.href="munchinsticker/";break;case "blg_open":if(OWN)location.href="biglia/";break;case "sdf_open":if(OWN)location.replace("spacedefense/?v="+Date.now());break;case "bzr_open":if(OWN)location.replace("basezero/?v="+Date.now());break;case "mon_open":monOpen();break;case "mon_close":monClose();break;
     case "stp":var lim={max:[3,20],turns:[1,4],rounds:[1,10]}[k];cfg[k]=Math.min(lim[1],Math.max(lim[0],cfg[k]+(+v)));ls("gdp_cfg",JSON.stringify(cfg));render();break;
     case "set":cfg[k]=+v;ls("gdp_cfg",JSON.stringify(cfg));render();break;
     case "tog":cfg[k]=!cfg[k];ls("gdp_cfg",JSON.stringify(cfg));render();break;
