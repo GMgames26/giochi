@@ -57,7 +57,7 @@ html,body{margin:0;height:100%;background:#0b0f1a;color:#e8ecf6;font-family:-app
 var $=function(s){return document.querySelector(s)};
 var HW=56,HH=28,MAP=26,DAY=8,LUNA=28;
 var IMG={},META={};
-var BASEV="27/12 · bz10";
+var BASEV="27/12 · bz11";
 /* ===== DATI ===== */
 var CATS=[["str","Strade"],["abi","Abitare"],["ris","Acqua e cibo"],["ene","Energia"],["ser","Servizi"],["alt","Altro"]];
 var B={
@@ -438,7 +438,7 @@ function drawScene(tm){
  drawGround();
  /* oggetti per profondità */
  var bs={};S.bl.forEach(function(b){var n=B[b.id].sz,k=(b.x+n-1)+","+(b.y+n-1);bs[k]=b});
- var wk={};WK.forEach(function(w){var k=w.tx+","+w.ty;(wk[k]=wk[k]||[]).push(w)});
+ var wk={};WK.forEach(function(w){var k=(w.px+w.py>w.tx+w.ty&&w.px!=null)?w.px+","+w.py:w.tx+","+w.ty;(wk[k]=wk[k]||[]).push(w)});
  for(var s=0;s<2*MAP;s++)for(var y=0;y<MAP;y++){var x=s-y;if(x<0||x>=MAP)continue;
   var key=x+","+y;
   if(S.rd[key]){var m=maskAt(x,y),tb=0,rs=roadSprite(m,0),v=iso(x,y);
