@@ -61,7 +61,7 @@ html,body{margin:0;height:100%;background:#0b0f1a;color:#e8ecf6;font-family:-app
 <div id="rot">Ruota il telefono in orizzontale per giocare</div>
 <script>
 var $=function(s){return document.querySelector(s)};
-var SDV="27/12 · sd4";
+var SDV="27/12 · sd5";
 var WW=1493,WH=640;
 /* ===== DATI ===== */
 var TD={
@@ -159,8 +159,8 @@ function nearLane(x,y){var best=null,bd=1e9;G.lanes.forEach(function(L){for(var 
 /* ===== INIZIO PARTITA ===== */
 function buildWaves(mi,mode){var M=MAPS[mi],ws=M.waves,hm=M.hm,cm=1,out=[];
  function cl(w,k,h){return {g:w.map(function(g){return [g[0],Math.max(1,Math.round(g[1]*k)),g[2],g[3]]}),hm:h}}
- if(mode==4){ws.slice(-6).forEach(function(w){out.push(cl(w,1.4,hm*1.8))})}
- else if(mode==5){var one=[];ws.forEach(function(w,i){w.forEach(function(g){one.push([g[0],Math.max(1,Math.round(g[1]*1.0)),Math.max(.35,g[2]*.8),g[3]+i*9])})});out.push({g:one,hm:hm*1.15})}
+ if(mode==4){ws.slice(-6).forEach(function(w){out.push(cl(w,1.6,hm))})}
+ else if(mode==5){var one=[];ws.forEach(function(w,i){w.forEach(function(g){one.push([g[0],Math.max(1,Math.round(g[1]*1.0)),Math.max(.35,g[2]*.8),g[3]+i*9])})});out.push({g:one,hm:hm})}
  else ws.forEach(function(w){out.push({g:w.map(function(g){return g.slice()}),hm:hm})});
  return out}
 function startLevel(mi,mode){
