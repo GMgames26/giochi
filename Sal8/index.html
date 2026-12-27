@@ -1154,7 +1154,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="27/12 · 08:25";
+var APPV="27/12 · 08:45";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -12893,14 +12893,21 @@ function lpSayText(st){return st<0?"È notte. Tutti chiudete gli occhi.":(st>2?"
 var LPAU=null;
 function lpUnlock(){try{if(!LPAU){var C=window.AudioContext||window.webkitAudioContext;if(C)LPAU=new C()}if(LPAU&&LPAU.state==="suspended")LPAU.resume();if(window.speechSynthesis){var u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}}catch(e){}}
 function lpBeep(){try{if(!LPAU)return;var o=LPAU.createOscillator(),g=LPAU.createGain(),t=LPAU.currentTime;o.frequency.value=880;o.connect(g);g.connect(LPAU.destination);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.4,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+.6);o.start(t);o.stop(t+.65)}catch(e){}}
-function lpVoices(){try{return window.speechSynthesis?speechSynthesis.getVoices().filter(function(x){return /^it/i.test(x.lang)}):[]}catch(e){return []}}
+function lpIt(x){return /^it/i.test(String(x.lang||"").replace("_","-"))||(/\b(alice|federica|luca|paola|elsa|isabella|diego|bianca|cosimo)\b/i.test(x.name)&&!/^(en|fr|de|es|pt|ru|ja|zh|ko)/i.test(String(x.lang||"")))}
+function lpAll(){try{return window.speechSynthesis?speechSynthesis.getVoices():[]}catch(e){return []}}
+function lpVoices(){var a=lpAll();return U.lpall?a.slice().sort(function(x,y){return (lpIt(y)?1:0)-(lpIt(x)?1:0)}):a.filter(lpIt)}
 function lpVScore(v){var n=v.name+" "+(v.voiceURI||""),c=0;if(/premium|enhanced|migliorat|natural|neural|siri/i.test(n))c+=3;if(/google/i.test(n))c+=2;if(/compact/i.test(n))c-=2;if(/luca|federica|alice|paola|elsa|isabella|diego/i.test(n))c+=1;return c}
-function lpPick(){var l=lpVoices();if(!l.length)return null;var sv=ls("lp_voice");var f=sv?l.filter(function(x){return x.voiceURI===sv||x.name===sv})[0]:null;return f||l.slice().sort(function(a,b){return lpVScore(b)-lpVScore(a)})[0]}
+function lpPick(){var al=lpAll(),l=al.filter(lpIt);var sv=ls("lp_voice");var f=sv?al.filter(function(x){return x.voiceURI===sv||x.name===sv})[0]:null;if(f)return f;if(!l.length)return null;return l.slice().sort(function(a,b){return lpVScore(b)-lpVScore(a)})[0]}
 function lpSay(t){try{if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="it-IT";u.rate=.92;u.pitch=.9;var v=lpPick();if(v){u.voice=v;u.lang=v.lang}speechSynthesis.speak(u)}catch(e){}}
-function lpVoiceRow(){var l=lpVoices(),best=lpPick(),sv=ls("lp_voice");if(!l.length)return '<div class="row"><p class="lbl">Voce del narratore</p><p class="hint">Nessuna voce italiana trovata sul telefono. Su iPhone: Impostazioni › Accessibilità › Contenuto parlato › Voci › Italiano, e scarica una voce “Migliorata” o “Premium”.</p></div>';
-return '<div class="row"><p class="lbl">Voce del narratore</p><p class="hint">Scegli la voce e premi Prova. Quelle “Migliorata”, “Premium” o “Siri” suonano molto meglio e si scaricano da Impostazioni › Accessibilità › Contenuto parlato › Voci.</p><div style="display:flex;gap:8px"><select class="inp" id="lpvoice" style="flex:1;margin:0"><option value="">Automatica'+(best&&!sv?' ('+esc(best.name)+')':'')+'</option>'+l.map(function(v){return '<option value="'+esc(v.voiceURI||v.name)+'"'+((v.voiceURI||v.name)===sv?' selected':'')+'>'+esc(v.name)+(lpVScore(v)>=3?' ★':'')+'</option>'}).join('')+'</select><button class="btn o" data-a="lp_vtest" style="width:auto;margin:0;padding:0 16px">Prova</button></div></div>'}
+function lpVoiceTools(n){return '<p class="hint" style="margin-top:6px">Voci '+(U.lpall?'del telefono':'italiane')+' trovate: <b>'+n+'</b>. Se hai appena scaricato una voce e non c’è, tocca “Ricarica elenco”; se non basta, chiudi del tutto l’app e riaprila (il telefono aggiorna l’elenco solo al riavvio).</p><div style="display:flex;gap:8px;margin-top:6px"><button class="btn o sm" data-a="lp_vref" style="margin:0">Ricarica elenco</button><button class="btn o sm" data-a="lp_vall" style="margin:0">'+(U.lpall?'Solo italiane':'Mostra tutte')+'</button></div>'}
+function lpVoiceRow(){var l=lpVoices(),best=lpPick(),sv=ls("lp_voice");if(!l.length)return '<div class="row"><p class="lbl">Voce del narratore</p><p class="hint">Nessuna voce italiana trovata sul telefono. Su iPhone: Impostazioni › Accessibilità › Contenuto parlato › Voci › Italiano, e scarica una voce “Migliorata” o “Premium”.</p>'+lpVoiceTools(0)+'</div>';
+return '<div class="row"><p class="lbl">Voce del narratore</p><p class="hint">Scegli la voce e premi Prova. Quelle “Migliorata”, “Premium” o “Siri” suonano molto meglio e si scaricano da Impostazioni › Accessibilità › Contenuto parlato › Voci.</p><div style="display:flex;gap:8px"><select class="inp" id="lpvoice" style="flex:1;margin:0"><option value="">Automatica'+(best&&!sv?' ('+esc(best.name)+')':'')+'</option>'+l.map(function(v){return '<option value="'+esc(v.voiceURI||v.name)+'"'+((v.voiceURI||v.name)===sv?' selected':'')+'>'+esc(v.name)+(U.lpall?' ('+esc(v.lang)+')':'')+(lpVScore(v)>=3?' ★':'')+'</option>'}).join('')+'</select><button class="btn o" data-a="lp_vtest" style="width:auto;margin:0;padding:0 16px">Prova</button></div>'+lpVoiceTools(l.length)+'</div>'}
 document.addEventListener("change",function(e){if(e.target&&e.target.id==="lpvoice"){ls("lp_voice",e.target.value);lpSay("Calata la notte, il villaggio si addormenta. I lupi, nell'ombra, aprono gli occhi.")}});
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-a="lp_vtest"]');if(b){var sl=document.getElementById("lpvoice");if(sl)ls("lp_voice",sl.value);lpSay("Calata la notte, il villaggio si addormenta. I lupi, nell'ombra, aprono gli occhi.")}});
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-a="lp_vref"],[data-a="lp_vall"]');if(!b)return;
+  if(b.dataset.a==="lp_vall"){U.lpall=!U.lpall;render();return}
+  try{speechSynthesis.cancel();speechSynthesis.getVoices()}catch(x){}
+  toast("Cerco le voci…");setTimeout(function(){try{speechSynthesis.getVoices()}catch(x){}render()},700)});
 try{if(window.speechSynthesis)speechSynthesis.onvoiceschanged=function(){var sl=document.getElementById("lpvoice");if(sl&&sl.parentNode&&sl.parentNode.parentNode){var r=sl.parentNode.parentNode;r.outerHTML=lpVoiceRow()}}}catch(e){}
 function lpWin(R){
   var S=R.S,H=R.H,al=lpAlive(S),wl=al.filter(function(p){return H.roles[p.id]==="lupo"}).length,ot=al.length-wl;
