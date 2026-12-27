@@ -55,6 +55,8 @@ button.chip.on{background:var(--ac);color:#06201a;border-color:var(--ac)}
 .fv.on{color:#ff6b8a}.fv:active{transform:translateY(-50%) scale(1.2)}
 html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+.tbt{border:1.5px solid var(--bd);border-radius:9px;padding:min(7px,.9dvh) 6px;margin-top:min(6px,.7dvh);text-align:center;font-weight:600;font-size:min(17px,2.5dvh);line-height:1.15}
+.tbcard{padding:min(14px,1.6dvh) 10px!important;margin-top:min(12px,1.4dvh)!important;margin-bottom:min(8px,1dvh)!important}
 </style>
 <style>*{touch-action:manipulation}html,body{-webkit-text-size-adjust:100%}</style><script>(function(){['gesturestart','gesturechange','gestureend'].forEach(function(g){document.addEventListener(g,function(e){e.preventDefault()})});document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false})})();</script></head>
 <body>
@@ -1152,7 +1154,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="27/12 · 00:15";
+var APPV="27/12 · 08:05";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -1447,7 +1449,7 @@ var FAVK="sal8_fav";
 function favList(){try{var a=JSON.parse(ls(FAVK)||"[]");return Array.isArray(a)?a:[]}catch(e){return []}}
 function favWrap(k,html){var on=favList().indexOf(k)>=0;return '<div class="gmw">'+html+'<button class="fv'+(on?' on':'')+'" data-a="fav" data-v="'+k+'" aria-label="'+(on?'Togli dai preferiti':'Aggiungi ai preferiti')+'">'+(on?'♥':'♡')+'</button></div>'}
 function vHub(){
-  var m=hubBtns(),fv=favList().filter(function(k){return m[k]});
+  var m=allBtns(),fv=favList().filter(function(k){return m[k]});
   return '<div style="height:12px"></div><h1 style="margin:0;text-align:center">'+LOGO8+'</h1><p class="sub" style="text-align:center">Da giocare con gli amici, ognuno dal proprio telefono</p>'+
   '<button class="gm pink" data-a="hcat" data-v="fav"><i class="ti ti-heart"></i><div><b>I miei preferiti</b><span>'+(fv.length?fv.length+(fv.length===1?' gioco':' giochi')+' · quelli che hai segnato col cuore':'Nessuno ancora · tocca il cuoricino accanto a un gioco')+'</span></div></button>'+
   HCAT.map(function(c){var n=c.g.filter(function(k){return m[k]}).length;
@@ -1455,7 +1457,7 @@ function vHub(){
 '<p class="mid" style="margin:14px 0 4px"><button class="btn o sm" style="width:auto;padding:0 16px;margin:0" data-a="gt_lock">Blocca app su questo telefono</button></p>';
 }
 function vCat(){
-  var m=hubBtns();
+  var m=allBtns();
   if(U.cat==="fav"){var fl=favList().filter(function(k){return m[k]});
     return topbar(back("go","hub"),"")+'<h2 style="margin:6px 0 2px">♥ I miei preferiti</h2><p class="sub" style="margin-top:0">I giochi a cui hai messo il cuore</p>'+(fl.length?fl.map(function(k){return favWrap(k,m[k])}).join(""):'<p class="hint mid" style="margin-top:20px">Nessun preferito. Apri una categoria e tocca il ♡ accanto ai giochi che vuoi qui.</p>')}
   var c=HCAT.filter(function(x){return x.id===U.cat})[0]||HCAT[0];
@@ -2479,8 +2481,8 @@ function vTGame(){
     ((isD||host)?'<button class="btn" data-a="tgo">Inizia il turno</button>':'<p class="sub">In attesa che '+esc(tname(d))+' inizi…</p>');
   case "turn":
     var dd=T.order[T.ti],isDesc=dd===ME.id,isMate=tmate(dd)===ME.id;
-    var head=hdr(rnd+' · Coppia '+(tpair(dd)+1)+': '+((T.scores[tpair(dd)]||0)+T.tp)+' pt')+'<div class="clock" id="ttm" style="font-size:48px;margin:0">--</div><div class="bar"><div id="ttb"></div></div>';
-    var card='<div class="card ac mid" style="padding:14px 10px"><div class="word" style="margin:0 0 6px">'+esc(T.card.w)+'</div>'+T.card.t.map(function(w){return '<div class="tbw">'+esc(w)+'</div>'}).join("")+'</div>';
+    var head=hdr(rnd+' · Coppia '+(tpair(dd)+1)+': '+((T.scores[tpair(dd)]||0)+T.tp)+' pt')+'<div class="clock" id="ttm" style="font-size:min(48px,6dvh);margin:0">--</div><div class="bar"><div id="ttb"></div></div>';
+    var card='<div class="card ac mid tbcard"><div class="word" style="margin:0 0 4px;font-size:min(34px,4.6dvh)">'+esc(T.card.w)+'</div>'+T.card.t.map(function(w){return '<div class="tbt">'+esc(w)+'</div>'}).join("")+'</div>';
     if(isDesc){
       var sl=T.cfg.skip===-1?'':(T.cfg.skip===0?'Salta':'Salta ('+(T.cfg.skip-T.sk)+' rimasti)');
       return head+card+'<div class="grow"></div><button class="btn" data-a="tok" data-v="'+T.cn+'">Indovinata</button>'+(sl?'<button class="btn o sm" data-a="tskip" data-v="'+T.cn+'"'+((T.cfg.skip>0&&T.sk>=T.cfg.skip)?' disabled':'')+'>'+sl+'</button>':'');
@@ -2952,14 +2954,20 @@ function vKGame(){
   }
   return '';
 }
+function carItems(){
+  var a=[["car:s40",'<button class="gm gold" data-a="go" data-v="s40"><i class="ti ti-stairs-up"></i><div><b>Scala 40</b><span>2–4 giocatori, doppio mazzo</span></div></button>'],
+  ["car:buh",'<button class="gm gold" data-a="go" data-v="buh"><i class="ti ti-diamond"></i><div><b>Burraco</b><span>2 giocatori o 4 a squadre, con pozzetto</span></div></button>'],
+  ["car:mvh",'<button class="gm gold" data-a="go" data-v="mvh"><i class="ti ti-puzzle"></i><div><b>Machiavelli</b><span>2–6 giocatori, riorganizza il tavolo</span></div></button>'],
+  ["car:bri",'<button class="gm gold" data-a="go" data-v="bri"><i class="ti ti-crown"></i><div><b>Briscola</b><span>2–4 giocatori, carte napoletane</span></div></button>']];
+  ["sco","scp","tre","set"].forEach(function(k){var x=CGK[k];a.push(["car:"+k,'<button class="gm gold" data-a="cg_open" data-v="'+k+'"><i class="ti '+x.icon+'"></i><div><b>'+x.name+'</b><span>'+x.sub+'</span></div></button>'])});
+  return a;
+}
+function tavItems(){
+  return ["ch","dm","f4","tt","go","bn"].map(function(k){var x=GBK[k];return ["tav:"+k,'<button class="gm pink" data-a="gb_open" data-v="'+k+'"><i class="ti '+x.icon+'"></i><div><b>'+x.name+'</b><span>'+x.sub+'</span></div></button>']});
+}
+function allBtns(){var m=hubBtns();carItems().concat(tavItems()).forEach(function(x){m[x[0]]=x[1]});return m}
 function vCarList(){
-  return topbar(back("go","hub"),"")+'<h1>Carte</h1><p class="sub">Scegli un gioco</p>'+
-  '<button class="gm gold" data-a="go" data-v="s40"><i class="ti ti-stairs-up"></i><div><b>Scala 40</b><span>2–4 giocatori, doppio mazzo</span></div></button>'+
-  '<button class="gm gold" data-a="go" data-v="buh"><i class="ti ti-diamond"></i><div><b>Burraco</b><span>2 giocatori o 4 a squadre, con pozzetto</span></div></button>'+
-  '<button class="gm gold" data-a="go" data-v="mvh"><i class="ti ti-puzzle"></i><div><b>Machiavelli</b><span>2–6 giocatori, riorganizza il tavolo</span></div></button>'+
-  '<button class="gm gold" data-a="go" data-v="bri"><i class="ti ti-crown"></i><div><b>Briscola</b><span>2–4 giocatori, carte napoletane</span></div></button>'+
-  ["sco","scp","tre","set"].map(function(k){var x=CGK[k];return '<button class="gm gold" data-a="cg_open" data-v="'+k+'"><i class="ti '+x.icon+'"></i><div><b>'+x.name+'</b><span>'+x.sub+'</span></div></button>'}).join("")+
-  '';
+  return topbar(back("go","hub"),"")+'<h1>Carte</h1><p class="sub">Scegli un gioco</p>'+carItems().map(function(x){return favWrap(x[0],x[1])}).join("");
 }
 
 function kPlayStage(op){
@@ -4070,8 +4078,7 @@ function gbPc(code,kind,cls){
   if(kind==="dm")return '<svg class="gpc '+(code.charAt(0)==="w"?"gmw":"gmb")+(cls?" "+cls:"")+'"><use href="#'+(code.length>1?"gdd":"gdm")+'"/></svg>';
   return '<svg class="gpc '+(code.charAt(0)==="w"?"gwp":"gbp")+(cls?" "+cls:"")+'"><use href="#g'+code.charAt(1)+'"/></svg>'}
 function vTavList(){
-  var b=function(k){var x=GBK[k];return '<button class="gm pink" data-a="gb_open" data-v="'+k+'"><i class="ti '+x.icon+'"></i><div><b>'+x.name+'</b><span>'+x.sub+'</span></div></button>'};
-  return topbar(back("go","hub"),"")+'<h1>In coppia</h1><p class="sub">Sfida un amico, uno contro uno</p>'+["ch","dm","f4","tt","go","bn"].map(b).join("");
+  return topbar(back("go","hub"),"")+'<h1>In coppia</h1><p class="sub">Sfida un amico, uno contro uno</p>'+tavItems().map(function(x){return favWrap(x[0],x[1])}).join("");
 }
 function vGBHome(){
   var k=GBK[U.tg];
@@ -14076,6 +14083,28 @@ document.addEventListener("click",function(e){
   else if(a==="ms_new"){msNew();render()}
   else if(a==="ms_flag"){MS.flag=!MS.flag;b.textContent=MS.flag?"Modo: bandierina ⚑":"Modo: scopri"}
 });
+
+/* ===== NAVIGAZIONE: indietro di una pagina ===== */
+var NAVH=[];
+function navMenu(s){return s==="hub"||s==="cat"||s==="car"||s==="tav"}
+function navTrack(){
+  var s=U.screen;if(!navMenu(s))return;
+  if(s==="hub"){NAVH=[{s:"hub",c:""}];return}
+  var c=s==="cat"?U.cat:"",l=NAVH[NAVH.length-1];
+  if(!l||l.s!==s||l.c!==c)NAVH.push({s:s,c:c});
+  if(NAVH.length>12)NAVH.shift();
+}
+var _navr=render;render=function(){navTrack();return _navr.apply(this,arguments)};
+document.addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest('button.ic[data-a="go"]');
+  if(!b||!{hub:1,car:1,tav:1}[b.dataset.v])return;
+  var h=NAVH.slice();
+  if(navMenu(U.screen)&&h.length&&h[h.length-1].s===U.screen&&(U.screen!=="cat"||h[h.length-1].c===U.cat))h.pop();
+  var d=h[h.length-1];if(!d)return;
+  e.stopImmediatePropagation();e.preventDefault();
+  NAVH=h.slice(0,-1);
+  U.screen=d.s;if(d.s==="cat")U.cat=d.c;U.err="";render();
+},true);
 
 /* ===== SUDOKU ===== */
 var SUC={level:"facile",mode:"aiuto",theme:"scuro"};
