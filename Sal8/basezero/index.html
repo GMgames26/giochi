@@ -57,7 +57,7 @@ html,body{margin:0;height:100%;background:#0b0f1a;color:#e8ecf6;font-family:-app
 var $=function(s){return document.querySelector(s)};
 var HW=56,HH=28,MAP=26,DAY=8,LUNA=28;
 var IMG={},META={};
-var BASEV="27/12 · bz8";
+var BASEV="27/12 · bz9";
 /* ===== DATI ===== */
 var CATS=[["str","Strade"],["abi","Abitare"],["ris","Acqua e cibo"],["ene","Energia"],["ser","Servizi"],["alt","Altro"]];
 var B={
@@ -90,8 +90,8 @@ var STEPS=[
  {g:function(){return S.pops>=8},t:"La colonia cresce. Attenzione: la notte lunare dura 11 giorni e i pannelli si spengono. Costruisci delle Batterie, e aggiungi altri moduli abitativi e pannelli.",o:"Costruisci delle Batterie",c:function(){return cnt("batterie")>=1},done:"Batterie costruite",dly:3,u:["batterie"]},
  {g:function(){return S.pops>=12},t:"Servono scorte: costruisci un Magazzino. Poi pensa a un'altra serra e a un altro impianto idrico.",o:"Costruisci un Magazzino",c:function(){return cnt("magazzino")>=1},done:"Magazzino costruito",s:function(){return staffed("magazzino")},dly:3,u:["magazzino"]},
  {g:function(){return S.pops>=16},t:"I coloni si ammalano: costruisci un'Infermeria. Il medico passa a piedi lungo le strade e cura le case che incontra.",o:"Costruisci un'Infermeria",c:function(){return cnt("infermeria")>=1},done:"Infermeria costruita",s:function(){return staffed("infermeria")},dly:3,u:["infermeria"]},
- {g:function(){return S.pops>=18},t:"Per il morale servono svago e spirito: costruisci un Parco e, quando puoi, il Santuario della Terra.",o:"Costruisci un Parco",c:function(){return cnt("parco")>=1},done:"Parco costruito",dly:3,u:["parco","santuario"]},
- {t:"Ottimo lavoro. Porta la colonia a 24 coloni con morale alto e acqua, cibo e aria in positivo. Io ti seguo!",o:"Raggiungi 24 coloni e morale 55%",c:function(){return false},u:[]}
+ {g:function(){return S.pops>=18},t:"Per il morale servono svago e spirito. Costruisci un Parco: il custode passerà a piedi lungo le strade e porterà un po' di svago alle case vicine.",o:"Costruisci un Parco",c:function(){return cnt("parco")>=1},done:"Parco costruito",s:function(){return staffed("parco")},w:"Aspetta che il parco trovi i suoi lavoratori…",dly:3,u:["parco","santuario"]},
+ {t:"Ultimo passo: costruisci il Santuario della Terra. Serve a tenere vivo lo spirito dei coloni, lontani da casa. Poi la colonia sarà pronta per diventare una vera città.",o:"Costruisci il Santuario della Terra",c:function(){return cnt("santuario")>=1},done:"Santuario costruito",s:function(){return staffed("santuario")},w:"Aspetta che il santuario trovi i suoi lavoratori…",dly:2,u:[]}
 ];
 var GOAL={pop:24,mor:55};
 /* ===== STATO ===== */
@@ -214,7 +214,7 @@ function update(dd){
  if(short.length)mor-=18;
  s.mor+=(mor-s.mor)*Math.min(1,dd*.8);
  tutorial();
- if(!s.done&&s.pops>=GOAL.pop&&s.mor>=GOAL.mor&&!short.length){s.done=1;win()}
+ if(!s.done&&cnt("parco")>=1&&cnt("santuario")>=1&&staffed("parco")&&staffed("santuario")){s.done=1;win()}
 }
 function tutorial(){
  var s=S,st=STEPS[s.step];if(!st)return;
@@ -227,7 +227,7 @@ function tutorial(){
 }
 function goalText(){
  var s=S,st=STEPS[s.step];if(s.done)return "Missione completata";
- var l2='<br><span style="color:#8d97b5">Missione: '+GOAL.pop+' coloni · morale '+GOAL.mor+'%</span>';
+ var l2='<br><span style="color:#8d97b5">Missione: arriva a parco e santuario</span>';
  if(!st)return "Osserva la colonia"+l2;
  if(s.msgShown==s.step&&s.cDone!=null&&s.cDone!==undefined){
   if(Date.now()-(s.doneT||0)<6000)return '<b style="color:#5fd38d">✔ '+(s.doneTxt||"Fatto")+'</b>'+l2;
@@ -600,7 +600,7 @@ function tap(sx,sy){
 function save(){try{var s=JSON.parse(JSON.stringify(S,function(k,v){return (k=="_c"||k=="_ct")?undefined:v}));localStorage.setItem("basezero_m1b",JSON.stringify(s))}catch(e){}}
 function load(){try{var j=localStorage.getItem("basezero_m1b");if(!j)return null;var s=JSON.parse(j);return s}catch(e){return null}}
 function win(){
- var stars=1+(S.mor>=75?1:0)+(S.t<60?1:0);
+ var stars=1+(S.mor>=75?1:0)+(S.t<120?1:0);
  try{localStorage.setItem("basezero_stars1",String(stars))}catch(e){}
  $("#mbox").innerHTML='<h2>Missione completata</h2><p>La colonia del Mare della Quiete è stabile. Complimenti, Direttore.</p><p style="font-size:26px;letter-spacing:6px">'+"★".repeat(stars)+"☆".repeat(3-stars)+'</p><p>Giorni: '+Math.floor(S.t)+" · Coloni: "+S.pops+" · Morale: "+Math.round(S.mor)+'%</p><p style="color:#8d97b5">Le prossime missioni arriveranno presto.</p><button class="btn" id="mcont">Continua a giocare</button><button class="btn" id="mnew" style="background:#151b2e">Ricomincia la missione</button>';
  $("#modal").style.display="flex";
