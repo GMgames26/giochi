@@ -61,7 +61,7 @@ html,body{margin:0;height:100%;background:#0b0f1a;color:#e8ecf6;font-family:-app
 <div id="rot">Ruota il telefono in orizzontale per giocare</div>
 <script>
 var $=function(s){return document.querySelector(s)};
-var SDV="27/12 · sd10";
+var SDV="27/12 · sd11";
 var WW=1493,WH=640;
 /* ===== DATI ===== */
 var TD={
@@ -143,7 +143,7 @@ var COINM=1;
 var UP={dmg:1,rng:1,rate:1,sell:.65,coin:0,disc:1,bonus:1};
 /* ===== STATO / UTILITA ===== */
 var G=null,cv=$("#cv"),cx=cv.getContext("2d"),W=0,H=0,DPR=1,SC=1,OX=0,OY=0;
-var BGI={},BGOK={};
+var BGI={},BGOK={},CLI={};
 function PROG(){try{return JSON.parse(localStorage.getItem("sd_prog"))||{m:{},tut:0}}catch(e){return{m:{},tut:0}}}
 function SAVEP(p){try{localStorage.setItem("sd_prog",JSON.stringify(p))}catch(e){}}
 function mp(p,i){return (p.m[i]=p.m[i]||{s:0,a:0,b:0})}
@@ -405,7 +405,7 @@ function mainMenu(){var p=PROG(),h='<h2>Space Defense</h2><p>Difendi il cancello
 /* ===== DISEGNO ===== */
 function drawBG(){var M=G.M;cx.setTransform(DPR,0,0,DPR,0,0);cx.fillStyle="#0b0f1a";cx.fillRect(0,0,W,H);
  cx.setTransform(DPR*SC,0,0,DPR*SC,DPR*OX,DPR*OY);
- if(BGOK[G.mi]&&BGI[G.mi]){cx.drawImage(BGI[G.mi],0,0,WW,WH);return}
+ if(BGOK[G.mi]&&BGI[G.mi]){cx.drawImage(BGI[G.mi],0,0,WW,WH);var CL=CLI[G.mi];if(CL&&CL.complete&&CL.naturalWidth)G.pads.forEach(function(p){if(p.t)cx.drawImage(CL,p.x-75,p.y-65,150,120,p.x-75,p.y-65,150,120)});return}
  cx.fillStyle=M.bg;cx.fillRect(-400,-200,WW+800,WH+400);
  G.lanes.forEach(function(L){cx.lineCap="round";cx.lineJoin="round";cx.strokeStyle="#0003";cx.lineWidth=64;cx.beginPath();L.p.forEach(function(q,i){i?cx.lineTo(q[0],q[1]+4):cx.moveTo(q[0],q[1]+4)});cx.stroke();
   cx.strokeStyle=M.road;cx.lineWidth=56;cx.beginPath();L.p.forEach(function(q,i){i?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1])});cx.stroke()});
@@ -425,7 +425,7 @@ function muz(t){var m=SPM[t.k];if(t.k=="sent"&&t.fi!=null){var a=spAnch(t),sz=1+
 function aimUpd(t,dt){if(t.ang==null)return;if(t.k=="sent"){var q=Math.PI/8,p=t.ang/q,i0=t.fi==null?Math.round(p):t.fi,d0=p-i0;d0=((d0+8)%16+16)%16-8;if(Math.abs(d0)>.5+.12)i0=Math.round(p);t.fi=((i0%16)+16)%16;var rr=p-Math.round(p);t.res=(((p-i0)+8)%16+16)%16-8;t.res*=q;t.rec=Math.max(0,(t.rec||0)-dt*7);return}var cs=Math.cos(t.ang),sn=Math.sin(t.ang);t.side=cs>=0?1:-1;var tt=t.k=="mort"?0:Math.max(-.32,Math.min(.32,Math.atan2(sn,Math.abs(cs))));t.til=(t.til||0)+(tt-(t.til||0))*Math.min(1,dt*10);t.rec=Math.max(0,(t.rec||0)-dt*7)}
 function drawSpTower(t){var m=SPM[t.k],x=t.x,y=t.y,sz=1+.06*(t.lv-1);
  if(t.k=="hang"){var op=t.sol&&t.sol.some(function(q){return !q.alive}),im=SPI[op?"ho":"hc"],w=m.c[0]*.35,h=m.c[1]*.35;cx.drawImage(im,x-w/2,y-h+22,w,h);return}
- var bw=m.b[0]*TS,bh=m.b[1]*TS;cx.drawImage(SPI[t.k+"b"],x-bw/2,y+4-bh/2,bw,bh);
+ var bw=m.b[0]*TS,bh=m.b[1]*TS;cx.fillStyle="#0003";cx.beginPath();cx.ellipse(x,y+bh*.2,bw*.5,bh*.3,0,0,7);cx.fill();cx.drawImage(SPI[t.k+"b"],x-bw/2,y+4-bh/2,bw,bh);
  var a=spAnch(t),side=t.side||1,til=t.til||0,fl=0;
  if(t.k=="sent"){var fi=t.fi==null?0:t.fi,S=TS*1.25*sz,r0=-(t.rec||0)*2;cx.save();cx.translate(a.x,a.y);cx.rotate(t.res||0);cx.drawImage(SF[fi],-130*S,-150*S,260*S,240*S);cx.restore();return}
  cx.save();cx.translate(a.x,a.y);
@@ -491,7 +491,7 @@ function draw(){if(!G)return;drawBG();
 }
 var last=0;
 function loop(tm){requestAnimationFrame(loop);var dt=Math.min(.05,(tm-last)/1000);last=tm;if(G){update(dt);draw()}}
-MAPS.forEach(function(M,i){var im=new Image();BGI[i]=im;im.onload=function(){BGOK[i]=1;if(im.decode)im.decode().catch(function(){})};im.onerror=function(){BGOK[i]=0};im.src=M.img+"?v="+SDV});
+MAPS.forEach(function(M,i){var im=new Image();BGI[i]=im;im.onload=function(){BGOK[i]=1;if(im.decode)im.decode().catch(function(){})};im.onerror=function(){BGOK[i]=0};im.src=M.img+"?v="+SDV;var cl=new Image();CLI[i]=cl;cl.src=M.img.replace(".webp","_clean.webp")+"?v="+SDV});
 resize();
 try{history.replaceState({sd:0},"");history.pushState({sd:1},"");addEventListener("popstate",function(){history.pushState({sd:1},"")})}catch(e){}
 mainMenu();requestAnimationFrame(loop);
