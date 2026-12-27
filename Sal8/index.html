@@ -1154,7 +1154,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="27/12 · 08:05";
+var APPV="27/12 · 08:25";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -1297,19 +1297,23 @@ function startRound(){
   var pk=pick(fresh);G.cat=pk[0];G.word=pk[1];G.used.push(pk[1]);
   G.order=shuffle(ps.map(function(p){return p.id}));G.turn=0;G.ready={};
   ps.forEach(function(p){if(p.bot)G.ready[p.id]=1});
-  G.votes={};G.accused=null;G.guess=null;G.win=null;G.delta={};G.caught=false;
+  G.votes={};G.cands=null;G.coin=0;G.accused=null;G.guess=null;G.win=null;G.delta={};G.caught=false;
   G.phase="role";bump();U.reveal=false;U.sel=null;
 }
 function goDiscuss(){G.phase="discuss";G.dur=G.cfg.timer*60000;G.endsAt=Date.now()+G.dur;bump()}
 function goVote(){
   if(G.phase==="vote")return;
-  G.phase="vote";G.votes={};bump();
+  startVote(null);
+}
+function startVote(c){
+  G.phase="vote";G.votes={};G.cands=c;bump();
   G.players.filter(function(p){return p.bot}).forEach(function(b){
     setTimeout(function(){
       if(!G||G.phase!=="vote")return;
       var isImp=G.impostors.indexOf(b.id)>=0;
-      var opts=G.players.filter(function(p){return p.id!==b.id&&(!isImp||G.impostors.indexOf(p.id)<0)});
-      if(!opts.length)opts=G.players.filter(function(p){return p.id!==b.id});
+      var inC=function(p){return !G.cands||G.cands.indexOf(p.id)>=0};
+      var opts=G.players.filter(function(p){return p.id!==b.id&&inC(p)&&(!isImp||G.impostors.indexOf(p.id)<0)});
+      if(!opts.length)opts=G.players.filter(function(p){return p.id!==b.id&&inC(p)});
       reduce({type:"vote",id:b.id,to:pick(opts).id});
     },800+Math.random()*3000);
   });
@@ -1317,7 +1321,11 @@ function goVote(){
 function resolveVote(){
   var tally={};Object.keys(G.votes).forEach(function(k){var t=G.votes[k];tally[t]=(tally[t]||0)+1});
   var max=0,top=[];Object.keys(tally).forEach(function(t){if(tally[t]>max){max=tally[t];top=[t]}else if(tally[t]===max)top.push(t)});
-  G.accused=top.length===1?top[0]:null;
+  if(top.length>1){
+    if(!G.cands){startVote(shuffle(top).slice(0,2));return}
+    G.coin=1;top=[pick(top)];
+  }
+  G.accused=top[0];
   G.caught=!!G.accused&&G.impostors.indexOf(G.accused)>=0;
   if(G.caught&&G.cfg.last){
     G.phase="guess";bump();
@@ -1364,7 +1372,7 @@ function reduce(a){
     case "tovote":
       if(host&&G.phase==="discuss")goVote();break;
     case "vote":
-      if(G.phase==="vote"&&a.to&&a.to!==a.id&&G.players.some(function(p){return p.id===a.to})&&G.players.some(function(p){return p.id===a.id})){
+      if(G.phase==="vote"&&a.to&&a.to!==a.id&&(!G.cands||G.cands.indexOf(a.to)>=0)&&G.players.some(function(p){return p.id===a.to})&&G.players.some(function(p){return p.id===a.id})){
         G.votes[a.id]=a.to;
         if(G.players.every(function(p){return G.votes[p.id]}))resolveVote();else bump()}break;
     case "guess":
@@ -1497,7 +1505,7 @@ function vRules(){
   '<div class="card"><p class="t">Tutti ricevono la stessa parola segreta, tranne l’impostore, che non la conosce.</p>'+
   '<p class="t">In ogni turno ognuno dice a voce un indizio, uno alla volta: abbastanza chiaro per farsi capire dagli altri, non troppo per non aiutare l’impostore.</p>'+
   '<p class="t">Poi si discute col timer e si vota di nascosto chi è l’impostore.</p>'+
-  '<p class="t">Se l’impostore viene scoperto vincono gli altri, ma se è attiva l’ultima chance può provare a indovinare la parola e vincere. Se viene accusato un innocente, o c’è parità, vince l’impostore.</p>'+
+  '<p class="t">Se l’impostore viene scoperto vincono gli altri, ma se è attiva l’ultima chance può provare a indovinare la parola e vincere. Se viene accusato un innocente vince l’impostore. In caso di parità nei voti si fa un ballottaggio tra i due più votati e, se è ancora parità, decide una moneta.</p>'+
   '<p class="t" style="margin:0">Punti: 1 a ogni innocente se scopre l’impostore, 2 all’impostore se vince.</p></div>';
 }
 
@@ -1538,8 +1546,9 @@ function vGame(){
     (host?'<button class="btn o" data-a="addmin">Aggiungi 1 minuto</button><button class="btn" data-a="tovote">Vai al voto</button>':'<p class="sub">Il voto parte allo scadere del tempo.</p>');
   case "vote":
     var voted=!!G.votes[ME.id],vc=Object.keys(G.votes).length;
-    var opts=G.players.filter(function(p){return p.id!==ME.id}).map(function(p){return '<button class="pl'+((U.sel===p.id||G.votes[ME.id]===p.id)?' on':'')+'" data-a="sel" data-v="'+p.id+'"><span>'+esc(p.name)+'</span>'+(G.votes[ME.id]===p.id?'<span>&#10003;</span>':'')+'</button>'}).join("");
-    return hdr(rnd+' · Voto')+'<h2>Chi è l’impostore?</h2><p class="sub">Il voto è segreto · '+vc+'/'+n+'</p>'+opts+'<div class="grow"></div>'+
+    if(G.cands&&G.cands.indexOf(U.sel)<0)U.sel=null;
+    var opts=G.players.filter(function(p){return p.id!==ME.id&&(!G.cands||G.cands.indexOf(p.id)>=0)}).map(function(p){return '<button class="pl'+((U.sel===p.id||G.votes[ME.id]===p.id)?' on':'')+'" data-a="sel" data-v="'+p.id+'"><span>'+esc(p.name)+'</span>'+(G.votes[ME.id]===p.id?'<span>&#10003;</span>':'')+'</button>'}).join("");
+    return hdr(rnd+(G.cands?' · Ballottaggio':' · Voto'))+'<h2>'+(G.cands?'Ballottaggio: chi è l’impostore?':'Chi è l’impostore?')+'</h2><p class="sub">'+(G.cands?'Parità! Si vota solo tra '+G.cands.map(function(i){return esc(nameOf(i))}).join(' e ')+' · ':'')+'Il voto è segreto · '+vc+'/'+n+'</p>'+opts+'<div class="grow"></div>'+
     (voted?'<p class="sub">Voto inviato. In attesa degli altri…</p>':'<button class="btn" data-a="vote"'+(U.sel?'':' disabled')+'>Conferma voto</button>');
   case "guess":
     var me2=G.accused===ME.id;
@@ -1549,6 +1558,7 @@ function vGame(){
     var title,sub2;
     if(G.win==="players"){title="Vincono i giocatori";sub2=G.caught?(G.guess!==null?esc(nameOf(G.accused))+' ha provato "'+esc(G.guess)+'" ma non era la parola':esc(nameOf(G.accused))+' è stato scoperto'):''}
     else{title="Vince l’impostore";sub2=G.caught?esc(nameOf(G.accused))+' ha indovinato la parola':(G.accused?esc(nameOf(G.accused))+' era innocente':'Parità: nessuno è stato accusato')}
+    if(G.coin)sub2+=' · Parità: ha deciso la moneta';
     var dl=G.players.map(function(p){return '<div class="pl"><span>'+esc(p.name)+(G.impostors.indexOf(p.id)>=0?' <small>impostore</small>':'')+'</span><span style="color:var(--ac)">'+(G.delta[p.id]?'+'+G.delta[p.id]:'0')+'</span></div>'}).join("");
     return hdr(rnd+' · Risultato')+'<h2 style="color:var(--ac)">'+title+'</h2><p class="sub">'+sub2+'</p>'+
     '<div class="card mid"><p class="hint">La parola era</p><div class="word" style="margin:2px 0">'+esc(G.word)+'</div></div>'+dl+'<div class="grow"></div>'+
