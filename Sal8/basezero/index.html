@@ -57,13 +57,13 @@ html,body{margin:0;height:100%;background:#0b0f1a;color:#e8ecf6;font-family:-app
 var $=function(s){return document.querySelector(s)};
 var HW=56,HH=28,MAP=26,DAY=8,LUNA=28;
 var IMG={},META={};
-var BASEV="27/12 · bz4";
+var BASEV="27/12 · bz5";
 /* ===== DATI ===== */
 var CATS=[["str","Strade"],["abi","Abitare"],["ris","Acqua e cibo"],["ene","Energia"],["ser","Servizi"],["alt","Altro"]];
 var B={
  strada:{n:"Strada",cat:"str",img:null,sz:1,m:2},
  demol:{n:"Demolisci",cat:"str",img:null,sz:1,m:0},
- modulo:{n:"Modulo abitativo",cat:"abi",sz:1,m:60,cap:8,pw:.5,d:"Ospita 8 coloni."},
+ modulo:{n:"Modulo abitativo",cat:"abi",sz:1,m:60,cap:8,pw:.5,d:"Ospita almeno 4 coloni, fino a 8 con medico, svago e spiritualità."},
  ghiaccio:{n:"Estrattore di ghiaccio",cat:"ris",sz:1,m:90,jobs:2,pw:4,out:1,ice:1,prod:{ghiaccio:10},d:"Va costruito sul ghiaccio. Produce 10 ghiaccio al giorno.",outd:1},
  idrico:{n:"Impianto idrico",cat:"ris",sz:1,m:80,jobs:2,pw:4,use:{ghiaccio:5},prod:{acqua:14,aria:14},d:"Trasforma 5 ghiaccio in 14 acqua e 14 aria al giorno."},
  serra:{n:"Serra idroponica",cat:"ris",sz:1,m:90,jobs:3,pw:3,prod:{cibo:14},d:"Produce 14 cibo al giorno."},
@@ -136,7 +136,8 @@ function connected(b){
 var FR=0;
 /* ===== SIMULAZIONE ===== */
 var SIM={sun:1,eSat:1,pw:0,dem:0,jobs:0,work:0,cap:0,bcap:0,shortage:[],cov:{sal:0,svg:0,spi:0},free:0,capH:0,emp:0};
-var POP=[];
+var POP=[],MINH=4,KEEP=3;
+function capEff(b){var c=MINH;if(b.svc&&S.t-(b.svc.sal===undefined?-99:b.svc.sal)<6)c+=2;if(b.svc&&S.t-(b.svc.svg===undefined?-99:b.svc.svg)<6)c+=1;if(b.svc&&S.t-(b.svc.spi===undefined?-99:b.svc.spi)<6)c+=1;return Math.min(B[b.id].cap,c)}
 function popup(b,t,c){var n=B[b.id].sz;POP.push({x:b.x+n/2,y:b.y+n/2,t:0,s:t,c:c||"#5fd38d"})}
 function sunAt(t){var p=((t%LUNA)+LUNA)%LUNA;if(p<.8)return p/.8;if(p<13.2)return 1;if(p<14)return (14-p)/.8;return 0}
 function isNight(){return SIM.sun<.2}
@@ -164,16 +165,18 @@ function update(dd){
  var R=s.res;
  /* arrivi coloni: a gruppi, dalla Terra */
  var capH=0;
- homes.forEach(function(b){var c=B[b.id].cap;capH+=c;
+ homes.forEach(function(b){var c=capEff(b);b.ce=c;capH+=c;
   if(b.arr==null)b.arr=3;
-  if(b.occ<c&&!SIM.shortage.length&&s.mor>=35){b.arr-=dd;
-   if(b.arr<=0){var free=c-b.occ,k=Math.min(free,1+Math.floor(Math.random()*Math.min(5,2+s.mor/30)));b.occ+=k;popup(b,"+"+k);b.arr=2.5+Math.random()*2.5}}
+  var first=b.occ<MINH;
+  if(b.occ<c&&(first||(!SIM.shortage.length&&s.mor>=35))){b.arr-=dd;
+   if(b.arr<=0){var free=c-b.occ,k=first?Math.min(free,MINH-b.occ):Math.min(free,1+Math.floor(Math.random()*Math.min(5,2+s.mor/30)));b.occ+=k;popup(b,"+"+k);b.arr=2.5+Math.random()*2.5}}
  });
  SIM.capH=capH;
  /* perdite per carenze */
- var lossRate=SIM.shortage.indexOf("acqua")>=0||SIM.shortage.indexOf("aria")>=0?1.0:(SIM.shortage.length?.4:0);
+ s.shT=SIM.shortage.length?(s.shT||0)+dd:0;
+ var lossRate=s.shT>3?(SIM.shortage.indexOf("acqua")>=0||SIM.shortage.indexOf("aria")>=0?.8:.3):0;
  if(lossRate){s.lossAcc=(s.lossAcc||0)+dd*lossRate;
-  while(s.lossAcc>=1){s.lossAcc-=1;var h=homes.filter(function(x){return x.occ>0}).sort(function(a,b){return b.occ-a.occ})[0];if(h){h.occ--;popup(h,"-1","#ff8a7a")}else break}}
+  while(s.lossAcc>=1){s.lossAcc-=1;var h=homes.filter(function(x){return x.occ>KEEP}).sort(function(a,b){return b.occ-a.occ})[0];if(h){h.occ--;popup(h,"-1","#ff8a7a")}else break}}
  var pops=0;homes.forEach(function(h){pops+=h.occ;relEmp(h)});
  s.bl.forEach(function(b){if(B[b.id].cap&&!connected(b)){pops+=b.occ||0}});
  s.pops=pops;
@@ -511,7 +514,7 @@ function infoOpen(b){
  SEL=b;var d=B[b.id],h="<h3>"+d.n+"</h3><p>"+(d.d||"")+"</p>";
  var stt={ok:"Funziona",road:"Non collegato a una strada",pow:"Poca energia",job:"Mancano lavoratori","in":"Mancano materie prime"};
  if(b.st)h+="<p>Stato: <b>"+(stt[b.st]||b.st)+"</b></p>";
- if(d.cap)h+="<p>Abitanti: "+(b.occ||0)+"/"+d.cap+"</p>";
+ if(d.cap)h+="<p>Abitanti: "+(b.occ||0)+"/"+(b.ce||d.cap)+" (minimo "+MINH+", massimo "+d.cap+")</p>";
  if(!d.fixed)h+='<button class="btn" id="idem" style="margin-top:6px;background:#5a2a2a">Demolisci</button> ';
  h+='<button class="btn" id="iok" style="margin-top:6px">Chiudi</button>';
  $("#info").innerHTML=h;$("#info").style.display="block";layout();
