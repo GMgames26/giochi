@@ -1154,7 +1154,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="27/12 · 13:50";
+var APPV="27/12 · 14:20";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -1657,7 +1657,7 @@ document.addEventListener("click",function(e){
     case "go":U.screen=v;U.err="";render();break;
     case "hcat":U.cat=v;U.screen="cat";render();break;
     case "fav":var fl=favList(),fi=fl.indexOf(v);if(fi>=0)fl.splice(fi,1);else fl.push(v);ls(FAVK,JSON.stringify(fl));render();break;
-    case "mnk_open":if(OWN)location.href="munchinsticker/";break;case "blg_open":if(OWN)location.href="biglia/";break;case "bzr_open":if(OWN)location.href="basezero/?v="+Date.now();break;case "mon_open":monOpen();break;case "mon_close":monClose();break;
+    case "mnk_open":if(OWN)location.href="munchinsticker/";break;case "blg_open":if(OWN)location.href="biglia/";break;case "bzr_open":if(OWN)location.replace("basezero/?v="+Date.now());break;case "mon_open":monOpen();break;case "mon_close":monClose();break;
     case "stp":var lim={max:[3,20],turns:[1,4],rounds:[1,10]}[k];cfg[k]=Math.min(lim[1],Math.max(lim[0],cfg[k]+(+v)));ls("gdp_cfg",JSON.stringify(cfg));render();break;
     case "set":cfg[k]=+v;ls("gdp_cfg",JSON.stringify(cfg));render();break;
     case "tog":cfg[k]=!cfg[k];ls("gdp_cfg",JSON.stringify(cfg));render();break;
