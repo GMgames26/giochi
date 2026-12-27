@@ -58,7 +58,7 @@ html,body{margin:0;height:100%;background:#0b0f1a;color:#e8ecf6;font-family:-app
 var $=function(s){return document.querySelector(s)};
 var HW=56,HH=28,MAP=26,DAY=8,LUNA=28;
 var IMG={},META={};
-var BASEV="27/12 · bz12";
+var BASEV="27/12 · bz13";
 /* ===== DATI ===== */
 var CATS=[["str","Strade"],["abi","Abitare"],["ris","Acqua e cibo"],["ene","Energia"],["ser","Servizi"],["alt","Altro"]];
 var B={
@@ -124,10 +124,47 @@ var STEPS=[
  {t:"Ultimo passo: costruisci il Santuario della Terra. Serve a tenere vivo lo spirito dei coloni, lontani da casa. Poi la colonia sarà pronta per diventare una vera città.",o:"Costruisci il Santuario della Terra",c:function(){return cnt("santuario")>=1},done:"Santuario costruito",s:function(){return staffed("santuario")},w:"Aspetta che il santuario trovi i suoi lavoratori…",dly:2,u:[]}
 ];
 var GOAL={pop:24,mor:55};
+function nLv(n){return S.bl.filter(function(b){return b.id!="comando"&&(b.lv||1)>=n}).length}
+var MIS=[null,
+ {n:"Mare della Quiete",drop:200,met:700},
+ {n:"Cratere dell'Alba",seed:23,drop:300,met:1600,star:150,
+  intro:"Direttore, il Consorzio ci manda al Cratere dell'Alba. Qui la base deve diventare una vera città: tutte le strutture sono già disponibili. Attenzione però: il cratere è esposto, e potranno arrivare tempeste solari, piogge di meteoriti e guasti tecnici. Tieni batterie cariche e metalli di scorta per le riparazioni. Tocca il ? per rivedere gli obiettivi.",
+  objs:[{t:"Raggiungi 24 coloni",c:function(){return S.pops>=24}},{t:"Porta il morale ad almeno 55%",c:function(){return S.mor>=55}},{t:"Porta il Centro operativo al livello 2",c:function(){return CL()>=2}},{t:"Costruisci o migliora una struttura di livello 2",c:function(){return nLv(2)>=1}},{t:"Ripara un guasto (tocca l'edificio rotto)",c:function(){return (S.fix||0)>=1}}]},
+ {n:"Altopiano delle Ombre",seed:37,drop:400,met:2500,star:220,
+  intro:"Ultima tappa, Direttore: l'Altopiano delle Ombre. Qui nasce la prima grande città lunare. Le condizioni sono dure: oltre a tempeste solari, meteoriti e guasti, arriveranno ondate di freddo che fanno crescere i consumi di energia. Costruisci con prudenza e tieni sempre una riserva.",
+  objs:[{t:"Raggiungi 80 coloni",c:function(){return S.pops>=80}},{t:"Porta il morale ad almeno 70%",c:function(){return S.mor>=70}},{t:"Porta il Centro operativo al livello 3",c:function(){return CL()>=3}},{t:"Avere 3 strutture di livello 3",c:function(){return nLv(3)>=3}},{t:"Ripara 3 guasti",c:function(){return (S.fix||0)>=3}}]}];
+var EVN={storm:"Tempesta solare",meteor:"Pioggia di meteoriti",fault:"Guasto tecnico",cold:"Ondata di freddo"};
+var BRK=["solare","ghiaccio","idrico","serra","batterie","magazzino","infermeria","parco","santuario"];
+function EVS(){return S.ev&&S.ev.k=="storm"?.4:1}
+function EVD(){return S.ev&&S.ev.k=="cold"?1.5:1}
+function breakSome(n){var c=S.bl.filter(function(b){return BRK.indexOf(b.id)>=0&&!b.brk}),k=0;
+ while(k<n&&c.length){var i=Math.floor(Math.random()*c.length),b=c.splice(i,1)[0];b.brk=S.t+6;b.w=0;FR++;popup(b,"Guasto","#ff8a7a");k++}return k}
+function events(dd){var s=S,m=s.mi||1;if(m<2)return;
+ if(s.ev&&s.t>=s.ev.end){s.ev=null;toast("L'evento è terminato")}
+ s.bl.forEach(function(b){if(b.brk&&s.t>=b.brk){b.brk=0;FR++;popup(b,"Riparato","#5fd38d")}});
+ if(s.evn==null)s.evn=s.t+(m==2?14:10);
+ if(s.t<s.evn||s.ev)return;
+ var pool=m==2?["storm","meteor","fault"]:["storm","meteor","fault","cold"],k=pool[Math.floor(Math.random()*pool.length)];
+ if(k=="storm"&&isNight())k="fault";
+ s.evn=s.t+(m==2?10+Math.random()*4:7+Math.random()*3);
+ if(k=="storm"){s.ev={k:k,end:s.t+4};showEco("<b>Tempesta solare.</b> Per 4 giorni i pannelli producono solo il 40%. Le batterie ti salvano: controlla l'energia.")}
+ else if(k=="cold"){s.ev={k:k,end:s.t+3};showEco("<b>Ondata di freddo.</b> Per 3 giorni gli edifici consumano il 50% di energia in più. Tieni d'occhio le batterie.")}
+ else{var n=k=="meteor"?(m==2?1:2):1,got=breakSome(n);
+  showEco(got?("<b>"+EVN[k]+".</b> "+(k=="meteor"?"I frammenti hanno colpito la base: ":"")+got+(got>1?" edifici sono fuori servizio":" edificio è fuori servizio")+". Toccalo e scegli Ripara (costa metalli), oppure i tecnici lo sistemeranno da soli in 6 giorni."):("<b>"+EVN[k]+".</b> Per fortuna nessun danno."))}
+}
+function misGoal(){var m=MIS[S.mi],o=m.objs,i=0,d=0;o.forEach(function(x){if(x.c())d++});
+ for(i=0;i<o.length;i++)if(!o[i].c())break;
+ var l1='<b>Obiettivo '+(d+1>o.length?o.length:d+1)+'/'+o.length+'</b>: '+(i<o.length?o[i].t:"completati!");
+ var l2=S.ev?'<br><span style="color:#ffd166">⚠ '+EVN[S.ev.k]+' · ancora '+Math.max(1,Math.ceil(S.ev.end-S.t))+' g</span>':'<br><span style="color:#8d97b5">Missione '+S.mi+' · '+m.n+'</span>';
+ var br=S.bl.filter(function(b){return b.brk}).length;if(br&&!S.ev)l2='<br><span style="color:#ff8a7a">🔧 '+br+(br>1?' edifici guasti':' edificio guasto')+'</span>';
+ return l1+l2}
+function misList(){var o=MIS[S.mi].objs,h="<b>Missione "+S.mi+" · "+MIS[S.mi].n+"</b><br>";o.forEach(function(x){h+=(x.c()?"✔ ":"○ ")+x.t+"<br>"});return h}
+function PROG(){try{return JSON.parse(localStorage.getItem("basezero_prog"))||{u:1,s:{}}}catch(e){return{u:1,s:{}}}}
 /* ===== STATO ===== */
 var S=null;
-function newState(){
- var s={t:2,sp:1,res:{cred:600,met:700,ghiaccio:0,acqua:80,cibo:80,aria:80,bat:0},bl:[],rd:{},unl:UNL0.slice(),step:0,msgShown:-1,pops:0,mor:50,done:0,drop:7,evt:0,seed:11,uid:0,cDone:null,air:100,cb:{}};
+function newState(mi){
+ mi=mi||1;var MC=MIS[mi];
+ var s={mi:mi,fix:0,ev:null,evn:null,t:2,sp:1,res:{cred:600,met:MC.met,ghiaccio:0,acqua:80,cibo:80,aria:80,bat:0},bl:[],rd:{},unl:mi>1?Object.keys(B).filter(function(k){return k!="comando"}):UNL0.slice(),step:0,msgShown:-1,pops:0,mor:50,done:0,drop:7,evt:0,seed:MC.seed||11,uid:0,cDone:null,air:100,cb:{}};
  var mk=terrain(s.seed);s.ter=mk;
  var cx=12,cy=12;
  s.bl.push({id:"comando",x:cx,y:cy,svc:{},w:2,u:++s.uid});
@@ -162,6 +199,7 @@ function connected(b){
  var f=fpTiles(b.id,b.x,b.y),ok=false;
  for(var i=0;i<f.length&&!ok;i++){var p=f[i];[[1,0],[-1,0],[0,1],[0,-1]].forEach(function(d){if(isRoad(p[0]+d[0],p[1]+d[1]))ok=true})}
  if(!ok&&cabled(b))ok=true;
+ if(b.brk)ok=false;
  b._c=ok;b._ct=FR;return ok;
 }
 var FR=0;
@@ -185,12 +223,12 @@ function update(dd){
  var pw=0,dem=0,bcap=0,cap=300,homes=[],jobsT=0,wT=0,workT=0;
  s.bl.forEach(function(b){var d=BD(b);b._c=undefined;
   if(!b.u)b.u=++s.uid;if(b.w==null)b.w=0;
-  if(d.store)cap+=d.store;if(d.bat)bcap+=d.bat;if(d.pw)dem+=d.pw;
-  if(d.sun&&connected(b))pw+=d.sun*SIM.sun;
+  if(d.store&&!b.brk)cap+=d.store;if(d.bat&&!b.brk)bcap+=d.bat;if(d.pw&&!b.brk)dem+=d.pw;
+  if(d.sun&&connected(b))pw+=d.sun*SIM.sun*EVS();
   if(d.cap){b.occ=b.occ||0;b.emp=b.emp||0;b.asg=b.asg||{};if(connected(b))homes.push(b)}
   if(d.jobs&&connected(b)){jobsT+=d.jobs;wT+=Math.min(b.w,d.jobs)}
  });
- var net=pw-dem;
+ dem*=EVD();var net=pw-dem;
  if(net>=0){s.res.bat=Math.min(bcap,s.res.bat+net*dd);SIM.eSat=1}
  else{var need=-net*dd;if(s.res.bat>=need){s.res.bat-=need;SIM.eSat=1}else{s.res.bat=0;SIM.eSat=Math.max(.05,pw/Math.max(.01,dem))}}
  SIM.pw=pw;SIM.dem=dem;SIM.bcap=bcap;SIM.cap=cap;SIM.jobs=jobsT;SIM.emp=wT;
@@ -240,7 +278,7 @@ function update(dd){
  SIM.shortage=short;
  /* tasse */
  R.cred+=wT*(0.9-.4)*dd+pops*.05*dd;
- s.drop-=dd;if(s.drop<=0){s.drop=7;R.met+=200;toast("Navetta dalla Terra: +200 metalli")}
+ s.drop-=dd;if(s.drop<=0){s.drop=7;var dm=MIS[s.mi||1].drop;R.met+=dm;toast("Navetta dalla Terra: +"+dm+" metalli")}
  /* servizi */
  var cv={sal:0,svg:0,spi:0},ph=0;
  s.bl.forEach(function(b){if(!B[b.id].cap||!b.occ)return;ph+=b.occ;["sal","svg","spi"].forEach(function(k){if(b.svc[k]!==undefined&&s.t-b.svc[k]<6)cv[k]+=b.occ})});
@@ -249,8 +287,11 @@ function update(dd){
  var mor=28+72*(.22*SIM.cov.sal+.22*SIM.cov.svg+.18*SIM.cov.spi+.28*basics+.10*(SIM.eSat>.9?1:0));
  if(short.length)mor-=18;
  s.mor+=(mor-s.mor)*Math.min(1,dd*.8);
- tutorial();
- if(!s.done&&cnt("parco")>=1&&cnt("santuario")>=1&&staffed("parco")&&staffed("santuario")){s.done=1;win()}
+ events(dd);
+ s.bl.forEach(function(b){if(b.brk)b.st="brk"});
+ if((s.mi||1)==1){tutorial();
+  if(!s.done&&cnt("parco")>=1&&cnt("santuario")>=1&&staffed("parco")&&staffed("santuario")){s.done=1;win()}}
+ else if(!s.done&&MIS[s.mi].objs.every(function(o){return o.c()})){s.done=1;win()}
 }
 function tutorial(){
  var s=S,st=STEPS[s.step];if(!st)return;
@@ -263,6 +304,7 @@ function tutorial(){
 }
 function goalText(){
  var s=S,st=STEPS[s.step];if(s.done)return "Missione completata";
+ if((s.mi||1)>1)return misGoal();
  var l2='<br><span style="color:#8d97b5">Missione: arriva a parco e santuario</span>';
  if(!st)return "Osserva la colonia"+l2;
  if(s.msgShown==s.step&&s.cDone!=null&&s.cDone!==undefined){
@@ -377,10 +419,10 @@ function drawBuilding(b,alpha){
 }
 function drawStatus(b){
  if(!b.st||b.st=="ok")return;var n=B[b.id].sz,v=iso(b.x+n/2,b.y+n/2);
- if(b.st=="part")return;var col=b.st=="road"?"#ff5a4a":b.st=="pow"?"#ffd166":b.st=="in"?"#7fd1ff":"#ffa24a";
+ if(b.st=="part")return;var col=b.st=="brk"?"#ff5a4a":b.st=="road"?"#ff5a4a":b.st=="pow"?"#ffd166":b.st=="in"?"#7fd1ff":"#ffa24a";
  var y=v[1]-70*Math.max(1,n*.7);
  cx.fillStyle=col;cx.beginPath();cx.arc(v[0],y,10,0,7);cx.fill();cx.fillStyle="#0b0f1a";cx.font="bold 13px sans-serif";cx.textAlign="center";cx.textBaseline="middle";
- cx.fillText(b.st=="road"?"!":b.st=="pow"?"⚡":b.st=="in"?"…":"•",v[0],y+1);
+ cx.fillText(b.st=="brk"?"🔧":b.st=="road"?"!":b.st=="pow"?"⚡":b.st=="in"?"…":"•",v[0],y+1);
 }
 /* camminatori */
 var WK=[];
@@ -552,7 +594,7 @@ function hud(){
  chip("acqua","Acqua",fmt(R.acqua),R.acqua<15?"bad":"","Acqua: "+fmt(R.acqua)+". Serve circa 1 al giorno per colono.");
  chip("cibo","Cibo",fmt(R.cibo),R.cibo<15?"bad":"","Cibo: "+fmt(R.cibo)+". Serve circa 1 al giorno per colono.");
  chip("ghi","Ghiaccio",fmt(R.ghiaccio),"","Ghiaccio: "+fmt(R.ghiaccio)+". Viene trasformato in acqua dagli impianti idrici.");
- chip("met","Metalli",fmt(R.met),"","Metalli: servono per costruire. Dalla Terra ne arrivano 200 ogni 7 giorni.");
+ chip("met","Metalli",fmt(R.met),"","Metalli: servono per costruire. Dalla Terra ne arrivano "+MIS[S.mi||1].drop+" ogni 7 giorni.");
  chip("ene","Energia "+(net>=0?"+":"")+net.toFixed(0)+"/g",fmt(R.bat)+"/"+SIM.bcap,SIM.eSat<.9?"bad":"","Energia nelle batterie "+fmt(R.bat)+" su "+SIM.bcap+". Produzione "+SIM.pw.toFixed(0)+"/g, consumo "+SIM.dem.toFixed(0)+"/g ("+(isNight()?"notte":"giorno")+").");
  chip("col","Coloni",S.pops+"/"+(SIM.capH||0),"","Coloni "+S.pops+" su "+(SIM.capH||0)+" posti. Lavoratori assunti "+SIM.emp+" su "+SIM.jobs+" posti di lavoro.");
  chip("mor","Morale",mor+"%",mor<40?"bad":mor>=GOAL.mor?"good":"","Morale "+mor+"%. Aumenta con medico, svago e spiritualità vicino alle case, e con acqua, cibo e aria sufficienti.");
@@ -605,9 +647,10 @@ function actShow(){
 function actHide(){$("#act").style.display="none"}
 function infoOpen(b){
  SEL=b;var d=B[b.id],bl=b.lv||1,h="<h3>"+d.n+(LVIMG[b.id]?" · livello "+bl:"")+"</h3><p>"+(d.d||"")+"</p>";
- var stt={ok:"Funziona",road:"Non collegato (strada o cavo)",pow:"Poca energia",job:"Mancano lavoratori","in":"Mancano materie prime"};
+ var stt={ok:"Funziona",road:"Non collegato (strada o cavo)",pow:"Poca energia",job:"Mancano lavoratori","in":"Mancano materie prime",brk:"Guasto: serve una riparazione"};
  if(b.st)h+="<p>Stato: <b>"+(stt[b.st]||b.st)+"</b></p>";
  if(d.cap)h+="<p>Abitanti: "+(b.occ||0)+"/"+(b.ce||d.cap)+" (minimo "+MINH+", massimo "+d.cap+")</p>";
+ if(b.brk)h+='<button class="btn" id="irep" style="margin:6px 6px 0 0;background:#ffd166;color:#0b0f1a">Ripara ('+(20*bl)+' metalli)</button>';
  if(LVIMG[b.id]&&bl<3){
   if(b.id=="comando"){var rq=COMUP[bl+1],ok2=S.pops>=rq.pop&&S.mor>=rq.mor&&S.res.met>=rq.m;
    h+='<p style="color:#8d97b5">Per il livello '+(bl+1)+': '+rq.pop+' coloni ('+S.pops+'), morale '+rq.mor+'% ('+Math.round(S.mor)+'%), '+rq.m+' metalli.</p><button class="btn" id="iup" style="margin-top:6px;'+(ok2?"background:#5fd38d;color:#0b0f1a":"opacity:.5")+'">Porta al livello '+(bl+1)+'</button> '}
@@ -626,6 +669,7 @@ document.addEventListener("click",function(e){
  if(t.id=="ano"){GH.on=false;actHide();return}
  if(t.id=="iok"){infoClose();return}
  if(t.id=="idem"&&SEL){demolish(SEL);infoClose();return}
+ if(t.id=="irep"&&SEL&&SEL.brk){var rc=20*(SEL.lv||1);if(S.res.met<rc){toast("Servono "+rc+" metalli");return}S.res.met-=rc;SEL.brk=0;S.fix=(S.fix||0)+1;FR++;popup(SEL,"Riparato","#5fd38d");toast("Riparato");save();infoOpen(SEL);return}
  if(t.dataset&&t.dataset.lv){BLV=+t.dataset.lv;buildItems();return}
  if(t.id=="iup"&&SEL){var ub2=SEL,l0=ub2.lv||1;
   if(ub2.id=="comando"){var rq2=COMUP[l0+1];if(S.pops<rq2.pop||S.mor<rq2.mor||S.res.met<rq2.m){toast("Requisiti non soddisfatti");return}S.res.met-=rq2.m;ub2.lv=l0+1;toast("Centro operativo al livello "+(l0+1)+": nuove strutture sbloccate")}
@@ -634,7 +678,7 @@ document.addEventListener("click",function(e){
  if(t.dataset&&t.dataset.sp){S.sp=+t.dataset.sp;spBtns();return}
  var ch=t.closest&&t.closest(".chip");if(ch){toast(TIPS[ch.dataset.tip]||"");return}
  if(t.dataset&&t.dataset.undo&&LAST){if(LAST.t=="b"){var ub=S.bl.filter(function(b){return b.u==LAST.u})[0];if(ub){S.bl.forEach(function(h){if(h.asg&&h.asg[ub.u]){h.emp-=h.asg[ub.u];delete h.asg[ub.u]}});S.res.met+=LAST.m;S.bl=S.bl.filter(function(x){return x!==ub});rebuildOcc();FR++}}else{var n3=0;LAST.k.forEach(function(k){if(S.rd[k]){delete S.rd[k];n3+=2}else if(S.cb[k]){delete S.cb[k];n3+=1}});S.res.met+=n3;FR++}LAST=null;spBtns();toast("Annullato");save();return}
- if(t.dataset&&t.dataset.eco){var st=STEPS[S.step];if(st)showEco(st.t);return}
+ if(t.dataset&&t.dataset.eco){if((S.mi||1)>1){showEco(misList());return}var st=STEPS[S.step];if(st)showEco(st.t);return}
  if(t.dataset&&t.dataset.mn){if(INGAME)save();menu();return}
 });
 function spBtns(){var h='<button class="btn" data-mn="1">Menu</button><button class="btn" data-eco="1">?</button>';if(LAST&&((LAST.t=="b"&&S.bl.some(function(b){return b.u==LAST.u}))||(LAST.t=="r"&&LAST.k.some(function(k){return S.rd[k]||S.cb[k]}))))h+='<button class="btn" data-undo="1">↩</button>';[[0,"II"],[1,"x1"],[2,"x2"],[4,"x4"]].forEach(function(s){h+='<button class="btn'+(S.sp==s[0]?" on":"")+'" data-sp="'+s[0]+'">'+s[1]+'</button>'});$("#sp").innerHTML=h}
@@ -710,35 +754,42 @@ function tap(sx,sy){
 function save(){try{var s=JSON.parse(JSON.stringify(S,function(k,v){return (k=="_c"||k=="_ct")?undefined:v}));localStorage.setItem("basezero_m1b",JSON.stringify(s))}catch(e){}}
 function load(){try{var j=localStorage.getItem("basezero_m1b");if(!j)return null;var s=JSON.parse(j);return s}catch(e){return null}}
 function win(){
- var stars=1+(S.mor>=75?1:0)+(S.t<120?1:0);
- try{localStorage.setItem("basezero_stars1",String(stars))}catch(e){}
- $("#mbox").innerHTML='<h2>Missione completata</h2><p>La colonia del Mare della Quiete è stabile. Complimenti, Direttore.</p><p style="font-size:26px;letter-spacing:6px">'+"★".repeat(stars)+"☆".repeat(3-stars)+'</p><p>Giorni: '+Math.floor(S.t)+" · Coloni: "+S.pops+" · Morale: "+Math.round(S.mor)+'%</p><p style="color:#8d97b5">Le prossime missioni arriveranno presto.</p><button class="btn" id="mcont">Continua a giocare</button><button class="btn" id="mnew" style="background:#151b2e">Ricomincia la missione</button>';
+ var mi=S.mi||1,lim=mi==1?120:MIS[mi].star,stars=1+(S.mor>=75?1:0)+(S.t<lim?1:0),pg=PROG();
+ pg.s[mi]=Math.max(pg.s[mi]||0,stars);pg.u=Math.max(pg.u,Math.min(3,mi+1));
+ try{localStorage.setItem("basezero_prog",JSON.stringify(pg))}catch(e){}
+ var txt=mi==1?"La colonia del Mare della Quiete è stabile. Complimenti, Direttore.":mi==2?"Il Cratere dell'Alba è una città viva, nonostante tempeste e guasti. Ottimo lavoro, Direttore.":"L'Altopiano delle Ombre è la prima grande città lunare. Hai completato tutte le missioni: altre arriveranno presto.";
+ $("#mbox").innerHTML='<h2>Missione completata</h2><p>'+txt+'</p><p style="font-size:26px;letter-spacing:6px">'+"★".repeat(stars)+"☆".repeat(3-stars)+'</p><p>Giorni: '+Math.floor(S.t)+" · Coloni: "+S.pops+" · Morale: "+Math.round(S.mor)+'%</p>'+(mi<3?'<button class="btn" id="mnext" style="background:#e8ecf6;color:#0b0f1a">Missione '+(mi+1)+'</button>':'')+'<button class="btn" id="mcont" style="background:#151b2e">Continua a giocare</button><button class="btn" id="mnew" style="background:#151b2e">Ricomincia la missione</button>';
  $("#modal").style.display="flex";
 }
 var INGAME=false;
 function menu(){
- var has=!!load(),h='<h2>Base Zero</h2><p>Sei il Direttore dei lavori del Consorzio Lunare. La prima colonia umana sulla Luna aspetta te.</p><p style="color:#8d97b5">Missione 1 · Mare della Quiete</p>';
+ var sv=load(),pg=PROG(),h='<h2>Base Zero</h2><p>Sei il Direttore dei lavori del Consorzio Lunare. La prima colonia umana sulla Luna aspetta te.</p>';
  var P='background:#e8ecf6;color:#0b0f1a',Q='background:#151b2e';
- if(INGAME)h+='<button class="btn" id="mcont" style="'+P+'">Torna al gioco</button><button class="btn" id="mnew" style="'+Q+'">Ricomincia la missione</button>';
- else if(has)h+='<button class="btn" id="mgo" style="'+P+'">Continua</button><button class="btn" id="mnew" style="'+Q+'">Nuova partita</button>';
- else h+='<button class="btn" id="mnew" style="'+P+'">Inizia</button>';
+ if(INGAME)h+='<button class="btn" id="mcont" style="'+P+'">Torna al gioco</button><button class="btn" id="mnew" style="'+Q+'">Ricomincia la missione '+(S.mi||1)+'</button>';
+ else if(sv)h+='<button class="btn" id="mgo" style="'+P+'">Continua · Missione '+(sv.mi||1)+'</button>';
+ h+='<p style="color:#8d97b5;margin:10px 0 4px">'+(INGAME?"Cambia missione (la partita attuale viene sostituita)":"Missioni")+'</p>';
+ for(var i=1;i<=3;i++){var ok=i<=pg.u;h+='<button class="btn" data-m="'+i+'" style="'+Q+(ok?"":";opacity:.45")+'">'+(ok?"":"🔒 ")+'Missione '+i+' · '+MIS[i].n+(pg.s[i]?' '+"★".repeat(pg.s[i]):"")+'</button>'}
  h+='<button class="btn" id="mback" style="'+Q+'">Esci verso Sal8</button><p style="font-size:11px;color:#555e7a">'+BASEV+'</p>';
  $("#mbox").innerHTML=h;$("#modal").style.display="flex";
 }
 document.addEventListener("click",function(e){
  var id=e.target.id;
  if(id=="mgo"){S=load();INGAME=true;initGame();$("#modal").style.display="none"}
- if(id=="mnew"){try{localStorage.removeItem("basezero_m1b")}catch(x){}S=newState();INGAME=true;initGame();$("#modal").style.display="none"}
+ function startM(m){try{localStorage.removeItem("basezero_m1b")}catch(x){}S=newState(m);INGAME=true;initGame();$("#modal").style.display="none"}
+ if(id=="mnew")startM(S?S.mi||1:1);
+ if(id=="mnext")startM(Math.min(3,(S.mi||1)+1));
+ var dm=e.target.closest&&e.target.closest("[data-m]");if(dm){var mm=+dm.dataset.m;if(mm<=PROG().u)startM(mm);else toast("Completa prima la missione "+(mm-1))}
  if(id=="mcont"){$("#modal").style.display="none"}
  if(id=="mback"){location.href="../"}
 });
 function initGame(){
  TER=S.ter;rebuildOcc();WK=[];FR++;
- S.cb=S.cb||{};if(S.unl.indexOf("solare")>=0&&S.unl.indexOf("cavo_e")<0)S.unl.push("cavo_e");if(S.unl.indexOf("ghiaccio")>=0&&S.unl.indexOf("cavo_g")<0)S.unl.push("cavo_g");S.uid=S.uid||0;S.bl.forEach(function(b){b.svc=b.svc||{};b.occ=b.occ||0;b.w=b.w||0;b.emp=b.emp||0;b.asg=b.asg||{};if(!b.u)b.u=++S.uid});POP=[];
+ S.mi=S.mi||1;S.fix=S.fix||0;S.cb=S.cb||{};if(S.unl.indexOf("solare")>=0&&S.unl.indexOf("cavo_e")<0)S.unl.push("cavo_e");if(S.unl.indexOf("ghiaccio")>=0&&S.unl.indexOf("cavo_g")<0)S.unl.push("cavo_g");S.uid=S.uid||0;S.bl.forEach(function(b){b.svc=b.svc||{};b.occ=b.occ||0;b.w=b.w||0;b.emp=b.emp||0;b.asg=b.asg||{};if(!b.u)b.u=++S.uid});POP=[];
  var c=iso(12.5,12.5);cam.x=c[0];cam.y=c[1];cam.z=Math.min(1,W/500);
  CAT="str";buildTabs();buildItems();spBtns();S.msgShown=-1;
  $("#eco").style.display="none";infoClose();TOOL=null;
  update(0.0001);hud();layout();
+ if(S.mi>1&&!S.intro){S.intro=1;showEco(MIS[S.mi].intro)}
 }
 /* ===== CICLO ===== */
 var last=0,acc=0,hudT=0,saveT=0;
