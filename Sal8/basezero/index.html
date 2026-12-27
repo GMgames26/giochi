@@ -572,7 +572,8 @@ cv.addEventListener("pointermove",function(e){
  if(painting){paint(e.clientX,e.clientY);return}
  if(drag){var dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;if(Math.hypot(dx,dy)>6)drag.moved=1;if(drag.moved){cam.x=drag.cx-dx/cam.z;cam.y=drag.cy-dy/cam.z;clampCam()}}
 });
-function clampCam(){var a=iso(0,MAP),b=iso(MAP,0),c=iso(MAP,MAP);cam.x=Math.max(a[0]-120,Math.min(b[0]+120,cam.x));cam.y=Math.max(-40,Math.min(c[1]+60,cam.y))}
+function clampCam(){var cy=MAP*HH,ax=MAP*HW*.8,ay=MAP*HH*.8,dx=cam.x,dy=cam.y-cy,k=Math.abs(dx)/ax+Math.abs(dy)/ay;if(k>1){cam.x=dx/k;cam.y=cy+dy/k}}
+try{history.pushState({bz:1},"");addEventListener("popstate",function(){history.pushState({bz:1},"")})}catch(e){}
 function up(e){
  var p=PT[e.pointerId];delete PT[e.pointerId];
  if(Object.keys(PT).length<2)pinch=null;
