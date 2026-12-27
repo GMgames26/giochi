@@ -57,15 +57,15 @@ html,body{margin:0;height:100%;background:#0b0f1a;color:#e8ecf6;font-family:-app
 var $=function(s){return document.querySelector(s)};
 var HW=56,HH=28,MAP=26,DAY=8,LUNA=28;
 var IMG={},META={};
-var BASEV="27/12 · bz9";
+var BASEV="27/12 · bz10";
 /* ===== DATI ===== */
 var CATS=[["str","Strade"],["abi","Abitare"],["ris","Acqua e cibo"],["ene","Energia"],["ser","Servizi"],["alt","Altro"]];
 var B={
  strada:{n:"Strada",cat:"str",img:null,sz:1,m:2},
  demol:{n:"Demolisci",cat:"str",img:null,sz:1,m:0},
  modulo:{n:"Modulo abitativo",cat:"abi",sz:1,m:60,cap:8,pw:.5,d:"Ospita almeno 4 coloni, fino a 8 con medico, svago e spiritualità."},
- ghiaccio:{n:"Estrattore di ghiaccio",cat:"ris",sz:1,m:90,jobs:2,pw:4,out:1,ice:1,prod:{ghiaccio:10},d:"Va costruito sul ghiaccio. Produce 10 ghiaccio al giorno.",outd:1},
- idrico:{n:"Impianto idrico",cat:"ris",sz:1,m:80,jobs:2,pw:4,use:{ghiaccio:5},prod:{acqua:14,aria:14},d:"Trasforma 5 ghiaccio in 14 acqua e 14 aria al giorno."},
+ ghiaccio:{n:"Estrattore di ghiaccio",cat:"ris",sz:1,m:90,jobs:2,pw:4,out:1,ice:1,prod:{ghiaccio:10},d:"Va costruito sul ghiaccio. Produce 10 ghiaccio al giorno e depura l'aria per circa 16 coloni.",outd:1},
+ idrico:{n:"Impianto idrico",cat:"ris",sz:1,m:80,jobs:2,pw:4,use:{ghiaccio:5},prod:{acqua:14},d:"Trasforma 5 ghiaccio in 14 acqua al giorno."},
  serra:{n:"Serra idroponica",cat:"ris",sz:1,m:90,jobs:3,pw:3,prod:{cibo:14},d:"Produce 14 cibo al giorno."},
  magazzino:{n:"Magazzino",cat:"ris",sz:1,m:70,jobs:1,pw:1,store:400,d:"Aumenta la capienza di 400."},
  solare:{n:"Pannello solare",cat:"ene",sz:1,m:40,pw:0,sun:10,outd:1,d:"10 energia al giorno, solo di giorno."},
@@ -84,8 +84,8 @@ var STEPS=[
  {t:"Benvenuto, Direttore. Sono Eco, l'assistente di bordo. Qui sorgerà la prima colonia, sotto la grande cupola che protegge tutta la base. Cominciamo dalle strade: tocca la scheda Strada e trascina il dito sulla mappa per tracciarne almeno 6 caselle vicino al Centro operativo.",o:"Traccia almeno 6 strade",c:function(){return roads()>=6},done:"Strade tracciate",dly:1.5,u:[]},
  {t:"Bene. Ora costruisci un Modulo abitativo accanto alla strada: scegli la scheda, tocca la mappa dove vuoi metterlo e conferma. I coloni arrivano dalla Terra con le navette, a gruppi, e ci vuole un po' di tempo.",o:"Costruisci un Modulo abitativo",c:function(){return cnt("modulo")>=1},done:"Modulo abitativo costruito",s:function(){return S.pops>=1},w:"Aspetta il primo gruppo di coloni dalla Terra…",dly:1,u:["modulo"]},
  {t:"I coloni hanno bisogno di corrente. Costruisci due Pannelli solari, all'aperto e vicino a una strada.",o:"Costruisci 2 pannelli solari",c:function(){return cnt("solare")>=2},done:"Pannelli solari costruiti",s:function(){return SIM.pw>0},dly:2,u:["solare"]},
- {t:"Ora l'acqua. Le zone azzurre sono ghiaccio: costruisci un Estrattore di ghiaccio sopra di esse, vicino a una strada. Ogni edificio ha bisogno di lavoratori: partirà un reclutatore, passerà accanto alle case cercando coloni disoccupati e, quando li ha trovati, scomparirà.",o:"Costruisci un Estrattore di ghiaccio sul ghiaccio",c:function(){return cnt("ghiaccio")>=1},done:"Estrattore di ghiaccio costruito",s:function(){return staffed("ghiaccio")},w:"Un reclutatore cerca lavoratori tra i coloni…",dly:1.5,u:["ghiaccio"]},
- {t:"Il ghiaccio va trasformato: costruisci un Impianto idrico. Dà acqua e aria.",o:"Costruisci un Impianto idrico",c:function(){return cnt("idrico")>=1},done:"Impianto idrico costruito",s:function(){return staffed("idrico")},w:"Aspetta che l'impianto trovi i suoi lavoratori…",dly:1.5,u:["idrico"]},
+ {t:"Ora l'acqua. Le zone azzurre sono ghiaccio: costruisci un Estrattore di ghiaccio sopra di esse, vicino a una strada. L'estrattore depura anche l'aria: se la depurazione scende troppo, i coloni se ne vanno. Ogni edificio ha bisogno di lavoratori: partirà un reclutatore, passerà accanto alle case cercando coloni disoccupati e, quando li ha trovati, scomparirà.",o:"Costruisci un Estrattore di ghiaccio sul ghiaccio",c:function(){return cnt("ghiaccio")>=1},done:"Estrattore di ghiaccio costruito",s:function(){return staffed("ghiaccio")},w:"Un reclutatore cerca lavoratori tra i coloni…",dly:1.5,u:["ghiaccio"]},
+ {t:"Il ghiaccio va trasformato: costruisci un Impianto idrico. Dà l'acqua ai coloni.",o:"Costruisci un Impianto idrico",c:function(){return cnt("idrico")>=1},done:"Impianto idrico costruito",s:function(){return staffed("idrico")},w:"Aspetta che l'impianto trovi i suoi lavoratori…",dly:1.5,u:["idrico"]},
  {t:"Serve il cibo: costruisci una Serra idroponica.",o:"Costruisci una Serra idroponica",c:function(){return cnt("serra")>=1},done:"Serra costruita",s:function(){return staffed("serra")},w:"Aspetta che la serra trovi i suoi lavoratori…",dly:2,u:["serra"]},
  {g:function(){return S.pops>=8},t:"La colonia cresce. Attenzione: la notte lunare dura 11 giorni e i pannelli si spengono. Costruisci delle Batterie, e aggiungi altri moduli abitativi e pannelli.",o:"Costruisci delle Batterie",c:function(){return cnt("batterie")>=1},done:"Batterie costruite",dly:3,u:["batterie"]},
  {g:function(){return S.pops>=12},t:"Servono scorte: costruisci un Magazzino. Poi pensa a un'altra serra e a un altro impianto idrico.",o:"Costruisci un Magazzino",c:function(){return cnt("magazzino")>=1},done:"Magazzino costruito",s:function(){return staffed("magazzino")},dly:3,u:["magazzino"]},
@@ -97,7 +97,7 @@ var GOAL={pop:24,mor:55};
 /* ===== STATO ===== */
 var S=null;
 function newState(){
- var s={t:2,sp:1,res:{cred:600,met:700,ghiaccio:0,acqua:80,cibo:80,aria:80,bat:0},bl:[],rd:{},unl:UNL0.slice(),step:0,msgShown:-1,pops:0,mor:50,done:0,drop:7,evt:0,seed:11,uid:0,cDone:null};
+ var s={t:2,sp:1,res:{cred:600,met:700,ghiaccio:0,acqua:80,cibo:80,aria:80,bat:0},bl:[],rd:{},unl:UNL0.slice(),step:0,msgShown:-1,pops:0,mor:50,done:0,drop:7,evt:0,seed:11,uid:0,cDone:null,air:100};
  var mk=terrain(s.seed);s.ter=mk;
  var cx=12,cy=12;
  s.bl.push({id:"comando",x:cx,y:cy,svc:{},w:2,u:++s.uid});
@@ -136,7 +136,7 @@ function connected(b){
 var FR=0;
 /* ===== SIMULAZIONE ===== */
 var SIM={sun:1,eSat:1,pw:0,dem:0,jobs:0,work:0,cap:0,bcap:0,shortage:[],cov:{sal:0,svg:0,spi:0},free:0,capH:0,emp:0};
-var POP=[],MINH=4,KEEP=3;
+var POP=[],MINH=4,KEEP=3,AIRMIN=40,LAST=null;
 function capEff(b){var c=MINH;if(b.svc&&S.t-(b.svc.sal===undefined?-99:b.svc.sal)<6)c+=2;if(b.svc&&S.t-(b.svc.svg===undefined?-99:b.svc.svg)<6)c+=1;if(b.svc&&S.t-(b.svc.spi===undefined?-99:b.svc.spi)<6)c+=1;return Math.min(B[b.id].cap,c)}
 function popup(b,t,c){var n=B[b.id].sz;POP.push({x:b.x+n/2,y:b.y+n/2,t:0,s:t,c:c||"#5fd38d"})}
 function sunAt(t){var p=((t%LUNA)+LUNA)%LUNA;if(p<.8)return p/.8;if(p<16)return 1;if(p<16.8)return (16.8-p)/.8;return 0}
@@ -174,6 +174,7 @@ function update(dd){
  SIM.capH=capH;
  /* perdite per carenze */
  s.shT=SIM.shortage.length?(s.shT||0)+dd:0;
+
  var lossRate=s.shT>3?(SIM.shortage.indexOf("acqua")>=0||SIM.shortage.indexOf("aria")>=0?.8:.3):0;
  if(lossRate){s.lossAcc=(s.lossAcc||0)+dd*lossRate;
   while(s.lossAcc>=1){s.lossAcc-=1;var h=homes.filter(function(x){return x.occ>KEEP}).sort(function(a,b){return b.occ-a.occ})[0];if(h){h.occ--;popup(h,"-1","#ff8a7a")}else break}}
@@ -199,7 +200,10 @@ function update(dd){
   b.st=!connected(b)?"road":(d.jobs&&b.w<=0?"job":(SIM.eSat<.6?"pow":"ok"))});
  /* consumo */
  var short=[];
- ["acqua","cibo","aria"].forEach(function(k){R[k]-=pops*dd*(k=="cibo"?.9:1);if(R[k]<=0){R[k]=0;if(pops>0)short.push(k)}else R[k]=Math.min(cap,R[k])});
+ ["acqua","cibo"].forEach(function(k){R[k]-=pops*dd*(k=="cibo"?.9:1);if(R[k]<=0){R[k]=0;if(pops>0)short.push(k)}else R[k]=Math.min(cap,R[k])});
+ var acap=6;s.bl.forEach(function(b){if(b.id=="ghiaccio"&&connected(b)&&b.w>0)acap+=16*SIM.eSat*Math.min(1,b.w/B.ghiaccio.jobs)});
+ var atg=pops>0?Math.min(100,acap/pops*100):100;if(s.air==null)s.air=100;s.air+=(atg-s.air)*Math.min(1,dd*.6);SIM.acap=acap;
+ if(pops>0&&s.air<AIRMIN)short.push("aria");
  R.ghiaccio=Math.min(cap,R.ghiaccio);
  SIM.shortage=short;
  /* tasse */
@@ -305,6 +309,15 @@ function drawGround(){
   else if(t==0&&((x*7+y*13)%11==0)){var m3=iso(x+.5,y+.5);g.fillStyle="#5c6170";g.beginPath();g.ellipse(m3[0],m3[1],12,6,0,0,7);g.fill()}
  }
 }
+var CPK="",CPV=null;
+function covPreview(id,x,y){var k=id+x+","+y+"|"+FR;if(k==CPK)return CPV;CPK=k;
+ var d=B[id],f=fpTiles(id,x,y),R=Math.ceil((d.r||12)*.55),seen={},q=[],cov={},hs=[];
+ f.forEach(function(p){DIRS.forEach(function(e){var X=p[0]+e[0],Y=p[1]+e[1];if(isRoad(X,Y)&&!seen[X+","+Y]){seen[X+","+Y]=0;q.push([X,Y,0])}})});
+ while(q.length){var c=q.shift();cov[c[0]+","+c[1]]=1;if(c[2]>=R)continue;roadNeighbors(c[0],c[1]).forEach(function(n){var kk=n[0]+","+n[1];if(seen[kk]===undefined){seen[kk]=1;q.push([n[0],n[1],c[2]+1])}})}
+ var tot=0;S.bl.forEach(function(h){if(!B[h.id].cap)return;tot++;var m=B[h.id].sz,hit=false;
+  for(var j=-1;j<=m&&!hit;j++)for(var i=-1;i<=m;i++){if(cov[(h.x+i)+","+(h.y+j)]){hit=true;break}}
+  if(hit)hs.push(h)});
+ CPV={h:hs,tot:tot};return CPV}
 function imgOf(id){return IMG[id]}
 function drawBuilding(b,alpha){
  var d=B[b.id],m=META[b.id];if(!m||!IMG[b.id])return;
@@ -439,16 +452,45 @@ function drawScene(tm){
  S.bl.forEach(drawStatus);
  drawDrones(tm/1000);
  POP.forEach(function(p){var v=iso(p.x,p.y),a=Math.max(0,1-p.t/2.6),y=v[1]-92-p.t*22;cx.globalAlpha=a;cx.font="bold 22px sans-serif";cx.textAlign="center";cx.textBaseline="middle";cx.lineWidth=4;cx.strokeStyle="#0b0f1a";cx.strokeText(p.s,v[0],y);cx.fillStyle=p.c;cx.fillText(p.s,v[0],y);cx.globalAlpha=1});
+ /* bisogni case */
+ var lowW=S.res.acqua<20,lowF=S.res.cibo<20,lowA=(S.air==null?100:S.air)<60;
+ if(lowW||lowF||lowA)S.bl.forEach(function(b){if(!B[b.id].cap||!(b.occ>0))return;
+  var v=iso(b.x+.5,b.y+.5),ic=[];if(lowW)ic.push(["w",S.res.acqua/20]);if(lowF)ic.push(["f",S.res.cibo/20]);if(lowA)ic.push(["a",S.air/60]);
+  var w0=30,x0=v[0]-ic.length*w0/2,y0=v[1]-92;
+  ic.forEach(function(q,i){var ix=x0+i*w0,cx0=ix+w0/2;
+   cx.fillStyle="rgba(11,15,26,.88)";cx.beginPath();cx.roundRect?cx.roundRect(ix+1,y0-22,w0-2,38,7):cx.rect(ix+1,y0-22,w0-2,38);cx.fill();
+   cx.save();cx.translate(cx0,y0-8);
+   if(q[0]=="w"){cx.fillStyle="#4cc3ff";cx.beginPath();cx.moveTo(0,-10);cx.bezierCurveTo(8,0,7,8,0,8);cx.bezierCurveTo(-7,8,-8,0,0,-10);cx.fill()}
+   else if(q[0]=="f"){cx.fillStyle="#7bd96a";cx.beginPath();cx.ellipse(0,0,5,9,.7,0,7);cx.fill();cx.strokeStyle="#2f7a2a";cx.lineWidth=1.5;cx.beginPath();cx.moveTo(-5,6);cx.lineTo(5,-6);cx.stroke()}
+   else{cx.strokeStyle="#cfe3ff";cx.lineWidth=2;cx.lineCap="round";for(var k=0;k<3;k++){cx.beginPath();cx.moveTo(-8,-6+k*6);cx.bezierCurveTo(-3,-10+k*6,2,-2+k*6,8,-6+k*6);cx.stroke()}}
+   cx.restore();
+   cx.fillStyle="#3a1a1a";cx.fillRect(ix+4,y0+8,w0-8,5);cx.fillStyle="#ff5a4a";cx.fillRect(ix+4,y0+8,Math.max(0,(w0-8)*Math.min(1,q[1])),5);
+   if(q[1]<=0.02){cx.strokeStyle="#ff5a4a";cx.lineWidth=2;cx.beginPath();cx.moveTo(ix+6,y0-18);cx.lineTo(ix+w0-6,y0+4);cx.stroke()}
+  });
+ });
  /* ghost */
  if(TOOL&&TOOL!="strada"&&TOOL!="demol"&&GH.on){
   var ok=canPlace(TOOL,GH.x,GH.y),n=B[TOOL].sz,a=iso(GH.x,GH.y),b2=iso(GH.x+n,GH.y),c=iso(GH.x+n,GH.y+n),d=iso(GH.x,GH.y+n);
   poly(cx,[a,b2,c,d],ok?"rgba(95,211,141,.35)":"rgba(255,90,74,.4)",ok?"#5fd38d":"#ff5a4a");
   drawBuilding({id:TOOL,x:GH.x,y:GH.y},.7);
+  if(B[TOOL].svc){var cvg=covPreview(TOOL,GH.x,GH.y);
+   S.bl.forEach(function(h){if(!B[h.id].cap)return;var m=B[h.id].sz,yes=cvg.h.indexOf(h)>=0;
+    poly(cx,[iso(h.x,h.y),iso(h.x+m,h.y),iso(h.x+m,h.y+m),iso(h.x,h.y+m)],yes?"rgba(95,211,141,.5)":"rgba(255,90,74,.35)",yes?"#5fd38d":"#ff5a4a")});
+   var lv=iso(GH.x+n/2,GH.y+n/2);cx.font="bold 18px sans-serif";cx.textAlign="center";cx.lineWidth=4;cx.strokeStyle="#0b0f1a";var tx=cvg.h.length+" case su "+cvg.tot+" raggiunte";cx.strokeText(tx,lv[0],lv[1]-120);cx.fillStyle="#fff";cx.fillText(tx,lv[0],lv[1]-120)}
  }
  if(SEL){var n2=B[SEL.id].sz;poly(cx,[iso(SEL.x,SEL.y),iso(SEL.x+n2,SEL.y),iso(SEL.x+n2,SEL.y+n2),iso(SEL.x,SEL.y+n2)],"rgba(232,236,246,.18)","#e8ecf6")}
  /* notte */
  cx.setTransform(DPR,0,0,DPR,0,0);
  if(night>0){cx.fillStyle="rgba(8,14,40,"+(night*.42)+")";cx.fillRect(0,0,W,H)}
+ /* luci notturne */
+ if(night>.12){cx.setTransform(DPR*cam.z,0,0,DPR*cam.z,DPR*(W/2-cam.x*cam.z),DPR*(H/2-cam.y*cam.z));cx.globalCompositeOperation="lighter";
+  S.bl.forEach(function(b){var d=B[b.id];if(d.sun)return;var lit=d.cap?b.occ>0:(d.fixed||b.st=="ok"||b.st=="part");if(!lit)return;
+   var c=iso(b.x+d.sz/2,b.y+d.sz/2),r=d.sz*HW*1.2;cx.save();cx.translate(c[0],c[1]+10);cx.scale(1,.55);
+   var g=cx.createRadialGradient(0,0,2,0,0,r);g.addColorStop(0,"rgba(255,205,120,"+(night*.55)+")");g.addColorStop(1,"rgba(255,170,70,0)");cx.fillStyle=g;cx.beginPath();cx.arc(0,0,r,0,7);cx.fill();cx.restore()});
+  for(var rk in S.rd){var rp=rk.split(","),rx=+rp[0],ry=+rp[1];if((rx*3+ry*5)%4)continue;var rv=iso(rx+.5,ry+.5);
+   var lg=cx.createRadialGradient(rv[0],rv[1],1,rv[0],rv[1],20);lg.addColorStop(0,"rgba(255,210,130,"+(night*.22)+")");lg.addColorStop(1,"rgba(255,210,130,0)");cx.fillStyle=lg;cx.beginPath();cx.arc(rv[0],rv[1],20,0,7);cx.fill();cx.fillStyle="rgba(255,225,160,"+(night*.8)+")";cx.beginPath();cx.arc(rv[0],rv[1]-2,3,0,7);cx.fill()}
+  cx.globalCompositeOperation="source-over"}
+ cx.setTransform(DPR,0,0,DPR,0,0);
 }
 /* ===== INTERFACCIA ===== */
 var SEL=null,CAT="str";
@@ -457,10 +499,10 @@ var TIPS={};
 function hud(){
  var R=S.res,mor=Math.round(S.mor),net=SIM.pw-SIM.dem,h="";
  function chip(k,l,v,cls,tip){TIPS[k]=tip;h+='<div class="chip" data-tip="'+k+'"><i>'+l+'</i><b class="'+(cls||"")+'">'+v+'</b></div>'}
- chip("aria","Aria",fmt(R.aria),R.aria<15?"bad":"","Aria: "+fmt(R.aria)+". Serve circa 1 al giorno per colono. La produce l'impianto idrico.");
+ chip("aria","Aria",Math.round(S.air==null?100:S.air)+"%",S.air<60?"bad":"","Depurazione dell'aria "+Math.round(S.air==null?100:S.air)+"%. Sotto il "+AIRMIN+"% i coloni se ne vanno. Ogni estrattore di ghiaccio con lavoratori depura per circa 16 coloni (il Centro operativo per 6).");
  chip("acqua","Acqua",fmt(R.acqua),R.acqua<15?"bad":"","Acqua: "+fmt(R.acqua)+". Serve circa 1 al giorno per colono.");
  chip("cibo","Cibo",fmt(R.cibo),R.cibo<15?"bad":"","Cibo: "+fmt(R.cibo)+". Serve circa 1 al giorno per colono.");
- chip("ghi","Ghiaccio",fmt(R.ghiaccio),"","Ghiaccio: "+fmt(R.ghiaccio)+". Viene trasformato in acqua e aria dagli impianti idrici.");
+ chip("ghi","Ghiaccio",fmt(R.ghiaccio),"","Ghiaccio: "+fmt(R.ghiaccio)+". Viene trasformato in acqua dagli impianti idrici.");
  chip("met","Metalli",fmt(R.met),"","Metalli: servono per costruire. Dalla Terra ne arrivano 200 ogni 7 giorni.");
  chip("ene","Energia "+(net>=0?"+":"")+net.toFixed(0)+"/g",fmt(R.bat)+"/"+SIM.bcap,SIM.eSat<.9?"bad":"","Energia nelle batterie "+fmt(R.bat)+" su "+SIM.bcap+". Produzione "+SIM.pw.toFixed(0)+"/g, consumo "+SIM.dem.toFixed(0)+"/g ("+(isNight()?"notte":"giorno")+").");
  chip("col","Coloni",S.pops+"/"+(SIM.capH||0),"","Coloni "+S.pops+" su "+(SIM.capH||0)+" posti. Lavoratori assunti "+SIM.emp+" su "+SIM.jobs+" posti di lavoro.");
@@ -530,16 +572,17 @@ document.addEventListener("click",function(e){
  if(t.id=="idem"&&SEL){demolish(SEL);infoClose();return}
  if(t.dataset&&t.dataset.sp){S.sp=+t.dataset.sp;spBtns();return}
  var ch=t.closest&&t.closest(".chip");if(ch){toast(TIPS[ch.dataset.tip]||"");return}
+ if(t.dataset&&t.dataset.undo&&LAST){if(LAST.t=="b"){var ub=S.bl.filter(function(b){return b.u==LAST.u})[0];if(ub){S.bl.forEach(function(h){if(h.asg&&h.asg[ub.u]){h.emp-=h.asg[ub.u];delete h.asg[ub.u]}});S.res.met+=LAST.m;S.bl=S.bl.filter(function(x){return x!==ub});rebuildOcc();FR++}}else{var n3=0;LAST.k.forEach(function(k){if(S.rd[k]){delete S.rd[k];n3++}});S.res.met+=n3*B.strada.m;FR++}LAST=null;spBtns();toast("Annullato");save();return}
  if(t.dataset&&t.dataset.eco){var st=STEPS[S.step];if(st)showEco(st.t);return}
  if(t.dataset&&t.dataset.mn){if(INGAME)save();menu();return}
 });
-function spBtns(){var h='<button class="btn" data-mn="1">Menu</button><button class="btn" data-eco="1">?</button>';[[0,"II"],[1,"x1"],[2,"x2"],[4,"x4"]].forEach(function(s){h+='<button class="btn'+(S.sp==s[0]?" on":"")+'" data-sp="'+s[0]+'">'+s[1]+'</button>'});$("#sp").innerHTML=h}
+function spBtns(){var h='<button class="btn" data-mn="1">Menu</button><button class="btn" data-eco="1">?</button>';if(LAST&&((LAST.t=="b"&&S.bl.some(function(b){return b.u==LAST.u}))||(LAST.t=="r"&&LAST.k.some(function(k){return S.rd[k]}))))h+='<button class="btn" data-undo="1">↩</button>';[[0,"II"],[1,"x1"],[2,"x2"],[4,"x4"]].forEach(function(s){h+='<button class="btn'+(S.sp==s[0]?" on":"")+'" data-sp="'+s[0]+'">'+s[1]+'</button>'});$("#sp").innerHTML=h}
 function confirmBuild(){
  var id=TOOL;if(!id||!GH.on)return;var d=B[id];
  if(!canPlace(id,GH.x,GH.y)){toast("Qui non si può costruire");return}
  if(S.res.met<d.m){toast("Servono "+d.m+" metalli");return}
- S.res.met-=d.m;S.bl.push({id:id,x:GH.x,y:GH.y,svc:{},occ:0,w:0,emp:0,asg:{},arr:3,u:++S.uid});rebuildOcc();FR++;
- GH.on=false;actHide();toast(d.n+" costruito");save();
+ S.res.met-=d.m;var nb={id:id,x:GH.x,y:GH.y,svc:{},occ:0,w:0,emp:0,asg:{},arr:3,u:++S.uid};S.bl.push(nb);LAST={t:"b",u:nb.u,m:d.m};rebuildOcc();FR++;
+ GH.on=false;actHide();toast(d.n+" costruito");spBtns();save();
 }
 function demolish(b){
  if(B[b.id].fixed)return;
@@ -553,9 +596,9 @@ cv.addEventListener("pointerdown",function(e){
  var ids=Object.keys(PT);
  if(ids.length==2){var a=PT[ids[0]],b=PT[ids[1]];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z:cam.z};drag=null;painting=false}
  else{drag={cx:cam.x,cy:cam.y,sx:e.clientX,sy:e.clientY,moved:0};
-  if(TOOL=="strada"||TOOL=="demol"){painting=true;paint(e.clientX,e.clientY)}}
+  if(TOOL=="strada"||TOOL=="demol"){painting=true;STK=TOOL=="strada"?[]:null;paint(e.clientX,e.clientY)}}
 });
-var painting=false,lastP=null;
+var painting=false,lastP=null,STK=null;
 function paint(sx,sy){
  var t=toTile(sx,sy),x=Math.floor(t[0]),y=Math.floor(t[1]);
  if(x<0||y<0||x>=MAP||y>=MAP)return;
@@ -563,7 +606,7 @@ function paint(sx,sy){
  if(TOOL=="strada"){
   if(S.rd[k])return;if(S.ter[y][x]==2||bAt(x,y))return;
   if(S.res.met<B.strada.m){toast("Metalli finiti");return}
-  S.res.met-=B.strada.m;S.rd[k]=1;FR++;
+  S.res.met-=B.strada.m;S.rd[k]=1;FR++;if(STK)STK.push(k);
  } else if(TOOL=="demol"){
   if(S.rd[k]){delete S.rd[k];S.res.met+=1;FR++;return}
   var b=bAt(x,y);if(b&&!B[b.id].fixed){demolish(b)}
@@ -581,7 +624,7 @@ try{history.replaceState({bz:0},"");history.pushState({bz:1},"");addEventListene
 function up(e){
  var p=PT[e.pointerId];delete PT[e.pointerId];
  if(Object.keys(PT).length<2)pinch=null;
- if(painting){painting=false;lastP=null;drag=null;save();return}
+ if(painting){painting=false;lastP=null;drag=null;if(STK&&STK.length)LAST={t:"r",k:STK};STK=null;spBtns();save();return}
  if(p&&drag&&!drag.moved&&Date.now()-p.t<500){tap(e.clientX,e.clientY)}
  if(!Object.keys(PT).length)drag=null;
 }
