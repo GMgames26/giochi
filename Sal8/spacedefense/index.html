@@ -61,7 +61,7 @@ html,body{margin:0;height:100%;background:#0b0f1a;color:#e8ecf6;font-family:-app
 <div id="rot">Ruota il telefono in orizzontale per giocare</div>
 <script>
 var $=function(s){return document.querySelector(s)};
-var SDV="27/12 · sd11";
+var SDV="27/12 · sd12";
 var WW=1493,WH=640;
 /* ===== DATI ===== */
 var TD={
@@ -417,7 +417,7 @@ var SPM={"sent":{"b":[204,133],"t":[221,104],"px":80,"py":100,"mx":210,"my":91},
 ["sent","pris","mort","grav"].forEach(function(k){["b","t"].forEach(function(p){var im=new Image();im.src="towers/"+k+"_"+p+".webp?v="+SDV;SPI[k+p]=im})});
 SPI.gt=SPI.gravt;
 ["c","o"].forEach(function(p){var im=new Image();im.src="towers/hang_"+p+".webp?v="+SDV;SPI["h"+p]=im});
-var SF=[],SMZ=[[94, -22], [90, -9], [79, 7], [39, 24], [-4, 34], [-39, 24], [-79, 6], [-90, -8], [-95, -46], [-84, -75], [-69, -91], [-40, -106], [-2, -111], [42, -106], [70, -91], [83, -76]];for(var q=0;q<16;q++){var im=new Image();im.src="towers/sent_r"+(q<10?"0":"")+q+".webp?v="+SDV;SF.push(im)}
+var SF=[],SMZ=[[101, -20], [95, -6], [82, 10], [46, 27], [-3, 36], [-47, 26], [-84, 8], [-97, -8], [-100, -50], [-87, -75], [-72, -92], [-41, -106], [-1, -111], [42, -107], [72, -92], [87, -76]];for(var q=0;q<16;q++){var im=new Image();im.src="towers/sent_r"+(q<10?"0":"")+q+".webp?v="+SDV;SF.push(im)}
 function sfOK(){return SF.every(function(i){return i.complete&&i.naturalWidth})}
 function spOK(k){if(k=="sent")return sfOK()&&SPI.sentb.complete&&SPI.sentb.naturalWidth;return k=="hang"?(SPI.hc.complete&&SPI.hc.naturalWidth&&SPI.ho.complete&&SPI.ho.naturalWidth):(SPI[k+"b"].complete&&SPI[k+"b"].naturalWidth&&SPI[k+"t"].complete&&SPI[k+"t"].naturalWidth)}
 function spAnch(t){var m=SPM[t.k];return {x:t.x,y:t.y+4-m.b[1]*TS/2+m.b[1]*TS*.3}}
