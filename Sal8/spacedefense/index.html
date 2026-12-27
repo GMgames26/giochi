@@ -61,7 +61,7 @@ html,body{margin:0;height:100%;background:#0b0f1a;color:#e8ecf6;font-family:-app
 <div id="rot">Ruota il telefono in orizzontale per giocare</div>
 <script>
 var $=function(s){return document.querySelector(s)};
-var SDV="28/12 · sd28";
+var SDV="28/12 · sd29";
 var WW=1493,WH=640;
 /* ===== DATI ===== */
 var TD={
@@ -455,7 +455,7 @@ function drawTowerOld(t){var D=TD[t.k],s=tstat(t),sz=1+.1*(t.lv-1),x=t.x,y=t.y;
  if(t.k=="grav"){cx.globalAlpha=.12;cx.fillStyle=col;cx.beginPath();cx.ellipse(x,y,s.g*UP.rng,s.g*UP.rng*.78,0,0,7);cx.fill();cx.globalAlpha=1}
 }
 function drawSol(so,col){if(!so.alive)return;
- var SI=SOI[so.i==1?"astB":"astA"],x=so.x,y=so.y;
+ var SI=SOI[so.tmp?(so.i==1?"astB":"astA"):"guard"],x=so.x,y=so.y;
  cx.fillStyle="#0005";cx.beginPath();cx.ellipse(x,y+(SI?-1:2),SI?13:8,SI?4.5:4,0,0,7);cx.fill();
  if(SI&&SI.complete&&SI.naturalWidth){
   var mv=so.lx==null?0:Math.hypot(x-so.lx,y-so.ly);so.wp=(so.wp||0)+mv;
@@ -464,12 +464,12 @@ function drawSol(so,col){if(!so.alive)return;
   so.lx=x;so.ly=y;
   var di=(((Math.round((so.da||0)/(Math.PI/4)))%8)+8)%8,row=0;
   if(so.fl>0)row=3;else if(so.at&&so.ac<.4)row=2;else if(so.at)row=0;else if(mv>.02)row=Math.floor(so.wp/5)%2;
-  var CS=48,cy0=y-CS*.39;
-  cx.drawImage(SI,di*88,row*88,88,88,x-CS/2,cy0-CS/2,CS,CS);
+  var CS=47,cy0=y-CS*.40;
+  cx.drawImage(SI,di*104,row*104,104,104,x-CS/2,cy0-CS/2,CS,CS);
   if(so.hp<so.mx){cx.fillStyle="#000a";cx.fillRect(x-9,cy0-CS*.42-3,18,3);cx.fillStyle="#5fd38d";cx.fillRect(x-9,cy0-CS*.42-3,18*so.hp/so.mx,3)}return}
  cx.fillStyle=so.fl?"#fff":col;cx.fillRect(so.x-4,so.y-16,8,15);cx.fillStyle="#e8ecf6";cx.beginPath();cx.arc(so.x,so.y-19,4.5,0,7);cx.fill();
  if(so.hp<so.mx){cx.fillStyle="#000a";cx.fillRect(so.x-8,so.y-27,16,3);cx.fillStyle="#5fd38d";cx.fillRect(so.x-8,so.y-27,16*so.hp/so.mx,3)}}
-var ENI={},ENS={larva:47,scar:54,sfer:52},ENF={larva:.245,scar:.34,sfer:.24},ENP={larva:2,scar:6,sfer:2},ENCS={larva:128,scar:144,sfer:128},SOI={},SCB=new Image(),SCM=[[23,123,39,91],[33,113,37,97],[40,103,29,102],[30,110,37,98],[20,121,39,91],[36,113,39,101],[42,101,32,111],[30,107,39,100]];SCB.src="enemies/scarbody.webp?v="+SDV;["larva","scar","sfer"].forEach(function(n){var i=new Image();i.src="enemies/"+n+".webp?v="+SDV;ENI[n]=i});["astA","astB"].forEach(function(n){var i=new Image();i.src="enemies/"+n+".webp?v="+SDV;SOI[n]=i});
+var ENI={},ENS={larva:47,scar:54,sfer:52},ENF={larva:.245,scar:.34,sfer:.24},ENP={larva:2,scar:6,sfer:2},ENCS={larva:128,scar:144,sfer:128},SOI={},SCB=new Image(),SCM=[[23,123,39,91],[33,113,37,97],[40,103,29,102],[30,110,37,98],[20,121,39,91],[36,113,39,101],[42,101,32,111],[30,107,39,100]];SCB.src="enemies/scarbody.webp?v="+SDV;["larva","scar","sfer"].forEach(function(n){var i=new Image();i.src="enemies/"+n+".webp?v="+SDV;ENI[n]=i});["astA","astB","guard"].forEach(function(n){var i=new Image();i.src="enemies/"+n+".webp?v="+SDV;SOI[n]=i});
 function scarLegs(x,y,cy0,CS,di,ph,front){
  var th=di*Math.PI/4,c=Math.cos(th),sn=Math.sin(th),m=SCM[di],hy=(cy0+(m[3]-72)/144*CS-4)-y;
  var L=[[-.7,-1],[0,-1],[.7,-1],[-.7,1],[0,1],[.7,1]];
