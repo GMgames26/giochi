@@ -57,7 +57,7 @@ html,body{margin:0;height:100%;background:#0b0f1a;color:#e8ecf6;font-family:-app
 var $=function(s){return document.querySelector(s)};
 var HW=56,HH=28,MAP=26,DAY=8,LUNA=28;
 var IMG={},META={};
-var BASEV="27/12 · bz6";
+var BASEV="27/12 · bz7";
 /* ===== DATI ===== */
 var CATS=[["str","Strade"],["abi","Abitare"],["ris","Acqua e cibo"],["ene","Energia"],["ser","Servizi"],["alt","Altro"]];
 var B={
@@ -97,7 +97,7 @@ var GOAL={pop:24,mor:55};
 /* ===== STATO ===== */
 var S=null;
 function newState(){
- var s={t:2,sp:1,res:{cred:600,met:700,ghiaccio:0,acqua:150,cibo:150,aria:150,bat:0},bl:[],rd:{},unl:UNL0.slice(),step:0,msgShown:-1,pops:0,mor:50,done:0,drop:7,evt:0,seed:11,uid:0,cDone:null};
+ var s={t:2,sp:1,res:{cred:600,met:700,ghiaccio:0,acqua:80,cibo:80,aria:80,bat:0},bl:[],rd:{},unl:UNL0.slice(),step:0,msgShown:-1,pops:0,mor:50,done:0,drop:7,evt:0,seed:11,uid:0,cDone:null};
  var mk=terrain(s.seed);s.ter=mk;
  var cx=12,cy=12;
  s.bl.push({id:"comando",x:cx,y:cy,svc:{},w:2,u:++s.uid});
@@ -174,7 +174,7 @@ function update(dd){
  SIM.capH=capH;
  /* perdite per carenze */
  s.shT=SIM.shortage.length?(s.shT||0)+dd:0;
- var lossRate=s.shT>6?(SIM.shortage.indexOf("acqua")>=0||SIM.shortage.indexOf("aria")>=0?.8:.3):0;
+ var lossRate=s.shT>3?(SIM.shortage.indexOf("acqua")>=0||SIM.shortage.indexOf("aria")>=0?.8:.3):0;
  if(lossRate){s.lossAcc=(s.lossAcc||0)+dd*lossRate;
   while(s.lossAcc>=1){s.lossAcc-=1;var h=homes.filter(function(x){return x.occ>KEEP}).sort(function(a,b){return b.occ-a.occ})[0];if(h){h.occ--;popup(h,"-1","#ff8a7a")}else break}}
  var pops=0;homes.forEach(function(h){pops+=h.occ;relEmp(h)});
@@ -199,7 +199,7 @@ function update(dd){
   b.st=!connected(b)?"road":(d.jobs&&b.w<=0?"job":(SIM.eSat<.6?"pow":"ok"))});
  /* consumo */
  var short=[];
- ["acqua","cibo","aria"].forEach(function(k){R[k]-=pops*dd*.3;if(R[k]<=0){R[k]=0;if(pops>0)short.push(k)}else R[k]=Math.min(cap,R[k])});
+ ["acqua","cibo","aria"].forEach(function(k){R[k]-=pops*dd*(k=="cibo"?.9:1);if(R[k]<=0){R[k]=0;if(pops>0)short.push(k)}else R[k]=Math.min(cap,R[k])});
  R.ghiaccio=Math.min(cap,R.ghiaccio);
  SIM.shortage=short;
  /* tasse */
@@ -457,9 +457,9 @@ var TIPS={};
 function hud(){
  var R=S.res,mor=Math.round(S.mor),net=SIM.pw-SIM.dem,h="";
  function chip(k,l,v,cls,tip){TIPS[k]=tip;h+='<div class="chip" data-tip="'+k+'"><i>'+l+'</i><b class="'+(cls||"")+'">'+v+'</b></div>'}
- chip("aria","Aria",fmt(R.aria),R.aria<15?"bad":"","Aria: "+fmt(R.aria)+". Serve circa 0,3 al giorno per colono. La produce l'impianto idrico.");
- chip("acqua","Acqua",fmt(R.acqua),R.acqua<15?"bad":"","Acqua: "+fmt(R.acqua)+". Serve circa 0,3 al giorno per colono.");
- chip("cibo","Cibo",fmt(R.cibo),R.cibo<15?"bad":"","Cibo: "+fmt(R.cibo)+". Serve circa 0,3 al giorno per colono.");
+ chip("aria","Aria",fmt(R.aria),R.aria<15?"bad":"","Aria: "+fmt(R.aria)+". Serve circa 1 al giorno per colono. La produce l'impianto idrico.");
+ chip("acqua","Acqua",fmt(R.acqua),R.acqua<15?"bad":"","Acqua: "+fmt(R.acqua)+". Serve circa 1 al giorno per colono.");
+ chip("cibo","Cibo",fmt(R.cibo),R.cibo<15?"bad":"","Cibo: "+fmt(R.cibo)+". Serve circa 1 al giorno per colono.");
  chip("ghi","Ghiaccio",fmt(R.ghiaccio),"","Ghiaccio: "+fmt(R.ghiaccio)+". Viene trasformato in acqua e aria dagli impianti idrici.");
  chip("met","Metalli",fmt(R.met),"","Metalli: servono per costruire. Dalla Terra ne arrivano 200 ogni 7 giorni.");
  chip("ene","Energia",(net>=0?"+":"")+net.toFixed(0)+"/g",SIM.eSat<.9?"bad":"","Energia: produzione "+SIM.pw.toFixed(0)+"/g, consumo "+SIM.dem.toFixed(0)+"/g ("+(isNight()?"notte":"giorno")+"). Batterie "+fmt(R.bat)+"/"+SIM.bcap+".");
