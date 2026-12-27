@@ -6,30 +6,31 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none}
 html,body{margin:0;height:100%;background:#0b0f1a;color:#e8ecf6;font-family:-apple-system,system-ui,"Segoe UI",sans-serif;overflow:hidden;overscroll-behavior:none;touch-action:none}
-#cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
-#top{position:fixed;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 6px) 8px 6px;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;pointer-events:none}
-.chip{background:#151b2ecc;border-radius:9px;padding:4px 7px;min-width:0;pointer-events:auto}
-.chip b{display:block;font-size:14px;font-weight:600;white-space:nowrap}
-.chip i{display:block;font-style:normal;font-size:10.5px;color:#8d97b5;white-space:nowrap}
+#cv{position:fixed;left:0;width:100%;display:block;touch-action:none}
+#hud{position:fixed;left:0;right:0;top:0;background:#0b0f1a;padding:calc(env(safe-area-inset-top) + 4px) 8px 6px;z-index:5}
+#top{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.chip{background:#151b2e;border-radius:8px;padding:3px 6px;min-width:0}
+.chip b{display:block;font-size:13px;line-height:1.15;font-weight:600;white-space:nowrap;overflow:hidden}
+.chip i{display:block;font-style:normal;font-size:9.5px;line-height:1.1;color:#8d97b5;white-space:nowrap}
 .bad{color:#ff8a7a}.good{color:#5fd38d}
-#bar2{position:fixed;left:8px;right:8px;top:100px;display:flex;gap:6px;align-items:center;pointer-events:none}
-#goal{flex:1;background:#151b2ecc;border-radius:9px;padding:5px 9px;font-size:12px;min-width:0;pointer-events:auto}
+#bar2{display:flex;gap:4px;align-items:center;margin-top:5px}
+#goal{flex:1;background:#151b2e;border-radius:8px;padding:4px 8px;font-size:11.5px;line-height:1.25;min-width:0}
 .btn{background:#2a3558;color:#e8ecf6;border:0;border-radius:9px;padding:8px 11px;font-size:13px;font-weight:500;pointer-events:auto}
 .btn.on{background:#e8ecf6;color:#0b0f1a}
-#sp{display:flex;gap:4px;pointer-events:auto}
-#sp .btn{padding:7px 9px;min-width:34px}
-#bot{position:fixed;left:0;right:0;bottom:0;background:#0b0f1a;padding:6px 8px calc(env(safe-area-inset-bottom) + 6px)}
+#sp{display:flex;gap:3px}
+#sp .btn{padding:7px 8px;min-width:30px;font-size:12px}
+#bot{position:fixed;left:0;right:0;bottom:0;background:#0b0f1a;padding:6px 8px calc(env(safe-area-inset-bottom) + 6px);z-index:5}
 #tabs{display:flex;gap:5px;overflow-x:auto;padding-bottom:5px;scrollbar-width:none}
 #tabs::-webkit-scrollbar,#items::-webkit-scrollbar{display:none}
 #tabs .btn{white-space:nowrap;flex:none;padding:6px 11px;font-size:12.5px;background:#151b2e}
 #tabs .btn.on{background:#e8ecf6}
 #items{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x}
-.it{flex:none;width:96px;background:#151b2e;border-radius:11px;padding:6px;position:relative;border:1.5px solid transparent}
+.it{flex:none;width:92px;background:#151b2e;border-radius:11px;padding:6px;position:relative;border:1.5px solid transparent}
 .it.sel{border-color:#e8ecf6}
 .it.lock{opacity:.38}
-.it img{width:100%;height:50px;object-fit:contain;display:block;background:#222b48;border-radius:7px}
-.it .n{font-size:11.5px;font-weight:600;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.it .c{font-size:10.5px;color:#ffd166}
+.it img{width:100%;height:40px;object-fit:contain;display:block;background:#222b48;border-radius:7px}
+.it .n{font-size:10.5px;font-weight:600;margin-top:3px;line-height:1.15;height:24px;overflow:hidden;white-space:normal}
+.it .c{font-size:10px;color:#ffd166;margin-top:1px}
 .it .l{position:absolute;right:8px;top:8px;font-size:13px}
 #act{position:fixed;left:8px;right:8px;display:none;gap:8px;justify-content:center}
 #info{position:fixed;left:8px;right:8px;display:none;background:#151b2ef0;border-radius:13px;padding:10px 12px;font-size:13px}
@@ -38,25 +39,24 @@ html,body{margin:0;height:100%;background:#0b0f1a;color:#e8ecf6;font-family:-app
 #eco{position:fixed;left:8px;right:8px;display:none;background:#e8ecf6;color:#0b0f1a;border-radius:14px;padding:11px 13px;font-size:13.5px;line-height:1.35}
 #eco b{font-size:12px;color:#4a5578;display:block;margin-bottom:2px}
 #eco .btn{margin-top:7px;background:#0b0f1a;color:#e8ecf6;padding:7px 14px}
-#modal{position:fixed;inset:0;background:#0b0f1aee;display:none;align-items:center;justify-content:center;padding:22px}
+#modal{z-index:20;position:fixed;inset:0;background:#0b0f1aee;display:none;align-items:center;justify-content:center;padding:22px}
 #modal .box{background:#151b2e;border-radius:18px;padding:20px;max-width:360px;width:100%;text-align:center}
 #modal h2{margin:0 0 8px;font-size:22px}
 #modal p{margin:6px 0;color:#c4cbe0;font-size:14px;line-height:1.4}
 #modal .btn{display:block;width:100%;margin-top:9px;padding:12px;font-size:15px}
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:260px;background:#e8ecf6;color:#0b0f1a;border-radius:20px;padding:7px 14px;font-size:13px;display:none;white-space:nowrap}
+#toast{position:fixed;left:50%;transform:translateX(-50%);top:150px;z-index:9;background:#e8ecf8;color:#0b0f1a;background:#e8ecf6;color:#0b0f1a;border-radius:14px;padding:7px 14px;font-size:13px;display:none;white-space:normal;max-width:88%;text-align:center;line-height:1.3}
 </style></head><body>
 <canvas id="cv"></canvas>
-<div id="top"></div>
-<div id="bar2"><div id="goal"></div><div id="sp"></div></div>
+<div id="hud"><div id="top"></div><div id="bar2"><div id="goal"></div><div id="sp"></div></div></div>
 <div id="info"></div><div id="eco"></div><div id="act"></div><div id="toast"></div>
 <div id="bot"><div id="tabs"></div><div id="items"></div></div>
 <div id="modal"><div class="box" id="mbox"></div></div>
 <script>
 "use strict";
 var $=function(s){return document.querySelector(s)};
-var HW=56,HH=28,MAP=26,DAY=6,LUNA=28;
+var HW=56,HH=28,MAP=26,DAY=8,LUNA=28;
 var IMG={},META={};
-var BASEV="27/12 · bz1";
+var BASEV="27/12 · bz2";
 /* ===== DATI ===== */
 var CATS=[["str","Strade"],["abi","Abitare"],["ris","Acqua e cibo"],["ene","Energia"],["ser","Servizi"],["alt","Altro"]];
 var B={
@@ -78,27 +78,28 @@ var ORDER=["strada","demol","modulo","ghiaccio","idrico","serra","magazzino","so
 var SVCW={sal:"infermeria",svg:"parco",spi:"santuario"};
 /* tutorial missione 1 */
 var UNL0=["strada","demol","modulo"];
+function staffed(id){return S.bl.some(function(b){return b.id==id&&b.w>0})}
 var STEPS=[
- {t:"Benvenuto, Direttore. Sono Eco, l'assistente di bordo. Qui sorgerà la prima colonia. Cominciamo dalle strade: toccane la scheda e trascina il dito sulla mappa per tracciarne almeno 6 caselle vicino al Centro operativo.",c:function(){return roads()>=6},u:[]},
- {t:"Bene. Ora costruisci un Modulo abitativo accanto alla strada. Scegli la scheda, tocca la mappa dove vuoi metterlo e conferma.",c:function(){return cnt("modulo")>=1},u:["modulo"]},
- {t:"I coloni hanno bisogno di corrente. Costruisci un Pannello solare (all'aperto, vicino a una strada).",c:function(){return cnt("solare")>=2},u:["solare"],ms:"Costruisci 2 pannelli solari."},
- {t:"Ora l'acqua. Le zone azzurre sono ghiaccio: costruisci un Estrattore di ghiaccio sopra di esse, collegato alla strada.",c:function(){return cnt("ghiaccio")>=1},u:["ghiaccio"]},
- {t:"Il ghiaccio va trasformato: costruisci un Impianto idrico. Dà acqua e aria.",c:function(){return cnt("idrico")>=1},u:["idrico"]},
- {t:"Serve il cibo: costruisci una Serra idroponica.",c:function(){return cnt("serra")>=1},u:["serra"]},
- {t:"Perfetto! I primi coloni stanno arrivando. Attenzione: la notte lunare dura 14 giorni e i pannelli si spengono. Costruisci delle Batterie e altri pannelli.",c:function(){return cnt("batterie")>=1},u:["batterie"]},
- {t:"Quando la base cresce servono scorte: costruisci un Magazzino. Poi pensa ad altri moduli e a un'altra serra.",c:function(){return cnt("magazzino")>=1},u:["magazzino"]},
- {t:"I coloni si ammalano: costruisci un' Infermeria. Il dottore passa a piedi lungo le strade, e cura le case che incontra.",c:function(){return cnt("infermeria")>=1},u:["infermeria"]},
- {t:"Per il morale servono svago e spirito: costruisci un Parco e, quando puoi, il Santuario della Terra.",c:function(){return cnt("parco")>=1},u:["parco","santuario"]},
- {t:"Ottimo lavoro. Porta la colonia a 24 coloni con morale alto e acqua, cibo e aria in positivo. Io ti seguo!",c:function(){return false},u:[]}
+ {t:"Benvenuto, Direttore. Sono Eco, l'assistente di bordo. Qui sorgerà la prima colonia, sotto la grande cupola che protegge tutta la base. Cominciamo dalle strade: tocca la scheda Strada e trascina il dito sulla mappa per tracciarne almeno 6 caselle vicino al Centro operativo.",o:"Traccia almeno 6 strade",c:function(){return roads()>=6},done:"Strade tracciate",dly:1.5,u:[]},
+ {t:"Bene. Ora costruisci un Modulo abitativo accanto alla strada: scegli la scheda, tocca la mappa dove vuoi metterlo e conferma. I coloni arrivano dalla Terra con le navette, a gruppi, e ci vuole un po' di tempo.",o:"Costruisci un Modulo abitativo",c:function(){return cnt("modulo")>=1},done:"Modulo abitativo costruito",s:function(){return S.pops>=1},w:"Aspetta il primo gruppo di coloni dalla Terra…",dly:1,u:["modulo"]},
+ {t:"I coloni hanno bisogno di corrente. Costruisci due Pannelli solari, all'aperto e vicino a una strada.",o:"Costruisci 2 pannelli solari",c:function(){return cnt("solare")>=2},done:"Pannelli solari costruiti",s:function(){return SIM.pw>0},dly:2,u:["solare"]},
+ {t:"Ora l'acqua. Le zone azzurre sono ghiaccio: costruisci un Estrattore di ghiaccio sopra di esse, vicino a una strada. Ogni edificio ha bisogno di lavoratori: partirà un reclutatore, passerà accanto alle case cercando coloni disoccupati e, quando li ha trovati, scomparirà.",o:"Costruisci un Estrattore di ghiaccio sul ghiaccio",c:function(){return cnt("ghiaccio")>=1},done:"Estrattore di ghiaccio costruito",s:function(){return staffed("ghiaccio")},w:"Un reclutatore cerca lavoratori tra i coloni…",dly:1.5,u:["ghiaccio"]},
+ {t:"Il ghiaccio va trasformato: costruisci un Impianto idrico. Dà acqua e aria.",o:"Costruisci un Impianto idrico",c:function(){return cnt("idrico")>=1},done:"Impianto idrico costruito",s:function(){return staffed("idrico")},w:"Aspetta che l'impianto trovi i suoi lavoratori…",dly:1.5,u:["idrico"]},
+ {t:"Serve il cibo: costruisci una Serra idroponica.",o:"Costruisci una Serra idroponica",c:function(){return cnt("serra")>=1},done:"Serra costruita",s:function(){return staffed("serra")},w:"Aspetta che la serra trovi i suoi lavoratori…",dly:2,u:["serra"]},
+ {g:function(){return S.pops>=8},t:"La colonia cresce. Attenzione: la notte lunare dura 14 giorni e i pannelli si spengono. Costruisci delle Batterie, e aggiungi altri moduli abitativi e pannelli.",o:"Costruisci delle Batterie",c:function(){return cnt("batterie")>=1},done:"Batterie costruite",dly:3,u:["batterie"]},
+ {g:function(){return S.pops>=12},t:"Servono scorte: costruisci un Magazzino. Poi pensa a un'altra serra e a un altro impianto idrico.",o:"Costruisci un Magazzino",c:function(){return cnt("magazzino")>=1},done:"Magazzino costruito",s:function(){return staffed("magazzino")},dly:3,u:["magazzino"]},
+ {g:function(){return S.pops>=16},t:"I coloni si ammalano: costruisci un'Infermeria. Il medico passa a piedi lungo le strade e cura le case che incontra.",o:"Costruisci un'Infermeria",c:function(){return cnt("infermeria")>=1},done:"Infermeria costruita",s:function(){return staffed("infermeria")},dly:3,u:["infermeria"]},
+ {g:function(){return S.pops>=18},t:"Per il morale servono svago e spirito: costruisci un Parco e, quando puoi, il Santuario della Terra.",o:"Costruisci un Parco",c:function(){return cnt("parco")>=1},done:"Parco costruito",dly:3,u:["parco","santuario"]},
+ {t:"Ottimo lavoro. Porta la colonia a 24 coloni con morale alto e acqua, cibo e aria in positivo. Io ti seguo!",o:"Raggiungi 24 coloni e morale 55%",c:function(){return false},u:[]}
 ];
 var GOAL={pop:24,mor:55};
 /* ===== STATO ===== */
 var S=null;
 function newState(){
- var s={t:2,sp:1,res:{cred:600,met:700,ghiaccio:0,acqua:80,cibo:80,aria:80,bat:0},bl:[],rd:{},unl:UNL0.slice(),step:0,msgShown:-1,pop:0,mor:50,done:0,drop:7,evt:0,seed:11};
+ var s={t:2,sp:1,res:{cred:600,met:700,ghiaccio:0,acqua:80,cibo:80,aria:80,bat:0},bl:[],rd:{},unl:UNL0.slice(),step:0,msgShown:-1,pops:0,mor:50,done:0,drop:7,evt:0,seed:11,uid:0,cDone:null};
  var mk=terrain(s.seed);s.ter=mk;
  var cx=12,cy=12;
- s.bl.push({id:"comando",x:cx,y:cy,svc:{}});
+ s.bl.push({id:"comando",x:cx,y:cy,svc:{},w:2,u:++s.uid});
  return s;
 }
 var TER=[];
@@ -133,49 +134,73 @@ function connected(b){
 }
 var FR=0;
 /* ===== SIMULAZIONE ===== */
-var SIM={sun:1,eSat:1,lSat:1,pw:0,dem:0,jobs:0,work:0,cap:0,bcap:0,shortage:[],cov:{sal:0,svg:0,spi:0},free:0};
+var SIM={sun:1,eSat:1,pw:0,dem:0,jobs:0,work:0,cap:0,bcap:0,shortage:[],cov:{sal:0,svg:0,spi:0},free:0,capH:0,emp:0};
+var POP=[];
+function popup(b,t,c){var n=B[b.id].sz;POP.push({x:b.x+n/2,y:b.y+n/2,t:0,s:t,c:c||"#5fd38d"})}
 function sunAt(t){var p=((t%LUNA)+LUNA)%LUNA;if(p<.8)return p/.8;if(p<13.2)return 1;if(p<14)return (14-p)/.8;return 0}
 function isNight(){return SIM.sun<.2}
+function relEmp(h){
+ var cap=Math.floor((h.occ||0)*.75);h.asg=h.asg||{};h.emp=h.emp||0;
+ while(h.emp>cap){var k=Object.keys(h.asg)[0];if(!k){h.emp=cap;break}
+  var tb=S.bl.filter(function(x){return x.u==k})[0];if(tb)tb.w=Math.max(0,(tb.w||0)-1);
+  h.asg[k]--;if(h.asg[k]<=0)delete h.asg[k];h.emp--}
+}
 function update(dd){
  var s=S;s.t+=dd;FR++;
  SIM.sun=sunAt(s.t);
- var housing=0,pw=0,dem=0,jobs=0,bcap=0,cap=300;
+ var pw=0,dem=0,bcap=0,cap=300,homes=[],jobsT=0,wT=0,workT=0;
  s.bl.forEach(function(b){var d=B[b.id];b._c=undefined;
-  if(!connected(b)&&!d.fixed&&!d.sun&&!d.bat){}
-  if(d.cap)housing+=d.cap;
-  if(d.store)cap+=d.store;if(d.bat)bcap+=d.bat;
-  if(d.pw)dem+=d.pw;if(d.jobs&&connected(b))jobs+=d.jobs;
+  if(!b.u)b.u=++s.uid;if(b.w==null)b.w=0;
+  if(d.store)cap+=d.store;if(d.bat)bcap+=d.bat;if(d.pw)dem+=d.pw;
   if(d.sun&&connected(b))pw+=d.sun*SIM.sun;
+  if(d.cap){b.occ=b.occ||0;b.emp=b.emp||0;b.asg=b.asg||{};if(connected(b))homes.push(b)}
+  if(d.jobs&&connected(b)){jobsT+=d.jobs;wT+=Math.min(b.w,d.jobs)}
  });
- dem+=0;
  var net=pw-dem;
  if(net>=0){s.res.bat=Math.min(bcap,s.res.bat+net*dd);SIM.eSat=1}
  else{var need=-net*dd;if(s.res.bat>=need){s.res.bat-=need;SIM.eSat=1}else{s.res.bat=0;SIM.eSat=Math.max(.05,pw/Math.max(.01,dem))}}
- SIM.pw=pw;SIM.dem=dem;SIM.bcap=bcap;SIM.cap=cap;SIM.jobs=jobs;
- var work=Math.floor(s.pop*.75);SIM.work=work;
- SIM.lSat=jobs>0?Math.min(1,work/jobs):1;
- var mult=SIM.eSat*SIM.lSat;
+ SIM.pw=pw;SIM.dem=dem;SIM.bcap=bcap;SIM.cap=cap;SIM.jobs=jobsT;SIM.emp=wT;
  var R=s.res;
- /* produzione: ghiaccio prima */
- var order=["ghiaccio","idrico","serra"];
- order.forEach(function(k){
+ /* arrivi coloni: a gruppi, dalla Terra */
+ var capH=0;
+ homes.forEach(function(b){var c=B[b.id].cap;capH+=c;
+  if(b.arr==null)b.arr=3;
+  if(b.occ<c&&!SIM.shortage.length&&s.mor>=35){b.arr-=dd;
+   if(b.arr<=0){var free=c-b.occ,k=Math.min(free,1+Math.floor(Math.random()*Math.min(5,2+s.mor/30)));b.occ+=k;popup(b,"+"+k);b.arr=2.5+Math.random()*2.5}}
+ });
+ SIM.capH=capH;
+ /* perdite per carenze */
+ var lossRate=SIM.shortage.indexOf("acqua")>=0||SIM.shortage.indexOf("aria")>=0?1.0:(SIM.shortage.length?.4:0);
+ if(lossRate){s.lossAcc=(s.lossAcc||0)+dd*lossRate;
+  while(s.lossAcc>=1){s.lossAcc-=1;var h=homes.filter(function(x){return x.occ>0}).sort(function(a,b){return b.occ-a.occ})[0];if(h){h.occ--;popup(h,"-1","#ff8a7a")}else break}}
+ var pops=0;homes.forEach(function(h){pops+=h.occ;relEmp(h)});
+ s.bl.forEach(function(b){if(B[b.id].cap&&!connected(b)){pops+=b.occ||0}});
+ s.pops=pops;
+ homes.forEach(function(h){workT+=Math.floor(h.occ*.75)});
+ SIM.work=workT;SIM.free=capH-pops;
+ /* produzione */
+ ["ghiaccio","idrico","serra"].forEach(function(k){
   s.bl.forEach(function(b){if(b.id!=k)return;var d=B[b.id];if(!connected(b)){b.st="road";return}
-   var m=mult;b.st=SIM.eSat<.6?"pow":(SIM.lSat<.5?"job":"ok");
+   var lab=Math.min(1,b.w/d.jobs),m=SIM.eSat*lab;
+   b.st=b.w<=0?"job":(SIM.eSat<.6?"pow":(lab<1?"part":"ok"));
+   if(b.w<=0)return;
    if(d.ice){var f=fpTiles(b.id,b.x,b.y),ic=0;f.forEach(function(p){if(S.ter[p[1]][p[0]]==1)ic++});m*=Math.min(1,ic/f.length+.3)}
    if(d.use){var ok=true;for(var u in d.use){if(R[u]<d.use[u]*dd*m)ok=false}if(!ok){b.st="in";return}for(var u2 in d.use)R[u2]-=d.use[u2]*dd*m}
    for(var o in d.prod)R[o]=Math.min(cap,R[o]+d.prod[o]*dd*m);
   });
  });
- s.bl.forEach(function(b){var d=B[b.id];if(b.id=="ghiaccio"||b.id=="idrico"||b.id=="serra")return;b.st=connected(b)||d.sun||d.bat?"ok":"road";if(d.jobs&&SIM.lSat<.5)b.st="job";if(d.pw&&SIM.eSat<.6)b.st="pow"});
+ s.bl.forEach(function(b){var d=B[b.id];if(b.id=="ghiaccio"||b.id=="idrico"||b.id=="serra")return;
+  if(d.cap||d.fixed){b.st=connected(b)?"ok":"road";return}
+  if(d.sun||d.bat){b.st=connected(b)?"ok":"road";return}
+  b.st=!connected(b)?"road":(d.jobs&&b.w<=0?"job":(SIM.eSat<.6?"pow":"ok"))});
  /* consumo */
  var short=[];
- ["acqua","cibo","aria"].forEach(function(k){R[k]-=s.pop*dd*(k=="cibo"?.9:1);if(R[k]<=0){R[k]=0;if(s.pop>0)short.push(k)}else R[k]=Math.min(cap,R[k])});
+ ["acqua","cibo","aria"].forEach(function(k){R[k]-=pops*dd*(k=="cibo"?.9:1);if(R[k]<=0){R[k]=0;if(pops>0)short.push(k)}else R[k]=Math.min(cap,R[k])});
  R.ghiaccio=Math.min(cap,R.ghiaccio);
  SIM.shortage=short;
  /* tasse */
- var emp=Math.min(work,jobs);R.cred+=emp*(0.9-.4)*dd+s.pop*.05*dd;
- /* rifornimento Terra */
- s.drop-=dd;if(s.drop<=0){s.drop=7;R.met+=200;toast("Navetta dalla Terra: +200 metalli");}
+ R.cred+=wT*(0.9-.4)*dd+pops*.05*dd;
+ s.drop-=dd;if(s.drop<=0){s.drop=7;R.met+=200;toast("Navetta dalla Terra: +200 metalli")}
  /* servizi */
  var cv={sal:0,svg:0,spi:0},ph=0;
  s.bl.forEach(function(b){if(!B[b.id].cap||!b.occ)return;ph+=b.occ;["sal","svg","spi"].forEach(function(k){if(b.svc[k]!==undefined&&s.t-b.svc[k]<6)cv[k]+=b.occ})});
@@ -184,42 +209,37 @@ function update(dd){
  var mor=28+72*(.22*SIM.cov.sal+.22*SIM.cov.svg+.18*SIM.cov.spi+.28*basics+.10*(SIM.eSat>.9?1:0));
  if(short.length)mor-=18;
  s.mor+=(mor-s.mor)*Math.min(1,dd*.8);
- /* abitanti */
- var homes=s.bl.filter(function(b){return B[b.id].cap&&connected(b)});
- var capH=0;homes.forEach(function(b){capH+=B[b.id].cap});
- SIM.free=capH-s.pop;SIM.capH=capH;
- var tot=0;
- if(s.pop>capH){s.pop=capH}
- if(short.indexOf("acqua")>=0||short.indexOf("aria")>=0){s.pop=Math.max(0,s.pop-dd*1.2)}
- else if(short.length){s.pop=Math.max(0,s.pop-dd*.5)}
- else if(s.pop<capH&&s.mor>=35){s.pop=Math.min(capH,s.pop+dd*2.4*(s.mor/100+.3))}
- var p=Math.floor(s.pop+.0001);
- s.bl.forEach(function(b){b.occ=0});
- homes.forEach(function(b){var c=B[b.id].cap,o=Math.min(c,p);b.occ=o;p-=o});
- s.pops=Math.floor(s.pop+.0001);
- /* tutorial */
  tutorial();
- /* vittoria */
  if(!s.done&&s.pops>=GOAL.pop&&s.mor>=GOAL.mor&&!short.length){s.done=1;win()}
 }
 function tutorial(){
- var s=S,st=STEPS[s.step];
- if(!st)return;
- if(s.msgShown!=s.step){showEco(st.t);s.msgShown=s.step;st.u.forEach(function(u){if(s.unl.indexOf(u)<0)s.unl.push(u)});buildItems()}
- if(st.c()){
-  if(s.step<STEPS.length-1){
-   s.step++;var nx=STEPS[s.step];
-   if(s.step==6&&s.unl.indexOf("serra")<0){}
-  }
+ var s=S,st=STEPS[s.step];if(!st)return;
+ if(s.msgShown!=s.step){
+  if(st.g&&!st.g())return;
+  showEco(st.t);s.msgShown=s.step;st.u.forEach(function(u){if(s.unl.indexOf(u)<0)s.unl.push(u)});buildItems();s.cDone=null;
  }
+ if(s.cDone==null||s.cDone===undefined){if(st.c()){s.cDone=s.t;s.doneT=Date.now();s.doneTxt=st.done}}
+ else if((!st.s||st.s())&&s.t-s.cDone>=(st.dly||1)){if(s.step<STEPS.length-1){s.step++;s.cDone=null}}
+}
+function goalText(){
+ var s=S,st=STEPS[s.step];if(s.done)return "Missione completata";
+ var l2='<br><span style="color:#8d97b5">Missione: '+GOAL.pop+' coloni · morale '+GOAL.mor+'%</span>';
+ if(!st)return "Osserva la colonia"+l2;
+ if(s.msgShown==s.step&&s.cDone!=null&&s.cDone!==undefined){
+  if(Date.now()-(s.doneT||0)<6000)return '<b style="color:#5fd38d">✔ '+(s.doneTxt||"Fatto")+'</b>'+l2;
+  return '<b>Osserva la base</b>: '+(st.w||"i coloni stanno arrivando…")+l2;
+ }
+ if(s.msgShown==s.step)return '<b>Obiettivo</b>: '+st.o+l2;
+ return '<b>Osserva la base</b>: fai crescere la colonia…'+l2;
 }
 /* ===== CAMERA E DISEGNO ===== */
 var cv=$("#cv"),cx=cv.getContext("2d"),W=0,H=0,DPR=1;
 var cam={x:0,y:0,z:.9};
 function iso(wx,wy){return [(wx-wy)*HW,(wx+wy)*HH]}
-function toScreen(px,py){return [(px-cam.x)*cam.z+W/2,(py-cam.y)*cam.z+H/2]}
-function toTile(sx,sy){var px=(sx-W/2)/cam.z+cam.x,py=(sy-H/2)/cam.z+cam.y;var a=px/HW,b=py/HH;return [(a+b)/2,(b-a)/2]}
-function resize(){DPR=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR}
+function toScreen(px,py){return [(px-cam.x)*cam.z+W/2,(py-cam.y)*cam.z+H/2+CT]}
+function toTile(sx,sy){var px=(sx-W/2)/cam.z+cam.x,py=(sy-CT-H/2)/cam.z+cam.y;var a=px/HW,b=py/HH;return [(a+b)/2,(b-a)/2]}
+var CT=0,LTB="";
+function resize(){DPR=Math.min(2,window.devicePixelRatio||1);var t=$("#hud").offsetHeight,b=$("#bot").offsetHeight;CT=t;cv.style.top=t+"px";cv.style.bottom=b+"px";W=innerWidth;H=Math.max(100,innerHeight-t-b);cv.width=W*DPR;cv.height=H*DPR;LTB=t+"_"+b}
 addEventListener("resize",resize);
 function colG(x,y,t){
  if(t==1)return (x+y)%2?"#7c9fb3":"#84a7bb";
@@ -293,7 +313,7 @@ function drawBuilding(b,alpha){
 }
 function drawStatus(b){
  if(!b.st||b.st=="ok")return;var n=B[b.id].sz,v=iso(b.x+n/2,b.y+n/2);
- var col=b.st=="road"?"#ff5a4a":b.st=="pow"?"#ffd166":b.st=="in"?"#7fd1ff":"#ffa24a";
+ if(b.st=="part")return;var col=b.st=="road"?"#ff5a4a":b.st=="pow"?"#ffd166":b.st=="in"?"#7fd1ff":"#ffa24a";
  var y=v[1]-70*Math.max(1,n*.7);
  cx.fillStyle=col;cx.beginPath();cx.arc(v[0],y,10,0,7);cx.fill();cx.fillStyle="#0b0f1a";cx.font="bold 13px sans-serif";cx.textAlign="center";cx.textBaseline="middle";
  cx.fillText(b.st=="road"?"!":b.st=="pow"?"⚡":b.st=="in"?"…":"•",v[0],y+1);
@@ -320,6 +340,14 @@ function stepWalker(w,dt){
  if(w.svc){/* copri case vicine */
   for(var j=-1;j<=1;j++)for(var i=-1;i<=1;i++){var b=bAt(w.tx+i,w.ty+j);if(b&&B[b.id].cap)b.svc[w.svc]=S.t}
  }
+ if(w.rec){
+  var tb=S.bl.filter(function(x){return x.u==w.rec})[0];if(!tb){w.dead=1;return}
+  var jb=B[tb.id].jobs;
+  for(var j2=-1;j2<=1;j2++)for(var i2=-1;i2<=1;i2++){var h=bAt(w.tx+i2,w.ty+j2);
+   if(h&&B[h.id].cap){var un=Math.floor((h.occ||0)*.75)-(h.emp||0),take=Math.min(un,jb-tb.w);
+    if(take>0){h.emp+=take;h.asg=h.asg||{};h.asg[tb.u]=(h.asg[tb.u]||0)+take;tb.w+=take;popup(tb,"+"+take,"#ffd166")}}}
+  if(tb.w>=jb){w.dead=1;return}
+ }
  if(w.life<=0){w.dead=1;return}
  var nb=roadNeighbors(w.tx,w.ty).filter(function(p){return !(p[0]==w.lx&&p[1]==w.ly)});
  if(!nb.length)nb=roadNeighbors(w.tx,w.ty);
@@ -329,16 +357,20 @@ function stepWalker(w,dt){
 }
 var spT=0;
 function walkers(dt,dd){
- /* generazione */
  spT+=dd;
+ var un=0;S.bl.forEach(function(h){if(B[h.id].cap&&connected(h))un+=Math.floor((h.occ||0)*.75)-(h.emp||0)});
+ S.bl.forEach(function(b){var d=B[b.id];if(!connected(b))return;
+  if(d.jobs&&b.w<d.jobs&&un>0){b.rt=(b.rt==null?.3:b.rt)-dd;
+   if(b.rt<=0){b.rt=1.6;if(!WK.some(function(w){return w.rec==b.u})){var st0=startTileFor(b);if(st0){spawnWalker("p","tecnico",st0[0],st0[1],45,null);WK[WK.length-1].rec=b.u}}}}
+ });
  if(spT>.5){spT=0;
   S.bl.forEach(function(b){var d=B[b.id];if(!connected(b))return;
-   if(d.svc&&SIM.eSat>.5&&SIM.lSat>.4&&WK.filter(function(w){return w.svc==d.svc}).length<3){var st=startTileFor(b);if(st){spawnWalker("p",d.svc=="sal"?"medico":d.svc=="spi"?"custode":"residente",st[0],st[1],d.r,d.svc)}}
-   if(d.cap&&b.occ&&WK.filter(function(w){return w.k=="p"&&!w.svc}).length<Math.min(14,S.pops/2)&&Math.random()<.5){var s2=startTileFor(b);if(s2)spawnWalker("p",["lavoratore","tecnico","studente","residente"][Math.floor(Math.random()*4)],s2[0],s2[1],14,null)}
-   if((b.id=="ghiaccio"||b.id=="serra"||b.id=="idrico")&&Math.random()<.3&&WK.filter(function(w){return w.k=="rover"}).length<4){var s3=startTileFor(b);if(s3)spawnWalker("rover",["trasp","scavo","ripar"][Math.floor(Math.random()*3)],s3[0],s3[1],18,null)}
+   if(d.svc&&SIM.eSat>.5&&b.w>0&&WK.filter(function(w){return w.svc==d.svc}).length<3){var st=startTileFor(b);if(st){spawnWalker("p",d.svc=="sal"?"medico":d.svc=="spi"?"custode":"residente",st[0],st[1],d.r,d.svc)}}
+   if((b.id=="ghiaccio"||b.id=="serra"||b.id=="idrico")&&b.w>0&&Math.random()<.3&&WK.filter(function(w){return w.k=="rover"}).length<4){var s3=startTileFor(b);if(s3)spawnWalker("rover",["trasp","scavo","ripar"][Math.floor(Math.random()*3)],s3[0],s3[1],18,null)}
   });
  }
  WK.forEach(function(w){stepWalker(w,dt);w.fr+=dt});
+ POP.forEach(function(p){p.t+=dt});POP=POP.filter(function(p){return p.t<2.6});
  WK=WK.filter(function(w){return !w.dead&&isRoad(w.tx,w.ty)});
 }
 function walkerImg(w){
@@ -365,6 +397,7 @@ function drawWalker(w){
  var ww=m.w*sc,hh=m.h*sc;
  cx.save();cx.translate(v[0],v[1]);if(r[1])cx.scale(-1,1);
  cx.drawImage(im,-ww/2,-hh+(w.k=="p"?4:6),ww,hh);cx.restore();
+ if(w.rec){cx.fillStyle="#ffd166";cx.beginPath();cx.arc(v[0],v[1]-hh-6,5,0,7);cx.fill();cx.strokeStyle="#0b0f1a";cx.lineWidth=1.5;cx.stroke()}
 }
 var DR=[];
 function drawDrones(t){
@@ -391,7 +424,7 @@ function drawScene(tm){
  var wk={};WK.forEach(function(w){var k=w.tx+","+w.ty;(wk[k]=wk[k]||[]).push(w)});
  for(var s=0;s<2*MAP;s++)for(var y=0;y<MAP;y++){var x=s-y;if(x<0||x>=MAP)continue;
   var key=x+","+y;
-  if(S.rd[key]){var m=maskAt(x,y),tb=tubeAt(x,y),rs=roadSprite(m,tb?1:0),v=iso(x,y);
+  if(S.rd[key]){var m=maskAt(x,y),tb=0,rs=roadSprite(m,0),v=iso(x,y);
    cx.drawImage(rs.c,v[0]-rs.ox,v[1]-rs.oy);
    if(wk[key])wk[key].forEach(drawWalker);
    if(tb&&rs.T)cx.drawImage(rs.T,v[0]-rs.ox,v[1]-rs.oy);
@@ -401,6 +434,7 @@ function drawScene(tm){
  /* stati */
  S.bl.forEach(drawStatus);
  drawDrones(tm/1000);
+ POP.forEach(function(p){var v=iso(p.x,p.y),a=Math.max(0,1-p.t/2.6),y=v[1]-92-p.t*22;cx.globalAlpha=a;cx.font="bold 22px sans-serif";cx.textAlign="center";cx.textBaseline="middle";cx.lineWidth=4;cx.strokeStyle="#0b0f1a";cx.strokeText(p.s,v[0],y);cx.fillStyle=p.c;cx.fillText(p.s,v[0],y);cx.globalAlpha=1});
  /* ghost */
  if(TOOL&&TOOL!="strada"&&TOOL!="demol"&&GH.on){
   var ok=canPlace(TOOL,GH.x,GH.y),n=B[TOOL].sz,a=iso(GH.x,GH.y),b2=iso(GH.x+n,GH.y),c=iso(GH.x+n,GH.y+n),d=iso(GH.x,GH.y+n);
@@ -415,22 +449,22 @@ function drawScene(tm){
 /* ===== INTERFACCIA ===== */
 var SEL=null,CAT="str";
 function fmt(n){return Math.floor(n+.0001)}
+var TIPS={};
 function hud(){
- var R=S.res,mor=Math.round(S.mor);
- var net=SIM.pw-SIM.dem;
- var h="";
- function chip(l,v,sub,cls){h+='<div class="chip"><i>'+l+'</i><b class="'+(cls||"")+'">'+v+'</b><i>'+(sub||"&nbsp;")+'</i></div>'}
- chip("Aria",fmt(R.aria),"",R.aria<15?"bad":"");
- chip("Acqua",fmt(R.acqua),"",R.acqua<15?"bad":"");
- chip("Cibo",fmt(R.cibo),"",R.cibo<15?"bad":"");
- chip("Energia",fmt(R.bat)+"/"+SIM.bcap,(net>=0?"+":"")+net.toFixed(0)+"/g "+(isNight()?"notte":"giorno"),SIM.eSat<.9?"bad":"");
- chip("Coloni",S.pops+"/"+(SIM.capH||0),"lavoro "+Math.round(SIM.lSat*100)+"%");
- chip("Morale",mor+"%","",mor<40?"bad":mor>=GOAL.mor?"good":"");
- chip("Metalli",fmt(R.met),"ghiaccio "+fmt(R.ghiaccio));
- chip("Crediti",fmt(R.cred),"giorno "+(1+Math.floor(S.t)));
+ var R=S.res,mor=Math.round(S.mor),net=SIM.pw-SIM.dem,h="";
+ function chip(k,l,v,cls,tip){TIPS[k]=tip;h+='<div class="chip" data-tip="'+k+'"><i>'+l+'</i><b class="'+(cls||"")+'">'+v+'</b></div>'}
+ chip("aria","Aria",fmt(R.aria),R.aria<15?"bad":"","Aria: "+fmt(R.aria)+". Serve 1 al giorno per colono. La produce l'impianto idrico.");
+ chip("acqua","Acqua",fmt(R.acqua),R.acqua<15?"bad":"","Acqua: "+fmt(R.acqua)+". Serve 1 al giorno per colono.");
+ chip("cibo","Cibo",fmt(R.cibo),R.cibo<15?"bad":"","Cibo: "+fmt(R.cibo)+". Serve circa 1 al giorno per colono.");
+ chip("ghi","Ghiaccio",fmt(R.ghiaccio),"","Ghiaccio: "+fmt(R.ghiaccio)+". Viene trasformato in acqua e aria dagli impianti idrici.");
+ chip("met","Metalli",fmt(R.met),"","Metalli: servono per costruire. Dalla Terra ne arrivano 200 ogni 7 giorni.");
+ chip("ene","Energia",(net>=0?"+":"")+net.toFixed(0)+"/g",SIM.eSat<.9?"bad":"","Energia: produzione "+SIM.pw.toFixed(0)+"/g, consumo "+SIM.dem.toFixed(0)+"/g ("+(isNight()?"notte":"giorno")+"). Batterie "+fmt(R.bat)+"/"+SIM.bcap+".");
+ chip("col","Coloni",S.pops+"/"+(SIM.capH||0),"","Coloni "+S.pops+" su "+(SIM.capH||0)+" posti. Lavoratori assunti "+SIM.emp+" su "+SIM.jobs+" posti di lavoro.");
+ chip("mor","Morale",mor+"%",mor<40?"bad":mor>=GOAL.mor?"good":"","Morale "+mor+"%. Aumenta con medico, svago e spiritualità vicino alle case, e con acqua, cibo e aria sufficienti.");
+ chip("cre","Crediti",fmt(R.cred),"","Crediti: tasse dei lavoratori meno gli stipendi.");
+ chip("gio","Giorno",1+Math.floor(S.t),"",(isNight()?"È notte lunare: i pannelli solari non producono.":"È giorno lunare.")+" Ciclo di 28 giorni.");
  $("#top").innerHTML=h;
- var st=STEPS[S.step];
- $("#goal").innerHTML=S.done?"Missione completata":("<b>Obiettivo</b>: "+GOAL.pop+" coloni, morale "+GOAL.mor+"%, scorte in positivo"+(st&&st.ms?"<br>"+st.ms:""));
+ $("#goal").innerHTML=goalText();
 }
 function buildTabs(){
  var h="";CATS.forEach(function(c){h+='<button class="btn'+(CAT==c[0]?" on":"")+'" data-cat="'+c[0]+'">'+c[1]+'</button>'});
@@ -443,14 +477,14 @@ function buildItems(){
   var d=B[id],ul=S.unl.indexOf(id)>=0;
   var im=id=="strada"?"":id=="demol"?"":"img/"+id+".webp";
   h+='<div class="it'+(ul?"":" lock")+(TOOL==id?" sel":"")+'" data-b="'+id+'">'+
-   (im?'<img src="'+im+'" alt="">':'<div style="height:50px;background:#222b48;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:24px">'+(id=="strada"?"🛣":"✕")+'</div>')+
+   (im?'<img src="'+im+'" alt="">':'<div style="height:40px;background:#222b48;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:20px">'+(id=="strada"?"🛣":"✕")+'</div>')+
    '<div class="n">'+d.n+'</div><div class="c">'+costTxt(id)+'</div>'+(ul?"":'<div class="l">🔒</div>')+'</div>';
  });
  $("#items").innerHTML=h;
 }
 function layout(){
+ if(LTB!=$("#hud").offsetHeight+"_"+$("#bot").offsetHeight)resize();
  var bh=$("#bot").offsetHeight;
- $("#bar2").style.top=($("#top").offsetHeight+4)+"px";
  $("#act").style.bottom=(bh+8)+"px";
  $("#info").style.bottom=(bh+8)+"px";
  $("#eco").style.bottom=(bh+8+($("#info").style.display=="block"?($("#info").offsetHeight+8):0))+"px";
@@ -458,7 +492,7 @@ function layout(){
 function showEco(t){var e=$("#eco");e.innerHTML="<b>ECO · assistente</b>"+t+'<br><button class="btn" id="ecok">Ok</button>';e.style.display="block";layout()}
 document.addEventListener("click",function(e){if(e.target.id=="ecok"){$("#eco").style.display="none"}});
 var tt=0;
-function toast(t){var e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(tt);tt=setTimeout(function(){e.style.display="none"},2200)}
+function toast(t){var e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(tt);tt=setTimeout(function(){e.style.display="none"},3200)}
 function setTool(id){
  SEL=null;infoClose();
  if(TOOL==id){TOOL=null}else{if(S.unl.indexOf(id)<0){toast("Ancora bloccato. Segui i consigli di Eco.");return}TOOL=id}
@@ -491,18 +525,21 @@ document.addEventListener("click",function(e){
  if(t.id=="iok"){infoClose();return}
  if(t.id=="idem"&&SEL){demolish(SEL);infoClose();return}
  if(t.dataset&&t.dataset.sp){S.sp=+t.dataset.sp;spBtns();return}
+ var ch=t.closest&&t.closest(".chip");if(ch){toast(TIPS[ch.dataset.tip]||"");return}
+ if(t.dataset&&t.dataset.eco){var st=STEPS[S.step];if(st)showEco(st.t);return}
  if(t.dataset&&t.dataset.mn){if(INGAME)save();menu();return}
 });
-function spBtns(){var h='<button class="btn" data-mn="1">Menu</button>';[[0,"II"],[1,"x1"],[2,"x2"],[4,"x4"]].forEach(function(s){h+='<button class="btn'+(S.sp==s[0]?" on":"")+'" data-sp="'+s[0]+'">'+s[1]+'</button>'});$("#sp").innerHTML=h}
+function spBtns(){var h='<button class="btn" data-mn="1">Menu</button><button class="btn" data-eco="1">?</button>';[[0,"II"],[1,"x1"],[2,"x2"],[4,"x4"]].forEach(function(s){h+='<button class="btn'+(S.sp==s[0]?" on":"")+'" data-sp="'+s[0]+'">'+s[1]+'</button>'});$("#sp").innerHTML=h}
 function confirmBuild(){
  var id=TOOL;if(!id||!GH.on)return;var d=B[id];
  if(!canPlace(id,GH.x,GH.y)){toast("Qui non si può costruire");return}
  if(S.res.met<d.m){toast("Servono "+d.m+" metalli");return}
- S.res.met-=d.m;S.bl.push({id:id,x:GH.x,y:GH.y,svc:{},occ:0});rebuildOcc();FR++;
+ S.res.met-=d.m;S.bl.push({id:id,x:GH.x,y:GH.y,svc:{},occ:0,w:0,emp:0,asg:{},arr:3,u:++S.uid});rebuildOcc();FR++;
  GH.on=false;actHide();toast(d.n+" costruito");save();
 }
 function demolish(b){
  if(B[b.id].fixed)return;
+ S.bl.forEach(function(h){if(h.asg&&h.asg[b.u]){h.emp-=h.asg[b.u];delete h.asg[b.u]}});
  S.res.met+=Math.floor(B[b.id].m*.5);S.bl=S.bl.filter(function(x){return x!==b});rebuildOcc();FR++;
 }
 /* ===== INPUT ===== */
@@ -555,8 +592,8 @@ function tap(sx,sy){
  }
 }
 /* ===== SALVATAGGIO, MENU, FINE ===== */
-function save(){try{var s=JSON.parse(JSON.stringify(S,function(k,v){return (k=="_c"||k=="_ct")?undefined:v}));localStorage.setItem("basezero_m1",JSON.stringify(s))}catch(e){}}
-function load(){try{var j=localStorage.getItem("basezero_m1");if(!j)return null;var s=JSON.parse(j);return s}catch(e){return null}}
+function save(){try{var s=JSON.parse(JSON.stringify(S,function(k,v){return (k=="_c"||k=="_ct")?undefined:v}));localStorage.setItem("basezero_m1b",JSON.stringify(s))}catch(e){}}
+function load(){try{var j=localStorage.getItem("basezero_m1b");if(!j)return null;var s=JSON.parse(j);return s}catch(e){return null}}
 function win(){
  var stars=1+(S.mor>=75?1:0)+(S.t<60?1:0);
  try{localStorage.setItem("basezero_stars1",String(stars))}catch(e){}
@@ -576,13 +613,13 @@ function menu(){
 document.addEventListener("click",function(e){
  var id=e.target.id;
  if(id=="mgo"){S=load();INGAME=true;initGame();$("#modal").style.display="none"}
- if(id=="mnew"){try{localStorage.removeItem("basezero_m1")}catch(x){}S=newState();INGAME=true;initGame();$("#modal").style.display="none"}
+ if(id=="mnew"){try{localStorage.removeItem("basezero_m1b")}catch(x){}S=newState();INGAME=true;initGame();$("#modal").style.display="none"}
  if(id=="mcont"){$("#modal").style.display="none"}
  if(id=="mback"){location.href="../"}
 });
 function initGame(){
  TER=S.ter;rebuildOcc();WK=[];FR++;
- S.bl.forEach(function(b){b.svc=b.svc||{};b.occ=b.occ||0});
+ S.uid=S.uid||0;S.bl.forEach(function(b){b.svc=b.svc||{};b.occ=b.occ||0;b.w=b.w||0;b.emp=b.emp||0;b.asg=b.asg||{};if(!b.u)b.u=++S.uid});POP=[];
  var c=iso(12.5,12.5);cam.x=c[0];cam.y=c[1];cam.z=Math.min(1,W/500);
  CAT="str";buildTabs();buildItems();spBtns();S.msgShown=-1;
  $("#eco").style.display="none";infoClose();TOOL=null;
