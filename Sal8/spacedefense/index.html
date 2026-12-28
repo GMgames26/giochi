@@ -68,7 +68,7 @@ html,body{margin:0;height:100%;background:#0b0f1a;color:#e8ecf6;font-family:-app
 <div id="rot">Ruota il telefono in orizzontale per giocare</div>
 <script>
 var $=function(s){return document.querySelector(s)};
-var SDV="28/12 · sd49";
+var SDV="28/12 · sd50";
 var WW=1493,WH=640;
 /* ===== DATI ===== */
 var TD={
@@ -96,6 +96,8 @@ var ED={
  sfer:{n:"Sfera schermata",hp:110,v:48,co:9,sz:14,col:"#5aa8ff",sn:1,dm:6,tag:"schermato"},
  dron:{n:"Drone",hp:65,v:72,co:6,sz:12,col:"#ff6a8a",fly:1,dm:0,tag:"volante"},
  rige:{n:"Rigeneratore",hp:170,v:42,co:12,sz:14,col:"#58e0c0",heal:1,dm:5,tag:"cura"},
+ mant:{n:"Mantide corazzata",hp:95,v:82,co:10,sz:13,col:"#3a8a8c",an:1,dm:6,tag:"corazzato"},
+ guar:{n:"Guardiano spettrale",hp:260,v:32,co:14,sz:16,col:"#8a4ad0",sn:1,dm:10,tag:"schermato"},
  kami:{n:"Kamikaze",hp:70,v:85,co:7,sz:11,col:"#ff8a2a",kami:1,dm:0,tag:"esplode"},
  robo:{n:"Robot pesante",hp:600,v:30,co:40,sz:20,col:"#8a93a8",an:2,sn:2,dm:20,L:3,tag:"2-3 vite"},
  boss:{n:"Regina dell'Alveare",hp:1800,v:22,co:300,sz:30,col:"#b04aff",an:2,sn:2,dm:60,L:99,boss:1,tag:"BOSS"}
@@ -113,16 +115,16 @@ var W2=[
  [["larva",8,1.1,0],["vel",4,1,6]],
  [["larva",6,1.1,0],["scar",3,2.5,4]],
  [["vel",8,.8,0],["dron",3,1.6,5]],
- [["sfer",4,2,0],["larva",8,.9,4]],
- [["scar",4,2,0],["sfer",4,2,3],["dron",4,1.4,8]],
+ [["sfer",4,2,0],["larva",8,.9,4],["mant",3,1.6,10]],
+ [["scar",4,2,0],["sfer",4,2,3],["dron",4,1.4,8],["guar",1,1,12]],
  [["vel",10,.7,0],["scar",4,2,3],["dron",5,1.2,7]],
  [["sfer",6,1.6,0],["scar",6,1.6,3],["larva",10,.7,8],["dron",4,1.2,12]],
  [["scar",6,1.5,0],["sfer",6,1.5,3],["vel",10,.6,8],["dron",8,.9,10]]
 ];
 var W3=[
  [["larva",8,1,0],["vel",6,.9,5]],
- [["scar",5,2,0],["sfer",4,2,5]],
- [["dron",8,1,0],["kami",6,.9,6]],
+ [["scar",5,2,0],["sfer",4,2,5],["mant",4,1.4,10]],
+ [["dron",8,1,0],["kami",6,.9,6],["guar",2,3,10]],
  [["rige",2,3,0],["scar",5,1.8,3],["larva",10,.7,8]],
  [["sfer",6,1.6,0],["kami",8,.7,4],["vel",8,.6,9]],
  [["robo",1,1,0],["scar",6,1.5,4],["dron",8,.9,9]],
@@ -506,7 +508,7 @@ function drawSol(so,col){if(!so.alive)return;
   if(so.hp<so.mx){cx.fillStyle="#000a";cx.fillRect(x-9,cy0-CS*.42-3,18,3);cx.fillStyle="#5fd38d";cx.fillRect(x-9,cy0-CS*.42-3,18*so.hp/so.mx,3)}return}
  cx.fillStyle=so.fl?"#fff":col;cx.fillRect(so.x-4,so.y-16,8,15);cx.fillStyle="#e8ecf6";cx.beginPath();cx.arc(so.x,so.y-19,4.5,0,7);cx.fill();
  if(so.hp<so.mx){cx.fillStyle="#000a";cx.fillRect(so.x-8,so.y-27,16,3);cx.fillStyle="#5fd38d";cx.fillRect(so.x-8,so.y-27,16*so.hp/so.mx,3)}}
-var ENI={},ENS={larva:47,scar:54,sfer:52},ENF={larva:.245,scar:.34,sfer:.24},ENP={larva:2,scar:6,sfer:2},ENCS={larva:128,scar:144,sfer:128},SOI={},SCB=new Image(),SCM=[[23,123,39,91],[33,113,37,97],[40,103,29,102],[30,110,37,98],[20,121,39,91],[36,113,39,101],[42,101,32,111],[30,107,39,100]];SCB.src="enemies/scarbody.webp?v="+SDV;["larva","scar","sfer"].forEach(function(n){var i=new Image();i.src="enemies/"+n+".webp?v="+SDV;ENI[n]=i});["astA","astB","guard"].forEach(function(n){var i=new Image();i.src="enemies/"+n+".webp?v="+SDV;SOI[n]=i});
+var ENI={},ENS={larva:47,scar:54,sfer:52,vel:47,mant:49,guar:66,rige:53},ENF={larva:.245,scar:.34,sfer:.24,vel:.38,mant:.38,guar:.38,rige:.38},ENP={larva:2,scar:6,sfer:2,vel:2,mant:2,guar:2,rige:2},ENCS={larva:128,scar:144,sfer:128,vel:128,mant:128,guar:128,rige:128},SOI={},SCB=new Image(),SCM=[[23,123,39,91],[33,113,37,97],[40,103,29,102],[30,110,37,98],[20,121,39,91],[36,113,39,101],[42,101,32,111],[30,107,39,100]];SCB.src="enemies/scarbody.webp?v="+SDV;["larva","scar","sfer","vel","mant","guar","rige"].forEach(function(n){var i=new Image();i.src="enemies/"+n+".webp?v="+SDV;ENI[n]=i});["astA","astB","guard"].forEach(function(n){var i=new Image();i.src="enemies/"+n+".webp?v="+SDV;SOI[n]=i});
 function scarLegs(x,y,cy0,CS,di,ph,front){
  var th=di*Math.PI/4,c=Math.cos(th),sn=Math.sin(th),m=SCM[di],hy=(cy0+(m[3]-72)/144*CS-4)-y;
  var L=[[-.7,-1],[0,-1],[.7,-1],[-.7,1],[0,1],[.7,1]];
