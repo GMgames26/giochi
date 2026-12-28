@@ -68,7 +68,7 @@ html,body{margin:0;height:100%;background:#0b0f1a;color:#e8ecf6;font-family:-app
 <div id="rot">Ruota il telefono in orizzontale per giocare</div>
 <script>
 var $=function(s){return document.querySelector(s)};
-var SDV="28/12 · sd60";
+var SDV="28/12 · sd61";
 var WW=1493,WH=640;
 /* ===== DATI ===== */
 var TD={
@@ -498,6 +498,7 @@ document.addEventListener("click",function(e){var t=e.target;
  if(t.id=="mmenu"||t.id=="mqm"){G=null;mainMenu()}
  if(t.id=="mres"){$("#modal").style.display="none";G.paused=false;hudSp()}
  if(t.id=="mexit"){location.href="../"}
+ if(t.id=="mreset"){if(t.dataset.ok){try{localStorage.removeItem("sd_prog")}catch(e){}G=null;mainMenu()}else{t.dataset.ok=1;t.textContent="Sicuro? Tocca ancora";setTimeout(function(){if(t.isConnected){delete t.dataset.ok;t.textContent="Azzera progressi"}},4000)}}
  var pl=t.closest&&t.closest("[data-play]");if(pl){var a=pl.dataset.play.split(",");startLevel(+a[0],+a[1])}
 });
 function pauseMenu(){$("#mbox").innerHTML='<h2>Pausa</h2><div class="mrow"><button class="btn" id="mres" style="background:#e8ecf6;color:#0b0f1a">Riprendi</button><button class="btn" id="mretry">Ricomincia</button><button class="btn" id="mqm">Mappe</button></div><p style="font-size:11px;color:#555e7a">'+SDV+'</p>';$("#modal").style.display="flex"}
@@ -506,7 +507,7 @@ function mainMenu(){var p=PROG(),h='<h2>Space Defense</h2><p>Difendi il cancello
   h+='<div class="card'+(lk?" lk":"")+'"><h4>'+(lk?"🔒 ":"")+"Mappa "+(i+1)+" · "+M.n+'</h4><div class="st">'+[1,2,3].map(function(k){return "<span class='"+(m.s>=k?"y":"g0")+"'>★</span>"}).join("")+"<span class='"+(m.a?"z":"g0")+"'>★</span><span class='"+(m.b?"f":"g0")+"'>★</span></div>"+
    (lk?'<p style="font-size:11px">Completa la mappa precedente</p>':'<button class="btn" data-play="'+i+',1" style="background:#e8ecf6;color:#0b0f1a">Gioca</button>'+
    (m.s>=1?'<button class="btn" data-play="'+i+',4" style="background:#1d4b63">★ Gelo · 6 orde potenziate</button>':'')+(m.a?'<button class="btn" data-play="'+i+',5" style="background:#6a2a24">★ Fuoco · ondata unica</button>':''))+'</div>'});
- h+='<div class="card"><h4>Prova torri</h4><p style="font-size:11px">Monete e vite illimitate, 24 ondate: prima ogni nemico a turno, poi 5 mix. Tutte le torri, livello 5 sbloccato.</p><button class="btn" data-play="8,9" style="background:#2f6a4a">Prova</button></div></div><div class="mrow" style="margin-top:10px"><button class="btn" id="mexit">Esci verso Sal8</button></div><p style="font-size:11px;color:#555e7a">'+SDV+'</p>';
+ h+='<div class="card"><h4>Prova torri</h4><p style="font-size:11px">Monete e vite illimitate, 24 ondate: prima ogni nemico a turno, poi 5 mix. Tutte le torri, livello 5 sbloccato.</p><button class="btn" data-play="8,9" style="background:#2f6a4a">Prova</button></div></div><div class="mrow" style="margin-top:10px"><button class="btn" id="mexit">Esci verso Sal8</button><button class="btn" id="mreset" style="background:#5a2230">Azzera progressi</button></div><p style="font-size:11px;color:#555e7a">'+SDV+'</p>';
  $("#mbox").innerHTML=h;$("#modal").style.display="flex"}
 /* ===== DISEGNO ===== */
 function drawBG(){var M=G.M;cx.setTransform(DPR,0,0,DPR,0,0);cx.fillStyle="#0b0f1a";cx.fillRect(0,0,W,H);
