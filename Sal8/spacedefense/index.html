@@ -68,7 +68,7 @@ html,body{margin:0;height:100%;background:#0b0f1a;color:#e8ecf6;font-family:-app
 <div id="rot">Ruota il telefono in orizzontale per giocare</div>
 <script>
 var $=function(s){return document.querySelector(s)};
-var SDV="28/12 · sd56";
+var SDV="28/12 · sd57";
 var WW=1493,WH=640;
 /* ===== DATI ===== */
 var TD={
@@ -176,7 +176,12 @@ function nearLane(x,y){var best=null,bd=1e9;G.lanes.forEach(function(L){for(var 
 /* ===== INIZIO PARTITA ===== */
 function buildWaves(mi,mode){var M=MAPS[mi],ws=M.waves,hm=M.hm,cm=1,out=[];
  function cl(w,k,h){return {g:w.map(function(g){return [g[0],Math.max(1,Math.round(g[1]*k)),g[2],g[3]]}),hm:h}}
- if(mode==9){for(var wi=0;wi<20;wi++){var k=1+wi*.12;out.push({g:[["larva",Math.round(25*k),.45,0],["scar",Math.round(14*k),.9,6],["sfer",Math.round(14*k),.9,10],["larva",Math.round(20*k),.35,22]],hm:1})}}
+ if(mode==9){var T=[["larva",20,.45],["vel",20,.4],["salt",16,.5],["scar",10,1],["mant",12,.8],["gran",6,1.6],["sfer",10,1],["guar",6,1.6],["medu",10,1],["sprap",16,.5],["spdim",10,1],["rige",8,1.2],["evoc",6,1.6],["kami",16,.5],["bomb",8,1.4],["dron",14,.6],["fale",8,1.2],["robo",3,3],["boss",1,1]];T.forEach(function(q){out.push({g:[[q[0],q[1],q[2],0],["larva",8,.5,q[1]*q[2]+2]],hm:1})});
+  out.push({g:[["scar",8,1,0],["sfer",8,1,4],["mant",8,1,8],["medu",8,1,12],["rige",3,3,16]],hm:1});
+  out.push({g:[["dron",10,.7,0],["fale",8,1,3],["sprap",10,.6,8],["kami",10,.6,12]],hm:1});
+  out.push({g:[["gran",5,1.6,0],["guar",5,1.6,4],["bomb",5,1.6,8],["evoc",4,2,12],["spdim",6,1.2,16]],hm:1});
+  out.push({g:[["larva",30,.3,0],["vel",20,.4,3],["salt",16,.5,6],["sprap",14,.5,10],["kami",14,.5,14]],hm:1});
+  out.push({g:[["robo",3,3,0],["gran",5,1.6,4],["guar",5,1.6,8],["boss",1,1,16],["rige",4,2.5,18],["evoc",3,3,20]],hm:1})}
  else if(mode==4){ws.slice(-6).forEach(function(w){out.push(cl(w,1.6,hm))})}
  else if(mode==5){var one=[];ws.forEach(function(w,i){w.forEach(function(g){one.push([g[0],Math.max(1,Math.round(g[1]*1.0)),Math.max(.35,g[2]*.8),g[3]+i*9])})});out.push({g:one,hm:hm})}
  else ws.forEach(function(w){out.push({g:w.map(function(g){return g.slice()}),hm:hm})});
@@ -446,7 +451,7 @@ function mainMenu(){var p=PROG(),h='<h2>Space Defense</h2><p>Difendi il cancello
   h+='<div class="card'+(lk?" lk":"")+'"><h4>'+(lk?"🔒 ":"")+"Mappa "+(i+1)+" · "+M.n+'</h4><div class="st">'+[1,2,3].map(function(k){return "<span class='"+(m.s>=k?"y":"g0")+"'>★</span>"}).join("")+"<span class='"+(m.a?"z":"g0")+"'>★</span><span class='"+(m.b?"f":"g0")+"'>★</span></div>"+
    (lk?'<p style="font-size:11px">Completa la mappa precedente</p>':'<button class="btn" data-play="'+i+',1" style="background:#e8ecf6;color:#0b0f1a">Gioca</button>'+
    (m.s>=1?'<button class="btn" data-play="'+i+',4" style="background:#1d4b63">★ Gelo · 6 orde potenziate</button>':'')+(m.a?'<button class="btn" data-play="'+i+',5" style="background:#6a2a24">★ Fuoco · ondata unica</button>':''))+'</div>'});
- h+='<div class="card"><h4>Prova torri</h4><p style="font-size:11px">Monete e vite illimitate, 20 orde lunghe con i 3 nemici. Livello 5 sbloccato.</p><button class="btn" data-play="2,9" style="background:#2f6a4a">Prova</button></div></div><div class="mrow" style="margin-top:10px"><button class="btn" id="mexit">Esci verso Sal8</button></div><p style="font-size:11px;color:#555e7a">'+SDV+'</p>';
+ h+='<div class="card"><h4>Prova torri</h4><p style="font-size:11px">Monete e vite illimitate, 24 ondate: prima ogni nemico a turno, poi 5 mix. Tutte le torri, livello 5 sbloccato.</p><button class="btn" data-play="2,9" style="background:#2f6a4a">Prova</button></div></div><div class="mrow" style="margin-top:10px"><button class="btn" id="mexit">Esci verso Sal8</button></div><p style="font-size:11px;color:#555e7a">'+SDV+'</p>';
  $("#mbox").innerHTML=h;$("#modal").style.display="flex"}
 /* ===== DISEGNO ===== */
 function drawBG(){var M=G.M;cx.setTransform(DPR,0,0,DPR,0,0);cx.fillStyle="#0b0f1a";cx.fillRect(0,0,W,H);
