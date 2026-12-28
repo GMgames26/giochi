@@ -651,7 +651,7 @@ html:has(#app.pk),html:has(#app.pk) body{background:#1b6a4c}
 #app.dk.dkf{--bg:#0d2616;--sf:#16381f;--bd:#2f7a45;--tx:#effaf2;--mu:#9fd0ac;--ac:#4ade80;--on:#06260f}
 #app.dk.dkm{--bg:#2a2305;--sf:#3b3108;--bd:#8a7414;--tx:#fdf8e1;--mu:#d6c577;--ac:#facc15;--on:#241a00}
 #app.dk.dkd{--bg:#2e0d10;--sf:#42151a;--bd:#8a2a33;--tx:#fff0f1;--mu:#e0a3aa;--ac:#ff5c6c;--on:#2a0006}
-.dkgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.dkq{aspect-ratio:1;border-radius:16px;border:1.5px solid;padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;text-align:center;color:var(--tx);font:inherit;cursor:pointer}.dkq b{font-size:17px;line-height:1.2}.dkq small{font-size:12px;opacity:.75}.dkq.seen{opacity:.5}.dkq.dqf{background:#16381f;border-color:#2f7a45}.dkq.dqm{background:#3b3108;border-color:#8a7414}.dkq.dqd{background:#42151a;border-color:#8a2a33}
+.dkgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.dkq{aspect-ratio:1;border-radius:12px;border:1.5px solid;padding:6px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;text-align:center;color:var(--tx);font:inherit;cursor:pointer}.dkq b{font-size:13px;line-height:1.15}.dkq small{font-size:10px;opacity:.75}.dkq.seen{opacity:.5}.dkq.dqf{background:#16381f;border-color:#2f7a45}.dkq.dqm{background:#3b3108;border-color:#8a7414}.dkq.dqd{background:#42151a;border-color:#8a2a33}
 #app.dk:has(.grow){height:100dvh;min-height:0;overflow:auto}
 #app.pb{--bg:#1c1022;--sf:#2a1a33;--bd:#4d3160;--tx:#f8eaff;--mu:#c9a6dc;--ac:#e879f9;--on:#2a0636}
 #app.lp{--bg:#0b0f1a;--sf:#151c2e;--bd:#2a3550;--tx:#e8edf8;--mu:#93a1c4;--ac:#fbbf24;--on:#201500}
@@ -1160,7 +1160,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="28/12 · 09:20";
+var APPV="28/12 · 09:40";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -6304,27 +6304,6 @@ document.addEventListener("input",function(e){var t=e.target;if(!t)return;if(t.i
 var DKC={m:"Macabra",a:"Assurda",s:"Simpatica"};
 var DKD={f:["facile","#4ade80","#06260f"],m:["media","#facc15","#241a00"],d:["difficile","#ff5c6c","#2a0006"]};
 var DKS=[
-["m","Il ritorno","Un uomo torna a casa dopo cinque anni lontano. Appena apre la porta, sua moglie sviene. Poche ore dopo lui viene arrestato.","Cinque anni prima, pieno di debiti, l’uomo aveva finto di morire in un naufragio e la moglie aveva incassato l’assicurazione sulla vita. Vedendolo tornare, lei crede di avere davanti un fantasma e sviene. Poi la truffa viene a galla e lui viene arrestato per frode.","Per tutti, lui era già morto da anni.","C’entrano dei soldi dell’assicurazione.","m"],
-["m","Una fetta in più","Alla festa di compleanno di una ragazza, il suo fidanzato mangia una fetta di torta e muore. Gli altri invitati mangiano la stessa torta e stanno benissimo. Nessuno voleva fargli del male.","Lui voleva chiederla in sposa e aveva nascosto l’anello nella fetta di lei. Ma le fette sono state scambiate: ha inghiottito l’anello ed è morto soffocato.","Nella torta non c’era alcun veleno.","Doveva essere una sorpresa romantica.","m"],
-["m","Lo sfondo","Un fotografo scatta una foto ricordo a una turista davanti a una villa. Quando ingrandisce l’immagine sul computer, chiama subito la polizia.","Alla finestra della villa, sullo sfondo, si vedeva un uomo legato a una sedia con un bavaglio, che cercava di attirare l’attenzione. Era una persona scomparsa da giorni.","La turista non c’entra niente.","Nella foto c’era qualcosa che dal vivo nessuno aveva notato.","m"],
-["m","Il muro del cane","Un cane abbaia ogni notte verso lo stesso punto del muro del salotto. Quando i nuovi proprietari decidono di aprire quel muro, chiamano subito la polizia.","Dietro il muro c’era una stanzetta murata con dentro uno scheletro: anni prima qualcuno aveva nascosto lì un cadavere. Il cane ne sentiva l’odore.","Il cane percepiva qualcosa che gli umani non sentono.","Qualcuno aveva nascosto qualcosa molti anni prima.","m"],
-["m","Il nastro rosso","Una donna trova il suo cane morto in giardino con un nastro rosso legato al collo. Un’ora dopo ha già preso i figli ed è scappata in un’altra città.","Anni prima il suo ex marito violento le aveva giurato vendetta e lasciava sempre un nastro rosso come firma. Il nastro le dice che è uscito di prigione e l’ha ritrovata.","Il nastro, per lei, ha un significato preciso.","Una persona del suo passato è tornata.","f"],
-["m","L’ultimo treno","Un uomo corre per prendere l’ultimo treno della sera e lo perde per pochi secondi. Il giorno dopo ringrazia di cuore il capostazione che gli ha chiuso le porte in faccia.","Quel treno ha avuto un gravissimo incidente durante la notte. Perdendolo, l’uomo si è salvato la vita.","Il giorno dopo è successo qualcosa di grave.","Arrivare tardi è stata una fortuna.","f"],
-["m","Il monitor","Una mamma sente una voce di uomo uscire dal baby monitor: «Dormi, piccolo, dormi». Sa benissimo che in cameretta c’è solo il bambino. Eppure non corre da lui: prende il telefono e chiama la polizia.","Il monitor era stato violato da uno sconosciuto che, da lontano, parlava al bambino attraverso l’altoparlante della telecamera. Correre in cameretta sarebbe stato inutile: la minaccia non era nella stanza, ma qualcuno stava spiando la loro casa.","In cameretta non c’era nessun adulto.","Qualcuno controllava il monitor da molto lontano.","m"],
-["a","Pianto a pagamento","Una donna piange disperata al funerale di un uomo che non ha mai conosciuto. Alla fine la famiglia le dà dei soldi e la ringrazia.","Fa la prefica di professione: viene pagata per piangere ai funerali e rendere la cerimonia più commossa.","Piangere è il suo mestiere.","È stata la famiglia a chiamarla.","f"],
-["a","Posto per due","Un uomo prenota due posti in aereo ma viaggia da solo. Durante il volo allaccia con cura la cintura anche al sedile vuoto accanto a lui, e l’assistente di volo lo ringrazia.","Il secondo posto è per il suo violoncello, troppo grande per la cappelliera: gli strumenti grandi viaggiano con un biglietto tutto per loro e vanno allacciati come un passeggero.","Il sedile accanto a lui non è proprio vuoto.","Si tratta di uno strumento musicale.","f"],
-["a","La fila a pagamento","Una donna fa tre ore di coda davanti a un negozio, ma quando finalmente tocca a lei se ne va senza comprare niente e con un sorriso soddisfatto.","Fa il mestiere di “tieni-posto”: viene pagata per fare la coda al posto di un altro. Quando arriva il suo turno, il cliente arriva di corsa e prende il suo posto.","La coda non era per lei.","Per lei è un lavoro.","m"],
-["a","Sogni d’oro in vetrina","Un uomo dorme otto ore di fila in una vetrina, davanti a decine di passanti. Quando si sveglia, il titolare del negozio lo applaude e gli stringe la mano.","Dorme in vetrina in un negozio di materassi come pubblicità: più gente si ferma a guardarlo, più clienti entrano. È il suo lavoro e ha battuto il record di spettatori.","Dormire è il suo lavoro.","Il negozio vende qualcosa che si usa proprio per dormire.","m"],
-["a","Il testimone piumato","Un uomo accusato di omicidio giura di essere innocente. In tribunale arriva un testimone molto particolare e dopo cinque minuti l’uomo crolla e confessa.","Il testimone era il pappagallo della vittima: appena vide l’imputato, ripeté con la voce della vittima “Carlo, no! Ti prego, no!”, le ultime parole che aveva sentito. L’uomo, sconvolto, confessò.","Il testimone non parla come una persona.","Ripete l’ultima cosa che ha sentito.","d"],
-["a","L’orologio in vetrina","Un uomo entra in una gioielleria, prende l’orologio più costoso della vetrina e se ne va senza pagare. Il commesso lo saluta con un sorriso e non chiama nessuno.","È il proprietario della gioielleria: ha preso l’orologio per portarlo a un cliente importante. Il commesso lavora per lui.","Non è un ladro.","Il commesso lo conosce molto bene.","m"],
-["a","Passeggiata sulla polvere","Un uomo cammina per ore su un terreno di polvere grigia, saltellando come se pesasse pochissimo, mentre tutto il mondo lo guarda in televisione e applaude.","È un astronauta durante una passeggiata sulla Luna.","Il suo viaggio per arrivare lì è stato lunghissimo.","Il cielo sopra di lui è nero, anche se è giorno.","f"],
-["a","L’asta","Un uomo a un’asta d’arte alza la mano e poco dopo si ritrova a dover pagare diecimila euro per un quadro che non voleva comprare.","Ha alzato la mano per scacciare una mosca fastidiosa, ma il banditore ha preso il gesto per un’offerta e gli ha aggiudicato il quadro.","Non voleva comprare niente.","Un movimento della mano è stato frainteso.","f"],
-["s","Tre colpi, due colpi","Ogni sera un uomo bussa tre volte al muro e dall’altra parte qualcuno risponde con due colpi. Una sera nessuno risponde e lui sfonda la porta del vicino.","La vicina anziana vive da sola e il segnale serve a dire “tutto bene”. Quella sera non risponde perché è caduta e non riesce ad alzarsi: lui la trova e la salva.","Il segnale ha un significato preciso.","Quando il segnale manca, c’è un problema.","d"],
-["s","Il tesoro del cane","Un uomo bussa alla porta della vicina e le chiede scusa mille volte. Lei risponde che non deve scusarsi: è la cosa più bella che le sia capitata quest’anno.","Il cane dell’uomo è scappato nel giardino della vicina e ha scavato una buca enorme, rovinando le aiuole: ma sotto ha trovato un vecchio baule pieno di monete d’oro.","Il disastro non l’ha fatto lui direttamente.","Sotto terra c’era una sorpresa.","d"],
-["s","Dieci anni a quaranta","Un uomo di quarant’anni dice di averne dieci e nessuno lo contraddice. Anzi, tutti sorridono e gli fanno gli auguri.","È nato il 29 febbraio: festeggia il compleanno solo ogni quattro anni, quindi ne ha compiuti dieci.","Non sta mentendo, è solo una questione di calendario.","Il suo compleanno non c’è in tutti gli anni.","f"],
-["s","Il quinto piatto","Una famiglia di quattro persone apparecchia sempre per cinque. Ogni sera il quinto piatto viene portato via pulito e nessuno se ne lamenta.","È una tradizione di ospitalità: il posto in più è per un ospite inatteso che potrebbe bussare. Se non arriva nessuno, il piatto resta intatto.","Il posto in più ha un significato.","Aspettano qualcuno che potrebbe non arrivare mai.","d"],
-["s","La lettera in ritardo","Una nonna riceve una lettera scritta cinquant’anni prima e scoppia a piangere di felicità.","Era una lettera d’amore del futuro marito, mai arrivata per un errore della posta: lei per anni aveva creduto che lui l’avesse dimenticata. Scoprendo che lui già allora la amava, piange di gioia.","La lettera è arrivata in ritardo per errore.","È una questione d’amore.","d"],
-["s","Il lavapiatti misterioso","In una casa, ogni notte i piatti sporchi spariscono dal lavandino e al mattino sono lavati e rimessi a posto. I proprietari non si spaventano: lasciano al mattino un biglietto di ringraziamento.","La loro figlia adolescente è sonnambula e lava i piatti nel sonno. I genitori lo sanno e le lasciano un biglietto di ringraziamento, ridendo.","Non c’è nessun fantasma.","Chi lava i piatti non sa di farlo.","m"]
 ];
 var DKU={d:"t",c:"t",i:-1,sol:0,h:0};
 function dkSeen(){try{var a=JSON.parse(ls("dk_seen")||"[]");return Array.isArray(a)?a:[]}catch(e){return []}}
@@ -6338,7 +6317,7 @@ function vDkList(){
     '<p class="hint" style="margin:6px 0 4px">Difficoltà</p>'+seg("d",["t","f","m","d"],function(v){return v==="t"?"Tutte":DKD[v][0].charAt(0).toUpperCase()+DKD[v][0].slice(1)},DKD)+
     '<p class="hint" style="margin:10px 0 4px">Tipo</p>'+seg("c",["t","m","a","s"],function(v){return {t:"Tutte",m:"Macabre",a:"Assurde",s:"Simpatiche"}[v]})+
     '<button class="btn" style="margin-top:12px" data-a="dk_rand">Storia a caso</button>'+
-    '<p class="hint mid" style="margin:4px 0 10px">'+n+(n===1?' storia':' storie')+'</p><div class="dkgrid">'+grid+'</div>';
+    '<p class="hint mid" style="margin:4px 0 10px">'+n+(n===1?' storia':' storie')+'</p>'+(DKS.length?'<div class="dkgrid">'+grid+'</div>':'<p class="sub mid" style="margin-top:20px">Non ci sono ancora storie.</p>');
 }
 function vDkStory(){
   var st=DKS[DKU.i];if(!st)return vDkList();
@@ -6347,15 +6326,16 @@ function vDkStory(){
   return topbar(back("go","dkh"),"")+'<div class="card" style="margin-top:6px"><p class="hint" style="margin:0 0 2px">Storia '+DKC[st[0]].toLowerCase()+' · <b style="color:'+DKD[st[6]][1]+'">'+DKD[st[6]][0]+'</b></p><h2 style="margin:0 0 8px">'+esc(st[1])+'</h2><p class="t" style="font-size:18px;line-height:1.5;margin:0">'+esc(st[2])+'</p></div>'+hn+sol+
     '<div class="grow"></div>'+(DKU.sol?'':'<button class="btn o sm" data-a="dk_hint"'+(DKU.h>=2?' disabled':'')+'>Dai un indizio ('+DKU.h+'/2)</button>')+
     '<button class="btn'+(DKU.sol?' o':'')+'" data-a="dk_sol">'+(DKU.sol?'Nascondi la soluzione':'Mostra la soluzione')+'</button>'+
-    '<button class="btn o sm" data-a="dk_rand">Un’altra storia a caso</button>';
+    '<button class="btn o sm" data-a="dk_seenb">'+(dkSeen().indexOf(DKU.i)>=0?'Togli da “lette”':'Segna come letta')+'</button><button class="btn o sm" data-a="dk_rand">Un’altra storia a caso</button>';
 }
-function dkOpen(i){DKU.i=i;DKU.sol=0;DKU.h=0;var a=dkSeen();if(a.indexOf(i)<0){a.push(i);ls("dk_seen",JSON.stringify(a))}U.screen="dks";render();window.scrollTo(0,0)}
+function dkOpen(i){DKU.i=i;DKU.sol=0;DKU.h=0;U.screen="dks";render();window.scrollTo(0,0)}
 document.addEventListener("click",function(e){
   var b=e.target.closest("[data-a]");if(!b||b.disabled)return;var a=b.dataset.a;if(a.indexOf("dk_")!==0)return;
   var v=b.dataset.v;
   if(a==="dk_f"){DKU[b.dataset.k]=v;render()}
   else if(a==="dk_open")dkOpen(+v);
   else if(a==="dk_sol"){DKU.sol=DKU.sol?0:1;render()}
+  else if(a==="dk_seenb"){var sn=dkSeen(),k=sn.indexOf(DKU.i);if(k<0)sn.push(DKU.i);else sn.splice(k,1);ls("dk_seen",JSON.stringify(sn));render()}
   else if(a==="dk_hint"){if(DKU.h<2){DKU.h++;render()}}
   else if(a==="dk_rand"){
     var seen=dkSeen(),all=[],fr=[];DKS.forEach(function(s,i){if(dkOk(s)&&i!==DKU.i){all.push(i);if(seen.indexOf(i)<0)fr.push(i)}});
