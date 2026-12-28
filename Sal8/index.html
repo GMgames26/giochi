@@ -647,6 +647,8 @@ html:has(#app.pk),html:has(#app.pk) body{background:#1b6a4c}
 .ckb{position:sticky;bottom:0;background:var(--bg);padding:8px 0 4px;margin-top:6px}
 .ckt{width:100%;height:150px;border-radius:22px;border:0;font-family:inherit;font-weight:900;font-size:30px;cursor:pointer;margin:6px 0}
 .ckt.wait{background:#5a4a50;color:#cbb}.ckt.go{background:#4ade80;color:#052e16}.ckt.done{background:var(--bd);color:var(--mu)}
+#app.dk{--bg:#150c0f;--sf:#231419;--bd:#4f2733;--tx:#f8ecee;--mu:#bf9ea6;--ac:#ff5c6c;--on:#2a0006}
+#app.dk:has(.grow){height:100dvh;min-height:0;overflow:auto}
 #app.pb{--bg:#1c1022;--sf:#2a1a33;--bd:#4d3160;--tx:#f8eaff;--mu:#c9a6dc;--ac:#e879f9;--on:#2a0636}
 #app.lp{--bg:#0b0f1a;--sf:#151c2e;--bd:#2a3550;--tx:#e8edf8;--mu:#93a1c4;--ac:#fbbf24;--on:#201500}
 #app.pb:has(.grow),#app.lp:has(.grow),#app.mp:has(.grow),#app.cp:has(.grow),#app.sy:has(.grow){height:100dvh;min-height:0;overflow:auto}
@@ -1154,7 +1156,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="28/12 · 07:35";
+var APPV="28/12 · 08:10";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -1200,7 +1202,7 @@ function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionSt
 var LOGO8='<svg class="logo8" viewBox="0 0 170 170" role="img" aria-label="Sal8"><rect width="170" height="170" rx="36" fill="#1f2a44"/><text x="28" y="62" font-size="44" fill="#fdf6e6" font-weight="700" style="font-family:Quicksand,sans-serif">Sal</text><g transform="rotate(-8 124 46)"><rect x="102" y="24" width="44" height="44" rx="10" fill="#fdf6e6"/><text x="124" y="62" text-anchor="middle" font-size="44" fill="#1f2a44" font-weight="700" style="font-family:Quicksand,sans-serif">8</text></g><rect x="30" y="86" width="110" height="62" rx="16" fill="#d98e2c"/><rect x="38" y="91" width="45" height="32" rx="11" fill="#f4b860"/><rect x="87" y="91" width="45" height="32" rx="11" fill="#f4b860"/><rect x="30" y="118" width="53" height="22" rx="8" fill="#f9c97a"/><rect x="87" y="118" width="53" height="22" rx="8" fill="#f9c97a"/><rect x="24" y="136" width="122" height="12" rx="6" fill="#c07a22"/><rect x="14" y="98" width="28" height="48" rx="13" fill="#e8a23c"/><rect x="128" y="98" width="28" height="48" rx="13" fill="#e8a23c"/><rect x="18" y="101" width="20" height="9" rx="4.5" fill="#f4b860"/><rect x="132" y="101" width="20" height="9" rx="4.5" fill="#f4b860"/><rect x="30" y="148" width="9" height="11" rx="2.5" fill="#c07a22"/><rect x="131" y="148" width="9" height="11" rx="2.5" fill="#c07a22"/></svg>';
 var OWN_SALT="sal8-v1",OWN_HASH="c943224bc5b42fc6c26d2790aed1fa05168b8bb6ece678f48321748b7d25cd4d";
 var OWN=false;try{OWN=localStorage.getItem("gdp_own")===OWN_HASH}catch(e){}
-var GC2={"trg-":"M0","cnq-":"Q0","tnt-":"R0","dvc-":"T0","vnb-":"U0","mtn-":"V0","tbl-":"W0","txh-":"X0","mnk-":"Y0"};
+var GC2={"trg-":"M0","cnq-":"Q0","tnt-":"R0","dvc-":"T0","dkn-":"Z0","vnb-":"U0","mtn-":"V0","tbl-":"W0","txh-":"X0","mnk-":"Y0"};
 var GCL={"bur-":"4","mac-":"5","imp-":"A","ncc-":"B","tab-":"C","s40-":"D","bri-":"E","wor-":"F","sca-":"G","dam-":"H","for-":"J","tri-":"K","nav-":"L","gob-":"M","sap-":"N","skb-":"P","idv-":"Q","ldd-":"R","sco-":"S","tre-":"T","set-":"U","mem-":"V","hgm-":"W","lup-":"X","pro-":"Y","mop-":"Z","cup-":"2","say-":"3","yog-":"6","mis-":"7","agt-":"8","wav-":"9","tvb-":"I","rnk-":"O","cer-":"1","vis-":"0"};
 var ME={id:ss("gdp_id")||rid(),name:(ls("gdp_name")||"").slice(0,12)};
 ss("gdp_id",ME.id);
@@ -1395,7 +1397,7 @@ function topbar(left,right){return '<div class="top"><div>'+left+'</div><div>'+(
 function back(a,v){return '<button class="ic" data-a="'+a+'"'+(v?' data-v="'+v+'"':'')+' aria-label="Indietro"><span style="font-size:24px">&#8592;</span></button>'}
 
 var HCAT=[
- {id:"par",ic:"ti-confetti",cl:"pink",n:"Party con gli amici",d:"Bluff, voti e risate: si gioca insieme dal vivo",g:["vnh","imp","lph","pbh","mph","syh","tlh","rkh","cph","ygh","dvh","tbh","wvh","mih","vsh","idh"]},
+ {id:"par",ic:"ti-confetti",cl:"pink",n:"Party con gli amici",d:"Bluff, voti e risate: si gioca insieme dal vivo",g:["vnh","imp","lph","pbh","mph","syh","tlh","rkh","cph","ygh","dvh","tbh","wvh","mih","vsh","idh","dkh"]},
  {id:"par2",ic:"ti-abc",cl:"sky",n:"Parole e indizi",d:"Indovina, associa, completa",g:["ncc","tab","wor","cnh","mkh","sdh","hgh","skh"]},
  {id:"car",ic:"ti-cards",cl:"gold",n:"Carte",d:"Scala 40, Burraco, Briscola, Tinte e altri",g:["car","mnk_open","tnh","txh"]},
  {id:"str",ic:"ti-chess",cl:"viol",n:"Strategia e tavolo",d:"Conquista, Perudo, scacchi, memory",g:["mth","cqh","ldh","tav","mmh"]},
@@ -1405,6 +1407,7 @@ var HCAT=[
 function hubBtns(){
   var h='<button class="gm gold" data-a="go" data-v="mth"><i class="ti ti-building-skyscraper"></i><div><b>Manipoli</b><span>Compra, costruisci, riscuoti gli affitti: l’ultimo che non fallisce vince</span></div></button>'+
   '<button class="gm viol" data-a="go" data-v="vnh"><i class="ti ti-building-castle"></i><div><b>Villa Nebbia</b><span>Un delitto nella villa: chi, con cosa e dove? Indizi e deduzione</span></div></button>'+
+  '<button class="gm coral" data-a="go" data-v="dkh"><i class="ti ti-ghost"></i><div><b>Dark Stories</b><span>Enigmi macabri o assurdi: indovina cosa è successo facendo domande</span></div></button>'+
   '<button class="gm mint" data-a="go" data-v="imp"><i class="ti ti-mask"></i><div><b>Impostore</b><span>Scopri chi non conosce la parola</span></div></button>'+
   '<button class="gm sky" data-a="go" data-v="ncc"><i class="ti ti-pencil"></i><div><b>Nomi, cose, città</b><span>Una lettera, tante categorie, vince il più veloce</span></div></button>'+
   '<button class="gm coral" data-a="go" data-v="tab"><i class="ti ti-forbid"></i><div><b>Taboo</b><span>Fai indovinare la parola senza dirla</span></div></button>'+
@@ -1597,7 +1600,7 @@ function render(){
   if(U.screen==="car"){preDeck("n");preDeck("f")}else if(U.screen.indexOf("bri")===0)preDeck("n");else if(U.screen.indexOf("s40")===0||/^(bu|mv)[hnjrg]$/.test(U.screen)||/^pk[hgr]$/.test(U.screen))preDeck("f");
   if(!OWN&&!GATE_OK.test(U.screen))U.screen=U.err?"gsj":"gst";
   var app=$("#app");app.className=U.screen==="hub"?"":(U.screen.indexOf("ncc")===0?"ncc":(U.screen.indexOf("tab")===0?"tab":((U.screen.indexOf("car")===0||U.screen.indexOf("s40")===0||U.screen.indexOf("bri")===0||U.screen.indexOf("cg")===0)?"car":(U.screen.indexOf("wor")===0?"wor":(U.screen==="tav"||/^tv/.test(U.screen)?"tav":"imp")))));
-  if(U.screen.indexOf("sd")===0)app.className="sd";else if(/^sk[hnjrg]$/.test(U.screen))app.className="sk";if(/^id[hnjrg]$/.test(U.screen))app.className="idv";if(/^ld[hnjrg]$/.test(U.screen))app.className="ld";if(/^mm[hnjrg]$/.test(U.screen))app.className="mm";if(/^hg[hnjrg]$/.test(U.screen))app.className="hg";if(/^pb[hnjrg]$/.test(U.screen))app.className="pb";if(/^mp[hnjrg]$/.test(U.screen))app.className="mp";if(/^sy[hnjrg]$/.test(U.screen))app.className="sy";if(/^(bu|mv)[hnjrg]$/.test(U.screen))app.className="car";if(/^yg[hnjrg]$/.test(U.screen))app.className="yg";if(/^cp[hnjrg]$/.test(U.screen))app.className="cp";if(/^lp[hnjrg]$/.test(U.screen))app.className="lp";if(/^sc[hgra]$/.test(U.screen))app.className="sc";if(/^pk[hgr]$/.test(U.screen))app.className="pk";if(/^cn[hnjrg]$/.test(U.screen))app.className="cn";if(/^wv[hnjrg]$/.test(U.screen))app.className="wv";if(/^tl[hnjrg]$/.test(U.screen))app.className="tl";if(/^rk[hnjrg]$/.test(U.screen))app.className="rk";if(/^qz[hnjrg]$/.test(U.screen))app.className="qz";if(/^vs[hnjrg]$/.test(U.screen))app.className="vs";if(/^mk[hnjrg]$/.test(U.screen))app.className="mk";if(/^cq[hnjrg]$/.test(U.screen))app.className="cq";if(/^tn[hnjrg]$/.test(U.screen))app.className="tn";if(/^lm[hg]$/.test(U.screen))app.className="lm";if(/^dv[hnjrg]$/.test(U.screen))app.className="dv";if(/^vn[hnjrg]$/.test(U.screen))app.className="vn";if(/^mt[hnjrg]$/.test(U.screen))app.className="mt";if(/^rc[hg]$/.test(U.screen))app.className="rc";if(/^mi[hnjrg]$/.test(U.screen))app.className="mi";
+  if(U.screen.indexOf("sd")===0)app.className="sd";else if(/^sk[hnjrg]$/.test(U.screen))app.className="sk";if(/^id[hnjrg]$/.test(U.screen))app.className="idv";if(/^ld[hnjrg]$/.test(U.screen))app.className="ld";if(/^mm[hnjrg]$/.test(U.screen))app.className="mm";if(/^hg[hnjrg]$/.test(U.screen))app.className="hg";if(/^dk[hnjrg]$/.test(U.screen))app.className="dk";if(/^pb[hnjrg]$/.test(U.screen))app.className="pb";if(/^mp[hnjrg]$/.test(U.screen))app.className="mp";if(/^sy[hnjrg]$/.test(U.screen))app.className="sy";if(/^(bu|mv)[hnjrg]$/.test(U.screen))app.className="car";if(/^yg[hnjrg]$/.test(U.screen))app.className="yg";if(/^cp[hnjrg]$/.test(U.screen))app.className="cp";if(/^lp[hnjrg]$/.test(U.screen))app.className="lp";if(/^sc[hgra]$/.test(U.screen))app.className="sc";if(/^pk[hgr]$/.test(U.screen))app.className="pk";if(/^cn[hnjrg]$/.test(U.screen))app.className="cn";if(/^wv[hnjrg]$/.test(U.screen))app.className="wv";if(/^tl[hnjrg]$/.test(U.screen))app.className="tl";if(/^rk[hnjrg]$/.test(U.screen))app.className="rk";if(/^qz[hnjrg]$/.test(U.screen))app.className="qz";if(/^vs[hnjrg]$/.test(U.screen))app.className="vs";if(/^mk[hnjrg]$/.test(U.screen))app.className="mk";if(/^cq[hnjrg]$/.test(U.screen))app.className="cq";if(/^tn[hnjrg]$/.test(U.screen))app.className="tn";if(/^lm[hg]$/.test(U.screen))app.className="lm";if(/^dv[hnjrg]$/.test(U.screen))app.className="dv";if(/^vn[hnjrg]$/.test(U.screen))app.className="vn";if(/^mt[hnjrg]$/.test(U.screen))app.className="mt";if(/^rc[hg]$/.test(U.screen))app.className="rc";if(/^mi[hnjrg]$/.test(U.screen))app.className="mi";
   if(/^su[hg]$/.test(U.screen))app.className="su"+(SUC.theme==="chiaro"?" sul":"");if(U.screen==="gst"||U.screen==="gsj")app.className="";if(/^sk/.test(U.screen))skLoad();
   var h="";
   switch(U.screen){
@@ -1610,7 +1613,7 @@ function render(){
     case "tav":h=vTavList();break;case "tvh":h=vGBHome();break;case "tvn":h=vGBNew();break;case "tvj":h=vGBJoin();break;case "tvr":h=vGBRules();break;case "tvg":h=vGBGame();break;
     case "idh":h=vIDHome();break;case "idn":h=vIDNew();break;case "idj":h=vIDJoin();break;case "idr":h=vIDRules();break;case "idg":h=vIDGame();break;
     case "mmh":h=MM.vHome();break;case "mmn":h=MM.vNew();break;case "mmj":h=MM.vJoin();break;case "mmr":h=MM.vRules();break;case "mmg":h=MM.vGame();break;
-    case "hgh":h=HG.vHome();break;case "hgn":h=HG.vNew();break;case "hgj":h=HG.vJoin();break;case "hgr":h=HG.vRules();break;case "hgg":h=HG.vGame();break;
+    case "dkh":h=DK.vHome();break;case "dkn":h=DK.vNew();break;case "dkj":h=DK.vJoin();break;case "dkr":h=DK.vRules();break;case "dkg":h=DK.vGame();break;case "hgh":h=HG.vHome();break;case "hgn":h=HG.vNew();break;case "hgj":h=HG.vJoin();break;case "hgr":h=HG.vRules();break;case "hgg":h=HG.vGame();break;
     case "lph":h=LP.vHome();break;case "lpn":h=LP.vNew();break;case "lpj":h=LP.vJoin();break;case "lpr":h=LP.vRules();break;case "lpg":h=LP.vGame();break;
     case "buh":h=BU.vHome();break;case "bun":h=BU.vNew();break;case "buj":h=BU.vJoin();break;case "bur":h=BU.vRules();break;case "bug":h=BU.vGame();break;case "mvh":h=MV.vHome();break;case "mvn":h=MV.vNew();break;case "mvj":h=MV.vJoin();break;case "mvr":h=MV.vRules();break;case "mvg":h=MV.vGame();break;case "ygh":h=YG.vHome();break;case "ygn":h=YG.vNew();break;case "ygj":h=YG.vJoin();break;case "ygr":h=YG.vRules();break;case "ygg":h=YG.vGame();break;case "syh":h=SY.vHome();break;case "syn":h=SY.vNew();break;case "syj":h=SY.vJoin();break;case "syr":h=SY.vRules();break;case "syg":h=SY.vGame();break;case "mph":h=MP.vHome();break;case "mpn":h=MP.vNew();break;case "mpj":h=MP.vJoin();break;case "mpr":h=MP.vRules();break;case "mpg":h=MP.vGame();break;
     case "cph":h=CP.vHome();break;case "cpn":h=CP.vNew();break;case "cpj":h=CP.vJoin();break;case "cpr":h=CP.vRules();break;case "cpg":h=CP.vGame();break;
@@ -6293,6 +6296,127 @@ HG.click=function(a,b){
   return false;
 };
 document.addEventListener("input",function(e){var t=e.target;if(!t)return;if(t.id==="hgw")U.hgw=t.value;else if(t.id==="hgh")U.hgh=t.value});
+/* ===== DARK STORIES ===== */
+var DKC={m:"Macabra",a:"Assurda",s:"Simpatica"};
+var DKS=[
+["m","Il ritorno","Un uomo torna a casa dopo cinque anni lontano. Appena apre la porta, sua moglie sviene. Poche ore dopo lui viene arrestato.","Cinque anni prima, pieno di debiti, l’uomo aveva finto di morire in un naufragio e la moglie aveva incassato l’assicurazione sulla vita. Vedendolo tornare, lei crede di avere davanti un fantasma e sviene. Poi la truffa viene a galla e lui viene arrestato per frode.","Per tutti, lui era già morto da anni.","C’entrano dei soldi dell’assicurazione."],
+["m","Una fetta in più","Alla festa di compleanno di una ragazza, il suo fidanzato mangia una fetta di torta e muore. Gli altri invitati mangiano la stessa torta e stanno benissimo. Nessuno voleva fargli del male.","Lui voleva chiederla in sposa e aveva nascosto l’anello nella fetta di lei. Ma le fette sono state scambiate: ha inghiottito l’anello ed è morto soffocato.","Nella torta non c’era alcun veleno.","Doveva essere una sorpresa romantica."],
+["m","Lo sfondo","Un fotografo scatta una foto ricordo a una turista davanti a una villa. Quando ingrandisce l’immagine sul computer, chiama subito la polizia.","Alla finestra della villa, sullo sfondo, si vedeva un uomo legato a una sedia con un bavaglio, che cercava di attirare l’attenzione. Era una persona scomparsa da giorni.","La turista non c’entra niente.","Nella foto c’era qualcosa che dal vivo nessuno aveva notato."],
+["m","Il muro del cane","Un cane abbaia ogni notte verso lo stesso punto del muro del salotto. Quando i nuovi proprietari decidono di aprire quel muro, chiamano subito la polizia.","Dietro il muro c’era una stanzetta murata con dentro uno scheletro: anni prima qualcuno aveva nascosto lì un cadavere. Il cane ne sentiva l’odore.","Il cane percepiva qualcosa che gli umani non sentono.","Qualcuno aveva nascosto qualcosa molti anni prima."],
+["m","Il nastro rosso","Una donna trova il suo cane morto in giardino con un nastro rosso legato al collo. Un’ora dopo ha già preso i figli ed è scappata in un’altra città.","Anni prima il suo ex marito violento le aveva giurato vendetta e lasciava sempre un nastro rosso come firma. Il nastro le dice che è uscito di prigione e l’ha ritrovata.","Il nastro, per lei, ha un significato preciso.","Una persona del suo passato è tornata."],
+["m","L’ultimo treno","Un uomo corre per prendere l’ultimo treno della sera e lo perde per pochi secondi. Il giorno dopo ringrazia di cuore il capostazione che gli ha chiuso le porte in faccia.","Quel treno ha avuto un gravissimo incidente durante la notte. Perdendolo, l’uomo si è salvato la vita.","Il giorno dopo è successo qualcosa di grave.","Arrivare tardi è stata una fortuna."],
+["m","Il monitor","Una mamma sente nel baby monitor, a notte fonda, una voce adulta che canticchia una ninna nanna. Il bambino dorme tranquillo accanto a lei, nel lettone, mentre il monitor è rimasto acceso nella cameretta vuota. Lei chiama subito la polizia.","Nella cameretta, che avrebbe dovuto essere vuota, c’era un estraneo entrato in casa che canticchiava davanti al lettino. Lei lo ha sentito dal monitor ed è riuscita a chiamare aiuto senza farsi scoprire.","Il monitor ascolta una stanza dove non dovrebbe esserci nessuno.","Qualcuno era entrato in casa."],
+["a","Pianto a pagamento","Una donna piange disperata al funerale di un uomo che non ha mai conosciuto. Alla fine la famiglia le dà dei soldi e la ringrazia.","Fa la prefica di professione: viene pagata per piangere ai funerali e rendere la cerimonia più commossa.","Piangere è il suo mestiere.","È stata la famiglia a chiamarla."],
+["a","Posto per due","Un uomo prenota due posti in aereo ma viaggia da solo. Durante il volo allaccia con cura la cintura anche al sedile vuoto accanto a lui, e l’assistente di volo lo ringrazia.","Il secondo posto è per il suo violoncello, troppo grande per la cappelliera: gli strumenti grandi viaggiano con un biglietto tutto per loro e vanno allacciati come un passeggero.","Il sedile accanto a lui non è proprio vuoto.","Si tratta di uno strumento musicale."],
+["a","La fila a pagamento","Una donna fa tre ore di coda davanti a un negozio, ma quando finalmente tocca a lei se ne va senza comprare niente e con un sorriso soddisfatto.","Fa il mestiere di “tieni-posto”: viene pagata per fare la coda al posto di un altro. Quando arriva il suo turno, il cliente arriva di corsa e prende il suo posto.","La coda non era per lei.","Per lei è un lavoro."],
+["a","Sogni d’oro in vetrina","Un uomo dorme otto ore di fila in una vetrina, davanti a decine di passanti. Quando si sveglia, il titolare del negozio lo applaude e gli stringe la mano.","Dorme in vetrina in un negozio di materassi come pubblicità: più gente si ferma a guardarlo, più clienti entrano. È il suo lavoro e ha battuto il record di spettatori.","Dormire è il suo lavoro.","Il negozio vende qualcosa che si usa proprio per dormire."],
+["a","Il testimone piumato","Un uomo accusato di omicidio giura di essere innocente. In tribunale arriva un testimone molto particolare e dopo cinque minuti l’uomo crolla e confessa.","Il testimone era il pappagallo della vittima: appena vide l’imputato, ripeté con la voce della vittima “Carlo, no! Ti prego, no!”, le ultime parole che aveva sentito. L’uomo, sconvolto, confessò.","Il testimone non parla come una persona.","Ripete l’ultima cosa che ha sentito."],
+["a","L’orologio in vetrina","Un uomo entra in una gioielleria, prende l’orologio più costoso della vetrina e se ne va senza pagare. Il commesso lo saluta con un sorriso e non chiama nessuno.","È il proprietario della gioielleria: ha preso l’orologio per portarlo a un cliente importante. Il commesso lavora per lui.","Non è un ladro.","Il commesso lo conosce molto bene."],
+["a","Passeggiata sulla polvere","Un uomo cammina per ore su un terreno di polvere grigia, saltellando come se pesasse pochissimo, mentre tutto il mondo lo guarda in televisione e applaude.","È un astronauta durante una passeggiata sulla Luna.","Il suo viaggio per arrivare lì è stato lunghissimo.","Il cielo sopra di lui è nero, anche se è giorno."],
+["a","L’asta","Un uomo a un’asta d’arte alza la mano e poco dopo si ritrova a dover pagare diecimila euro per un quadro che non voleva comprare.","Ha alzato la mano per scacciare una mosca fastidiosa, ma il banditore ha preso il gesto per un’offerta e gli ha aggiudicato il quadro.","Non voleva comprare niente.","Un movimento della mano è stato frainteso."],
+["s","Tre colpi, due colpi","Ogni sera un uomo bussa tre volte al muro e dall’altra parte qualcuno risponde con due colpi. Una sera nessuno risponde e lui sfonda la porta del vicino.","La vicina anziana vive da sola e il segnale serve a dire “tutto bene”. Quella sera non risponde perché è caduta e non riesce ad alzarsi: lui la trova e la salva.","Il segnale ha un significato preciso.","Quando il segnale manca, c’è un problema."],
+["s","Il tesoro del cane","Un uomo bussa alla porta della vicina e le chiede scusa mille volte. Lei risponde che non deve scusarsi: è la cosa più bella che le sia capitata quest’anno.","Il cane dell’uomo è scappato nel giardino della vicina e ha scavato una buca enorme, rovinando le aiuole: ma sotto ha trovato un vecchio baule pieno di monete d’oro.","Il disastro non l’ha fatto lui direttamente.","Sotto terra c’era una sorpresa."],
+["s","Dieci anni a quaranta","Un uomo di quarant’anni dice di averne dieci e nessuno lo contraddice. Anzi, tutti sorridono e gli fanno gli auguri.","È nato il 29 febbraio: festeggia il compleanno solo ogni quattro anni, quindi ne ha compiuti dieci.","Non sta mentendo, è solo una questione di calendario.","Il suo compleanno non c’è in tutti gli anni."],
+["s","Il quinto piatto","Una famiglia di quattro persone apparecchia sempre per cinque. Ogni sera il quinto piatto viene portato via pulito e nessuno se ne lamenta.","È una tradizione di ospitalità: il posto in più è per un ospite inatteso che potrebbe bussare. Se non arriva nessuno, il piatto resta intatto.","Il posto in più ha un significato.","Aspettano qualcuno che potrebbe non arrivare mai."],
+["s","La lettera in ritardo","Una nonna riceve una lettera scritta cinquant’anni prima e scoppia a piangere di felicità.","Era una lettera d’amore del futuro marito, mai arrivata per un errore della posta: lei per anni aveva creduto che lui l’avesse dimenticata. Scoprendo che lui già allora la amava, piange di gioia.","La lettera è arrivata in ritardo per errore.","È una questione d’amore."],
+["s","Il lavapiatti misterioso","In una casa, ogni notte i piatti sporchi spariscono dal lavandino e al mattino sono lavati e rimessi a posto. I proprietari non si spaventano: lasciano al mattino un biglietto di ringraziamento.","La loro figlia adolescente è sonnambula e lava i piatti nel sonno. I genitori lo sanno e le lasciano un biglietto di ringraziamento, ridendo.","Non c’è nessun fantasma.","Chi lava i piatti non sa di farlo."]
+];
+var DK=mkRoom({k:"dk",g:"dk",pfx:"dkn-",pm:12,min:2,icon:"ti-ghost",title:"Dark Stories",sub:"Un enigma da risolvere facendo domande",cfg0:{cat:"t",rounds:0},
+  newH:function(){return {used:[]}},
+  newS:function(){return {narr:"",si:0,hints:0,rn:0,total:0,sc:{},res:null,tn:0}},
+  chips:function(S){return '<span class="chip">'+({t:"Tutte",m:"Macabre",a:"Assurde",s:"Simpatiche"})[S.cfg.cat]+'</span> <span class="chip">'+(S.cfg.rounds?S.cfg.rounds+' storie':'un narratore a testa')+'</span>'},
+  newView:function(R){
+    return '<div class="row"><p class="lbl">Tipo di storie</p><p class="hint">Quali storie può pescare il gioco</p>'+R.seg("cat",["t","m","a","s"],function(v){return {t:"Tutte",m:"Macabre",a:"Assurde",s:"Simpatiche"}[v]})+'</div>'+
+    '<div class="row"><p class="lbl">Quante storie</p><p class="hint">Ogni storia ha un narratore diverso</p>'+R.seg("rounds",[0,3,5,8],function(v){return v?v:"Una a testa"})+'</div>'},
+  rules:['A ogni storia un giocatore è il narratore: sul suo telefono vede la situazione misteriosa e anche la soluzione. Gli altri vedono solo la situazione.','Gli altri fanno domande a voce, una alla volta. Il narratore può rispondere solo “sì”, “no” oppure “non è rilevante”.','Se la discussione si blocca, il narratore può dare fino a due indizi, che compaiono sullo schermo di tutti. Può anche cambiare storia.','Quando qualcuno ha capito cosa è successo, il narratore svela la soluzione e segna chi ha risolto. Chi risolve prende 3 punti e il narratore 1. Se nessuno ci arriva, il narratore prende 2 punti.','Ogni giocatore fa il narratore a turno. Le storie sono macabre, assurde o simpatiche, ma hanno tutte una soluzione logica.'],
+  start:function(R){
+    var S=R.S,hum=S.players.filter(function(p){return !p.bot});
+    S.sc={};S.players.forEach(function(p){S.sc[p.id]=0});S.rn=0;S.total=S.cfg.rounds||hum.length;R.H.used=[];
+    dkRound(R);
+  },
+  act:function(R,a,host){
+    var S=R.S;
+    if(S.phase==="play"&&a.id===S.narr){
+      if(a.type==="hint"&&S.hints<2){S.hints++;S.tn++;R.bump()}
+      else if(a.type==="swap"){S.si=dkPick(R);S.hints=0;S.tn++;R.bump()}
+      else if(a.type==="reveal"){S.phase="rev";S.tn++;R.bump()}
+    }
+    else if(a.type==="solve"&&S.phase==="rev"&&!S.res&&a.id===S.narr){
+      var w=String(a.w||"");
+      if(w&&(w===S.narr||!R.pl(w)))return;
+      S.res={w:w};
+      if(w){S.sc[w]+=3;S.sc[S.narr]+=1}else S.sc[S.narr]+=2;
+      S.tn++;R.bump();
+    }
+    else if(a.type==="next"&&S.phase==="rev"&&S.res&&(a.id===S.narr||host)){dkRound(R)}
+  },
+  view:function(R,host){return dkView(R,host)},
+  reset:function(){U.dksol=0}
+});
+function dkPick(R){
+  var S=R.S,H=R.H,c=S.cfg.cat,pool=[];
+  DKS.forEach(function(s,i){if(c==="t"||s[0]===c)pool.push(i)});
+  var fr=pool.filter(function(i){return H.used.indexOf(i)<0&&i!==S.si});
+  if(!fr.length){H.used=[];fr=pool.filter(function(i){return i!==S.si});if(!fr.length)fr=pool}
+  var i=fr[Math.floor(Math.random()*fr.length)];H.used.push(i);return i;
+}
+function dkRound(R){
+  var S=R.S,hum=S.players.filter(function(p){return !p.bot});
+  if(S.rn>=S.total){S.phase="over";R.bump();return}
+  S.narr=hum[S.rn%hum.length].id;S.rn++;S.si=dkPick(R);S.hints=0;S.res=null;S.phase="play";S.tn++;U.dksol=0;
+  R.bump();
+}
+function dkView(R,host){
+  var S=R.S,st=DKS[S.si],isN=S.narr===ME.id;
+  if(S.phase==="over"){
+    var rk=S.players.slice().sort(function(a,b){return S.sc[b.id]-S.sc[a.id]}),mx=S.sc[rk[0].id];
+    return R.hdr("Dark Stories")+'<h2>'+esc(rk.filter(function(p){return S.sc[p.id]===mx}).map(function(p){return p.name}).join(", "))+' vince!</h2>'+
+    rk.map(function(p,i){return '<div class="pl'+(S.sc[p.id]===mx?' on':'')+'"><span>'+(i+1)+'. '+esc(p.name)+(p.id===ME.id?' (tu)':'')+'</span><span>'+S.sc[p.id]+' pt</span></div>'}).join("")+'<div class="grow"></div>'+
+    (host?'<button class="btn" data-a="dk_rematch">Nuova partita</button>':'<p class="sub">In attesa dell’host…</p>')+'<button class="btn o" data-a="dk_leave">Torna alla home</button>';
+  }
+  var top=R.hdr('Storia '+S.rn+'/'+S.total);
+  var sc='<div class="hgs">'+S.players.map(function(p){return '<span class="chip'+(p.id===S.narr?' ac':'')+'">'+esc(p.name)+' '+S.sc[p.id]+'</span>'}).join("")+'</div>';
+  var story='<div class="card"><p class="hint" style="margin:0 0 2px">Storia '+DKC[st[0]]+'</p><h2 style="margin:0 0 8px">'+esc(st[1])+'</h2><p class="t" style="font-size:17px;line-height:1.45;margin:0">'+esc(st[2])+'</p></div>';
+  var hn='';
+  if(S.hints>0){hn='<div class="card ac">'+[st[4],st[5]].slice(0,S.hints).map(function(t,i){return '<p class="t" style="margin:'+(i?'8px':'0')+' 0 0"><b>Indizio '+(i+1)+':</b> '+esc(t)+'</p>'}).join("")+'</div>'}
+  if(S.phase==="rev"){
+    var sol='<div class="card ac"><p class="hint" style="margin:0 0 2px">Soluzione</p><p class="t" style="font-size:17px;line-height:1.45;margin:0">'+esc(st[3])+'</p></div>';
+    var tail;
+    if(!S.res){
+      if(isN)tail='<h2>Chi ha risolto?</h2><p class="sub">Tocca chi ha capito per primo cosa è successo</p>'+
+        S.players.filter(function(p){return p.id!==S.narr}).map(function(p){return '<button class="btn o" data-a="dk_solve" data-v="'+p.id+'">'+esc(p.name)+'</button>'}).join("")+
+        '<button class="btn o" data-a="dk_solve" data-v="">Nessuno ci è arrivato</button>';
+      else tail='<div class="grow"></div><p class="sub mid">'+esc(R.name(S.narr))+' sta segnando chi ha risolto…</p>';
+    }else{
+      tail='<div class="idban'+(S.res.w===ME.id?' me':'')+'" style="margin-top:8px">'+(S.res.w?esc(R.name(S.res.w))+' ha risolto: +3 punti (e +1 al narratore)':'Nessuno ci è arrivato: +2 punti al narratore')+'</div><div class="grow"></div>'+
+        ((isN||host)?'<button class="btn" data-a="dk_next">'+(S.rn>=S.total?'Vedi classifica':'Prossima storia')+'</button>':'<p class="sub mid">In attesa del narratore…</p>');
+    }
+    return '<div class="dkg">'+top+sc+story+sol+tail+'</div>';
+  }
+  if(isN){
+    var sh=U.dksol?'<div class="card ac"><p class="hint" style="margin:0 0 2px">Soluzione (solo per te)</p><p class="t" style="font-size:17px;line-height:1.45;margin:0">'+esc(st[3])+'</p></div><button class="btn o sm" data-a="dk_sol">Nascondi la soluzione</button>':
+      '<button class="btn o" data-a="dk_sol">Mostra la soluzione (solo a te)</button>';
+    return '<div class="dkg">'+top+sc+'<div class="idban me">Sei il narratore: leggi la storia ad alta voce e rispondi solo “sì”, “no” o “non è rilevante”</div>'+story+hn+sh+
+      '<div class="grow"></div><button class="btn o sm" data-a="dk_hint"'+(S.hints>=2?' disabled':'')+'>Dai un indizio ('+S.hints+'/2)</button>'+
+      '<button class="btn o sm" data-a="dk_swap">Cambia storia</button>'+
+      '<button class="btn" data-a="dk_reveal">Svela la soluzione</button></div>';
+  }
+  return '<div class="dkg">'+top+sc+'<div class="idban">Il narratore è <b>'+esc(R.name(S.narr))+'</b>: fategli domande a voce, risponde solo sì, no o non rilevante</div>'+story+hn+'<div class="grow"></div><p class="sub mid">Quando pensate di aver capito, dite la soluzione ad alta voce.</p></div>';
+}
+DK.click_=DK.click;
+DK.click=function(a,b){
+  if(DK.click_(a,b))return true;
+  var v=b.dataset.v;
+  switch(a){
+    case "dk_sol":U.dksol=U.dksol?0:1;render();return true;
+    case "dk_hint":DK.send("hint");return true;
+    case "dk_swap":DK.send("swap");return true;
+    case "dk_reveal":DK.send("reveal");return true;
+    case "dk_solve":DK.send("solve",{w:v||""});return true;
+    case "dk_next":DK.send("next");return true;
+  }
+  return false;
+};
 /* ===== CHI È PIÙ PROBABILE ===== */
 var PBQ=["dimentichi il compleanno di un amico","vinca un reality show","finisca in prigione per una multa non pagata","si perda con il navigatore acceso","pianga durante un film Disney","diventi milionario","si addormenti a una festa","mandi un messaggio all’ex alle 3 di notte","arrivi in ritardo al proprio matrimonio","si trasferisca all’estero senza dire niente a nessuno","mangi un’intera pizza da solo","litighi con un arbitro","diventi famoso su internet","rompa il telefono nel modo più stupido","salti la fila al supermercato","faccia amicizia con uno sconosciuto in treno","si dimentichi dove ha parcheggiato","partecipi a un programma di cucina","si presenti a una cena senza avvisare","cambi lavoro cinque volte in un anno","resti chiuso fuori casa in pigiama","adotti dieci gatti","scriva un libro","scappi da un ragno gigante urlando","si lasci convincere a fare bungee jumping","dica una bugia e si faccia scoprire subito","vinca alla lotteria e lo dica a tutti","finisca in ospedale per una cosa assurda","si metta a ballare in mezzo alla strada","si dimentichi il portafoglio a casa","non risponda mai ai messaggi","risponda ai messaggi dopo tre giorni","organizzi una festa a sorpresa","si perda in una città che conosce benissimo","metta l’ananas sulla pizza e ne vada fiero","guardi una serie intera in un weekend","faccia un tatuaggio di cui si pentirà","si innamori di una persona incontrata in vacanza","apra un’attività strana","diventi un influencer","si iscriva in palestra e non ci vada mai","faccia il giro del mondo","si addormenti al cinema","si metta a cantare al karaoke senza essere invitato","sbagli strada anche con il navigatore","resti senza benzina","parli da solo in pubblico","mangi qualcosa scaduto da mesi","faccia una figuraccia davanti a tutti","arrivi puntuale a un appuntamento","si ricordi tutti i compleanni","prenda un aereo senza controllare la data","si addormenti su un mezzo pubblico e salti la fermata","cucini una cena disastrosa","si faccia ritirare la patente","faccia un regalo orribile e dica che è bellissimo","diventi un cuoco stellato","si lasci scappare un segreto","rovini una sorpresa","dimentichi il nome di una persona appena conosciuta","pianga a un matrimonio","faccia la spesa e torni senza la cosa principale","si presenti in ritardo al proprio compleanno","vinca una gara di mangiate","si metta a litigare per una cosa di nessuna importanza","faccia amicizia con tutto il quartiere","viva fino a 100 anni","diventi sindaco","faccia il bagno di notte in pieno inverno","dica “arrivo tra cinque minuti” e ci metta un’ora","prenda in giro il capo senza accorgersi che è dietro","lasci una recensione pessima per un motivo ridicolo","si faccia truffare da un finto principe","perda le chiavi tutti i giorni","sia il primo a sapere ogni pettegolezzo","si metta a dieta il lunedì e la lasci il martedì","faccia una scommessa assurda e la perda","faccia il pigiama party a 50 anni","scambi il sale con lo zucchero","dica di sì a tutto","si dimentichi di spegnere il forno","faccia un discorso commovente a un matrimonio","diventi vegano per una settimana","porti sfortuna a tutti","vinca un Oscar","riceva una multa dal vigile mentre è in bagno","impazzisca al primo saldo del black friday","usi male un congiuntivo a un esame","sopravviva a un film horror da solo al buio","cambi idea dopo aver ordinato al ristorante","si metta a ridere nel momento sbagliato","resti incastrato in un ascensore","faccia colazione a mezzanotte","ricordi a memoria una canzone dimenticata","si trasformi in un genitore apprensivo","vada a vivere in montagna","si perda a un festival","non sappia dire di no a un cucciolo","abbia sempre il telefono scarico","si faccia male giocando a un videogioco","ordini tre dolci a fine cena","dimentichi di scaricare la bici","organizzi il viaggio più bello del gruppo"];
 function pbQ(i){return "Chi è più probabile che "+PBQ[i]+"?"}
@@ -15225,7 +15349,7 @@ function ownHash(pw){
 }
 function monOpen(){if(!OWN)return;monClose();var d=document.createElement("div");d.id="monov";d.style.cssText="position:fixed;inset:0;z-index:99999;background:#070912;display:flex;flex-direction:column";d.innerHTML='<div style="flex:none;padding:max(8px,env(safe-area-inset-top,0px)) 12px 6px;display:flex;align-items:center;background:#070912;border-bottom:1px solid #26356f"><button data-a="mon_close" style="background:none;border:1px solid #26356f;color:#e2e8ff;border-radius:10px;padding:6px 12px;font:600 14px system-ui">← Sal8</button></div><iframe src="monarca/index.html" style="flex:1;width:100%;border:0;background:#070912"></iframe>';document.body.appendChild(d)}
 function monClose(){var d=document.getElementById("monov");if(d)d.remove()}
-var GATE_OK=/^(gst|gsj|game|ncc-game|tab-game|s40-game|bri-game|wor-game|tvg|cgg|sdg|skg|idg|ldg|mmg|hgg|lpg|pbg|mpg|cpg|syg|bug|mvg|ygg|mig|cng|wvg|tlg|rkg|qzg|vsg|mkg|cqg|tng|dvg|vng|mtg|tbg|txg)$/;
+var GATE_OK=/^(gst|gsj|game|ncc-game|tab-game|s40-game|bri-game|wor-game|tvg|cgg|sdg|skg|idg|ldg|mmg|hgg|dkg|lpg|pbg|mpg|cpg|syg|bug|mvg|ygg|mig|cng|wvg|tlg|rkg|qzg|vsg|mkg|cqg|tng|dvg|vng|mtg|tbg|txg)$/;
 function vGate(){
   return '<div style="height:12px"></div><h1 style="margin:0;text-align:center">'+LOGO8+'</h1><p class="sub" style="text-align:center">Giochi da fare con gli amici, ognuno dal proprio telefono</p>'+
   '<p class="hint" style="margin-top:14px">Sei il creatore?</p><input class="inp" id="ac" type="password" placeholder="Codice di accesso" value="'+esc(U.ac||"")+'" autocomplete="off" autocapitalize="off">'+
@@ -15247,7 +15371,7 @@ function gJoin(){
   U.code=code;U.err="";
   Object.keys(GBK).forEach(function(k){if(GBK[k].pfx===pfx)U.tg=k});
   Object.keys(CGK).forEach(function(k){if(CGK[k].pfx===pfx)U.cg=k});
-  var J={"mnk-":function(){location.href="munchinsticker/?code="+code},"mtn-":function(){MT.join()},"tbl-":function(){TB.join()},"txh-":function(){TX.join()},"vnb-":function(){VN.join()},"dvc-":function(){DV.join()},"tnt-":function(){TN.join()},"cnq-":function(){CQ.join()},"imp-":joinGame,"ncc-":joinN,"tab-":joinT,"s40-":joinK,"bri-":joinB,"wor-":joinW,"sap-":joinS,"skb-":joinSK,"idv-":joinI,"ldd-":joinL,"mem-":function(){MM.join()},"hgm-":function(){HG.join()},"lup-":function(){LP.join()},"pro-":function(){PB.join()},"mop-":function(){MP.join()},"cup-":function(){CP.join()},"say-":function(){SY.join()},"bur-":function(){BU.join()},"mac-":function(){MV.join()},"yog-":function(){YG.join()},"mis-":function(){MI.join()},"agt-":function(){CN.join()},"wav-":function(){WV.join()},"tvb-":function(){TL.join()},"rnk-":function(){RK.join()},"cer-":function(){QZ.join()},"vis-":function(){VS.join()},"trg-":function(){MK.join()}};
+  var J={"dkn-":function(){DK.join()},"mnk-":function(){location.href="munchinsticker/?code="+code},"mtn-":function(){MT.join()},"tbl-":function(){TB.join()},"txh-":function(){TX.join()},"vnb-":function(){VN.join()},"dvc-":function(){DV.join()},"tnt-":function(){TN.join()},"cnq-":function(){CQ.join()},"imp-":joinGame,"ncc-":joinN,"tab-":joinT,"s40-":joinK,"bri-":joinB,"wor-":joinW,"sap-":joinS,"skb-":joinSK,"idv-":joinI,"ldd-":joinL,"mem-":function(){MM.join()},"hgm-":function(){HG.join()},"lup-":function(){LP.join()},"pro-":function(){PB.join()},"mop-":function(){MP.join()},"cup-":function(){CP.join()},"say-":function(){SY.join()},"bur-":function(){BU.join()},"mac-":function(){MV.join()},"yog-":function(){YG.join()},"mis-":function(){MI.join()},"agt-":function(){CN.join()},"wav-":function(){WV.join()},"tvb-":function(){TL.join()},"rnk-":function(){RK.join()},"cer-":function(){QZ.join()},"vis-":function(){VS.join()},"trg-":function(){MK.join()}};
   var f=J[pfx]||(GBK&&Object.keys(GBK).some(function(k){return GBK[k].pfx===pfx})?joinG:joinC);
   f();
 }
