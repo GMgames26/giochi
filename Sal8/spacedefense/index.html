@@ -68,7 +68,7 @@ html,body{margin:0;height:100%;background:#0b0f1a;color:#e8ecf6;font-family:-app
 <div id="rot">Ruota il telefono in orizzontale per giocare</div>
 <script>
 var $=function(s){return document.querySelector(s)};
-var SDV="28/12 · sd42";
+var SDV="28/12 · sd43";
 var WW=1493,WH=640;
 /* ===== DATI ===== */
 var TD={
@@ -166,7 +166,8 @@ function nearLane(x,y){var best=null,bd=1e9;G.lanes.forEach(function(L){for(var 
 /* ===== INIZIO PARTITA ===== */
 function buildWaves(mi,mode){var M=MAPS[mi],ws=M.waves,hm=M.hm,cm=1,out=[];
  function cl(w,k,h){return {g:w.map(function(g){return [g[0],Math.max(1,Math.round(g[1]*k)),g[2],g[3]]}),hm:h}}
- if(mode==4){ws.slice(-6).forEach(function(w){out.push(cl(w,1.6,hm))})}
+ if(mode==9){for(var wi=0;wi<20;wi++){var k=1+wi*.12;out.push({g:[["larva",Math.round(25*k),.45,0],["scar",Math.round(14*k),.9,6],["sfer",Math.round(14*k),.9,10],["larva",Math.round(20*k),.35,22]],hm:1})}}
+ else if(mode==4){ws.slice(-6).forEach(function(w){out.push(cl(w,1.6,hm))})}
  else if(mode==5){var one=[];ws.forEach(function(w,i){w.forEach(function(g){one.push([g[0],Math.max(1,Math.round(g[1]*1.0)),Math.max(.35,g[2]*.8),g[3]+i*9])})});out.push({g:one,hm:hm})}
  else ws.forEach(function(w){out.push({g:w.map(function(g){return g.slice()}),hm:hm})});
  return out}
@@ -174,7 +175,7 @@ function startLevel(mi,mode){
  var M=MAPS[mi];mode=mode||1;
  var ws=buildWaves(mi,mode);
  G={mi:mi,mode:mode,M:M,lanes:M.lanes.map(prepLane),pads:M.pads.map(function(p){return {x:p[0],y:p[1],t:null}}),
-  lives:10,coins:M.coins,ws:ws,wi:0,q:[],qt:0,qn:0,tm:0,en:[],tw:[],pr:[],fx:[],flag:true,ft:0,over:0,sp:1,paused:false,
+  lives:mode==9?9999:10,coins:mode==9?9999999:M.coins,ws:ws,wi:0,q:[],qt:0,qn:0,tm:0,en:[],tw:[],pr:[],fx:[],flag:true,ft:0,over:0,sp:1,paused:false,
   ab:{r:{cd:0,max:25},b:{cd:0,max:40}},arm:null,sel:null,selp:null,armed:null,prevOpen:false,flash:0,tut:(mi==0&&mode==1&&!PROG().tut)?0:-1,tutT:0,seen:{},rel:[],hm:1};
  UPD=UPD||0;
  $("#modal").style.display="none";closeRad();hudSp();hudAll();
@@ -292,7 +293,7 @@ function update(dt){
 /* ===== FINE ===== */
 function endGame(win){if(G.over)return;G.over=win?1:2;
  var p=PROG(),m=mp(p,G.mi),st=0,h="";
- if(win){st=G.mode==1?(G.lives>=8?3:G.lives>=5?2:1):0;if(G.mode==1)m.s=Math.max(m.s,st);if(G.mode==4)m.a=1;if(G.mode==5)m.b=1;if(G.mi==0&&G.mode==1)p.tut=1;SAVEP(p)}
+ if(win){st=G.mode==1?(G.lives>=8?3:G.lives>=5?2:1):0;if(G.mode==1)m.s=Math.max(m.s,st);if(G.mode==4)m.a=1;if(G.mode==5)m.b=1;if(G.mi==0&&G.mode==1)p.tut=1;if(G.mode!=9)SAVEP(p)}
  var nx=G.mi<MAPS.length-1&&(PROG().m[G.mi]||{s:0}).s>=1;
  h='<h2>'+(win?"Vittoria!":"Sconfitta")+'</h2>';
  if(win&&G.mode==1)h+='<p style="font-size:30px;letter-spacing:6px">'+"<span class='y'>★</span>".repeat(st)+"<span class='g0'>★</span>".repeat(3-st)+'</p><p>Vite rimaste: '+G.lives+'</p>';
@@ -431,7 +432,7 @@ function mainMenu(){var p=PROG(),h='<h2>Space Defense</h2><p>Difendi il cancello
   h+='<div class="card'+(lk?" lk":"")+'"><h4>'+(lk?"🔒 ":"")+"Mappa "+(i+1)+" · "+M.n+'</h4><div class="st">'+[1,2,3].map(function(k){return "<span class='"+(m.s>=k?"y":"g0")+"'>★</span>"}).join("")+"<span class='"+(m.a?"z":"g0")+"'>★</span><span class='"+(m.b?"f":"g0")+"'>★</span></div>"+
    (lk?'<p style="font-size:11px">Completa la mappa precedente</p>':'<button class="btn" data-play="'+i+',1" style="background:#e8ecf6;color:#0b0f1a">Gioca</button>'+
    (m.s>=1?'<button class="btn" data-play="'+i+',4" style="background:#1d4b63">★ Gelo · 6 orde potenziate</button>':'')+(m.a?'<button class="btn" data-play="'+i+',5" style="background:#6a2a24">★ Fuoco · ondata unica</button>':''))+'</div>'});
- h+='</div><div class="mrow" style="margin-top:10px"><button class="btn" id="mexit">Esci verso Sal8</button></div><p style="font-size:11px;color:#555e7a">'+SDV+'</p>';
+ h+='<div class="card"><h4>Prova torri</h4><p style="font-size:11px">Monete e vite illimitate, 20 orde lunghe con i 3 nemici. Livello 5 sbloccato.</p><button class="btn" data-play="2,9" style="background:#2f6a4a">Prova</button></div></div><div class="mrow" style="margin-top:10px"><button class="btn" id="mexit">Esci verso Sal8</button></div><p style="font-size:11px;color:#555e7a">'+SDV+'</p>';
  $("#mbox").innerHTML=h;$("#modal").style.display="flex"}
 /* ===== DISEGNO ===== */
 function drawBG(){var M=G.M;cx.setTransform(DPR,0,0,DPR,0,0);cx.fillStyle="#0b0f1a";cx.fillRect(0,0,W,H);
