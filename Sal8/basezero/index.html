@@ -58,7 +58,7 @@ html,body{margin:0;height:100%;background:#0b0f1a;color:#e8ecf6;font-family:-app
 var $=function(s){return document.querySelector(s)};
 var HW=56,HH=28,MAP=26,DAY=8,LUNA=28;
 var IMG={},META={};
-var BASEV="27/12 · bz13";
+var BASEV="29/12 · bz14";
 /* ===== DATI ===== */
 var CATS=[["str","Strade"],["abi","Abitare"],["ris","Acqua e cibo"],["ene","Energia"],["ser","Servizi"],["alt","Altro"]];
 var B={
@@ -731,7 +731,7 @@ cv.addEventListener("pointermove",function(e){
  if(drag){var dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;if(Math.hypot(dx,dy)>6)drag.moved=1;if(drag.moved){cam.x=drag.cx-dx/cam.z;cam.y=drag.cy-dy/cam.z;clampCam()}}
 });
 function clampCam(){var cy=MAP*HH,ax=MAP*HW*.8,ay=MAP*HH*.8,dx=cam.x,dy=cam.y-cy,k=Math.abs(dx)/ax+Math.abs(dy)/ay;if(k>1){cam.x=dx/k;cam.y=cy+dy/k}}
-try{history.replaceState({bz:0},"");history.pushState({bz:1},"");addEventListener("popstate",function(){history.pushState({bz:1},"")})}catch(e){}
+try{history.replaceState({bz:0},"");history.pushState({bz:1},"");var _hp=0,_hn=1;function _hpush(){try{history.pushState({bz:++_hn},"")}catch(e){}}addEventListener("popstate",_hpush);["touchend","pointerup","click"].forEach(function(ev){addEventListener(ev,function(){var n=Date.now();if(n-_hp>1200){_hp=n;_hpush()}},true)})}catch(e){}
 function up(e){
  var p=PT[e.pointerId];delete PT[e.pointerId];
  if(Object.keys(PT).length<2)pinch=null;
