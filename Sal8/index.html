@@ -1156,7 +1156,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="28/12 · 08:10";
+var APPV="28/12 · 08:25";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -6305,7 +6305,7 @@ var DKS=[
 ["m","Il muro del cane","Un cane abbaia ogni notte verso lo stesso punto del muro del salotto. Quando i nuovi proprietari decidono di aprire quel muro, chiamano subito la polizia.","Dietro il muro c’era una stanzetta murata con dentro uno scheletro: anni prima qualcuno aveva nascosto lì un cadavere. Il cane ne sentiva l’odore.","Il cane percepiva qualcosa che gli umani non sentono.","Qualcuno aveva nascosto qualcosa molti anni prima."],
 ["m","Il nastro rosso","Una donna trova il suo cane morto in giardino con un nastro rosso legato al collo. Un’ora dopo ha già preso i figli ed è scappata in un’altra città.","Anni prima il suo ex marito violento le aveva giurato vendetta e lasciava sempre un nastro rosso come firma. Il nastro le dice che è uscito di prigione e l’ha ritrovata.","Il nastro, per lei, ha un significato preciso.","Una persona del suo passato è tornata."],
 ["m","L’ultimo treno","Un uomo corre per prendere l’ultimo treno della sera e lo perde per pochi secondi. Il giorno dopo ringrazia di cuore il capostazione che gli ha chiuso le porte in faccia.","Quel treno ha avuto un gravissimo incidente durante la notte. Perdendolo, l’uomo si è salvato la vita.","Il giorno dopo è successo qualcosa di grave.","Arrivare tardi è stata una fortuna."],
-["m","Il monitor","Una mamma sente nel baby monitor, a notte fonda, una voce adulta che canticchia una ninna nanna. Il bambino dorme tranquillo accanto a lei, nel lettone, mentre il monitor è rimasto acceso nella cameretta vuota. Lei chiama subito la polizia.","Nella cameretta, che avrebbe dovuto essere vuota, c’era un estraneo entrato in casa che canticchiava davanti al lettino. Lei lo ha sentito dal monitor ed è riuscita a chiamare aiuto senza farsi scoprire.","Il monitor ascolta una stanza dove non dovrebbe esserci nessuno.","Qualcuno era entrato in casa."],
+["m","Il monitor","Una mamma sente una voce di uomo uscire dal baby monitor: «Dormi, piccolo, dormi». Sa benissimo che in cameretta c’è solo il bambino. Eppure non corre da lui: prende il telefono e chiama la polizia.","Il monitor era stato violato da uno sconosciuto che, da lontano, parlava al bambino attraverso l’altoparlante della telecamera. Correre in cameretta sarebbe stato inutile: la minaccia non era nella stanza, ma qualcuno stava spiando la loro casa.","In cameretta non c’era nessun adulto.","Qualcuno controllava il monitor da molto lontano."],
 ["a","Pianto a pagamento","Una donna piange disperata al funerale di un uomo che non ha mai conosciuto. Alla fine la famiglia le dà dei soldi e la ringrazia.","Fa la prefica di professione: viene pagata per piangere ai funerali e rendere la cerimonia più commossa.","Piangere è il suo mestiere.","È stata la famiglia a chiamarla."],
 ["a","Posto per due","Un uomo prenota due posti in aereo ma viaggia da solo. Durante il volo allaccia con cura la cintura anche al sedile vuoto accanto a lui, e l’assistente di volo lo ringrazia.","Il secondo posto è per il suo violoncello, troppo grande per la cappelliera: gli strumenti grandi viaggiano con un biglietto tutto per loro e vanno allacciati come un passeggero.","Il sedile accanto a lui non è proprio vuoto.","Si tratta di uno strumento musicale."],
 ["a","La fila a pagamento","Una donna fa tre ore di coda davanti a un negozio, ma quando finalmente tocca a lei se ne va senza comprare niente e con un sorriso soddisfatto.","Fa il mestiere di “tieni-posto”: viene pagata per fare la coda al posto di un altro. Quando arriva il suo turno, il cliente arriva di corsa e prende il suo posto.","La coda non era per lei.","Per lei è un lavoro."],
@@ -6376,7 +6376,7 @@ function dkView(R,host){
   }
   var top=R.hdr('Storia '+S.rn+'/'+S.total);
   var sc='<div class="hgs">'+S.players.map(function(p){return '<span class="chip'+(p.id===S.narr?' ac':'')+'">'+esc(p.name)+' '+S.sc[p.id]+'</span>'}).join("")+'</div>';
-  var story='<div class="card"><p class="hint" style="margin:0 0 2px">Storia '+DKC[st[0]]+'</p><h2 style="margin:0 0 8px">'+esc(st[1])+'</h2><p class="t" style="font-size:17px;line-height:1.45;margin:0">'+esc(st[2])+'</p></div>';
+  var story='<div class="card"><p class="hint" style="margin:0 0 2px">Storia '+DKC[st[0]].toLowerCase()+'</p><h2 style="margin:0 0 8px">'+esc(st[1])+'</h2><p class="t" style="font-size:17px;line-height:1.45;margin:0">'+esc(st[2])+'</p></div>';
   var hn='';
   if(S.hints>0){hn='<div class="card ac">'+[st[4],st[5]].slice(0,S.hints).map(function(t,i){return '<p class="t" style="margin:'+(i?'8px':'0')+' 0 0"><b>Indizio '+(i+1)+':</b> '+esc(t)+'</p>'}).join("")+'</div>'}
   if(S.phase==="rev"){
