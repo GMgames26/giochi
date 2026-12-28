@@ -1011,7 +1011,7 @@ button.pl{cursor:pointer;color:var(--tx);font:inherit;font-weight:600}
 .khand .kh{position:absolute;bottom:0;width:var(--cw);left:calc(min(var(--cw),(100% - var(--cw))/var(--nm))*var(--i));z-index:var(--i)}
 .kgm{flex:1;display:flex;flex-direction:column;min-height:0;gap:6px}
 #app.car:has(.kgm){height:100dvh;min-height:0;overflow:hidden;padding-top:10px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
-.kgm .kbd{margin:0;gap:26px;align-items:flex-start;justify-content:center;height:118px;flex:none}.kgm .kpile{width:74px}.kgm .kpile small{height:16px;line-height:16px;margin-top:3px}.kgm .kpile .kc{width:74px}
+.kgm .kbd{margin:0;gap:26px;align-items:flex-start;justify-content:center;height:112px;flex:none}.kgm .kpile{width:70px}.kgm .kpile small{height:16px;line-height:16px;margin-top:3px}.kgm .kpile .kc{width:70px}
 .kgm .kpile .kf.pick,.kgm .kpile .kc.pick{outline:3px solid var(--ac);box-shadow:0 0 12px 1px var(--ac)}
 .kopp{display:flex;gap:6px;overflow-x:auto;white-space:nowrap;height:30px;align-items:center;flex:none;scrollbar-width:none}.kopp::-webkit-scrollbar{display:none}.kopp .chip{flex:none;margin:0}
 .kinfo{height:50px;overflow:hidden;text-align:center;flex:none}.kinfo b{display:block;color:var(--ac);font-size:13px;line-height:18px;height:18px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.kinfo span{display:block;color:var(--mu);font-size:11.5px;line-height:15px;height:30px;overflow:hidden;margin-top:2px}
@@ -1029,10 +1029,8 @@ button.pl{cursor:pointer;color:var(--tx);font:inherit;font-weight:600}
 .ktab{display:flex;flex-wrap:wrap;gap:8px 6px;flex:1;min-height:0;overflow:auto;align-content:flex-start;-webkit-overflow-scrolling:touch}
 .km{display:flex;padding:5px;border:1.5px solid var(--bd);border-radius:8px;background:var(--sf);cursor:pointer}
 .km.st{border-style:dashed;border-color:var(--ac)}
-.kmc{position:relative;width:58px;margin-right:-28px}
+.kmc{position:relative;width:58px;margin-right:var(--ov,-28px)}
 .kmc:last-child{margin-right:0}
-.ktab.k5{gap:5px 4px}.ktab.k5 .km{padding:3px}.ktab.k5 .kmc{width:46px;margin-right:-26px}.ktab.k5 .kmc:last-child{margin-right:0}
-.ktab.k8{gap:3px 3px}.ktab.k8 .km{padding:2px}.ktab.k8 .kmc{width:38px;margin-right:-23px}.ktab.k8 .kmc:last-child{margin-right:0}
 .kmc.j b{position:absolute;left:2px;bottom:2px;font-size:9px;background:#6c3fb5;color:#fff;border-radius:3px;padding:0 2px}
 .btab{--tw:min(84px,21vw);flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly}
 .bdk{display:flex;align-items:flex-start;justify-content:center;gap:16px;height:calc(var(--tw)*1.45 + 22px)}
@@ -1160,7 +1158,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="28/12 · 23:05";
+var APPV="28/12 · 23:45";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -2899,8 +2897,10 @@ function vKRules(){
   '<p class="t">Chiude chi resta senza carte. Gli altri prendono penalità: 100 punti se non hanno aperto, altrimenti la somma delle carte in mano (jolly 25).</p>'+
   '<p class="t" style="margin:0">Si va avanti a round fino al punteggio massimo: vince chi ne ha meno.</p></div>';
 }
-function kMeldHtml(m,idx,stage){
-  return '<div class="km'+(stage?' st':'')+'" data-a="kmeld" data-v="'+idx+'">'+m.cs.map(function(e){return '<span class="kmc'+(cJ(e[0])?' j':'')+'">'+kcard(e[0])+(cJ(e[0])?'<b>'+(e[1]===14?"A":(e[1]===1?"A":(e[1]===11?"J":(e[1]===12?"Q":(e[1]===13?"K":e[1])))))+'</b>':'')+'</span>'}).join("")+'</div>';
+function kMeldHtml(m,idx,stage,vis){
+  var L=m.cs.length,v=vis||30;
+  if(L>1){var av=Math.min(window.innerWidth||390,520)-44;v=Math.max(17,Math.min(v,(av-58-12)/(L-1)))}
+  return '<div class="km'+(stage?' st':'')+'" style="--ov:'+(v-58).toFixed(1)+'px" data-a="kmeld" data-v="'+idx+'">'+m.cs.map(function(e){return '<span class="kmc'+(cJ(e[0])?' j':'')+'">'+kcard(e[0])+(cJ(e[0])?'<b>'+(e[1]===14?"A":(e[1]===1?"A":(e[1]===11?"J":(e[1]===12?"Q":(e[1]===13?"K":e[1])))))+'</b>':'')+'</span>'}).join("")+'</div>';
 }
 function kOrd(h,m){
   var SO="SHCD",a=h.slice(),r=function(c){return cRank(c)},sx=function(c){return SO.indexOf(cSuit(c))};
@@ -2928,7 +2928,8 @@ function vKGame(){
     var st=applyOps(hand,K.melds,!!K.opened[ME.id],ME.id,ops),shand=st.err?hand:st.hand,smelds=st.err?K.melds:st.melds;
     var opp=K.players.filter(function(p){return p.id!==ME.id}).map(function(p){return '<span class="chip'+(p.id===cur?' ac':'')+'">'+esc(p.name)+' · '+(K.counts[p.id]||0)+(K.opened[p.id]?' ✓':'')+'</span>'}).join(" ");
     var tbl='';
-    smelds.forEach(function(m,i){tbl+=kMeldHtml(m,i,i>=K.melds.length||false)});
+    var nms=smelds.length,mvis=nms<=4?30:nms<=6?26:nms<=8?23:20;
+    smelds.forEach(function(m,i){tbl+=kMeldHtml(m,i,i>=K.melds.length||false,mvis)});
     var canDraw=mine&&K.step==="draw",canPlay=mine&&K.step==="play";
     var board='<div class="kbd"><button class="kpile" data-a="kdraw" data-v="stock"'+(canDraw?'':' disabled')+'>'+fback(canDraw?'pick':'')+'<small>Mazzo '+K.stockN+'</small></button>'+
       '<button class="kpile" data-a="kdraw" data-v="disc"'+(canDraw&&K.dtop?'':' disabled')+'>'+(K.dtop?kcard(K.dtop,canDraw?'pick':''):'<div class="kf" style="opacity:.2"></div>')+'<small>Scarto '+K.discN+'</small></button></div>';
@@ -2956,7 +2957,7 @@ function vKGame(){
       (ncl&&canPlay?'<button class="btn sm" data-a="kclose">Chiudi la mano</button>':'<button class="btn sm" data-a="kdiscard"'+(canPlay&&sel.length===1?'':' disabled')+'>Scarta</button>')+
       '<button class="btn o sm kund" data-a="kundo2"'+(canPlay&&(ops.length||K.fromDisc)?'':' disabled')+'>Annulla</button></div>';
     return '<div class="kgm">'+hdr('Round '+K.round)+'<div class="kopp">'+opp+'</div>'+
-      '<div class="ktab'+(smelds.length>=8?' k8':smelds.length>=5?' k5':'')+'">'+(tbl||'<p class="hint mid" style="margin:10px 0;width:100%">Nessuna combinazione sul tavolo</p>')+'</div>'+
+      '<div class="ktab">'+(tbl||'<p class="hint mid" style="margin:10px 0;width:100%">Nessuna combinazione sul tavolo</p>')+'</div>'+
       board+
       '<div class="kinfo"><b>'+info+'</b><span>'+sec+'</span></div>'+ctl+srt+
       '<div class="khand">'+h+'</div></div>';
@@ -2989,6 +2990,22 @@ function vCarList(){
   return topbar(back("go","hub"),"")+'<h1>Carte</h1><p class="sub">Scegli un gioco</p>'+carItems().map(function(x){return favWrap(x[0],x[1])}).join("");
 }
 
+function kCanAttach(c){
+  if(!K||K.phase!=="turn"||kcur()!==ME.id||K.step!=="play")return false;
+  var hand=cSort(kmyHand()),cur=applyOps(hand,K.melds,!!K.opened[ME.id],ME.id,U.kops||[]);
+  if(cur.err||!(K.opened[ME.id]||cur.openPts>=40))return false;
+  for(var i=0;i<cur.melds.length;i++)if(!applyOps(cur.hand,cur.melds,true,ME.id,[{t:"a",to:i,cards:[c]}]).err)return true;
+  return false;
+}
+function kAttachPop(){
+  var o=document.getElementById("katt");if(o)o.remove();
+  o=document.createElement("div");o.id="katt";
+  o.style.cssText="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55)";
+  var cs=getComputedStyle(document.getElementById("app")),ac=cs.getPropertyValue("--ac").trim()||"#f5b800",sf=cs.getPropertyValue("--sf").trim()||"#221d12",mu=cs.getPropertyValue("--mu").trim()||"#b9ae95";
+  o.innerHTML='<div style="background:'+sf+';border:2px solid '+ac+';border-radius:16px;padding:22px 34px;text-align:center;max-width:80vw;box-shadow:0 0 30px rgba(0,0,0,.6)"><div style="font-size:34px;font-weight:800;color:'+ac+';letter-spacing:1px">ATTACCA!</div><div style="margin-top:6px;font-size:13px;color:'+mu+'">Questa carta si può attaccare sul tavolo: non puoi scartarla</div></div>';
+  var cl=function(){clearTimeout(t);o.remove()},t=setTimeout(cl,2200);
+  o.addEventListener("click",cl);document.body.appendChild(o);
+}
 function kPlayStage(op){
   var hand=cSort(kmyHand()),ops=(U.kops||[]).concat([op]);
   var r=applyOps(hand,K.melds,!!K.opened[ME.id],ME.id,ops);
@@ -3031,7 +3048,9 @@ document.addEventListener("click",function(e){
       break;
     case "ksort":U.ksort=v;try{localStorage.setItem("gdp_ksort",v)}catch(er){}render();break;
     case "kclear":U.kops=[];U.ksel=[];U.kerr="";render();break;
-    case "kdiscard":if((U.ksel||[]).length!==1){U.kerr="Seleziona una sola carta da scartare";render();break}ksend("play",{ops:U.kops||[],discard:U.ksel[0]});U.kops=[];U.ksel=[];break;
+    case "kdiscard":if((U.ksel||[]).length!==1){U.kerr="Seleziona una sola carta da scartare";render();break}
+      if(kCanAttach(U.ksel[0])){kAttachPop();break}
+      ksend("play",{ops:U.kops||[],discard:U.ksel[0]});U.kops=[];U.ksel=[];break;
     case "kclose":ksend("play",{ops:U.kops||[],discard:null});U.kops=[];U.ksel=[];break;
     case "kskip":ksend("skip");break;
     case "knext":ksend("next");break;
