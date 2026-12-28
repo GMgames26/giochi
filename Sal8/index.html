@@ -1158,7 +1158,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="28/12 · 23:45";
+var APPV="28/12 · 23:58";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -2993,16 +2993,19 @@ function vCarList(){
 function kCanAttach(c){
   if(!K||K.phase!=="turn"||kcur()!==ME.id||K.step!=="play")return false;
   var hand=cSort(kmyHand()),cur=applyOps(hand,K.melds,!!K.opened[ME.id],ME.id,U.kops||[]);
-  if(cur.err||!(K.opened[ME.id]||cur.openPts>=40))return false;
-  for(var i=0;i<cur.melds.length;i++)if(!applyOps(cur.hand,cur.melds,true,ME.id,[{t:"a",to:i,cards:[c]}]).err)return true;
+  if(cur.err||cur.hand.length<=1)return false;
+  for(var i=0;i<cur.melds.length;i++){
+    if(!applyOps(cur.hand,cur.melds,true,ME.id,[{t:"a",to:i,cards:[c]}]).err)return "a";
+    if(!applyOps(cur.hand,cur.melds,true,ME.id,[{t:"w",to:i,card:c}]).err)return "w";
+  }
   return false;
 }
-function kAttachPop(){
+function kAttachPop(w){
   var o=document.getElementById("katt");if(o)o.remove();
   o=document.createElement("div");o.id="katt";
   o.style.cssText="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55)";
   var cs=getComputedStyle(document.getElementById("app")),ac=cs.getPropertyValue("--ac").trim()||"#f5b800",sf=cs.getPropertyValue("--sf").trim()||"#221d12",mu=cs.getPropertyValue("--mu").trim()||"#b9ae95";
-  o.innerHTML='<div style="background:'+sf+';border:2px solid '+ac+';border-radius:16px;padding:22px 34px;text-align:center;max-width:80vw;box-shadow:0 0 30px rgba(0,0,0,.6)"><div style="font-size:34px;font-weight:800;color:'+ac+';letter-spacing:1px">ATTACCA!</div><div style="margin-top:6px;font-size:13px;color:'+mu+'">Questa carta si può attaccare sul tavolo: non puoi scartarla</div></div>';
+  o.innerHTML='<div style="background:'+sf+';border:2px solid '+ac+';border-radius:16px;padding:22px 34px;text-align:center;max-width:80vw;box-shadow:0 0 30px rgba(0,0,0,.6)"><div style="font-size:34px;font-weight:800;color:'+ac+';letter-spacing:1px">ATTACCA!</div><div style="margin-top:6px;font-size:13px;color:'+mu+'">'+(w==='w'?'Questa carta può sostituire un jolly sul tavolo: non puoi scartarla':'Questa carta si può attaccare sul tavolo: non puoi scartarla')+'</div></div>';
   var cl=function(){clearTimeout(t);o.remove()},t=setTimeout(cl,2200);
   o.addEventListener("click",cl);document.body.appendChild(o);
 }
@@ -3049,7 +3052,7 @@ document.addEventListener("click",function(e){
     case "ksort":U.ksort=v;try{localStorage.setItem("gdp_ksort",v)}catch(er){}render();break;
     case "kclear":U.kops=[];U.ksel=[];U.kerr="";render();break;
     case "kdiscard":if((U.ksel||[]).length!==1){U.kerr="Seleziona una sola carta da scartare";render();break}
-      if(kCanAttach(U.ksel[0])){kAttachPop();break}
+      var kca=kCanAttach(U.ksel[0]);if(kca){kAttachPop(kca);break}
       ksend("play",{ops:U.kops||[],discard:U.ksel[0]});U.kops=[];U.ksel=[];break;
     case "kclose":ksend("play",{ops:U.kops||[],discard:null});U.kops=[];U.ksel=[];break;
     case "kskip":ksend("skip");break;
