@@ -71,7 +71,7 @@ html,body{margin:0;height:100%;background:#0b0f1a;color:#e8ecf6;font-family:-app
 var $=function(s){return document.querySelector(s)};
 var HW=56,HH=28,MAP=26,DAY=8,LUNA=28;
 var IMG={},META={};
-var BASEV="29/12 · bz17";
+var BASEV="29/12 · bz18";
 /* ===== DATI ===== */
 var CATS=[["str","Strade"],["abi","Abitare"],["ris","Acqua e cibo"],["ene","Energia"],["ser","Servizi"],["alt","Altro"]];
 var B={
@@ -162,14 +162,28 @@ var STEPS=[
 ];
 var GOAL={pop:24,mor:55};
 function nLv(n){return S.bl.filter(function(b){return b.id!="comando"&&(b.lv||1)>=n}).length}
+function HOLD(k,f,d,t){return {t:t,hk:k,hf:f,hd:d,c:function(){return ((S.hd||{})[k]||0)>=d},p:function(){return Math.min(d,Math.floor((S.hd||{})[k]||0))+"/"+d}}}
 var MIS=[null,
  {n:"Mare della Quiete",drop:200,met:700},
  {n:"Cratere dell'Alba",seed:23,drop:300,met:1600,star:150,
-  intro:"Direttore, il Consorzio ci manda al Cratere dell'Alba. Qui la base deve diventare una vera città: tutte le strutture sono già disponibili. Attenzione però: il cratere è esposto, e potranno arrivare tempeste solari, piogge di meteoriti e guasti tecnici. Tieni batterie cariche e metalli di scorta per le riparazioni. Tocca il ? per rivedere gli obiettivi.",
-  objs:[{t:"Raggiungi 24 coloni",c:function(){return S.pops>=24}},{t:"Porta il morale ad almeno 55%",c:function(){return S.mor>=55}},{t:"Porta il Centro operativo al livello 2",c:function(){return CL()>=2}},{t:"Costruisci o migliora una struttura di livello 2",c:function(){return nLv(2)>=1}},{t:"Ripara un guasto (tocca l'edificio rotto)",c:function(){return (S.fix||0)>=1}}]},
+  intro:"Direttore, il Consorzio ci manda al Cratere dell'Alba. Qui la base deve diventare una vera città: tutte le strutture sono già disponibili. Attenzione: le macchine invecchiano e ogni tanto qualche struttura si guasta. Tieni metalli di scorta per le riparazioni. Stavolta non basta crescere: bisogna anche tenere la colonia stabile nel tempo. Tocca il ? per rivedere gli obiettivi.",
+  objs:[{t:"Raggiungi 40 coloni",c:function(){return S.pops>=40}},
+   HOLD("m",function(){return S.mor>=60},6,"Morale almeno 60% per 6 giorni di fila"),
+   {t:"Porta il Centro operativo al livello 2",c:function(){return CL()>=2}},
+   {t:"Avere 4 strutture di livello 2",c:function(){return nLv(2)>=4}},
+   {t:"Ripara 4 guasti (tocca l'edificio rotto)",c:function(){return (S.fix||0)>=4}},
+   HOLD("s",function(){return S.res.acqua>=150&&S.res.cibo>=150},5,"Acqua e cibo almeno 150 per 5 giorni di fila"),
+   {t:"Resisti fino al giorno 150",c:function(){return Math.floor(S.t)+1>=150},p:function(){return Math.min(150,Math.floor(S.t)+1)+"/150"}}]},
  {n:"Altopiano delle Ombre",seed:37,drop:400,met:2500,star:220,
-  intro:"Ultima tappa, Direttore: l'Altopiano delle Ombre. Qui nasce la prima grande città lunare. Le condizioni sono dure: oltre a tempeste solari, meteoriti e guasti, arriveranno ondate di freddo che fanno crescere i consumi di energia. Costruisci con prudenza e tieni sempre una riserva.",
-  objs:[{t:"Raggiungi 80 coloni",c:function(){return S.pops>=80}},{t:"Porta il morale ad almeno 70%",c:function(){return S.mor>=70}},{t:"Porta il Centro operativo al livello 3",c:function(){return CL()>=3}},{t:"Avere 3 strutture di livello 3",c:function(){return nLv(3)>=3}},{t:"Ripara 3 guasti",c:function(){return (S.fix||0)>=3}}]},
+  intro:"Ultima tappa, Direttore: l'Altopiano delle Ombre. Qui nasce la prima grande città lunare. Le condizioni sono dure: oltre ai guasti, arriveranno tempeste solari, meteoriti e ondate di freddo che fanno crescere i consumi di energia. Costruisci con prudenza e tieni sempre una riserva.",
+  objs:[{t:"Raggiungi 90 coloni",c:function(){return S.pops>=90}},
+   HOLD("m",function(){return S.mor>=70},8,"Morale almeno 70% per 8 giorni di fila"),
+   {t:"Porta il Centro operativo al livello 3",c:function(){return CL()>=3}},
+   {t:"Avere 4 strutture di livello 3",c:function(){return nLv(3)>=4}},
+   {t:"Ripara 6 guasti",c:function(){return (S.fix||0)>=6}},
+   {t:"Sblocca 4 tecnologie",c:function(){return Object.keys(S.tech||{}).length>=4}},
+   HOLD("s",function(){return S.res.acqua>=300&&S.res.cibo>=300},8,"Acqua e cibo almeno 300 per 8 giorni di fila"),
+   {t:"Resisti fino al giorno 260",c:function(){return Math.floor(S.t)+1>=260},p:function(){return Math.min(260,Math.floor(S.t)+1)+"/260"}}]},
  {n:"Modalità libera",free:1,drop:300,met:2500,intro:"Modalità libera, Direttore: nessuna missione e nessun limite. Tutte le strutture sono disponibili, compresi il Laboratorio di ricerca e l'Accademia. Le idee in alto sono solo suggerimenti. Dal Menu puoi chiudere la partita e vedere le statistiche.",
   objs:[{t:"Raggiungi 50 coloni",c:function(){return S.pops>=50}},{t:"Porta il morale all'80%",c:function(){return S.mor>=80}},{t:"Porta il Centro operativo al livello 3",c:function(){return CL()>=3}},{t:"Sblocca 5 tecnologie",c:function(){return Object.keys(S.tech||{}).length>=5}},{t:"Forma 6 specialisti",c:function(){return spTot()>=6}},{t:"Affronta 5 eventi",c:function(){return ((S.st||{}).ev||0)>=5}}]}];
 var EVN={storm:"Tempesta solare",meteor:"Pioggia di meteoriti",fault:"Guasto tecnico",cold:"Ondata di freddo"};
@@ -183,9 +197,9 @@ function events(dd){var s=S,m=s.mi||1;if(m<2)return;
  s.bl.forEach(function(b){if(b.brk&&s.t>=b.brk){b.brk=0;FR++;popup(b,"Riparato","#5fd38d")}});
  if(s.evn==null)s.evn=s.t+(m==2?14:10);
  if(s.t<s.evn||s.ev)return;
- var pool=m==2?["storm","meteor","fault"]:["storm","meteor","fault","cold"],k=pool[Math.floor(Math.random()*pool.length)];
+ var pool=m==2?["fault"]:["storm","meteor","fault","cold"],k=pool[Math.floor(Math.random()*pool.length)];
  if(k=="storm"&&isNight())k="fault";
- s.evn=s.t+(m==2?10+Math.random()*4:7+Math.random()*3);if(s.st)s.st.ev++;
+ s.evn=s.t+(m==2?8+Math.random()*4:7+Math.random()*3);if(s.st)s.st.ev++;
  if(k=="storm"){s.ev={k:k,end:s.t+4};showEco("<b>Tempesta solare.</b> Per 4 giorni i pannelli producono solo il 40%. Le batterie ti salvano: controlla l'energia.")}
  else if(k=="cold"){s.ev={k:k,end:s.t+3};showEco("<b>Ondata di freddo.</b> Per 3 giorni gli edifici consumano il 50% di energia in più. Tieni d'occhio le batterie.")}
  else{var n=k=="meteor"?(m==2?1:2):1,got=breakSome(n);
@@ -193,11 +207,12 @@ function events(dd){var s=S,m=s.mi||1;if(m<2)return;
 }
 function misGoal(){var m=MIS[S.mi],o=m.objs,i=0,d=0;o.forEach(function(x){if(x.c())d++});
  for(i=0;i<o.length;i++)if(!o[i].c())break;
- var l1='<b>'+(m.free?'Idea ':'Obiettivo ')+(d+1>o.length?o.length:d+1)+'/'+o.length+'</b>: '+(i<o.length?o[i].t:"completati!");
+ var l1='<b>'+(m.free?'Idea ':'Obiettivo ')+(d+1>o.length?o.length:d+1)+'/'+o.length+'</b>: '+(i<o.length?o[i].t+(o[i].p?" ("+o[i].p()+")":""):"completati!");
  var l2=S.ev?'<br><span style="color:#ffd166">⚠ '+EVN[S.ev.k]+' · ancora '+Math.max(1,Math.ceil(S.ev.end-S.t))+' g</span>':'<br><span style="color:#8d97b5">'+(m.free?'Modalità libera · idee senza fine':'Missione '+S.mi+' · '+m.n)+'</span>';
  var br=S.bl.filter(function(b){return b.brk}).length;if(br&&!S.ev)l2='<br><span style="color:#ff8a7a">🔧 '+br+(br>1?' edifici guasti':' edificio guasto')+'</span>';
  return l1+l2}
-function misList(){var o=MIS[S.mi].objs,h="<b>Missione "+S.mi+" · "+MIS[S.mi].n+"</b><br>";o.forEach(function(x){h+=(x.c()?"✔ ":"○ ")+x.t+"<br>"});return h}
+function holdTick(dd){var m=S.mi||1;if(m<2||S.done||!MIS[m].objs)return;S.hd=S.hd||{};MIS[m].objs.forEach(function(o){if(o.hf)S.hd[o.hk]=o.hf()?(S.hd[o.hk]||0)+dd:0})}
+function misList(){var o=MIS[S.mi].objs,h="<b>Missione "+S.mi+" · "+MIS[S.mi].n+"</b><br>";o.forEach(function(x){h+=(x.c()?"✔ ":"○ ")+x.t+(x.p&&!x.c()?" ("+x.p()+")":"")+"<br>"});return h}
 function PROG(){try{return JSON.parse(localStorage.getItem("basezero_prog"))||{u:1,s:{}}}catch(e){return{u:1,s:{}}}}
 /* ===== STATO ===== */
 var S=null;
@@ -326,7 +341,7 @@ function update(dd){
  var mor=28+72*(.22*SIM.cov.sal+.22*SIM.cov.svg+.18*SIM.cov.spi+.28*basics+.10*(SIM.eSat>.9?1:0));
  if(short.length)mor-=18;
  s.mor+=(mor-s.mor)*Math.min(1,dd*.8);
- events(dd);
+ events(dd);holdTick(dd);
  researchTick(dd);
  s.bl.forEach(function(b){if(b.brk)b.st="brk"});
  if((s.mi||1)==1){tutorial();
