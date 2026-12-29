@@ -15,7 +15,7 @@ html,body{margin:0;height:100%;background:#0b0f1a;color:#e8ecf6;font-family:-app
 .chip i{overflow:hidden;display:block;font-style:normal;font-size:9.5px;line-height:1.1;color:#8d97b5;white-space:nowrap}
 .bad{color:#ff8a7a}.good{color:#5fd38d}
 #bar2{display:flex;gap:4px;align-items:center;margin-top:5px}
-#goal{flex:1;background:#151b2e;border-radius:8px;padding:5px 8px;font-size:11.5px;line-height:1.25;min-width:0;max-height:2.6em;overflow:hidden}
+#goal{flex:1;background:#151b2e;border-radius:8px;padding:5px 8px;font-size:11.5px;line-height:1.25;min-width:0;max-height:none;overflow:visible}
 #sp{position:relative}
 #spp{position:fixed;right:8px;z-index:7;background:#0b0f1a;border:1px solid #2a3558;border-radius:12px;padding:6px;display:flex;flex-direction:column;gap:5px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
 #spp .btn{min-width:104px;text-align:left}
@@ -71,7 +71,7 @@ html,body{margin:0;height:100%;background:#0b0f1a;color:#e8ecf6;font-family:-app
 var $=function(s){return document.querySelector(s)};
 var HW=56,HH=28,MAP=26,DAY=8,LUNA=28;
 var IMG={},META={};
-var BASEV="29/12 · bz20";
+var BASEV="29/12 · bz21";
 /* ===== DATI ===== */
 var CATS=[["str","Strade"],["abi","Abitare"],["ris","Acqua e cibo"],["ene","Energia"],["ser","Servizi"],["eco","Economia"],["alt","Altro"]];
 var B={
@@ -169,7 +169,7 @@ function nLv(n){return S.bl.filter(function(b){return b.id!="comando"&&(b.lv||1)
 function HOLD(k,f,d,t){return {t:t,hk:k,hf:f,hd:d,c:function(){return ((S.hd||{})[k]||0)>=d},p:function(){return Math.min(d,Math.floor((S.hd||{})[k]||0))+"/"+d}}}
 var MIS=[null,
  {n:"Mare della Quiete",drop:200,met:700},
- {n:"Cratere dell'Alba",seed:23,drop:250,met:1600,star:150,
+ {n:"Cratere dell'Alba",seed:23,drop:200,met:1600,star:150,
   intro:"Direttore, il Consorzio ci manda al Cratere dell'Alba. Qui la base deve diventare una vera città: tutte le strutture sono già disponibili. Attenzione: le macchine invecchiano e ogni tanto qualche struttura si guasta. Tieni metalli di scorta per le riparazioni. Stavolta non basta crescere: bisogna anche tenere la colonia stabile nel tempo. Tocca il ? per rivedere gli obiettivi.",
   objs:[{t:"Raggiungi 40 coloni",c:function(){return S.pops>=40}},
    HOLD("m",function(){return S.mor>=60},6,"Morale almeno 60% per 6 giorni di fila"),
@@ -178,7 +178,7 @@ var MIS=[null,
    {t:"Ripara 4 guasti (tocca l'edificio rotto)",c:function(){return (S.fix||0)>=4}},
    HOLD("s",function(){return S.res.acqua>=150&&S.res.cibo>=150},5,"Acqua e cibo almeno 150 per 5 giorni di fila"),
    {t:"Resisti fino al giorno 150",c:function(){return Math.floor(S.t)+1>=150},p:function(){return Math.min(150,Math.floor(S.t)+1)+"/150"}}]},
- {n:"Altopiano delle Ombre",seed:37,drop:300,met:2500,star:300,
+ {n:"Altopiano delle Ombre",seed:37,drop:200,met:2500,star:300,
   intro:"Direttore, l'Altopiano delle Ombre è una tappa nuova: qui si aggiungono le tempeste solari. Per qualche giorno i pannelli producono molto meno: servono batterie ben cariche e scorte abbondanti. I guasti continuano. Tocca il ? per rivedere gli obiettivi.",
   objs:[{t:"Raggiungi 80 coloni",c:function(){return S.pops>=80}},
    HOLD("m",function(){return S.mor>=65},7,"Morale almeno 65% per 7 giorni di fila"),
@@ -199,7 +199,7 @@ var MIS=[null,
    {t:"Guadagna 800 metalli vendendo alla Terra",c:function(){return ((S.st||{}).sold||0)>=800},p:function(){return Math.min(800,Math.round((S.st||{}).sold||0))+"/800"}},
    HOLD("s",function(){return S.res.acqua>=300&&S.res.cibo>=300},8,"Acqua e cibo almeno 300 per 8 giorni di fila"),
    {t:"Resisti fino al giorno 280",c:function(){return Math.floor(S.t)+1>=280},p:function(){return Math.min(280,Math.floor(S.t)+1)+"/280"}}]},
- {n:"Polo del Gelo",seed:64,drop:150,met:3500,star:460,
+ {n:"Polo del Gelo",seed:64,drop:200,met:3500,star:460,
   intro:"Ultima grande prova, Direttore: il Polo del Gelo. Alle tempeste, ai meteoriti e ai guasti si aggiungono le ondate di freddo, che fanno salire i consumi di energia del 50%. Serve una rete elettrica robusta e una colonia numerosa e felice. Tocca il ? per gli obiettivi.",
   objs:[{t:"Raggiungi 120 coloni",c:function(){return S.pops>=120}},
    HOLD("m",function(){return S.mor>=75},10,"Morale almeno 75% per 10 giorni di fila"),
@@ -359,7 +359,12 @@ function update(dd){
  SIM.shortage=short;
  /* tasse */
  R.cred+=wT*(0.9-.4)*dd+pops*.05*dd;
- s.drop-=dd;if(s.drop<=0){s.drop=10;var dm=MIS[s.mi||1].drop;R.met+=dm;toast("🚀 Navetta dalla Terra arrivata: +"+dm+" metalli")}
+ s.drop-=dd;if(s.drop<=0){
+  if(s.ev&&(s.ev.k=="storm"||s.ev.k=="cold")&&!s.dl){s.dl=1;s.drop=3;toast("🚀 Navetta in ritardo: "+(s.ev.k=="storm"?"tempesta solare":"ondata di freddo")+" (circa 3 giorni)")}
+  else{s.dl=0;s.drop=10;var dm=200;
+   if((s.mi||1)>=3&&Math.random()<.12){dm=150;toast("🚀 Navetta arrivata con parte del carico danneggiato: +150 metalli")}
+   else toast("🚀 Navetta dalla Terra arrivata: +200 metalli");
+   R.met+=dm}}
  if(s.px){s.px.n-=dd;if(s.px.n<=0){s.px.n=10;s.px.c=Math.max(.7,Math.min(1.4,s.px.c*(.85+Math.random()*.3)));s.px.w=Math.max(.7,Math.min(1.5,s.px.w*(.85+Math.random()*.3)));if(portOK())toast("Terra: nuovi prezzi di mercato")}}
  /* servizi */
  var cv={sal:0,svg:0,spi:0},ph=0;
@@ -701,7 +706,7 @@ function hud(){
  chip("acqua","Acqua",fmt(R.acqua),R.acqua<15?"bad":"","Acqua: "+fmt(R.acqua)+". Serve circa 1 al giorno per colono.");
  chip("cibo","Cibo",fmt(R.cibo),R.cibo<15?"bad":"","Cibo: "+fmt(R.cibo)+". Serve circa 1 al giorno per colono.");
  chip("ghi","Ghiaccio",fmt(R.ghiaccio),"","Ghiaccio: "+fmt(R.ghiaccio)+". Viene trasformato in acqua dagli impianti idrici.");
- chip("met","Metalli",fmt(R.met),"","Metalli: servono per costruire. La navetta dalla Terra porta "+MIS[S.mi||1].drop+" metalli ogni 10 giorni: prossimo arrivo tra "+Math.max(1,Math.ceil(S.drop))+" giorni.");
+ chip("met","Metalli",fmt(R.met),"","Metalli: servono per costruire. La navetta dalla Terra porta 200 metalli ogni 10 giorni (con tempeste o freddo può ritardare, ogni tanto il carico si danneggia): prossimo arrivo tra "+Math.max(1,Math.ceil(S.drop))+" giorni.");
  if(S.unl.indexOf("spazioporto")>=0){chip("reg","Regolite",fmt(R.reg),"","Regolite: la scavano gli estrattori. Vale circa "+(S.px.reg*S.px.c).toFixed(2)+" metalli l'una alla Terra.");chip("lin","Lingotti",fmt(R.lin),"","Lingotti: li produce la fonderia. Valgono circa "+(S.px.lin*S.px.w).toFixed(1)+" metalli l'uno alla Terra.")}
   chip("ene","Energia "+(net>=0?"+":"")+net.toFixed(0)+"/g",fmt(R.bat)+"/"+SIM.bcap,SIM.eSat<.9?"bad":"","Energia nelle batterie "+fmt(R.bat)+" su "+SIM.bcap+". Produzione "+SIM.pw.toFixed(0)+"/g, consumo "+SIM.dem.toFixed(0)+"/g ("+(isNight()?"notte":"giorno")+").");
  chip("col","Coloni",S.pops+"/"+(SIM.capH||0),"","Coloni "+S.pops+" su "+(SIM.capH||0)+" posti. Lavoratori assunti "+SIM.emp+" su "+SIM.jobs+" posti di lavoro.");
