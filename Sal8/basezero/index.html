@@ -80,7 +80,7 @@ html,body{margin:0;height:100%;background:#0b0f1a;color:#e8ecf6;font-family:-app
 var $=function(s){return document.querySelector(s)};
 var HW=56,HH=28,MAP=26,DAY=8,LUNA=28;
 var IMG={},META={};
-var BASEV="29/12 · bz26";
+var BASEV="29/12 · bz27";
 /* ===== DATI ===== */
 var CATS=[["str","Strade"],["abi","Abitare"],["ris","Acqua e cibo"],["ene","Energia"],["ser","Servizi"],["eco","Economia"],["alt","Altro"]];
 var B={
@@ -241,12 +241,13 @@ function events(dd){var s=S,m=s.mi||1;if(m<2)return;
  else{var n=k=="meteor"?(m==4?1:2):1,got=breakSome(n);
   showEco(got?("<b>"+EVN[k]+".</b> "+(k=="meteor"?"I frammenti hanno colpito la base: ":"")+got+(got>1?" edifici sono fuori servizio":" edificio è fuori servizio")+". Toccalo e scegli Ripara (costa metalli), oppure i tecnici lo sistemeranno da soli in 6 giorni."):("<b>"+EVN[k]+".</b> Per fortuna nessun danno."))}
 }
-function misGoal(){var m=MIS[S.mi],o=m.objs,i=0,d=0;o.forEach(function(x){if(x.c())d++});
- for(i=0;i<o.length;i++)if(!o[i].c())break;
+function OD(x,i){if(MIS[S.mi].free)return !!x.c();S.od=S.od||{};if(!S.od[i]&&x.c())S.od[i]=1;return !!S.od[i]}
+function misGoal(){var m=MIS[S.mi],o=m.objs,i=0,d=0;o.forEach(function(x,j){if(OD(x,j))d++});
+ for(i=0;i<o.length;i++)if(!OD(o[i],i))break;
  var l1='<b>'+(m.free?'Idea ':'Obiettivo ')+(d+1>o.length?o.length:d+1)+'/'+o.length+'</b>: '+(i<o.length?o[i].t+(o[i].p?" ("+o[i].p()+")":""):"completati!");
  return l1}
 function holdTick(dd){var m=S.mi||1;if(m<2||S.done||!MIS[m].objs)return;S.hd=S.hd||{};MIS[m].objs.forEach(function(o){if(o.hf)S.hd[o.hk]=o.hf()?(S.hd[o.hk]||0)+dd:0})}
-function misList(){var o=MIS[S.mi].objs,h="<b>Missione "+S.mi+" · "+MIS[S.mi].n+"</b><br>";o.forEach(function(x){h+=(x.c()?"✔ ":"○ ")+x.t+(x.p&&!x.c()?" ("+x.p()+")":"")+"<br>"});return h}
+function misList(){var o=MIS[S.mi].objs,h="<b>Missione "+S.mi+" · "+MIS[S.mi].n+"</b><br>";o.forEach(function(x,j){var dn=OD(x,j);h+=(dn?"✔ ":"○ ")+x.t+(x.p&&!dn?" ("+x.p()+")":"")+"<br>"});return h}
 function PROG(){try{return JSON.parse(localStorage.getItem("basezero_prog"))||{u:1,s:{}}}catch(e){return{u:1,s:{}}}}
 /* ===== STATO ===== */
 var S=null;
@@ -386,7 +387,7 @@ function update(dd){
  s.bl.forEach(function(b){if(b.brk)b.st="brk"});
  if((s.mi||1)==1){tutorial();
   if(!s.done&&cnt("parco")>=1&&cnt("santuario")>=1&&staffed("parco")&&staffed("santuario")){s.done=1;win()}}
- else if(!s.done&&!MIS[s.mi].free&&MIS[s.mi].objs.every(function(o){return o.c()})){s.done=1;win()}
+ else if(!s.done&&!MIS[s.mi].free&&MIS[s.mi].objs.every(function(o,j){return OD(o,j)})){s.done=1;win()}
 }
 function allocSpec(){
  var s=S;if(!s.spc)return;var tot=spTot(),mx=spMax();
