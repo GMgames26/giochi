@@ -80,7 +80,7 @@ html,body{margin:0;height:100%;background:#0b0f1a;color:#e8ecf6;font-family:-app
 var $=function(s){return document.querySelector(s)};
 var HW=56,HH=28,MAP=26,DAY=8,LUNA=28;
 var IMG={},META={};
-var BASEV="29/12 · bz27";
+var BASEV="30/12 · bz28";
 /* ===== DATI ===== */
 var CATS=[["str","Strade"],["abi","Abitare"],["ris","Acqua e cibo"],["ene","Energia"],["ser","Servizi"],["eco","Economia"],["alt","Altro"]];
 var B={
@@ -227,7 +227,7 @@ var BRK=["solare","ghiaccio","idrico","serra","batterie","magazzino","infermeria
 function EVS(){return S.ev&&S.ev.k=="storm"?.4:1}
 function EVD(){return S.ev&&S.ev.k=="cold"?1.5:1}
 function breakSome(n){var c=S.bl.filter(function(b){return BRK.indexOf(b.id)>=0&&!b.brk}),k=0;
- while(k<n&&c.length){var i=Math.floor(Math.random()*c.length),b=c.splice(i,1)[0];b.brk=S.t+6*TF("rep")/(1+.5*Math.min(1,((S.spc||{}).ing||0)/4));b.w=0;FR++;popup(b,"Guasto","#ff8a7a");k++}return k}
+ while(k<n&&c.length){var i=Math.floor(Math.random()*c.length),b=c.splice(i,1)[0];b.brk=S.t+6*TF("rep")/(1+.5*Math.min(1,((S.spc||{}).ing||0)/4));FR++;popup(b,"Guasto","#ff8a7a");k++}return k}
 function events(dd){var s=S,m=s.mi||1;if(m<2)return;
  if(s.ev&&s.t>=s.ev.end){s.ev=null;toast("L'evento è terminato")}
  s.bl.forEach(function(b){if(b.brk&&s.t>=b.brk){b.brk=0;FR++;popup(b,"Riparato","#5fd38d")}});
