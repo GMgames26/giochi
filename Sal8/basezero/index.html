@@ -15,7 +15,11 @@ html,body{margin:0;height:100%;background:#0b0f1a;color:#e8ecf6;font-family:-app
 .chip i{overflow:hidden;display:block;font-style:normal;font-size:9.5px;line-height:1.1;color:#8d97b5;white-space:nowrap}
 .bad{color:#ff8a7a}.good{color:#5fd38d}
 #bar2{display:flex;gap:4px;align-items:center;margin-top:5px}
-#goal{flex:1;background:#151b2e;border-radius:8px;padding:4px 8px;font-size:11.5px;line-height:1.25;min-width:0}
+#goal{flex:1;background:#151b2e;border-radius:8px;padding:5px 8px;font-size:11.5px;line-height:1.25;min-width:0;max-height:2.6em;overflow:hidden}
+#sp{position:relative}
+#spp{position:fixed;right:8px;z-index:7;background:#0b0f1a;border:1px solid #2a3558;border-radius:12px;padding:6px;display:flex;flex-direction:column;gap:5px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+#spp .btn{min-width:104px;text-align:left}
+.gear{font-size:20px;padding:5px 11px}
 .btn{background:#2a3558;color:#e8ecf6;border:0;border-radius:9px;padding:8px 11px;font-size:13px;font-weight:500;pointer-events:auto}
 .btn.on{background:#e8ecf6;color:#0b0f1a}
 #sp{display:flex;gap:3px}
@@ -67,7 +71,7 @@ html,body{margin:0;height:100%;background:#0b0f1a;color:#e8ecf6;font-family:-app
 var $=function(s){return document.querySelector(s)};
 var HW=56,HH=28,MAP=26,DAY=8,LUNA=28;
 var IMG={},META={};
-var BASEV="29/12 · bz16";
+var BASEV="29/12 · bz17";
 /* ===== DATI ===== */
 var CATS=[["str","Strade"],["abi","Abitare"],["ris","Acqua e cibo"],["ene","Energia"],["ser","Servizi"],["alt","Altro"]];
 var B={
@@ -116,7 +120,7 @@ var SPEC={agr:{n:"Agricoltori",s:"agricoltore",ids:["serra"],t:"+cibo nelle serr
 var SPB=.4,TRAINC=40,TRAIND=3;
 function TF(k){var m=1;if(S&&S.tech)for(var id in S.tech){var f=TECHBY[id]&&TECHBY[id].fx[k];if(f&&k!="cap")m*=f}return m}
 function TA(k){var a=0;if(S&&S.tech)for(var id in S.tech){var f=TECHBY[id]&&TECHBY[id].fx[k];if(f&&k=="cap")a+=f}return a}
-function spTot(){var n=0;if(S&&S.sp)for(var k in S.sp)n+=S.sp[k];return n}
+function spTot(){var n=0;if(S&&S.spc)for(var k in S.spc)n+=S.spc[k];return n}
 function spMax(){return Math.floor((S.pops||0)*.4)}
 function BD(b){var l=b.lv||1,tk=(S&&S.tk)||"";if(l==1&&!tk)return B[b.id];if(b._bl===l&&b._bk===tk)return b._bd;
  var o=Object.assign({},B[b.id]),k=LVM[l-1];
@@ -173,7 +177,7 @@ var BRK=["solare","ghiaccio","idrico","serra","batterie","magazzino","infermeria
 function EVS(){return S.ev&&S.ev.k=="storm"?.4:1}
 function EVD(){return S.ev&&S.ev.k=="cold"?1.5:1}
 function breakSome(n){var c=S.bl.filter(function(b){return BRK.indexOf(b.id)>=0&&!b.brk}),k=0;
- while(k<n&&c.length){var i=Math.floor(Math.random()*c.length),b=c.splice(i,1)[0];b.brk=S.t+6*TF("rep")/(1+.5*Math.min(1,((S.sp||{}).ing||0)/4));b.w=0;FR++;popup(b,"Guasto","#ff8a7a");k++}return k}
+ while(k<n&&c.length){var i=Math.floor(Math.random()*c.length),b=c.splice(i,1)[0];b.brk=S.t+6*TF("rep")/(1+.5*Math.min(1,((S.spc||{}).ing||0)/4));b.w=0;FR++;popup(b,"Guasto","#ff8a7a");k++}return k}
 function events(dd){var s=S,m=s.mi||1;if(m<2)return;
  if(s.ev&&s.t>=s.ev.end){s.ev=null;toast("L'evento è terminato")}
  s.bl.forEach(function(b){if(b.brk&&s.t>=b.brk){b.brk=0;FR++;popup(b,"Riparato","#5fd38d")}});
@@ -199,7 +203,7 @@ function PROG(){try{return JSON.parse(localStorage.getItem("basezero_prog"))||{u
 var S=null;
 function newState(mi){
  mi=mi||1;var MC=MIS[mi];if(MC.free&&!MC.seed)MC={free:1,drop:MC.drop,met:MC.met,seed:1+Math.floor(Math.random()*1000000)};
- var s={mi:mi,fix:0,ev:null,evn:null,t:2,sp:1,res:{cred:600,met:MC.met,ghiaccio:0,acqua:80,cibo:80,aria:80,bat:0},bl:[],rd:{},unl:mi>1?Object.keys(B).filter(function(k){return k!="comando"}):UNL0.slice(),step:0,msgShown:-1,pops:0,mor:50,done:0,drop:7,evt:0,seed:MC.seed||11,uid:0,cDone:null,air:100,cb:{},tech:{},tk:"",rp:0,sp:{agr:0,min:0,ing:0,med:0,sci:0},st:{pk:0,ev:0,lost:0,built:0}};
+ var s={mi:mi,fix:0,ev:null,evn:null,t:2,sp:1,spc:{agr:0,min:0,ing:0,med:0,sci:0},res:{cred:600,met:MC.met,ghiaccio:0,acqua:80,cibo:80,aria:80,bat:0},bl:[],rd:{},unl:mi>1?Object.keys(B).filter(function(k){return k!="comando"}):UNL0.slice(),step:0,msgShown:-1,pops:0,mor:50,done:0,drop:7,evt:0,seed:MC.seed||11,uid:0,cDone:null,air:100,cb:{},tech:{},tk:"",rp:0,st:{pk:0,ev:0,lost:0,built:0}};
  var mk=terrain(s.seed);s.ter=mk;
  var cx=12,cy=12;
  s.bl.push({id:"comando",x:cx,y:cy,svc:{},w:2,u:++s.uid});
@@ -330,10 +334,10 @@ function update(dd){
  else if(!s.done&&!MIS[s.mi].free&&MIS[s.mi].objs.every(function(o){return o.c()})){s.done=1;win()}
 }
 function allocSpec(){
- var s=S;if(!s.sp)return;var tot=spTot(),mx=spMax();
- while(tot>mx){var big=null;for(var k in s.sp)if(s.sp[k]>0&&(!big||s.sp[k]>s.sp[big]))big=k;if(!big)break;s.sp[big]--;tot--}
+ var s=S;if(!s.spc)return;var tot=spTot(),mx=spMax();
+ while(tot>mx){var big=null;for(var k in s.spc)if(s.spc[k]>0&&(!big||s.spc[k]>s.spc[big]))big=k;if(!big)break;s.spc[big]--;tot--}
  s.bl.forEach(function(b){b.sb=0});
- for(var k2 in SPEC){var n=s.sp[k2]||0;if(!n)continue;
+ for(var k2 in SPEC){var n=s.spc[k2]||0;if(!n)continue;
   s.bl.filter(function(b){return SPEC[k2].ids.indexOf(b.id)>=0&&b.w>0&&!b.brk&&connected(b)}).sort(function(a,c){return a.u-c.u}).forEach(function(b){
    var j=BD(b).jobs||1,a=Math.min(j,n);n-=a;b.sb=SPB*a/j})}
 }
@@ -342,7 +346,7 @@ function researchTick(dd){
  s.bl.forEach(function(b){var d=BD(b);
   if(d.rp&&connected(b)&&b.w>0&&!b.brk)r+=d.rp*SIM.eSat*Math.min(1,b.w/d.jobs)*(1+(b.sb||0));
   if(d.acad&&b.tr){if(connected(b)&&b.w>0&&!b.brk){b.tr.left-=dd*SIM.eSat;
-    if(b.tr.left<=0){var k=b.tr.k;b.tr=null;if(spTot()<spMax()){s.sp[k]++;popup(b,"+1 "+SPEC[k].s,"#ffd166");toast("Nuovo specialista: "+SPEC[k].s)}
+    if(b.tr.left<=0){var k=b.tr.k;b.tr=null;if(spTot()<spMax()){s.spc[k]++;popup(b,"+1 "+SPEC[k].s,"#ffd166");toast("Nuovo specialista: "+SPEC[k].s)}
      else{s.res.cred+=TRAINC;toast("Non ci sono abbastanza coloni per un altro specialista: crediti restituiti")}}}}
  });
  s.rp=(s.rp||0)+r*dd;SIM.rpd=r;
@@ -360,7 +364,7 @@ function tutorial(){
 function goalText(){
  var s=S,st=STEPS[s.step];if(s.done)return "Missione completata";
  if((s.mi||1)>1)return misGoal();
- var l2='<br><span style="color:#8d97b5">Missione: arriva a parco e santuario</span>';
+ var l2='';
  if(!st)return "Osserva la colonia"+l2;
  if(s.msgShown==s.step&&s.cDone!=null&&s.cDone!==undefined){
   if(Date.now()-(s.doneT||0)<6000)return '<b style="color:#5fd38d">✔ '+(s.doneTxt||"Fatto")+'</b>'+l2;
@@ -739,7 +743,7 @@ function resRender(){
   TECH.filter(function(t){return t.br==br}).forEach(function(t){var got=S.tech[t.id],lk=t.r&&!S.tech[t.r],can=!got&&!lk&&rp>=t.c;
    h+='<div class="tc'+(got?' got':'')+(lk?' lk':'')+'"><div class="tx"><b>'+t.n+'</b><small>'+t.d+(lk?' Richiede: '+TECHBY[t.r].n+'.':'')+'</small></div>'+(got?'<span style="color:#5fd38d;font-size:20px">✔</span>':'<button class="btn'+(can?' tb':'')+'" data-tech="'+t.id+'"'+(can?'':' style="opacity:.55"')+'>'+t.c+' pt</button>')+'</div>'})});
  h+='<h4>Specialisti</h4><p class="sub">Si formano nell\'Accademia, tra i tuoi coloni (al massimo il 40%). Ogni specialista rende di più la struttura giusta, fino a +'+Math.round(SPB*100)+'%.</p>';
- for(var k in SPEC)h+='<div class="tc"><div class="tx"><b>'+SPEC[k].n+'</b><small>'+SPEC[k].t+'</small></div><b style="font-size:18px">'+(S.sp[k]||0)+'</b></div>';
+ for(var k in SPEC)h+='<div class="tc"><div class="tx"><b>'+SPEC[k].n+'</b><small>'+SPEC[k].t+'</small></div><b style="font-size:18px">'+(S.spc[k]||0)+'</b></div>';
  h+='<p class="sub">Totale: '+spTot()+' su '+spMax()+' possibili'+(cnt("accademia")?'':' · costruisci un\'Accademia (scheda Servizi)')+'</p><button class="btn" data-resx="1" style="width:100%;margin:12px 0 6px;padding:12px;font-size:15px">Chiudi</button></div>';
  $("#res").innerHTML=h}
 $("#res").addEventListener("click",function(e){var t=e.target;
@@ -774,7 +778,17 @@ document.addEventListener("click",function(e){
  if(t.dataset&&t.dataset.eco){if((S.mi||1)>1){showEco(misList());return}var st=STEPS[S.step];if(st)showEco(st.t);return}
  if(t.dataset&&t.dataset.mn){if(INGAME)save();menu();return}
 });
-function spBtns(){var h='<button class="btn" data-mn="1">Menu</button><button class="btn" data-eco="1">?</button>';if(LAST&&((LAST.t=="b"&&S.bl.some(function(b){return b.u==LAST.u}))||(LAST.t=="r"&&LAST.k.some(function(k){return S.rd[k]||S.cb[k]}))))h+='<button class="btn" data-undo="1">↩</button>';if((S.mi||1)>1)h+='<button class="btn" data-res="1">Ricerca</button>';[[0,"II"],[1,"x1"],[2,"x2"],[4,"x4"]].forEach(function(s){h+='<button class="btn'+(S.sp==s[0]?" on":"")+'" data-sp="'+s[0]+'">'+s[1]+'</button>'});$("#sp").innerHTML=h}
+var GEARO=0;
+function spBtns(){var h='<button class="btn gear'+(GEARO?' on':'')+'" data-gear="1">⚙</button>';
+ if(GEARO){var p='<button class="btn" data-mn="1">Menu</button><button class="btn" data-eco="1">? Aiuto</button>';
+  if(LAST&&((LAST.t=="b"&&S.bl.some(function(b){return b.u==LAST.u}))||(LAST.t=="r"&&LAST.k.some(function(k){return S.rd[k]||S.cb[k]}))))p+='<button class="btn" data-undo="1">↩ Annulla</button>';
+  if((S.mi||1)>1)p+='<button class="btn" data-res="1">Ricerca</button>';
+  [[0,"II Pausa"],[1,"x1"],[2,"x2"],[4,"x4"]].forEach(function(s){p+='<button class="btn'+(S.sp==s[0]?" on":"")+'" data-sp="'+s[0]+'">'+s[1]+'</button>'});
+  h+='<div id="spp" style="top:'+($("#hud").offsetHeight+4)+'px">'+p+'</div>'}
+ $("#sp").innerHTML=h}
+document.addEventListener("click",function(e){var t=e.target;if(!t||!t.dataset)return;
+ if(t.dataset.gear){GEARO=GEARO?0:1;spBtns();e.stopPropagation();return}
+ if(GEARO&&!t.dataset.sp){GEARO=0;spBtns()}},true);
 function confirmBuild(){
  var id=TOOL;if(!id)return;
  if(isLine(id)){
@@ -899,7 +913,7 @@ document.addEventListener("click",function(e){
 });
 function initGame(){
  TER=S.ter;rebuildOcc();WK=[];FR++;
- S.mi=S.mi||1;S.fix=S.fix||0;S.tech=S.tech||{};S.tk=Object.keys(S.tech).sort().join();S.rp=S.rp||0;S.sp=S.sp||{agr:0,min:0,ing:0,med:0,sci:0};S.st=S.st||{pk:0,ev:0,lost:0,built:0};if(S.mi>1)Object.keys(B).forEach(function(k){if(k!="comando"&&S.unl.indexOf(k)<0)S.unl.push(k)});S.bl.forEach(function(b){b._bl=null;b.sb=0});S.cb=S.cb||{};if(S.unl.indexOf("solare")>=0&&S.unl.indexOf("cavo_e")<0)S.unl.push("cavo_e");if(S.unl.indexOf("ghiaccio")>=0&&S.unl.indexOf("cavo_g")<0)S.unl.push("cavo_g");S.uid=S.uid||0;S.bl.forEach(function(b){b.svc=b.svc||{};b.occ=b.occ||0;b.w=b.w||0;b.emp=b.emp||0;b.asg=b.asg||{};if(!b.u)b.u=++S.uid});POP=[];
+ S.mi=S.mi||1;S.fix=S.fix||0;S.tech=S.tech||{};S.tk=Object.keys(S.tech).sort().join();S.rp=S.rp||0;if(S.sp&&typeof S.sp==='object'){S.spc=S.spc||S.sp;S.sp=1}S.sp=(S.sp>0)?S.sp:1;S.spc=S.spc||{agr:0,min:0,ing:0,med:0,sci:0};S.st=S.st||{pk:0,ev:0,lost:0,built:0};if(S.mi>1)Object.keys(B).forEach(function(k){if(k!="comando"&&S.unl.indexOf(k)<0)S.unl.push(k)});S.bl.forEach(function(b){b._bl=null;b.sb=0});S.cb=S.cb||{};if(S.unl.indexOf("solare")>=0&&S.unl.indexOf("cavo_e")<0)S.unl.push("cavo_e");if(S.unl.indexOf("ghiaccio")>=0&&S.unl.indexOf("cavo_g")<0)S.unl.push("cavo_g");S.uid=S.uid||0;S.bl.forEach(function(b){b.svc=b.svc||{};b.occ=b.occ||0;b.w=b.w||0;b.emp=b.emp||0;b.asg=b.asg||{};if(!b.u)b.u=++S.uid});POP=[];
  var c=iso(12.5,12.5);cam.x=c[0];cam.y=c[1];cam.z=Math.min(1,W/500);
  CAT="str";buildTabs();buildItems();spBtns();S.msgShown=-1;
  $("#eco").style.display="none";infoClose();TOOL=null;
