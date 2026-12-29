@@ -71,7 +71,7 @@ html,body{margin:0;height:100%;background:#0b0f1a;color:#e8ecf6;font-family:-app
 var $=function(s){return document.querySelector(s)};
 var HW=56,HH=28,MAP=26,DAY=8,LUNA=28;
 var IMG={},META={};
-var BASEV="29/12 · bz18";
+var BASEV="29/12 · bz19";
 /* ===== DATI ===== */
 var CATS=[["str","Strade"],["abi","Abitare"],["ris","Acqua e cibo"],["ene","Energia"],["ser","Servizi"],["alt","Altro"]];
 var B={
@@ -174,18 +174,39 @@ var MIS=[null,
    {t:"Ripara 4 guasti (tocca l'edificio rotto)",c:function(){return (S.fix||0)>=4}},
    HOLD("s",function(){return S.res.acqua>=150&&S.res.cibo>=150},5,"Acqua e cibo almeno 150 per 5 giorni di fila"),
    {t:"Resisti fino al giorno 150",c:function(){return Math.floor(S.t)+1>=150},p:function(){return Math.min(150,Math.floor(S.t)+1)+"/150"}}]},
- {n:"Altopiano delle Ombre",seed:37,drop:400,met:2500,star:220,
-  intro:"Ultima tappa, Direttore: l'Altopiano delle Ombre. Qui nasce la prima grande città lunare. Le condizioni sono dure: oltre ai guasti, arriveranno tempeste solari, meteoriti e ondate di freddo che fanno crescere i consumi di energia. Costruisci con prudenza e tieni sempre una riserva.",
-  objs:[{t:"Raggiungi 90 coloni",c:function(){return S.pops>=90}},
-   HOLD("m",function(){return S.mor>=70},8,"Morale almeno 70% per 8 giorni di fila"),
+ {n:"Altopiano delle Ombre",seed:37,drop:400,met:2500,star:300,
+  intro:"Direttore, l'Altopiano delle Ombre è una tappa nuova: qui si aggiungono le tempeste solari. Per qualche giorno i pannelli producono molto meno: servono batterie ben cariche e scorte abbondanti. I guasti continuano. Tocca il ? per rivedere gli obiettivi.",
+  objs:[{t:"Raggiungi 80 coloni",c:function(){return S.pops>=80}},
+   HOLD("m",function(){return S.mor>=65},7,"Morale almeno 65% per 7 giorni di fila"),
    {t:"Porta il Centro operativo al livello 3",c:function(){return CL()>=3}},
-   {t:"Avere 4 strutture di livello 3",c:function(){return nLv(3)>=4}},
+   {t:"Avere 3 strutture di livello 3",c:function(){return nLv(3)>=3}},
+   {t:"Ripara 4 guasti",c:function(){return (S.fix||0)>=4}},
+   {t:"Supera 3 tempeste solari",c:function(){return ((S.st||{}).stm||0)>=3},p:function(){return Math.min(3,(S.st||{}).stm||0)+"/3"}},
+   HOLD("s",function(){return S.res.acqua>=200&&S.res.cibo>=200},6,"Acqua e cibo almeno 200 per 6 giorni di fila"),
+   {t:"Resisti fino al giorno 200",c:function(){return Math.floor(S.t)+1>=200},p:function(){return Math.min(200,Math.floor(S.t)+1)+"/200"}}]},
+ {n:"Pianura dei Frammenti",seed:51,drop:450,met:3000,star:380,
+  intro:"Direttore, la Pianura dei Frammenti è il campo di una vecchia pioggia di asteroidi: qui arrivano i meteoriti, che colpiscono più edifici alla volta. Tempeste e guasti continuano. Tieni sempre metalli di scorta per le riparazioni e una ricerca avviata. Tocca il ? per gli obiettivi.",
+  objs:[{t:"Raggiungi 100 coloni",c:function(){return S.pops>=100}},
+   HOLD("m",function(){return S.mor>=70},8,"Morale almeno 70% per 8 giorni di fila"),
+   {t:"Avere 5 strutture di livello 3",c:function(){return nLv(3)>=5}},
    {t:"Ripara 6 guasti",c:function(){return (S.fix||0)>=6}},
-   {t:"Sblocca 4 tecnologie",c:function(){return Object.keys(S.tech||{}).length>=4}},
+   {t:"Sopravvivi a 3 piogge di meteoriti",c:function(){return ((S.st||{}).met||0)>=3},p:function(){return Math.min(3,(S.st||{}).met||0)+"/3"}},
+   {t:"Sblocca 3 tecnologie",c:function(){return Object.keys(S.tech||{}).length>=3}},
    HOLD("s",function(){return S.res.acqua>=300&&S.res.cibo>=300},8,"Acqua e cibo almeno 300 per 8 giorni di fila"),
-   {t:"Resisti fino al giorno 260",c:function(){return Math.floor(S.t)+1>=260},p:function(){return Math.min(260,Math.floor(S.t)+1)+"/260"}}]},
- {n:"Modalità libera",free:1,drop:300,met:2500,intro:"Modalità libera, Direttore: nessuna missione e nessun limite. Tutte le strutture sono disponibili, compresi il Laboratorio di ricerca e l'Accademia. Le idee in alto sono solo suggerimenti. Dal Menu puoi chiudere la partita e vedere le statistiche.",
-  objs:[{t:"Raggiungi 50 coloni",c:function(){return S.pops>=50}},{t:"Porta il morale all'80%",c:function(){return S.mor>=80}},{t:"Porta il Centro operativo al livello 3",c:function(){return CL()>=3}},{t:"Sblocca 5 tecnologie",c:function(){return Object.keys(S.tech||{}).length>=5}},{t:"Forma 6 specialisti",c:function(){return spTot()>=6}},{t:"Affronta 5 eventi",c:function(){return ((S.st||{}).ev||0)>=5}}]}];
+   {t:"Resisti fino al giorno 280",c:function(){return Math.floor(S.t)+1>=280},p:function(){return Math.min(280,Math.floor(S.t)+1)+"/280"}}]},
+ {n:"Polo del Gelo",seed:64,drop:500,met:3500,star:460,
+  intro:"Ultima grande prova, Direttore: il Polo del Gelo. Alle tempeste, ai meteoriti e ai guasti si aggiungono le ondate di freddo, che fanno salire i consumi di energia del 50%. Serve una rete elettrica robusta e una colonia numerosa e felice. Tocca il ? per gli obiettivi.",
+  objs:[{t:"Raggiungi 120 coloni",c:function(){return S.pops>=120}},
+   HOLD("m",function(){return S.mor>=75},10,"Morale almeno 75% per 10 giorni di fila"),
+   {t:"Avere 6 strutture di livello 3",c:function(){return nLv(3)>=6}},
+   {t:"Ripara 8 guasti",c:function(){return (S.fix||0)>=8}},
+   {t:"Supera 3 ondate di freddo",c:function(){return ((S.st||{}).cld||0)>=3},p:function(){return Math.min(3,(S.st||{}).cld||0)+"/3"}},
+   {t:"Sblocca 6 tecnologie",c:function(){return Object.keys(S.tech||{}).length>=6}},
+   {t:"Forma 6 specialisti",c:function(){return spTot()>=6}},
+   HOLD("s",function(){return S.res.acqua>=400&&S.res.cibo>=400},10,"Acqua e cibo almeno 400 per 10 giorni di fila"),
+   {t:"Resisti fino al giorno 360",c:function(){return Math.floor(S.t)+1>=360},p:function(){return Math.min(360,Math.floor(S.t)+1)+"/360"}}]}];
+MIS[99]={n:"Modalità libera",free:1,drop:300,met:2500,intro:"Modalità libera, Direttore: nessuna missione e nessun limite. Tutte le strutture sono disponibili, compresi il Laboratorio di ricerca e l'Accademia. Le idee in alto sono solo suggerimenti. Dal Menu puoi chiudere la partita e vedere le statistiche.",
+  objs:[{t:"Raggiungi 50 coloni",c:function(){return S.pops>=50}},{t:"Porta il morale all'80%",c:function(){return S.mor>=80}},{t:"Porta il Centro operativo al livello 3",c:function(){return CL()>=3}},{t:"Sblocca 5 tecnologie",c:function(){return Object.keys(S.tech||{}).length>=5}},{t:"Forma 6 specialisti",c:function(){return spTot()>=6}},{t:"Affronta 5 eventi",c:function(){return ((S.st||{}).ev||0)>=5}}]};
 var EVN={storm:"Tempesta solare",meteor:"Pioggia di meteoriti",fault:"Guasto tecnico",cold:"Ondata di freddo"};
 var BRK=["solare","ghiaccio","idrico","serra","batterie","magazzino","infermeria","parco","santuario","laboratorio","accademia"];
 function EVS(){return S.ev&&S.ev.k=="storm"?.4:1}
@@ -197,12 +218,12 @@ function events(dd){var s=S,m=s.mi||1;if(m<2)return;
  s.bl.forEach(function(b){if(b.brk&&s.t>=b.brk){b.brk=0;FR++;popup(b,"Riparato","#5fd38d")}});
  if(s.evn==null)s.evn=s.t+(m==2?14:10);
  if(s.t<s.evn||s.ev)return;
- var pool=m==2?["fault"]:["storm","meteor","fault","cold"],k=pool[Math.floor(Math.random()*pool.length)];
+ var EVP={2:["fault"],3:["fault","storm","storm"],4:["fault","storm","meteor","meteor"],5:["fault","storm","meteor","cold","cold"],99:["fault","storm","meteor","cold"]},pool=EVP[m]||EVP[99],k=pool[Math.floor(Math.random()*pool.length)];
  if(k=="storm"&&isNight())k="fault";
- s.evn=s.t+(m==2?8+Math.random()*4:7+Math.random()*3);if(s.st)s.st.ev++;
+ s.evn=s.t+(m==2?8+Math.random()*4:m==3?8+Math.random()*3:7+Math.random()*3);if(s.st){s.st.ev++;if(k=='storm')s.st.stm=(s.st.stm||0)+1;if(k=='meteor')s.st.met=(s.st.met||0)+1;if(k=='cold')s.st.cld=(s.st.cld||0)+1}
  if(k=="storm"){s.ev={k:k,end:s.t+4};showEco("<b>Tempesta solare.</b> Per 4 giorni i pannelli producono solo il 40%. Le batterie ti salvano: controlla l'energia.")}
  else if(k=="cold"){s.ev={k:k,end:s.t+3};showEco("<b>Ondata di freddo.</b> Per 3 giorni gli edifici consumano il 50% di energia in più. Tieni d'occhio le batterie.")}
- else{var n=k=="meteor"?(m==2?1:2):1,got=breakSome(n);
+ else{var n=k=="meteor"?(m==4?1:2):1,got=breakSome(n);
   showEco(got?("<b>"+EVN[k]+".</b> "+(k=="meteor"?"I frammenti hanno colpito la base: ":"")+got+(got>1?" edifici sono fuori servizio":" edificio è fuori servizio")+". Toccalo e scegli Ripara (costa metalli), oppure i tecnici lo sistemeranno da soli in 6 giorni."):("<b>"+EVN[k]+".</b> Per fortuna nessun danno."))}
 }
 function misGoal(){var m=MIS[S.mi],o=m.objs,i=0,d=0;o.forEach(function(x){if(x.c())d++});
@@ -896,21 +917,21 @@ function save(){try{var s=JSON.parse(JSON.stringify(S,function(k,v){return (k=="
 function load(){try{var j=localStorage.getItem("basezero_m1b");if(!j)return null;var s=JSON.parse(j);return s}catch(e){return null}}
 function win(){
  var mi=S.mi||1,lim=mi==1?120:MIS[mi].star,stars=1+(S.mor>=75?1:0)+(S.t<lim?1:0),pg=PROG();
- pg.s[mi]=Math.max(pg.s[mi]||0,stars);pg.u=Math.max(pg.u,Math.min(3,mi+1));
+ pg.s[mi]=Math.max(pg.s[mi]||0,stars);pg.u=Math.max(pg.u,Math.min(5,mi+1));
  try{localStorage.setItem("basezero_prog",JSON.stringify(pg))}catch(e){}
- var txt=mi==1?"La colonia del Mare della Quiete è stabile. Complimenti, Direttore.":mi==2?"Il Cratere dell'Alba è una città viva, nonostante tempeste e guasti. Ottimo lavoro, Direttore.":"L'Altopiano delle Ombre è la prima grande città lunare. Hai completato tutte le missioni: altre arriveranno presto.";
- $("#mbox").innerHTML='<h2>Missione completata</h2><p>'+txt+'</p><p style="font-size:26px;letter-spacing:6px">'+"★".repeat(stars)+"☆".repeat(3-stars)+'</p><p>Giorni: '+Math.floor(S.t)+" · Coloni: "+S.pops+" · Morale: "+Math.round(S.mor)+'%</p>'+(mi<3?'<button class="btn" id="mnext" style="background:#e8ecf6;color:#0b0f1a">Missione '+(mi+1)+'</button>':'')+'<button class="btn" id="mcont" style="background:#151b2e">Continua a giocare</button><button class="btn" id="mnew" style="background:#151b2e">Ricomincia la missione</button>';
+ var txt=["","La colonia del Mare della Quiete è stabile. Complimenti, Direttore.","Il Cratere dell'Alba è una città viva, nonostante i guasti. Ottimo lavoro, Direttore.","L'Altopiano delle Ombre ha resistito alle tempeste solari. Ottimo lavoro, Direttore.","La Pianura dei Frammenti è salva dopo la pioggia di meteoriti. Ottimo lavoro, Direttore.","Il Polo del Gelo è conquistato: hai completato tutte le missioni. Altre arriveranno presto."][mi];
+ $("#mbox").innerHTML='<h2>Missione completata</h2><p>'+txt+'</p><p style="font-size:26px;letter-spacing:6px">'+"★".repeat(stars)+"☆".repeat(3-stars)+'</p><p>Giorni: '+Math.floor(S.t)+" · Coloni: "+S.pops+" · Morale: "+Math.round(S.mor)+'%</p>'+(mi<5?'<button class="btn" id="mnext" style="background:#e8ecf6;color:#0b0f1a">Missione '+(mi+1)+'</button>':'')+'<button class="btn" id="mcont" style="background:#151b2e">Continua a giocare</button><button class="btn" id="mnew" style="background:#151b2e">Ricomincia la missione</button>';
  $("#modal").style.display="flex";
 }
 var INGAME=false;
 function menu(){
  var sv=load(),pg=PROG(),h='<h2>Base Zero</h2><p>Sei il Direttore dei lavori del Consorzio Lunare. La prima colonia umana sulla Luna aspetta te.</p>';
  var P='background:#e8ecf6;color:#0b0f1a',Q='background:#151b2e';
- if(INGAME&&S.mi==4)h+='<button class="btn" id="mstat" style="'+Q+'">Termina e vedi le statistiche</button>';if(INGAME)h+='<button class="btn" id="mcont" style="'+P+'">Torna al gioco</button><button class="btn" id="mnew" style="'+Q+'">Ricomincia la missione '+(S.mi||1)+'</button>';
+ if(INGAME&&S.mi==99)h+='<button class="btn" id="mstat" style="'+Q+'">Termina e vedi le statistiche</button>';if(INGAME)h+='<button class="btn" id="mcont" style="'+P+'">Torna al gioco</button><button class="btn" id="mnew" style="'+Q+'">Ricomincia la missione '+(S.mi||1)+'</button>';
  else if(sv)h+='<button class="btn" id="mgo" style="'+P+'">Continua · Missione '+(sv.mi||1)+'</button>';
  h+='<p style="color:#8d97b5;margin:10px 0 4px">'+(INGAME?"Cambia missione (la partita attuale viene sostituita)":"Missioni")+'</p>';
- if(pg.u>=2)h+='<button class="btn" data-m="4" style="'+Q+'">Modalità libera · senza missioni</button>';
- for(var i=1;i<=3;i++){var ok=i<=pg.u;h+='<button class="btn" data-m="'+i+'" style="'+Q+(ok?"":";opacity:.45")+'">'+(ok?"":"🔒 ")+'Missione '+i+' · '+MIS[i].n+(pg.s[i]?' '+"★".repeat(pg.s[i]):"")+'</button>'}
+ if(pg.u>=2)h+='<button class="btn" data-m="99" style="'+Q+'">Modalità libera · senza missioni</button>';
+ for(var i=1;i<=5;i++){var ok=i<=pg.u;h+='<button class="btn" data-m="'+i+'" style="'+Q+(ok?"":";opacity:.45")+'">'+(ok?"":"🔒 ")+'Missione '+i+' · '+MIS[i].n+(pg.s[i]?' '+"★".repeat(pg.s[i]):"")+'</button>'}
  h+='<button class="btn" id="mback" style="'+Q+'">Esci verso Sal8</button><p style="font-size:11px;color:#555e7a">'+BASEV+'</p>';
  $("#mbox").innerHTML=h;$("#modal").style.display="flex";
 }
@@ -919,8 +940,8 @@ document.addEventListener("click",function(e){
  if(id=="mgo"){S=load();INGAME=true;initGame();$("#modal").style.display="none"}
  function startM(m){try{localStorage.removeItem("basezero_m1b")}catch(x){}S=newState(m);INGAME=true;initGame();$("#modal").style.display="none"}
  if(id=="mnew")startM(S?S.mi||1:1);
- if(id=="mnext")startM(Math.min(3,(S.mi||1)+1));
- var dm=e.target.closest&&e.target.closest("[data-m]");if(dm){var mm=+dm.dataset.m;if(mm==4||mm<=PROG().u)startM(mm);else toast("Completa prima la missione "+(mm-1))}
+ if(id=="mnext")startM(Math.min(5,(S.mi||1)+1));
+ var dm=e.target.closest&&e.target.closest("[data-m]");if(dm){var mm=+dm.dataset.m;if(mm==99||mm<=PROG().u)startM(mm);else toast("Completa prima la missione "+(mm-1))}
  if(id=="mcont"){$("#modal").style.display="none"}
  if(id=="mback"){location.href="../"}
  if(id=="mstat"){$("#mbox").innerHTML=statsHtml()+'<button class="btn" id="mcont" style="background:#e8ecf6;color:#0b0f1a">Continua a giocare</button><button class="btn" id="mnew" style="background:#151b2e">Nuova partita libera</button><button class="btn" id="mmenu2" style="background:#151b2e">Menu</button>'}
