@@ -9,13 +9,22 @@
 html,body{margin:0;height:100%;background:#0b0f1a;color:#e8ecf6;font-family:-apple-system,system-ui,"Segoe UI",sans-serif;overflow:hidden;overscroll-behavior:none;touch-action:none}
 #cv{position:fixed;left:0;width:100%;display:block;touch-action:none}
 #hud{position:fixed;left:0;right:0;top:0;background:#0b0f1a;padding:calc(env(safe-area-inset-top) + 4px) 8px 6px;z-index:5}
-#top{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+#top{display:flex;flex-direction:column;gap:3px}
+.hr{display:flex;gap:3px}
+.hr .chip{flex:1;display:flex;align-items:center;justify-content:center;gap:2px;padding:3px 2px;white-space:nowrap;overflow:hidden}
+.chip svg{width:13px;height:13px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chip b{display:inline;font-size:11.5px;font-weight:500;overflow:visible}
+.chip s{text-decoration:none;font-size:10px;color:#5fd38d}
+.chip s.bad{color:#ff8a7a}
+#flt{position:fixed;left:50%;transform:translateX(-50%);z-index:6;display:none;flex-direction:column;gap:4px;align-items:center;max-width:94vw}
+#flt div{white-space:nowrap;background:#2a1f18;border:1px solid #ff8a7a;color:#ffd9c9;border-radius:10px;padding:6px 11px;font-size:12px}
+#flt div.ev{background:#2a2614;border-color:#ffd166;color:#ffe9a8}
 .chip{background:#151b2e;border-radius:8px;padding:3px 6px;min-width:0}
 .chip b{display:block;font-size:13px;line-height:1.15;font-weight:600;white-space:nowrap;overflow:hidden}
-.chip i{overflow:hidden;display:block;font-style:normal;font-size:9.5px;line-height:1.1;color:#8d97b5;white-space:nowrap}
+.chip i{display:none}
 .bad{color:#ff8a7a}.good{color:#5fd38d}
 #bar2{display:flex;gap:4px;align-items:center;margin-top:5px}
-#goal{flex:1;background:#151b2e;border-radius:8px;padding:5px 8px;font-size:11.5px;line-height:1.25;min-width:0;max-height:none;overflow:visible}
+#goal{flex:1;background:#151b2e;border-radius:8px;padding:6px 8px;font-size:11px;line-height:1.2;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #sp{position:relative}
 #spp{position:fixed;right:8px;z-index:7;background:#0b0f1a;border:1px solid #2a3558;border-radius:12px;padding:6px;display:flex;flex-direction:column;gap:5px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
 #spp .btn{min-width:104px;text-align:left}
@@ -59,11 +68,11 @@ html,body{margin:0;height:100%;background:#0b0f1a;color:#e8ecf6;font-family:-app
 .tc.got{border:1.5px solid #5fd38d}.tc.lk{opacity:.5}
 .tc .btn{padding:7px 11px;white-space:nowrap}
 .tc .tb{background:#5fd38d;color:#0b0f1a}
-#toast{position:fixed;left:50%;transform:translateX(-50%);top:150px;z-index:9;background:#e8ecf8;color:#0b0f1a;background:#e8ecf6;color:#0b0f1a;border-radius:14px;padding:7px 14px;font-size:13px;display:none;white-space:normal;max-width:88%;text-align:center;line-height:1.3}
+#toast{position:fixed;left:50%;transform:translateX(-50%);top:46%;z-index:9;background:#e8ecf8;color:#0b0f1a;background:#e8ecf6;color:#0b0f1a;border-radius:14px;padding:7px 14px;font-size:13px;display:none;white-space:normal;max-width:88%;text-align:center;line-height:1.3}
 </style></head><body>
 <canvas id="cv"></canvas>
 <div id="hud"><div id="top"></div><div id="bar2"><div id="goal"></div><div id="sp"></div></div></div>
-<div id="res"></div><div id="info"></div><div id="eco"></div><div id="act"></div><div id="toast"></div>
+<div id="res"></div><div id="info"></div><div id="eco"></div><div id="act"></div><div id="toast"></div><div id="flt"></div>
 <div id="bot"><div id="tabs"></div><div id="items"></div></div>
 <div id="modal"><div class="box" id="mbox"></div></div>
 <script>
@@ -71,7 +80,7 @@ html,body{margin:0;height:100%;background:#0b0f1a;color:#e8ecf6;font-family:-app
 var $=function(s){return document.querySelector(s)};
 var HW=56,HH=28,MAP=26,DAY=8,LUNA=28;
 var IMG={},META={};
-var BASEV="29/12 · bz21";
+var BASEV="29/12 · bz22";
 /* ===== DATI ===== */
 var CATS=[["str","Strade"],["abi","Abitare"],["ris","Acqua e cibo"],["ene","Energia"],["ser","Servizi"],["eco","Economia"],["alt","Altro"]];
 var B={
@@ -235,9 +244,7 @@ function events(dd){var s=S,m=s.mi||1;if(m<2)return;
 function misGoal(){var m=MIS[S.mi],o=m.objs,i=0,d=0;o.forEach(function(x){if(x.c())d++});
  for(i=0;i<o.length;i++)if(!o[i].c())break;
  var l1='<b>'+(m.free?'Idea ':'Obiettivo ')+(d+1>o.length?o.length:d+1)+'/'+o.length+'</b>: '+(i<o.length?o[i].t+(o[i].p?" ("+o[i].p()+")":""):"completati!");
- var l2=S.ev?'<br><span style="color:#ffd166">⚠ '+EVN[S.ev.k]+' · ancora '+Math.max(1,Math.ceil(S.ev.end-S.t))+' g</span>':'<br><span style="color:#8d97b5">'+(m.free?'Modalità libera · idee senza fine':'Missione '+S.mi+' · '+m.n)+'</span>';
- var br=S.bl.filter(function(b){return b.brk}).length;if(br&&!S.ev)l2='<br><span style="color:#ff8a7a">🔧 '+br+(br>1?' edifici guasti':' edificio guasto')+'</span>';
- return l1+l2}
+ return l1}
 function holdTick(dd){var m=S.mi||1;if(m<2||S.done||!MIS[m].objs)return;S.hd=S.hd||{};MIS[m].objs.forEach(function(o){if(o.hf)S.hd[o.hk]=o.hf()?(S.hd[o.hk]||0)+dd:0})}
 function misList(){var o=MIS[S.mi].objs,h="<b>Missione "+S.mi+" · "+MIS[S.mi].n+"</b><br>";o.forEach(function(x){h+=(x.c()?"✔ ":"○ ")+x.t+(x.p&&!x.c()?" ("+x.p()+")":"")+"<br>"});return h}
 function PROG(){try{return JSON.parse(localStorage.getItem("basezero_prog"))||{u:1,s:{}}}catch(e){return{u:1,s:{}}}}
@@ -699,22 +706,28 @@ function drawScene(tm){
 var SEL=null,CAT="str";
 function fmt(n){return Math.floor(n+.0001)}
 var TIPS={};
+var IC={aria:'<path d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h8"/>',acqua:'<path d="M12 3c3 4 6 7 6 10a6 6 0 0 1-12 0c0-3 3-6 6-10z"/>',cibo:'<path d="M12 7c-2-2-6-1-6 3 0 4 3 9 6 9s6-5 6-9c0-4-4-5-6-3zM12 7c0-2 1-3 3-4"/>',ghi:'<path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/>',met:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/>',reg:'<path d="M3 19l6-11 4 6 3-4 5 9z"/>',lin:'<path d="M12 3l8 4v10l-8 4-8-4V7zM4 7l8 4 8-4M12 11v10"/>',ene:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',col:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5c3 0 5 2 5 5"/>',mor:'<circle cx="12" cy="12" r="9"/><path d="M8 14c2 2 6 2 8 0M9 10h.01M15 10h.01"/>',cre:'<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5c0-1 1-1.5 2.5-1.5s2.5.5 2.5 1.5-1 1.5-2.5 2-2.5 1-2.5 2 1 1.5 2.5 1.5 2.5-.5 2.5-1.5"/>',gio:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>'};
+var ICC={aria:"#7fd1ff",acqua:"#4aa3ff",cibo:"#7bd88f",ghi:"#b5e3ff",met:"#c9ced9",reg:"#d9a066",lin:"#ffd166",ene:"#ffd166",col:"#e8ecf6",mor:"#5fd38d",cre:"#ffd166",gio:"#ffb347"};
 function hud(){
- var R=S.res,mor=Math.round(S.mor),net=SIM.pw-SIM.dem,h="";
- function chip(k,l,v,cls,tip){TIPS[k]=tip;h+='<div class="chip" data-tip="'+k+'"><i>'+l+'</i><b class="'+(cls||"")+'">'+v+'</b></div>'}
- chip("aria","Aria",Math.round(S.air==null?100:S.air)+"%",S.air<60?"bad":"","Depurazione dell'aria "+Math.round(S.air==null?100:S.air)+"%. Sotto il "+AIRMIN+"% i coloni se ne vanno. Ogni estrattore di ghiaccio con lavoratori depura per circa 16 coloni (il Centro operativo per 6).");
- chip("acqua","Acqua",fmt(R.acqua),R.acqua<15?"bad":"","Acqua: "+fmt(R.acqua)+". Serve circa 1 al giorno per colono.");
- chip("cibo","Cibo",fmt(R.cibo),R.cibo<15?"bad":"","Cibo: "+fmt(R.cibo)+". Serve circa 1 al giorno per colono.");
- chip("ghi","Ghiaccio",fmt(R.ghiaccio),"","Ghiaccio: "+fmt(R.ghiaccio)+". Viene trasformato in acqua dagli impianti idrici.");
- chip("met","Metalli",fmt(R.met),"","Metalli: servono per costruire. La navetta dalla Terra porta 200 metalli ogni 10 giorni (con tempeste o freddo può ritardare, ogni tanto il carico si danneggia): prossimo arrivo tra "+Math.max(1,Math.ceil(S.drop))+" giorni.");
- if(S.unl.indexOf("spazioporto")>=0){chip("reg","Regolite",fmt(R.reg),"","Regolite: la scavano gli estrattori. Vale circa "+(S.px.reg*S.px.c).toFixed(2)+" metalli l'una alla Terra.");chip("lin","Lingotti",fmt(R.lin),"","Lingotti: li produce la fonderia. Valgono circa "+(S.px.lin*S.px.w).toFixed(1)+" metalli l'uno alla Terra.")}
-  chip("ene","Energia "+(net>=0?"+":"")+net.toFixed(0)+"/g",fmt(R.bat)+"/"+SIM.bcap,SIM.eSat<.9?"bad":"","Energia nelle batterie "+fmt(R.bat)+" su "+SIM.bcap+". Produzione "+SIM.pw.toFixed(0)+"/g, consumo "+SIM.dem.toFixed(0)+"/g ("+(isNight()?"notte":"giorno")+").");
- chip("col","Coloni",S.pops+"/"+(SIM.capH||0),"","Coloni "+S.pops+" su "+(SIM.capH||0)+" posti. Lavoratori assunti "+SIM.emp+" su "+SIM.jobs+" posti di lavoro.");
- chip("mor","Morale",mor+"%",mor<40?"bad":mor>=GOAL.mor?"good":"","Morale "+mor+"%. Aumenta con medico, svago e spiritualità vicino alle case, e con acqua, cibo e aria sufficienti.");
- chip("cre","Crediti",fmt(R.cred),"","Crediti: tasse dei lavoratori meno gli stipendi.");
- chip("gio","Giorno",1+Math.floor(S.t),"",(isNight()?"È notte lunare: i pannelli solari non producono.":"È giorno lunare.")+" Ciclo di 28 giorni: 17 di giorno e 11 di notte.");
- $("#top").innerHTML=h;
+ var R=S.res,mor=Math.round(S.mor),net=SIM.pw-SIM.dem,r1="",r2="";
+ function chip(k,l,v,cls,tip,fl,extra){TIPS[k]=tip;var c='<div class="chip" data-tip="'+k+'"'+(fl?' style="flex:'+fl+'"':'')+'><svg viewBox="0 0 24 24" style="color:'+ICC[k]+'">'+IC[k]+'</svg><b class="'+(cls||"")+'">'+v+'</b>'+(extra||"")+'</div>';return c}
+ r1+=chip("aria","Aria",Math.round(S.air==null?100:S.air)+"%",S.air<60?"bad":"","Aria: depurazione "+Math.round(S.air==null?100:S.air)+"%. Sotto il "+AIRMIN+"% i coloni se ne vanno. Ogni estrattore di ghiaccio con lavoratori depura per circa 16 coloni (il Centro operativo per 6).",1.4);
+ r1+=chip("acqua","Acqua",fmt(R.acqua),R.acqua<15?"bad":"","Acqua: "+fmt(R.acqua)+". Serve circa 1 al giorno per colono.");
+ r1+=chip("cibo","Cibo",fmt(R.cibo),R.cibo<15?"bad":"","Cibo: "+fmt(R.cibo)+". Serve circa 1 al giorno per colono.");
+ r1+=chip("ghi","Ghiaccio",fmt(R.ghiaccio),"","Ghiaccio: "+fmt(R.ghiaccio)+". Viene trasformato in acqua dagli impianti idrici.");
+ r1+=chip("met","Metalli",fmt(R.met),"","Metalli: servono per costruire. La navetta dalla Terra porta 200 metalli ogni 10 giorni (con tempeste o freddo può ritardare, ogni tanto il carico si danneggia): prossimo arrivo tra "+Math.max(1,Math.ceil(S.drop))+" giorni.",1.3);
+ if(S.unl.indexOf("spazioporto")>=0){r1+=chip("reg","Regolite",fmt(R.reg),"","Regolite: la scavano gli estrattori. Vale circa "+(S.px.reg*S.px.c).toFixed(2)+" metalli l'una alla Terra.");r1+=chip("lin","Lingotti",fmt(R.lin),"","Lingotti: li produce la fonderia. Valgono circa "+(S.px.lin*S.px.w).toFixed(1)+" metalli l'uno alla Terra.")}
+ r2+=chip("ene","Energia",fmt(R.bat)+"/"+SIM.bcap,SIM.eSat<.9?"bad":"","Energia nelle batterie "+fmt(R.bat)+" su "+SIM.bcap+". Produzione "+SIM.pw.toFixed(0)+"/g, consumo "+SIM.dem.toFixed(0)+"/g ("+(isNight()?"notte":"giorno")+"). Saldo "+(net>=0?"+":"")+net.toFixed(0)+" al giorno.",2.6,'<s class="'+(net<0?"bad":"")+'">'+(net>=0?"+":"")+net.toFixed(0)+'/g</s>');
+ r2+=chip("col","Coloni",S.pops+"/"+(SIM.capH||0),"","Coloni "+S.pops+" su "+(SIM.capH||0)+" posti. Lavoratori assunti "+SIM.emp+" su "+SIM.jobs+" posti di lavoro.",1.5);
+ r2+=chip("mor","Morale",mor+"%",mor<40?"bad":mor>=GOAL.mor?"good":"","Morale "+mor+"%. Aumenta con medico, svago e spiritualità vicino alle case, e con acqua, cibo e aria sufficienti.",1.3);
+ r2+=chip("cre","Crediti",fmt(R.cred),"","Crediti: tasse dei lavoratori meno gli stipendi.",1.2);
+ r2+=chip("gio","Giorno",1+Math.floor(S.t),"",(isNight()?"È notte lunare: i pannelli solari non producono.":"È giorno lunare.")+" Ciclo di 28 giorni: 17 di giorno e 11 di notte.",.9);
+ $("#top").innerHTML='<div class="hr">'+r1+'</div><div class="hr">'+r2+'</div>';
  $("#goal").innerHTML=goalText();
+ var fh="",br=S.bl.filter(function(b){return b.brk}).length;
+ if(S.ev)fh+='<div class="ev">⚠ '+EVN[S.ev.k]+' · ancora '+Math.max(1,Math.ceil(S.ev.end-S.t))+' g</div>';
+ if(br)fh+='<div data-flt="1">🔧 '+(br>1?br+' edifici guasti':'1 edificio guasto')+': toccami per ripararlo</div>';
+ var fe=$("#flt");if(fe.dataset.h!==fh){fe.dataset.h=fh;fe.innerHTML=fh}fe.style.display=fh?"flex":"none";fe.style.top=($("#hud").offsetHeight+8)+"px";
 }
 function buildTabs(){
  var h="";CATS.forEach(function(c){h+='<button class="btn'+(CAT==c[0]?" on":"")+'" data-cat="'+c[0]+'">'+c[1]+'</button>'});
@@ -823,6 +836,7 @@ document.addEventListener("click",function(e){
   ub2._bl=null;FR++;popup(ub2,"Liv "+ub2.lv,"#ffd166");buildItems();save();infoOpen(ub2);return}
  if(t.dataset&&t.dataset.sp){S.sp=+t.dataset.sp;spBtns();return}
  var ch=t.closest&&t.closest(".chip");if(ch){toast(TIPS[ch.dataset.tip]||"");return}
+ if(t.closest&&t.closest("[data-flt]")){var fb=S.bl.filter(function(b){return b.brk})[0];if(fb){var fp=iso(fb.x+B[fb.id].sz/2,fb.y+B[fb.id].sz/2);cam.x=fp[0];cam.y=fp[1];FR++;infoOpen(fb)}return}
  if(t.dataset&&t.dataset.undo&&LAST){if(LAST.t=="b"){var ub=S.bl.filter(function(b){return b.u==LAST.u})[0];if(ub){S.bl.forEach(function(h){if(h.asg&&h.asg[ub.u]){h.emp-=h.asg[ub.u];delete h.asg[ub.u]}});S.res.met+=LAST.m;S.bl=S.bl.filter(function(x){return x!==ub});rebuildOcc();FR++}}else{var n3=0;(LAST.rr||[]).forEach(function(k){if(S.rd[k]){delete S.rd[k];n3+=B.strada.m}});(LAST.cc||[]).forEach(function(k){if(S.cb[k]){delete S.cb[k];n3+=1}});S.res.met+=n3;FR++}LAST=null;spBtns();toast("Annullato");save();return}
  if(t.dataset&&t.dataset.eco){if((S.mi||1)>1){showEco(misList());return}var st=STEPS[S.step];if(st)showEco(st.t);return}
  if(t.dataset&&t.dataset.mn){if(INGAME)save();menu();return}
