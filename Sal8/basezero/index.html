@@ -68,7 +68,7 @@ html,body{margin:0;height:100%;background:#0b0f1a;color:#e8ecf6;font-family:-app
 .tc.got{border:1.5px solid #5fd38d}.tc.lk{opacity:.5}
 .tc .btn{padding:7px 11px;white-space:nowrap}
 .tc .tb{background:#5fd38d;color:#0b0f1a}
-#toast{position:fixed;left:50%;transform:translateX(-50%);top:46%;z-index:9;background:#e8ecf8;color:#0b0f1a;background:#e8ecf6;color:#0b0f1a;border-radius:14px;padding:7px 14px;font-size:13px;display:none;white-space:normal;max-width:88%;text-align:center;line-height:1.3}
+#toast{position:fixed;left:50%;transform:translateX(-50%);top:90px;z-index:9;background:#e8ecf8;color:#0b0f1a;background:#e8ecf6;color:#0b0f1a;border-radius:14px;padding:7px 14px;font-size:13px;display:none;white-space:normal;max-width:88%;text-align:center;line-height:1.3}
 </style></head><body>
 <canvas id="cv"></canvas>
 <div id="hud"><div id="top"></div><div id="bar2"><div id="goal"></div><div id="sp"></div></div></div>
@@ -80,7 +80,7 @@ html,body{margin:0;height:100%;background:#0b0f1a;color:#e8ecf6;font-family:-app
 var $=function(s){return document.querySelector(s)};
 var HW=56,HH=28,MAP=26,DAY=8,LUNA=28;
 var IMG={},META={};
-var BASEV="29/12 · bz24";
+var BASEV="29/12 · bz25";
 /* ===== DATI ===== */
 var CATS=[["str","Strade"],["abi","Abitare"],["ris","Acqua e cibo"],["ene","Energia"],["ser","Servizi"],["eco","Economia"],["alt","Altro"]];
 var B={
@@ -756,7 +756,7 @@ function layout(){
 function showEco(t){var e=$("#eco");e.innerHTML="<b>ECO · assistente</b>"+t+'<br><button class="btn" id="ecok">Ok</button>';e.style.display="block";layout()}
 document.addEventListener("click",function(e){if(e.target.id=="ecok"){$("#eco").style.display="none"}});
 var tt=0;
-function toast(t){var e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(tt);tt=setTimeout(function(){e.style.display="none"},3200)}
+function toast(t){var e=$("#toast"),fl=$("#flt"),y=$("#hud").offsetHeight+8;if(fl&&fl.style.display!="none")y=Math.max(y,fl.getBoundingClientRect().bottom+6);e.style.top=y+"px";e.textContent=t;e.style.display="block";clearTimeout(tt);tt=setTimeout(function(){e.style.display="none"},3200)}
 function setTool(id){
  SEL=null;infoClose();
  if(TOOL==id){TOOL=null}else{if(S.unl.indexOf(id)<0){toast("Ancora bloccato. Segui i consigli di Eco.");return}TOOL=id}
