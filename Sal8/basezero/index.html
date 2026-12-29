@@ -80,7 +80,7 @@ html,body{margin:0;height:100%;background:#0b0f1a;color:#e8ecf6;font-family:-app
 var $=function(s){return document.querySelector(s)};
 var HW=56,HH=28,MAP=26,DAY=8,LUNA=28;
 var IMG={},META={};
-var BASEV="29/12 · bz22";
+var BASEV="29/12 · bz23";
 /* ===== DATI ===== */
 var CATS=[["str","Strade"],["abi","Abitare"],["ris","Acqua e cibo"],["ene","Energia"],["ser","Servizi"],["eco","Economia"],["alt","Altro"]];
 var B={
@@ -198,7 +198,7 @@ var MIS=[null,
    HOLD("s",function(){return S.res.acqua>=200&&S.res.cibo>=200},6,"Acqua e cibo almeno 200 per 6 giorni di fila"),
    {t:"Resisti fino al giorno 200",c:function(){return Math.floor(S.t)+1>=200},p:function(){return Math.min(200,Math.floor(S.t)+1)+"/200"}}]},
  {n:"Pianura dei Frammenti",seed:51,drop:200,met:3000,star:380,
-  intro:"Direttore, la Pianura dei Frammenti è il campo di una vecchia pioggia di asteroidi: qui arrivano i meteoriti, che colpiscono più edifici alla volta. Tempeste e guasti continuano. Da qui le navette portano molti meno metalli: costruisci Estrattore di regolite, Fonderia e Spazioporto (scheda Economia) e vendi alla Terra col tasto Terra, nel pannello ⚙. Tocca il ? per gli obiettivi.",
+  intro:"Direttore, la Pianura dei Frammenti è il campo di una vecchia pioggia di asteroidi: qui arrivano i meteoriti, che colpiscono più edifici alla volta. Tempeste e guasti continuano. Qui conviene non dipendere solo dalla navetta: costruisci Estrattore di regolite, Fonderia e Spazioporto (scheda Economia) e vendi alla Terra col tasto Terra, nel pannello ⚙. Tocca il ? per gli obiettivi.",
   objs:[{t:"Raggiungi 100 coloni",c:function(){return S.pops>=100}},
    HOLD("m",function(){return S.mor>=70},8,"Morale almeno 70% per 8 giorni di fila"),
    {t:"Avere 5 strutture di livello 3",c:function(){return nLv(3)>=5}},
