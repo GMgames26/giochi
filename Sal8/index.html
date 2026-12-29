@@ -1158,7 +1158,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="29/12 · 12:40";
+var APPV="29/12 · 13:30";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -12909,7 +12909,7 @@ var LP=mkRoom({k:"lp",g:"l",pfx:"lup-",pm:20,min:5,icon:"ti-moon-stars",title:"L
     '<div class="row"><p class="lbl">Massoni</p><p class="hint">Due abitanti che si conoscono tra loro: dall’8° giocatore in su</p>'+R.seg("mason",[true,false],function(v){return v?"Sì":"No"})+'</div>'+
     '<div class="row"><p class="lbl">Narratore automatico</p><p class="hint">Sì: lo fa il gioco e giocano tutti. No: uno di voi fa il narratore (non gioca) e guida la partita dal suo telefono; gli altri telefoni mostrano solo il ruolo.</p>'+R.seg("auto",[true,false],function(v){return v?"Sì":"No"})+'</div>'+
     (R.cfg.auto?'<div class="row"><p class="lbl">Notte</p><p class="hint">Narrata: il telefono dell’host legge a voce i turni, gli altri telefoni restano neri e chi ha un potere guarda lo schermo dell’host. Rapida: nessuna voce, ognuno sceglie in segreto sul proprio telefono.</p>'+R.seg("narr",[true,false],function(v){return v?"Narrata":"Rapida"})+'</div>'+
-    (R.cfg.narr?'<div class="row"><p class="lbl">Secondi per ruolo</p>'+R.seg("nsec",[10,15,20],function(v){return v+" s"})+'</div>'+lpVoiceRow():'')+
+    (R.cfg.narr?lpVoiceRow():'')+
     '<div class="row"><p class="lbl">Ruolo degli eliminati</p><p class="hint">Rivelarlo o tenerlo segreto fino alla fine</p>'+R.seg("reveal",[true,false],function(v){return v?"Rivelato":"Segreto"})+'</div>':'<p class="hint">Il narratore si sceglie nella stanza, prima di avviare.</p>')},
   rules:['Da 5 a 15 giocatori. Ognuno riceve in segreto un ruolo: Lupo, Veggente, Guardia, Massone o Villico. I lupi sono pochi e si conoscono; tutti gli altri sono il villaggio.','Il villaggio vince se elimina tutti i lupi. I lupi vincono quando sono tanti quanti gli altri giocatori vivi.','Veggente: ogni notte scopre se una persona è un lupo. Guardia: ogni notte protegge una persona dai lupi (anche se stessa, ma non la stessa due notti di fila). Massoni: due villici che si conoscono e possono fidarsi l’uno dell’altro.','NARRATORE AUTOMATICO: il gioco guida la notte (voce o rapida) e si vota sui telefoni.','NARRATORE UMANO: uno del gruppo, scelto dall’host, non gioca e guida tutto dal suo telefono: notte, risultati, discussione (2 minuti, +1 una sola volta) e voti. Gli altri telefoni servono solo per vedere il proprio ruolo.','VOTO CON NARRATORE: ognuno dice a voce chi vuole eliminare e il narratore conta. I due più votati vanno al ballottaggio: 30 secondi a testa per difendersi. Nel secondo voto votano tutti tranne i due e viene eliminato chi ha più voti; in parità si tira la moneta. Solo il narratore vede il ruolo dell’eliminato.','ALBA: si scopre chi è stato sbranato. Se la Guardia aveva protetto quella persona non muore nessuno.'],
   start:function(R){lpStart(R)},
@@ -12965,7 +12965,7 @@ var LPN=["lupo","veggente","guardia"];
 var LPSAY=["Lupi, aprite gli occhi. Scegliete chi sbranare.","Lupi, chiudete gli occhi. Veggente, aprite gli occhi. Scegliete chi spiare.","Veggente, chiudete gli occhi. Guardia, aprite gli occhi. Scegliete chi proteggere."];
 function lpSayText(st){return st<0?"È notte, tutti vanno a dormire.":(st>2?"Guardia, chiudete gli occhi. È mattina: tutti aprite gli occhi.":LPSAY[st])}
 var LPAU=null;
-var LPCL=["n1","n2","n3","n4","n5","n6","n7","n8","n9"],LPB={},LPLD=0,LPSRC=null,LPQ=0,LPNA=null;
+var LPCL=["n1","n2","n3","n4","n5","n6","n7","n8","n9","n10"],LPB={},LPLD=0,LPSRC=null,LPQ=0,LPNA=null;
 function lpLoadAll(){if(LPLD||!LPAU)return;LPLD=1;LPCL.forEach(function(k){try{fetch("lupi/"+k+".mp3").then(function(r){return r.arrayBuffer()}).then(function(ab){return new Promise(function(ok,ko){var p=LPAU.decodeAudioData(ab,ok,ko);if(p&&p.then)p.then(ok,ko)})}).then(function(b){LPB[k]=b}).catch(function(){})}catch(e){}})}
 function lpClips(st,rn,ms){return st<0?(rn===1&&ms?["n1","n8"]:["n1"]):st===0?["n2"]:st===1?["n3","n4"]:st===2?["n5","n6"]:["n7"]}
 function lpQDur(l){var t=0;l.forEach(function(k){t+=(LPB[k]?LPB[k].duration:5)+.5});return Math.round(t*1000)}
@@ -12996,7 +12996,6 @@ function lpWin(R){
   return false;
 }
 function lpResolveNight(R){
-  if(R.S&&R.S.mode==="narr")lpPlayQ(["n9"]);
   var S=R.S,H=R.H,al=lpAlive(S),wolfT=[],gT="",seerId="",guardId="";
   al.forEach(function(p){
     var r=H.roles[p.id],t=H.night[p.id];if(!t||!S.alive[t])return;
@@ -13007,7 +13006,7 @@ function lpResolveNight(R){
   var wc={},wm=0,T="",dead=[];wolfT.forEach(function(t){wc[t]=(wc[t]||0)+1;wm=Math.max(wm,wc[t])});
   var wtop=Object.keys(wc).filter(function(t){return wc[t]===wm});T=wtop.length?wtop[Math.floor(Math.random()*wtop.length)]:"";
   if(T&&T!==gT){lpKill(R,T,"notte");dead.push(T)}
-  S.dawn={dead:dead,saved:!!(T&&T===gT)};
+  S.dawn={dead:dead,saved:!!(T&&T===gT)};if(S.mode==="narr")lpPlayQ([dead.length?"n9":"n10"]);
   var hk=dead.filter(function(id){return H.roles[id]==="cacciatore"})[0];
   if(lpWin(R))return;
   if(hk&&S.cfg.hunter){S.phase="hunter";S.hunter=hk;S.after="day";H.botAt=Date.now()+2000;R.bump();return}
@@ -13045,6 +13044,9 @@ function lpAct(R,a,host){
   if(a.type==="plus"&&host&&S.phase==="day"&&!S.ext){S.endsAt+=60000;S.ext=1;R.bump();return}
   if(a.type==="ready"&&S.phase==="role"&&!S.ready[a.id]){S.ready[a.id]=1;if(S.players.every(function(p){return S.ready[p.id]}))lpNight(R);else R.bump()}
   else if(a.type==="skip"&&host&&S.phase==="role"){lpNight(R)}
+  else if(a.type==="ncf"&&S.phase==="night"&&S.mode==="narr"&&a.rn===S.rn&&S.alive[a.id]&&S.qok&&!S.closing){
+    var rc=S.step<0?(S.rn===1&&S.masons?"massone":""):(S.step<3?LPN[S.step]:"");
+    if(rc&&H.roles[a.id]===rc&&(S.step<0||S.acted[a.id])){S.cf[a.id]=1;R.bump()}}
   else if(a.type==="night"&&S.phase==="night"&&a.rn===S.rn&&S.alive[a.id]&&S.alive[a.t]){
     if(S.mode==="narr"){
       var rl=S.step>=0&&S.step<3?LPN[S.step]:"";if(!rl||H.roles[a.id]!==rl||rl==="medium")return;
@@ -13073,7 +13075,13 @@ function tickLP(){
   var now=Date.now(),H=R.H;
   if(R.pt&&now-R.pt>2000){R.pt=now;lpPriv(R)}else if(!R.pt)R.pt=now;
   if(S.phase==="night"&&S.mode==="narr"){
-    if(H.said!==S.step){H.said=S.step;lpPlayQ(lpClips(S.step,S.rn,S.masons))}
+    if(H.said!==S.step){H.said=S.step;var cl0=lpClips(S.step,S.rn,S.masons);lpPlayQ(cl0);
+      S.cf={};S.closing=0;S.qok=0;S.qEnd=now+lpQDur(cl0);
+      var rl0=S.step<0?(S.rn===1&&S.masons?"massone":""):(S.step<3?LPN[S.step]:""),al0=lpAlive(S);
+      var hs0=rl0?al0.filter(function(p){return H.roles[p.id]===rl0}):[];
+      H.need=hs0.filter(function(p){return !p.bot}).length;
+      H.idle=H.need?0:(S.step===3||S.step<0?800:(hs0.length?4000+Math.random()*3000:6000+Math.random()*4000));
+      H.botAt=S.qEnd+1500+Math.random()*3000;R.bump()}
     if(S.step>=0&&S.step<3&&now>=H.botAt){
       var rl=LPN[S.step],al3=lpAlive(S),b3=al3.filter(function(p){return p.bot&&H.roles[p.id]===rl&&!S.acted[p.id]})[0];
       if(b3&&rl!=="medium"){
@@ -13082,10 +13090,18 @@ function tickLP(){
         R.reduce({type:"night",id:b3.id,t:tg3,rn:S.rn});
       }
     }
-    if(now>=S.stepEnd){
-      lpBeep();S.step++;
-      if(S.step>3){lpResolveNight(R);return}
-      S.stepEnd=now+(S.step>2?1500:S.cfg.nsec*1000)+lpQDur(lpClips(S.step,S.rn,S.masons));H.botAt=now+lpQDur(lpClips(S.step,S.rn,S.masons))+1500+Math.random()*3000;R.bump();
+    if(now>=S.qEnd){
+      if(!S.qok){S.qok=1;R.bump()}
+      if(!S.closing){
+        var dn=true;
+        if(H.need){var rl1=S.step<0?"massone":LPN[S.step];dn=lpAlive(S).filter(function(p){return !p.bot&&H.roles[p.id]===rl1}).every(function(p){return S.cf[p.id]})}
+        else dn=now>=S.qEnd+H.idle;
+        if(dn){S.closing=H.need?now+5000:-1;if(H.need)R.bump()}
+      }
+      if(S.closing&&(S.closing<0||now>=S.closing)){
+        lpBeep();S.step++;S.closing=0;
+        if(S.step>3){lpResolveNight(R);return}
+      }
     }
     return;
   }
@@ -13158,16 +13174,18 @@ function lpView(R,host){
     (host?'<button class="btn o sm" data-a="lp_skip">Vai avanti senza aspettare</button>':'');
   }
   if(S.phase==="night"&&S.mode==="narr"){
-    var st=S.step,cur=(st>=0&&st<3)?LPN[st]:"",P=mine;
+    var st=S.step,cur=(st>=0&&st<3)?LPN[st]:((st<0&&S.rn===1&&S.masons)?"massone":""),P=mine;
+    if(alive&&cur&&role===cur&&P&&(S.cf&&S.cf[ME.id]||S.closing>0))return '<div class="lpdark"><div class="lpmoon">😴</div><p>Chiudi gli occhi</p></div>';
     if(alive&&cur&&role===cur&&P){
-      var tl={lupo:"Lupi: scegliete chi sbranare",veggente:"Veggente: scegli chi spiare",guardia:"Guardia: scegli chi proteggere",medium:"Medium"}[cur],bd='<div class="lpbar"><b>'+tl+'</b><span id="lpt">'+Math.max(0,Math.ceil((S.stepEnd+skew-Date.now())/1000))+' s</span></div>';
+      var tl={lupo:"Lupi: scegliete chi sbranare",veggente:"Veggente: scegli chi spiare",guardia:"Guardia: scegli chi proteggere",massone:"Massoni: riconoscetevi"}[cur],bd='<div class="lpbar"><b>'+tl+'</b></div>',cfb=S.qok?'<div class="grow"></div><button class="btn"'+((cur==="massone"||S.acted[ME.id])?'':' disabled')+' data-a="lp_cf">Ho finito, chiudo gli occhi</button>':'<div class="grow"></div><p class="hint mid">Ascolta la voce…</p>';
+      if(cur==="massone")return R.hdr("Notte "+S.rn)+bd+'<div class="lpme"><div class="lpr">🤝</div><p>'+(P.mm&&P.mm.length?'L’altro massone: <b>'+P.mm.map(esc).join(", ")+'</b>':'Sei l’unico massone.')+'</p></div>'+cfb;
       if(cur==="medium")return R.hdr("Notte "+S.rn)+bd+'<div class="lpme"><div class="lpr">👻</div><p>'+(P.med?'L’ultimo eliminato dal voto, <b>'+esc(P.med.n)+'</b>, '+(P.med.w?'era un lupo.':'non era un lupo.'):'Nessuno è stato ancora eliminato dal voto.')+'</p></div>';
       var sn=cur==="veggente"&&P.seen&&P.seen.length&&P.seen[P.seen.length-1].rn===S.rn?P.seen[P.seen.length-1]:null;
       var list=lpAlive(S).map(function(p){
         var dis=!!sn||(cur==="guardia"&&P.lg===p.id),bad=(cur==="lupo"&&P.wp&&P.wp[p.id])?P.wp[p.id].map(esc).join(", "):"";
         return '<button class="pl pbb'+(U.lpt===p.id?' sel':'')+'" data-a="lp_t" data-v="'+p.id+'"'+(dis?' disabled':'')+'><span>'+esc(p.name)+(p.id===ME.id?' (tu)':'')+'</span><span>'+(bad?'<small>🐺 '+bad+'</small>':'')+'</span></button>'}).join("");
       return R.hdr("Notte "+S.rn)+bd+(sn?'<div class="idban me" style="margin:6px 0"><b>'+esc(sn.n)+'</b> '+(sn.w?'è un lupo!':'non è un lupo.')+'</div>':'')+
-        (cur==="lupo"?'<p class="sub" style="margin:0">Mettetevi d’accordo a gesti o sottovoce. Vince la scelta più votata.</p>':'')+list;
+        (cur==="lupo"?'<p class="sub" style="margin:0">Mettetevi d’accordo a gesti o sottovoce. Vince la scelta più votata.</p>':'')+list+cfb;
     }
     return '<div class="lpdark"><div class="lpmoon">🌙</div><p>Tieni gli occhi chiusi</p>'+(host?'<p class="lpsay">🎙️ '+esc(lpSayText(st))+'</p><button class="btn o sm" data-a="lp_play" style="margin:6px auto 0">🔊 Ripeti la voce</button>':'')+'</div>';
   }
@@ -13223,6 +13241,7 @@ LP.click=function(a,b){
   switch(a){
     case "lp_me":U.lpr=!U.lpr;render();return true;
     case "lp_play":lpPlayNight();return true;
+    case "lp_cf":LP.send("ncf",{rn:S&&S.rn});return true;
     case "lp_ready":LP.send("ready");return true;
     case "lp_skip":LP.send("skip");return true;
     case "lp_t":
