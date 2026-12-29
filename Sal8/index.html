@@ -1158,7 +1158,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="29/12 · 11:55";
+var APPV="29/12 · 12:40";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -12954,7 +12954,7 @@ function lpStart(R){
   S.phase="role";U.lpr=false;U.lpt="";R.bump();
 }
 function lpNight(R){
-  var S=R.S,H=R.H;S.rn++;S.phase="night";H.night={};S.acted={};S.nAt=Date.now();S.mode=S.cfg.narr?"narr":"fast";S.step=-1;S.stepEnd=Date.now()+7000;H.said=-9;H.botAt=Date.now()+2000;S.vres=null;S.hmsg="";U.lpt="";U.lpr=false;
+  var S=R.S,H=R.H;S.rn++;S.phase="night";H.night={};S.acted={};S.nAt=Date.now();S.mode=S.cfg.narr?"narr":"fast";S.step=-1;S.stepEnd=Date.now()+(S.rn===1&&S.masons?16000:7000);H.said=-9;H.botAt=Date.now()+2000;S.vres=null;S.hmsg="";U.lpt="";U.lpr=false;
   H.botAt=Date.now()+1500;R.bump();
 }
 function lpKill(R,id,how){
@@ -12965,13 +12965,19 @@ var LPN=["lupo","veggente","guardia"];
 var LPSAY=["Lupi, aprite gli occhi. Scegliete chi sbranare.","Lupi, chiudete gli occhi. Veggente, aprite gli occhi. Scegliete chi spiare.","Veggente, chiudete gli occhi. Guardia, aprite gli occhi. Scegliete chi proteggere."];
 function lpSayText(st){return st<0?"È notte, tutti vanno a dormire.":(st>2?"Guardia, chiudete gli occhi. È mattina: tutti aprite gli occhi.":LPSAY[st])}
 var LPAU=null;
-var LPNA=null,LPBUF=null,LPLD=0,LPSRC=null;
-function lpLoadNight(){if(LPBUF||LPLD||!LPAU)return;LPLD=1;try{fetch("lupi/notte.mp3").then(function(r){return r.arrayBuffer()}).then(function(ab){return new Promise(function(ok,ko){var p=LPAU.decodeAudioData(ab,ok,ko);if(p&&p.then)p.then(ok,ko)})}).then(function(b){LPBUF=b}).catch(function(){LPLD=0})}catch(e){LPLD=0}}
-function lpPlayNight(fb){
- try{if(LPAU&&LPAU.state==="suspended")LPAU.resume();if(LPSRC){try{LPSRC.stop()}catch(e){}LPSRC=null}
-  if(LPAU&&LPBUF){var g=LPAU.createGain();g.gain.value=1;var so=LPAU.createBufferSource();so.buffer=LPBUF;so.connect(g);g.connect(LPAU.destination);so.start(0);LPSRC=so;return}}catch(e){}
- try{if(!LPNA)LPNA=new Audio("lupi/notte.mp3");LPNA.currentTime=0;var p=LPNA.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
-function lpUnlock(){try{if(!LPAU){var C=window.AudioContext||window.webkitAudioContext;if(C)LPAU=new C()}if(LPAU&&LPAU.state==="suspended")LPAU.resume();lpLoadNight()}catch(e){}}
+var LPCL=["n1","n2","n3","n4","n5","n6","n7","n8","n9"],LPB={},LPLD=0,LPSRC=null,LPQ=0,LPNA=null;
+function lpLoadAll(){if(LPLD||!LPAU)return;LPLD=1;LPCL.forEach(function(k){try{fetch("lupi/"+k+".mp3").then(function(r){return r.arrayBuffer()}).then(function(ab){return new Promise(function(ok,ko){var p=LPAU.decodeAudioData(ab,ok,ko);if(p&&p.then)p.then(ok,ko)})}).then(function(b){LPB[k]=b}).catch(function(){})}catch(e){}})}
+function lpClips(st,rn,ms){return st<0?(rn===1&&ms?["n1","n8"]:["n1"]):st===0?["n2"]:st===1?["n3","n4"]:st===2?["n5","n6"]:["n7"]}
+function lpQDur(l){var t=0;l.forEach(function(k){t+=(LPB[k]?LPB[k].duration:5)+.5});return Math.round(t*1000)}
+function lpStop(){LPQ++;if(LPSRC){try{LPSRC.stop()}catch(e){}LPSRC=null}if(LPNA){try{LPNA.pause()}catch(e){}}}
+function lpPlayQ(list){lpStop();var id=LPQ,i=0;
+ function next(){if(id!==LPQ||i>=list.length)return;var k=list[i++];
+  try{if(LPAU&&LPAU.state==="suspended")LPAU.resume();
+   if(LPAU&&LPB[k]){var so=LPAU.createBufferSource();so.buffer=LPB[k];so.connect(LPAU.destination);so.onended=function(){if(id===LPQ)setTimeout(next,500)};so.start(0);LPSRC=so;return}}catch(e){}
+  try{if(!LPNA)LPNA=new Audio();LPNA.src="lupi/"+k+".mp3";LPNA.onended=function(){if(id===LPQ)setTimeout(next,500)};var p=LPNA.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
+ next()}
+function lpPlayNight(){lpPlayQ(["n1"])}
+function lpUnlock(){try{if(!LPAU){var C=window.AudioContext||window.webkitAudioContext;if(C)LPAU=new C()}if(LPAU&&LPAU.state==="suspended")LPAU.resume();lpLoadAll()}catch(e){}}
 function lpBeep(){try{if(!LPAU)return;var o=LPAU.createOscillator(),g=LPAU.createGain(),t=LPAU.currentTime;o.frequency.value=880;o.connect(g);g.connect(LPAU.destination);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.4,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+.6);o.start(t);o.stop(t+.65)}catch(e){}}
 function lpIt(x){var l=String(x.lang||"").replace("_","-"),n=String(x.name||"")+" "+String(x.voiceURI||"");return /^it/i.test(l)||/ital/i.test(n)||/\b(alice|federica|luca|paola|elsa|isabella|diego|bianca|cosimo|francesca|silvia|giorgio|emma)\b/i.test(n)&&!/^(en|fr|de|es|pt|ru|ja|zh|ko|nl|sv|da|nb|fi|pl|tr|ar|he|hi|th|cs|el|hu|ro|sk|uk|id|ms|ca|hr|vi)/i.test(l)}
 var LPVC=[];
@@ -12982,7 +12988,7 @@ function lpPick(){var al=lpAll(),l=al.filter(lpIt);var sv=ls("lp_voice");var f=s
 function lpSay(t){}
 function lpVoiceTools(n){return '<p class="hint" style="margin-top:6px">Voci italiane trovate: <b>'+n+'</b> (il telefono ne ha esposte '+lpAll().length+' in tutto). Se hai appena scaricato una voce e non c’è, tocca “Ricarica elenco”; se non basta, chiudi del tutto Safari (scorrilo via dalle app aperte) e riaprilo: il telefono aggiorna l’elenco solo al riavvio. Se la voce scaricata non compare nemmeno così, il telefono non la mette a disposizione delle pagine web.</p><div style="display:flex;gap:8px;margin-top:6px"><button class="btn o sm" data-a="lp_vref" style="margin:0">Ricarica elenco</button></div><details style="margin-top:8px"><summary class="hint">Diagnostica: tutte le voci del telefono</summary><p class="hint" style="font-size:11px;line-height:1.35;word-break:break-word">'+lpAll().map(function(v){return esc(v.name)+" · "+esc(v.lang)}).join("<br>")+'</p></details>'}
 function lpVoiceRow(){return '<div class="row"><p class="lbl">Voce del narratore</p><p class="hint">All’inizio di ogni notte il telefono dell’host riproduce la frase registrata “È notte, tutti vanno a dormire.”. Le altre indicazioni sono solo scritte sullo schermo.</p><button class="btn o" data-a="lp_vtest" style="margin:0">Prova la voce</button></div>'}
-document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-a="lp_vtest"]');if(b){var sl=document.getElementById("lpvoice");if(sl)ls("lp_voice",sl.value);lpUnlock();lpPlayNight("Calata la notte, il villaggio si addormenta. I lupi, nell'ombra, aprono gli occhi.")}});
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-a="lp_vtest"]');if(b){var sl=document.getElementById("lpvoice");if(sl)ls("lp_voice",sl.value);lpUnlock();lpPlayNight()}});
 function lpWin(R){
   var S=R.S,H=R.H,al=lpAlive(S),wl=al.filter(function(p){return H.roles[p.id]==="lupo"}).length,ot=al.length-wl;
   var w="";if(wl===0)w="villaggio";else if(wl>=ot)w="lupi";
@@ -12990,6 +12996,7 @@ function lpWin(R){
   return false;
 }
 function lpResolveNight(R){
+  if(R.S&&R.S.mode==="narr")lpPlayQ(["n9"]);
   var S=R.S,H=R.H,al=lpAlive(S),wolfT=[],gT="",seerId="",guardId="";
   al.forEach(function(p){
     var r=H.roles[p.id],t=H.night[p.id];if(!t||!S.alive[t])return;
@@ -13066,7 +13073,7 @@ function tickLP(){
   var now=Date.now(),H=R.H;
   if(R.pt&&now-R.pt>2000){R.pt=now;lpPriv(R)}else if(!R.pt)R.pt=now;
   if(S.phase==="night"&&S.mode==="narr"){
-    if(H.said!==S.step){H.said=S.step;if(S.step<0)lpPlayNight(lpSayText(S.step));else lpSay(lpSayText(S.step))}
+    if(H.said!==S.step){H.said=S.step;lpPlayQ(lpClips(S.step,S.rn,S.masons))}
     if(S.step>=0&&S.step<3&&now>=H.botAt){
       var rl=LPN[S.step],al3=lpAlive(S),b3=al3.filter(function(p){return p.bot&&H.roles[p.id]===rl&&!S.acted[p.id]})[0];
       if(b3&&rl!=="medium"){
@@ -13078,7 +13085,7 @@ function tickLP(){
     if(now>=S.stepEnd){
       lpBeep();S.step++;
       if(S.step>3){lpResolveNight(R);return}
-      S.stepEnd=now+(S.step>2?5000:S.cfg.nsec*1000);H.botAt=now+1500+Math.random()*3000;R.bump();
+      S.stepEnd=now+(S.step>2?1500:S.cfg.nsec*1000)+lpQDur(lpClips(S.step,S.rn,S.masons));H.botAt=now+lpQDur(lpClips(S.step,S.rn,S.masons))+1500+Math.random()*3000;R.bump();
     }
     return;
   }
@@ -13215,7 +13222,7 @@ LP.click=function(a,b){
   var S=LP.S,v=b.dataset.v;
   switch(a){
     case "lp_me":U.lpr=!U.lpr;render();return true;
-    case "lp_play":lpPlayNight("È notte, tutti vanno a dormire.");return true;
+    case "lp_play":lpPlayNight();return true;
     case "lp_ready":LP.send("ready");return true;
     case "lp_skip":LP.send("skip");return true;
     case "lp_t":
