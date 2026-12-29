@@ -80,7 +80,7 @@ html,body{margin:0;height:100%;background:#0b0f1a;color:#e8ecf6;font-family:-app
 var $=function(s){return document.querySelector(s)};
 var HW=56,HH=28,MAP=26,DAY=8,LUNA=28;
 var IMG={},META={};
-var BASEV="29/12 · bz25";
+var BASEV="29/12 · bz26";
 /* ===== DATI ===== */
 var CATS=[["str","Strade"],["abi","Abitare"],["ris","Acqua e cibo"],["ene","Energia"],["ser","Servizi"],["eco","Economia"],["alt","Altro"]];
 var B={
@@ -774,8 +774,20 @@ function actShow(p){p=p||pendInfo();
  $("#act").innerHTML=h;$("#act").style.display="flex";layout();
 }
 function actHide(){$("#act").style.display="none"}
+var RNM={acqua:"acqua",cibo:"cibo",ghiaccio:"ghiaccio",reg:"regolite",lin:"lingotti",met:"metalli"};
+function stTxt(d){var p=[],k;
+ if(d.prod)for(k in d.prod)p.push("produce <b>"+(+d.prod[k].toFixed(1))+"</b> "+(RNM[k]||k)+"/g");
+ if(d.use)for(k in d.use)p.push("usa <b>"+(+d.use[k].toFixed(1))+"</b> "+(RNM[k]||k)+"/g");
+ if(d.sun)p.push("energia <b>+"+d.sun+"</b>/g di giorno");
+ if(d.bat)p.push("batteria <b>"+d.bat+"</b>");
+ if(d.store)p.push("magazzino <b>+"+d.store+"</b>");
+ if(d.cap)p.push("abitanti <b>"+d.cap+"</b>");
+ if(d.jobs)p.push("lavoratori <b>"+d.jobs+"</b>");
+ if(d.pw&&!d.sun)p.push("consuma <b>"+(+d.pw.toFixed(1))+"</b> energia/g");
+ return p.join(" · ")}
 function infoOpen(b){
  SEL=b;var d=B[b.id],bl=b.lv||1,h="<h3>"+d.n+(LVIMG[b.id]?" · livello "+bl:"")+"</h3><p>"+(d.d||"")+"</p>";
+ if(LVIMG[b.id]){var cs=stTxt(BD(b));if(cs)h+='<p style="font-size:12px;color:#c9d2ea">Livello '+bl+': '+cs+'</p>';if(bl<3){var ns=stTxt(BD({id:b.id,lv:bl+1}));if(ns)h+='<p style="font-size:12px;color:#8d97b5">Livello '+(bl+1)+': '+ns+'</p>'}}
  var stt={ok:"Funziona",road:"Non collegato (strada o cavo)",pow:"Poca energia",job:"Mancano lavoratori","in":"Mancano materie prime",brk:"Guasto: serve una riparazione"};
  if(b.st)h+="<p>Stato: <b>"+(stt[b.st]||b.st)+"</b></p>";
  if(d.rp)h+="<p>Ricerca: "+(b.w>0&&!b.brk?(d.rp*SIM.eSat*Math.min(1,b.w/d.jobs)*(1+(b.sb||0))).toFixed(1):"0")+" punti al giorno</p>";
