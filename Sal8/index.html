@@ -1158,7 +1158,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="29/12 · 10:40";
+var APPV="29/12 · 11:05";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -13165,7 +13165,7 @@ function lpView(R,host){
       return R.hdr("Notte "+S.rn)+bd+(sn?'<div class="idban me" style="margin:6px 0"><b>'+esc(sn.n)+'</b> '+(sn.w?'è un lupo!':'non è un lupo.')+'</div>':'')+
         (cur==="lupo"?'<p class="sub" style="margin:0">Mettetevi d’accordo a gesti o sottovoce. Vince la scelta più votata.</p>':'')+list;
     }
-    return '<div class="lpdark"><div class="lpmoon">🌙</div><p>Tieni gli occhi chiusi</p>'+(host?'<p class="lpsay">🎙️ '+esc(lpSayText(st))+'</p>':'')+'</div>';
+    return '<div class="lpdark"><div class="lpmoon">🌙</div><p>Tieni gli occhi chiusi</p>'+(host?'<p class="lpsay">🎙️ '+esc(lpSayText(st))+'</p><button class="btn o sm" data-a="lp_play" style="margin:6px auto 0">🔊 Ripeti la voce</button>':'')+'</div>';
   }
   if(S.phase==="night"){
     var na=Object.keys(S.acted).length,nal=lpAlive(S).length;
@@ -13213,11 +13213,12 @@ function lpView(R,host){
 }
 LP.click_=LP.click;
 LP.click=function(a,b){
-  if(a==="lp_start"||a==="lp_rematch"||a==="lp_ready"||a==="lp_next"||a==="lp_day"||a==="lp_pstart"||a==="lp_revote"||a.indexOf("lp_n")===0||a==="lp_plus")lpUnlock();
+  if(a==="lp_play"||a==="lp_start"||a==="lp_rematch"||a==="lp_ready"||a==="lp_next"||a==="lp_day"||a==="lp_pstart"||a==="lp_revote"||a.indexOf("lp_n")===0||a==="lp_plus")lpUnlock();
   if(LP.click_(a,b))return true;
   var S=LP.S,v=b.dataset.v;
   switch(a){
     case "lp_me":U.lpr=!U.lpr;render();return true;
+    case "lp_play":lpPlayNight("È notte, tutti vanno a dormire.");return true;
     case "lp_ready":LP.send("ready");return true;
     case "lp_skip":LP.send("skip");return true;
     case "lp_t":
@@ -13244,7 +13245,7 @@ LP.click=function(a,b){
 };
 
 /* ===== LUPI: narratore umano ===== */
-function lpSteps(S){var st=[{k:"i",t:"Cala la notte. Tutti chiudete gli occhi."}];
+function lpSteps(S){var st=[{k:"i",t:"È notte, tutti vanno a dormire."}];
   if(S.rn===1&&S.masons)st.push({k:"i",t:"Massoni, aprite gli occhi e riconoscetevi."},{k:"i",t:"Massoni, chiudete gli occhi."});
   st.push({k:"p",r:"wolf",t:"Lupi, aprite gli occhi. Scegliete chi sbranare.",h:"Indica la vittima scelta dai lupi."},
     {k:"p",r:"guard",t:"Lupi, chiudete gli occhi. Guardia, aprite gli occhi: chi vuoi proteggere?",h:"Indica la persona protetta."},
@@ -13314,7 +13315,7 @@ function lpNView(R,host){
     }
     if(S.phase==="nnight"){
       var ss=lpSteps(S),st=ss[S.ns],np=N.np||{},last=S.ns===ss.length-1,hh=st.k==="p"&&lpNHolder(R,st.r),pk=st.k==="p"?np[st.r]:"";
-      var h=R.hdr("Notte "+S.rn)+'<div class="lpbar"><b>Passo '+(S.ns+1)+' di '+ss.length+'</b></div><div class="idban me" style="margin:8px 0;font-size:18px;line-height:1.35">🎙️ '+esc(st.t)+'</div>';
+      var h=R.hdr("Notte "+S.rn)+'<div class="lpbar"><b>Passo '+(S.ns+1)+' di '+ss.length+'</b></div><div class="idban me" style="margin:8px 0;font-size:18px;line-height:1.35">🎙️ '+esc(st.t)+'</div>'+(S.ns===0?'<button class="btn o sm" data-a="lp_play" style="margin:0 0 8px">🔊 Riproduci la voce</button>':'');
       if(st.k==="p"){
         h+='<p class="hint" style="margin:0 0 4px">'+(hh?esc(st.h):'Questo ruolo è fuori gioco: fai finta di chiamarlo e vai avanti dopo qualche secondo.')+'</p>';
         if(hh)h+=lpNList(R,{a:"lp_np",r:st.r},pk,function(p){return st.r==="guard"&&p.id===N.lg});
