@@ -80,7 +80,7 @@ html,body{margin:0;height:100%;background:#0b0f1a;color:#e8ecf6;font-family:-app
 var $=function(s){return document.querySelector(s)};
 var HW=56,HH=28,MAP=26,DAY=8,LUNA=28;
 var IMG={},META={};
-var BASEV="29/12 · bz23";
+var BASEV="29/12 · bz24";
 /* ===== DATI ===== */
 var CATS=[["str","Strade"],["abi","Abitare"],["ris","Acqua e cibo"],["ene","Energia"],["ser","Servizi"],["eco","Economia"],["alt","Altro"]];
 var B={
@@ -958,11 +958,11 @@ function tap(sx,sy){
 function save(){try{var s=JSON.parse(JSON.stringify(S,function(k,v){return (k=="_c"||k=="_ct"||k=="_bd"||k=="_bl"||k=="_bk")?undefined:v}));localStorage.setItem("basezero_m1b",JSON.stringify(s))}catch(e){}}
 function load(){try{var j=localStorage.getItem("basezero_m1b");if(!j)return null;var s=JSON.parse(j);return s}catch(e){return null}}
 function win(){
- var mi=S.mi||1,lim=mi==1?120:MIS[mi].star,stars=1+(S.mor>=75?1:0)+(S.t<lim?1:0),pg=PROG();
- pg.s[mi]=Math.max(pg.s[mi]||0,stars);pg.u=Math.max(pg.u,Math.min(5,mi+1));
+ var mi=S.mi||1,pg=PROG();
+ pg.s[mi]=1;pg.u=Math.max(pg.u,Math.min(5,mi+1));
  try{localStorage.setItem("basezero_prog",JSON.stringify(pg))}catch(e){}
  var txt=["","La colonia del Mare della Quiete è stabile. Complimenti, Direttore.","Il Cratere dell'Alba è una città viva, nonostante i guasti. Ottimo lavoro, Direttore.","L'Altopiano delle Ombre ha resistito alle tempeste solari. Ottimo lavoro, Direttore.","La Pianura dei Frammenti è salva dopo la pioggia di meteoriti. Ottimo lavoro, Direttore.","Il Polo del Gelo è conquistato: hai completato tutte le missioni. Altre arriveranno presto."][mi];
- $("#mbox").innerHTML='<h2>Missione completata</h2><p>'+txt+'</p><p style="font-size:26px;letter-spacing:6px">'+"★".repeat(stars)+"☆".repeat(3-stars)+'</p><p>Giorni: '+Math.floor(S.t)+" · Coloni: "+S.pops+" · Morale: "+Math.round(S.mor)+'%</p>'+(mi<5?'<button class="btn" id="mnext" style="background:#e8ecf6;color:#0b0f1a">Missione '+(mi+1)+'</button>':'')+'<button class="btn" id="mcont" style="background:#151b2e">Continua a giocare</button><button class="btn" id="mnew" style="background:#151b2e">Ricomincia la missione</button>';
+ $("#mbox").innerHTML='<h2>Missione completata</h2><p>'+txt+'</p><p>Giorni: '+Math.floor(S.t)+" · Coloni: "+S.pops+" · Morale: "+Math.round(S.mor)+'%</p>'+(mi<5?'<button class="btn" id="mnext" style="background:#e8ecf6;color:#0b0f1a">Missione '+(mi+1)+'</button>':'')+'<button class="btn" id="mcont" style="background:#151b2e">Continua a giocare</button><button class="btn" id="mnew" style="background:#151b2e">Ricomincia la missione</button>';
  $("#modal").style.display="flex";
 }
 var INGAME=false;
@@ -973,7 +973,7 @@ function menu(){
  else if(sv)h+='<button class="btn" id="mgo" style="'+P+'">Continua · Missione '+(sv.mi||1)+'</button>';
  h+='<p style="color:#8d97b5;margin:10px 0 4px">'+(INGAME?"Cambia missione (la partita attuale viene sostituita)":"Missioni")+'</p>';
  if(pg.u>=2)h+='<button class="btn" data-m="99" style="'+Q+'">Modalità libera · senza missioni</button>';
- for(var i=1;i<=5;i++){var ok=i<=pg.u;h+='<button class="btn" data-m="'+i+'" style="'+Q+(ok?"":";opacity:.45")+'">'+(ok?"":"🔒 ")+'Missione '+i+' · '+MIS[i].n+(pg.s[i]?' '+"★".repeat(pg.s[i]):"")+'</button>'}
+ for(var i=1;i<=5;i++){var ok=i<=pg.u;h+='<button class="btn" data-m="'+i+'" style="'+Q+(ok?"":";opacity:.45")+'">'+(ok?"":"🔒 ")+'Missione '+i+' · '+MIS[i].n+(pg.s[i]?' ✔':"")+'</button>'}
  h+='<button class="btn" id="mback" style="'+Q+'">Esci verso Sal8</button><p style="font-size:11px;color:#555e7a">'+BASEV+'</p>';
  $("#mbox").innerHTML=h;$("#modal").style.display="flex";
 }
