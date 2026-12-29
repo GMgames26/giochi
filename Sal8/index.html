@@ -1158,7 +1158,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="29/12 · 11:05";
+var APPV="29/12 · 11:20";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -12965,9 +12965,13 @@ var LPN=["lupo","veggente","guardia"];
 var LPSAY=["Lupi, aprite gli occhi. Scegliete chi sbranare.","Lupi, chiudete gli occhi. Veggente, aprite gli occhi. Scegliete chi spiare.","Veggente, chiudete gli occhi. Guardia, aprite gli occhi. Scegliete chi proteggere."];
 function lpSayText(st){return st<0?"È notte, tutti vanno a dormire.":(st>2?"Guardia, chiudete gli occhi. È mattina: tutti aprite gli occhi.":LPSAY[st])}
 var LPAU=null;
-var LPNA=null;
-function lpPlayNight(fb){try{if(window.speechSynthesis)speechSynthesis.cancel();if(!LPNA)LPNA=new Audio("lupi/notte.mp3");LPNA.muted=false;LPNA.currentTime=0;var p=LPNA.play();if(p&&p.catch)p.catch(function(){if(fb)lpSay(fb)});LPNA.onended=function(){if(fb&&fb.after)fb.after()}}catch(e){if(fb&&typeof fb=="string")lpSay(fb)}}
-function lpUnlock(){try{if(!LPNA)LPNA=new Audio("lupi/notte.mp3");LPNA.muted=true;var q=LPNA.play();if(q&&q.then)q.then(function(){LPNA.pause();LPNA.currentTime=0;LPNA.muted=false}).catch(function(){LPNA.muted=false});if(!LPAU){var C=window.AudioContext||window.webkitAudioContext;if(C)LPAU=new C()}if(LPAU&&LPAU.state==="suspended")LPAU.resume();if(window.speechSynthesis){var u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}}catch(e){}}
+var LPNA=null,LPBUF=null,LPLD=0,LPSRC=null;
+function lpLoadNight(){if(LPBUF||LPLD||!LPAU)return;LPLD=1;try{fetch("lupi/notte.mp3").then(function(r){return r.arrayBuffer()}).then(function(ab){return new Promise(function(ok,ko){var p=LPAU.decodeAudioData(ab,ok,ko);if(p&&p.then)p.then(ok,ko)})}).then(function(b){LPBUF=b}).catch(function(){LPLD=0})}catch(e){LPLD=0}}
+function lpPlayNight(fb){try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
+ try{if(LPAU&&LPAU.state==="suspended")LPAU.resume();if(LPSRC){try{LPSRC.stop()}catch(e){}LPSRC=null}
+  if(LPAU&&LPBUF){var g=LPAU.createGain();g.gain.value=1;var so=LPAU.createBufferSource();so.buffer=LPBUF;so.connect(g);g.connect(LPAU.destination);so.start(0);LPSRC=so;return}}catch(e){}
+ try{if(!LPNA)LPNA=new Audio("lupi/notte.mp3");LPNA.currentTime=0;var p=LPNA.play();if(p&&p.catch)p.catch(function(){if(typeof fb==="string")lpSay(fb)})}catch(e){if(typeof fb==="string")lpSay(fb)}}
+function lpUnlock(){try{if(!LPAU){var C=window.AudioContext||window.webkitAudioContext;if(C)LPAU=new C()}if(LPAU&&LPAU.state==="suspended")LPAU.resume();lpLoadNight();if(window.speechSynthesis){var u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}}catch(e){}}
 function lpBeep(){try{if(!LPAU)return;var o=LPAU.createOscillator(),g=LPAU.createGain(),t=LPAU.currentTime;o.frequency.value=880;o.connect(g);g.connect(LPAU.destination);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.4,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+.6);o.start(t);o.stop(t+.65)}catch(e){}}
 function lpIt(x){var l=String(x.lang||"").replace("_","-"),n=String(x.name||"")+" "+String(x.voiceURI||"");return /^it/i.test(l)||/ital/i.test(n)||/\b(alice|federica|luca|paola|elsa|isabella|diego|bianca|cosimo|francesca|silvia|giorgio|emma)\b/i.test(n)&&!/^(en|fr|de|es|pt|ru|ja|zh|ko|nl|sv|da|nb|fi|pl|tr|ar|he|hi|th|cs|el|hu|ro|sk|uk|id|ms|ca|hr|vi)/i.test(l)}
 var LPVC=[];
