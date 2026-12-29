@@ -80,7 +80,7 @@ html,body{margin:0;height:100%;background:#0b0f1a;color:#e8ecf6;font-family:-app
 var $=function(s){return document.querySelector(s)};
 var HW=56,HH=28,MAP=26,DAY=8,LUNA=28;
 var IMG={},META={};
-var BASEV="30/12 · bz28";
+var BASEV="30/12 · bz29";
 /* ===== DATI ===== */
 var CATS=[["str","Strade"],["abi","Abitare"],["ris","Acqua e cibo"],["ene","Energia"],["ser","Servizi"],["eco","Economia"],["alt","Altro"]];
 var B={
@@ -707,8 +707,8 @@ function drawScene(tm){
 var SEL=null,CAT="str";
 function fmt(n){return Math.floor(n+.0001)}
 var TIPS={};
-var IC={aria:'<path d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h8"/>',acqua:'<path d="M12 3c3 4 6 7 6 10a6 6 0 0 1-12 0c0-3 3-6 6-10z"/>',cibo:'<path d="M12 7c-2-2-6-1-6 3 0 4 3 9 6 9s6-5 6-9c0-4-4-5-6-3zM12 7c0-2 1-3 3-4"/>',ghi:'<path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/>',met:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/>',reg:'<path d="M3 19l6-11 4 6 3-4 5 9z"/>',lin:'<path d="M12 3l8 4v10l-8 4-8-4V7zM4 7l8 4 8-4M12 11v10"/>',ene:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',col:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5c3 0 5 2 5 5"/>',mor:'<circle cx="12" cy="12" r="9"/><path d="M8 14c2 2 6 2 8 0M9 10h.01M15 10h.01"/>',cre:'<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5c0-1 1-1.5 2.5-1.5s2.5.5 2.5 1.5-1 1.5-2.5 2-2.5 1-2.5 2 1 1.5 2.5 1.5 2.5-.5 2.5-1.5"/>',gio:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>'};
-var ICC={aria:"#7fd1ff",acqua:"#4aa3ff",cibo:"#7bd88f",ghi:"#b5e3ff",met:"#c9ced9",reg:"#d9a066",lin:"#ffd166",ene:"#ffd166",col:"#e8ecf6",mor:"#5fd38d",cre:"#ffd166",gio:"#ffb347"};
+var IC={aria:'<path d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h8"/>',acqua:'<path d="M12 3c3 4 6 7 6 10a6 6 0 0 1-12 0c0-3 3-6 6-10z"/>',cibo:'<path d="M12 7c-2-2-6-1-6 3 0 4 3 9 6 9s6-5 6-9c0-4-4-5-6-3zM12 7c0-2 1-3 3-4"/>',ghi:'<path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/>',met:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/>',reg:'<path d="M3 19l6-11 4 6 3-4 5 9z"/>',lin:'<path d="M12 3l8 4v10l-8 4-8-4V7zM4 7l8 4 8-4M12 11v10"/>',ene:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',col:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5c3 0 5 2 5 5"/>',mor:'<circle cx="12" cy="12" r="9"/><path d="M8 14c2 2 6 2 8 0M9 10h.01M15 10h.01"/>',cre:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',gio:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>'};
+var ICC={aria:"#7fd1ff",acqua:"#4aa3ff",cibo:"#7bd88f",ghi:"#b5e3ff",met:"#c9ced9",reg:"#d9a066",lin:"#ffd166",ene:"#ffd166",col:"#e8ecf6",mor:"#5fd38d",cre:"#e8a95c",gio:"#ffb347"};
 function hud(){
  var R=S.res,mor=Math.round(S.mor),net=SIM.pw-SIM.dem,r1="",r2="";
  function chip(k,l,v,cls,tip,fl,extra){TIPS[k]=tip;var c='<div class="chip" data-tip="'+k+'"'+(fl?' style="flex:'+fl+'"':'')+'><svg viewBox="0 0 24 24" style="color:'+ICC[k]+'">'+IC[k]+'</svg><b class="'+(cls||"")+'">'+v+'</b>'+(extra||"")+'</div>';return c}
@@ -721,7 +721,8 @@ function hud(){
  r2+=chip("ene","Energia",fmt(R.bat)+"/"+SIM.bcap,SIM.eSat<.9?"bad":"","Energia nelle batterie "+fmt(R.bat)+" su "+SIM.bcap+". Produzione "+SIM.pw.toFixed(0)+"/g, consumo "+SIM.dem.toFixed(0)+"/g ("+(isNight()?"notte":"giorno")+"). Saldo "+(net>=0?"+":"")+net.toFixed(0)+" al giorno.",2.6,'<s class="'+(net<0?"bad":"")+'">'+(net>=0?"+":"")+net.toFixed(0)+'/g</s>');
  r2+=chip("col","Coloni",S.pops+"/"+(SIM.capH||0),"","Coloni "+S.pops+" su "+(SIM.capH||0)+" posti. Lavoratori assunti "+SIM.emp+" su "+SIM.jobs+" posti di lavoro.",1.5);
  r2+=chip("mor","Morale",mor+"%",mor<40?"bad":mor>=GOAL.mor?"good":"","Morale "+mor+"%. Aumenta con medico, svago e spiritualità vicino alle case, e con acqua, cibo e aria sufficienti.",1.3);
- r2+=chip("cre","Crediti",fmt(R.cred),"","Crediti: tasse dei lavoratori meno gli stipendi.",1.2);
+ var unj=Math.max(0,SIM.work-SIM.emp),vac=Math.max(0,SIM.jobs-SIM.emp),ex=unj>0?'+'+unj:(vac>0?'−'+vac:'0');
+ r2+=chip("cre","Lavoro",SIM.emp,"","Lavoratori: "+SIM.emp+" assunti su "+SIM.work+" in età da lavoro. Posti di lavoro totali "+SIM.jobs+". Disoccupati "+unj+" (puoi costruire altre strutture), posti vuoti "+vac+" (servono più coloni o case).",1.3,'<s class="'+(unj>0||vac==0?"":"bad")+'">'+ex+'</s>');
  r2+=chip("gio","Giorno",1+Math.floor(S.t),"",(isNight()?"È notte lunare: i pannelli solari non producono.":"È giorno lunare.")+" Ciclo di 28 giorni: 17 di giorno e 11 di notte.",.9);
  $("#top").innerHTML='<div class="hr">'+r1+'</div><div class="hr">'+r2+'</div>';
  $("#goal").innerHTML=goalText();
