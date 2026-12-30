@@ -1158,14 +1158,14 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="30/12 · 02:20";
+var APPV="30/12 · 20:35";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
   function chk(){
     if(busy||!window.fetch)return;busy=1;
     fetch(location.pathname+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
-      busy=0;var m=t.match(/var APPV="30/12 · 02:20"]+)"/);if(!m)return;if(m[1]===APPV){try{sessionStorage.setItem("apprl",0)}catch(e){}return}
+      busy=0;var m=t.match(/var APPV="([^"]+)"/);if(!m)return;if(m[1]===APPV){try{sessionStorage.setItem("apprl",0)}catch(e){}return}
       var nv=m[1];
       var go=function(){var n=+(sessionStorage.getItem("apprl")||0);if(n>2)return;sessionStorage.setItem("apprl",n+1);var q=new URLSearchParams(location.search);q.set("v",nv);location.replace(location.pathname+"?"+q.toString()+location.hash)};
       if(typeof U!=="undefined"&&(U.screen==="hub"||U.screen==="sch")){go();return}
@@ -15362,7 +15362,7 @@ document.addEventListener("click",function(e){
   switch(a){
     case "gt_guest":U.err="";U.screen="gsj";render();break;
     case "gt_join":gJoin();break;
-    case "app_upd":toast("Cerco la versione più recente…");fetch(location.pathname+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV="30/12 · 02:20"]+)"/);if(!m){toast("Non riesco a controllare, riprova");return}if(m[1]===APPV){toast("Sei già all'ultima versione ("+APPV+")");return}toast("Trovata "+m[1]+": aggiorno…");setTimeout(function(){var q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q.toString())},600)}).catch(function(){toast("Nessuna connessione")});break;
+    case "app_upd":toast("Cerco la versione più recente…");fetch(location.pathname+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APPV="([^"]+)"/);if(!m){toast("Non riesco a controllare, riprova");return}if(m[1]===APPV){toast("Sei già all'ultima versione ("+APPV+")");return}toast("Trovata "+m[1]+": aggiorno…");setTimeout(function(){var q=new URLSearchParams(location.search);q.set("v",m[1]);location.replace(location.pathname+"?"+q.toString())},600)}).catch(function(){toast("Nessuna connessione")});break;
     case "gt_lock":try{localStorage.removeItem("gdp_own")}catch(er){}OWN=false;U.screen="gst";U.err="";U.ac="";render();break;
     case "gt_unlock":
       var pw=(U.ac||"").trim();
