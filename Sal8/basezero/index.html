@@ -16,8 +16,8 @@ html,body{margin:0;height:100%;background:#0b0f1a;color:#e8ecf6;font-family:-app
 .chip b{display:inline;font-size:11.5px;font-weight:500;overflow:visible}
 .chip s{text-decoration:none;font-size:10px;color:#5fd38d}
 .chip s.bad{color:#ff8a7a}
-#flt{position:fixed;left:50%;transform:translateX(-50%);z-index:6;display:none;flex-direction:column;gap:4px;align-items:center;max-width:94vw}
-#flt div{white-space:nowrap;background:#2a1f18;border:1px solid #ff8a7a;color:#ffd9c9;border-radius:10px;padding:6px 11px;font-size:12px}
+#flt{position:fixed;left:8px;right:8px;z-index:6;display:none;flex-direction:column;gap:4px;align-items:stretch}
+#flt div{text-align:center;background:#2a1f18;border:1px solid #ff8a7a;color:#ffd9c9;border-radius:10px;padding:6px 11px;font-size:12px}
 #flt div.ev{background:#2a2614;border-color:#ffd166;color:#ffe9a8}
 .chip{background:#151b2e;border-radius:8px;padding:3px 6px;min-width:0}
 .chip b{display:block;font-size:13px;line-height:1.15;font-weight:600;white-space:nowrap;overflow:hidden}
@@ -51,9 +51,9 @@ html,body{margin:0;height:100%;background:#0b0f1a;color:#e8ecf6;font-family:-app
 #info{position:fixed;left:8px;right:8px;display:none;background:#151b2ef0;border-radius:13px;padding:10px 12px;font-size:13px}
 #info h3{margin:0 0 3px;font-size:15px}
 #info p{margin:2px 0;color:#c4cbe0}
-#eco{position:fixed;left:8px;right:8px;display:none;background:#e8ecf6;color:#0b0f1a;border-radius:14px;padding:11px 13px;font-size:13.5px;line-height:1.35}
-#eco b{font-size:12px;color:#4a5578;display:block;margin-bottom:2px}
-#eco .btn{margin-top:7px;background:#0b0f1a;color:#e8ecf6;padding:7px 14px}
+#eco{position:fixed;left:8px;right:8px;display:none;background:#e8ecf6;color:#0b0f1a;border-radius:12px;padding:8px 11px;font-size:11.5px;line-height:1.3}
+#eco b{font-size:10px;color:#4a5578;display:block;margin-bottom:2px}
+#eco .btn{margin-top:5px;background:#0b0f1a;color:#e8ecf6;padding:5px 12px;font-size:12px}
 #modal{z-index:20;position:fixed;inset:0;background:#0b0f1aee;display:none;align-items:center;justify-content:center;padding:22px}
 #modal .box{background:#151b2e;border-radius:18px;padding:20px;max-width:360px;width:100%;text-align:center;max-height:94vh;overflow-y:auto;touch-action:pan-y}
 #modal h2{margin:0 0 8px;font-size:22px}
@@ -68,7 +68,7 @@ html,body{margin:0;height:100%;background:#0b0f1a;color:#e8ecf6;font-family:-app
 .tc.got{border:1.5px solid #5fd38d}.tc.lk{opacity:.5}
 .tc .btn{padding:7px 11px;white-space:nowrap}
 .tc .tb{background:#5fd38d;color:#0b0f1a}
-#toast{position:fixed;left:50%;transform:translateX(-50%);top:90px;z-index:9;background:#e8ecf8;color:#0b0f1a;background:#e8ecf6;color:#0b0f1a;border-radius:14px;padding:7px 14px;font-size:13px;display:none;white-space:normal;max-width:88%;text-align:center;line-height:1.3}
+#toast{position:fixed;left:8px;right:8px;top:90px;z-index:9;background:#e8ecf8;color:#0b0f1a;background:#e8ecf6;color:#0b0f1a;border-radius:12px;padding:6px 10px;font-size:12px;display:none;white-space:normal;text-align:center;line-height:1.25}
 </style></head><body>
 <canvas id="cv"></canvas>
 <div id="hud"><div id="top"></div><div id="bar2"><div id="goal"></div><div id="sp"></div></div></div>
@@ -80,7 +80,7 @@ html,body{margin:0;height:100%;background:#0b0f1a;color:#e8ecf6;font-family:-app
 var $=function(s){return document.querySelector(s)};
 var HW=56,HH=28,MAP=26,DAY=8,LUNA=28;
 var IMG={},META={};
-var BASEV="30/12 · bz30";
+var BASEV="30/12 · bz31";
 /* ===== DATI ===== */
 var CATS=[["str","Strade"],["abi","Abitare"],["ris","Acqua e cibo"],["ene","Energia"],["ser","Servizi"],["eco","Economia"],["alt","Altro"]];
 var B={
@@ -711,9 +711,10 @@ function fmt(n){return Math.floor(n+.0001)}
 var TIPS={};
 var IC={aria:'<path d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h8"/>',acqua:'<path d="M12 3c3 4 6 7 6 10a6 6 0 0 1-12 0c0-3 3-6 6-10z"/>',cibo:'<path d="M12 7c-2-2-6-1-6 3 0 4 3 9 6 9s6-5 6-9c0-4-4-5-6-3zM12 7c0-2 1-3 3-4"/>',ghi:'<path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/>',met:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/>',reg:'<path d="M3 19l6-11 4 6 3-4 5 9z"/>',lin:'<path d="M12 3l8 4v10l-8 4-8-4V7zM4 7l8 4 8-4M12 11v10"/>',ene:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',col:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5c3 0 5 2 5 5"/>',mor:'<circle cx="12" cy="12" r="9"/><path d="M8 14c2 2 6 2 8 0M9 10h.01M15 10h.01"/>',cre:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',gio:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>'};
 var ICC={aria:"#7fd1ff",acqua:"#4aa3ff",cibo:"#7bd88f",ghi:"#b5e3ff",met:"#c9ced9",reg:"#d9a066",lin:"#ffd166",ene:"#ffd166",col:"#e8ecf6",mor:"#5fd38d",cre:"#e8a95c",gio:"#ffb347"};
+function kf(n){return n>=10000?Math.round(n/1000)+"k":(n/1000).toFixed(1).replace(".0","")+"k"}
 function hud(){
  var R=S.res,mor=Math.round(S.mor),net=SIM.pw-SIM.dem,r1="",r2="";
- function chip(k,l,v,cls,tip,fl,extra){TIPS[k]=tip;var c='<div class="chip" data-tip="'+k+'"'+(fl?' style="flex:'+fl+'"':'')+'><svg viewBox="0 0 24 24" style="color:'+ICC[k]+'">'+IC[k]+'</svg><b class="'+(cls||"")+'">'+v+'</b>'+(extra||"")+'</div>';return c}
+ function chip(k,l,v,cls,tip,fl,extra){v=String(v).replace(/\d{4,}/g,function(m){return kf(+m)});TIPS[k]=tip;var c='<div class="chip" data-tip="'+k+'"'+(fl?' style="flex:'+fl+'"':'')+'><svg viewBox="0 0 24 24" style="color:'+ICC[k]+'">'+IC[k]+'</svg><b class="'+(cls||"")+'">'+v+'</b>'+(extra||"")+'</div>';return c}
  r1+=chip("aria","Aria",Math.round(S.air==null?100:S.air)+"%",S.air<60?"bad":"","Aria: depurazione "+Math.round(S.air==null?100:S.air)+"%. Sotto il "+AIRMIN+"% i coloni se ne vanno. Ogni estrattore di ghiaccio con lavoratori depura per circa 16 coloni (il Centro operativo per 6).",1.4);
  r1+=chip("acqua","Acqua",fmt(R.acqua),R.acqua<15?"bad":"","Acqua: "+fmt(R.acqua)+". Serve circa 1 al giorno per colono.");
  r1+=chip("cibo","Cibo",fmt(R.cibo),R.cibo<15?"bad":"","Cibo: "+fmt(R.cibo)+". Serve circa 1 al giorno per colono.");
@@ -779,7 +780,9 @@ function actShow(p){p=p||pendInfo();
 }
 function actHide(){$("#act").style.display="none"}
 var RNM={acqua:"acqua",cibo:"cibo",ghiaccio:"ghiaccio",reg:"regolite",lin:"lingotti",met:"metalli"};
-function stTxt(d){var p=[],k;
+function stTxt(d,id,l){var p=[],k;
+ if(id=="ghiaccio")p.push("depura l'aria per <b>"+Math.round(16*LVM[l-1])+"</b> coloni");
+ if(d.svc&&d.r)p.push("raggio <b>"+d.r+"</b> caselle");
  if(d.prod)for(k in d.prod)p.push("produce <b>"+(+d.prod[k].toFixed(1))+"</b> "+(RNM[k]||k)+"/g");
  if(d.use)for(k in d.use)p.push("usa <b>"+(+d.use[k].toFixed(1))+"</b> "+(RNM[k]||k)+"/g");
  if(d.sun)p.push("energia <b>+"+d.sun+"</b>/g di giorno");
@@ -791,7 +794,7 @@ function stTxt(d){var p=[],k;
  return p.join(" · ")}
 function infoOpen(b){
  SEL=b;var d=B[b.id],bl=b.lv||1,h="<h3>"+d.n+(LVIMG[b.id]?" · livello "+bl:"")+"</h3><p>"+(d.d||"")+"</p>";
- if(LVIMG[b.id]){var cs=stTxt(BD(b));if(cs)h+='<p style="font-size:12px;color:#c9d2ea">Livello '+bl+': '+cs+'</p>';if(bl<3){var ns=stTxt(BD({id:b.id,lv:bl+1}));if(ns)h+='<p style="font-size:12px;color:#8d97b5">Livello '+(bl+1)+': '+ns+'</p>'}}
+ if(LVIMG[b.id]){var cs=stTxt(BD(b),b.id,bl);if(cs)h+='<p style="font-size:12px;color:#c9d2ea">Livello '+bl+': '+cs+'</p>';if(bl<3){var ns=stTxt(BD({id:b.id,lv:bl+1}),b.id,bl+1);if(ns)h+='<p style="font-size:12px;color:#8d97b5">Livello '+(bl+1)+': '+ns+'</p>'}}
  var stt={ok:"Funziona",road:"Non collegato (strada o cavo)",pow:"Poca energia",job:"Mancano lavoratori","in":"Mancano materie prime",brk:"Guasto: serve una riparazione"};
  if(b.st)h+="<p>Stato: <b>"+(stt[b.st]||b.st)+"</b></p>";
  if(d.rp)h+="<p>Ricerca: "+(b.w>0&&!b.brk?(d.rp*SIM.eSat*Math.min(1,b.w/d.jobs)*(1+(b.sb||0))).toFixed(1):"0")+" punti al giorno</p>";
