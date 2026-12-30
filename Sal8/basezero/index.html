@@ -80,7 +80,7 @@ html,body{margin:0;height:100%;background:#0b0f1a;color:#e8ecf6;font-family:-app
 var $=function(s){return document.querySelector(s)};
 var HW=56,HH=28,MAP=26,DAY=8,LUNA=28;
 var IMG={},META={};
-var BASEV="30/12 · bz34";
+var BASEV="30/12 · bz35";
 /* ===== DATI ===== */
 var CATS=[["str","Strade"],["abi","Abitare"],["ris","Acqua e cibo"],["ene","Energia"],["ser","Servizi"],["eco","Economia"],["alt","Altro"]];
 var B={
@@ -103,29 +103,35 @@ var B={
  estrattore_reg:{n:"Estrattore di regolite",cat:"eco",sz:1,m:120,jobs:3,pw:4,prod:{reg:12},ml:4,d:"Scava la regolite, la polvere lunare: 12 al giorno. Va nel magazzino e si vende alla Terra, meglio se prima passa dalla fonderia."},
  fonderia:{n:"Fonderia",cat:"eco",sz:1,m:220,jobs:3,pw:5,use:{reg:12},prod:{lin:3},ml:4,d:"Trasforma 12 regolite in 3 lingotti al giorno. I lingotti si vendono a un prezzo molto più alto."},
  spazioporto:{n:"Spazioporto",cat:"eco",sz:3,m:450,jobs:3,pw:6,store:300,port:1,ml:4,d:"Collega la base alla Terra: sblocca il tasto Terra per vendere regolite e lingotti in cambio di metalli, o comprare acqua e cibo d'emergenza. Aumenta la capienza di 300."},
- reattore:{n:"Reattore a fusione",cat:"ene",sz:1,m:700,jobs:3,pw:0,gen:45,ml:6,d:"Dà 45 energia al giorno, anche di notte. Brucia 0,8 lingotti al giorno (li produce la fonderia): senza lingotti si spegne."},
- campo_solare:{n:"Campo solare",cat:"ene",sz:1,m:150,pw:0,sun:30,outd:1,ml:6,d:"30 energia al giorno, solo di giorno: tre pannelli in una sola casella."},
- scudo_magnetico:{n:"Scudo magnetico",cat:"ene",sz:1,m:300,jobs:1,pw:6,ml:6,d:"Durante tempeste solari e di radiazioni ridà il 15% di produzione ai pannelli. Gli effetti si sommano fino a 3 scudi."},
- ospedale:{n:"Ospedale",cat:"ser",sz:1,m:380,jobs:4,pw:4,svc:"sal",r:24,ml:6,d:"Un'infermeria potenziata: cura i coloni in un raggio molto più grande (24 invece di 14)."},
- rifugio:{n:"Rifugio antiradiazioni",cat:"ser",sz:1,m:200,jobs:0,pw:1,ml:6,d:"Ripara 40 coloni dalle tempeste di radiazioni. Senza rifugi a sufficienza il morale cala durante la tempesta."},
- osservatorio:{n:"Osservatorio",cat:"ser",sz:3,m:500,jobs:3,pw:3,ml:6,d:"Avvisa 3 giorni prima dell'arrivo di un evento e fa colpire un edificio in meno dalle piogge di meteoriti."},
- officina:{n:"Officina",cat:"ser",sz:1,m:260,jobs:2,pw:3,ml:7,d:"I tecnici riparano da soli in metà tempo i guasti (basta una officina)."},
- palestra:{n:"Palestra",cat:"ser",sz:1,m:150,jobs:2,pw:2,svc:"sal",r:16,ml:8,d:"Tiene in forma i coloni vicini: conta come servizio sanitario."},
- giardino:{n:"Giardino",cat:"ser",sz:1,m:90,jobs:1,pw:1,svc:"svg",r:16,ml:8,d:"Svago per i coloni vicini, con raggio più ampio del parco."},
- cinema:{n:"Cinema",cat:"ser",sz:1,m:230,jobs:2,pw:3,svc:"svg",r:20,ml:9,d:"Svago per un'area molto grande."},
- grande_santuario:{n:"Grande santuario",cat:"ser",sz:2,m:420,jobs:3,pw:4,svc:"spi",r:26,ml:10,d:"Spiritualità per un'area molto grande. Occupa 2x2 caselle."},
- arena:{n:"Arena",cat:"ser",sz:2,m:540,jobs:4,pw:5,svc:"svg",r:30,ml:11,d:"Il massimo dello svago: raggio enorme. Occupa 2x2 caselle."},
- cupola:{n:"Cupola protettiva",cat:"ser",sz:1,m:480,jobs:1,pw:3,ml:12,d:"Ripara 100 coloni dalle radiazioni (come 2 rifugi e mezzo) e protegge dalle epidemie di polvere."},
- arcologia:{n:"Arcologia",cat:"ser",sz:2,m:1600,jobs:6,pw:12,ml:14,d:"Il simbolo della colonia: +8 di morale a tutti i coloni (ne basta una). Occupa 2x2 caselle."},
+ reattore:{n:"Reattore a fusione",cat:"ene",sz:1,m:700,jobs:3,pw:0,gen:45,ml:6,mx:{reg:100},d:"Dà 45 energia al giorno, anche di notte. Brucia 0,8 lingotti al giorno (li produce la fonderia): senza combustibile si spegne. Con un combustibile raro rende di più."},
+ campo_solare:{n:"Campo solare",cat:"ene",sz:1,m:150,pw:0,sun:30,outd:1,ml:6,mx:{reg:40},d:"30 energia al giorno, solo di giorno: tre pannelli in una sola casella."},
+ scudo_magnetico:{n:"Scudo magnetico",cat:"ene",sz:1,m:300,jobs:1,pw:6,ml:6,mx:{reg:40},d:"Durante tempeste solari e di radiazioni ridà il 15% di produzione ai pannelli. Gli effetti si sommano fino a 3 scudi."},
+ ospedale:{n:"Ospedale",cat:"ser",sz:1,m:380,jobs:4,pw:4,svc:"sal",r:24,ml:6,mx:{reg:60},d:"Un'infermeria potenziata: cura i coloni in un raggio molto più grande (24 invece di 14)."},
+ rifugio:{n:"Rifugio antiradiazioni",cat:"ser",sz:1,m:200,jobs:0,pw:1,ml:6,mx:{reg:50},d:"Ripara 40 coloni dalle tempeste di radiazioni. Senza rifugi a sufficienza il morale cala durante la tempesta."},
+ osservatorio:{n:"Osservatorio",cat:"ser",sz:3,m:500,jobs:3,pw:3,ml:6,mx:{reg:120},d:"Avvisa 3 giorni prima dell'arrivo di un evento e fa colpire un edificio in meno dalle piogge di meteoriti."},
+ estrattore_he:{n:"Estrattore di Elio-3",cat:"eco",sz:1,m:380,jobs:3,pw:6,use:{reg:24},prod:{he:3},ml:8,mx:{reg:80},d:"Un materiale raro: trasforma 24 regolite in 3 Elio-3 al giorno."},
+ vetreria:{n:"Vetreria lunare",cat:"eco",sz:1,m:420,jobs:3,pw:7,use:{reg:20},prod:{vet:4},ml:11,mx:{reg:100},d:"Fonde la regolite in 4 vetro lunare al giorno."},
+ officina:{n:"Officina",cat:"ser",sz:1,m:260,jobs:2,pw:3,ml:7,mx:{reg:60},d:"I tecnici riparano da soli in metà tempo i guasti (basta una officina)."},
+ palestra:{n:"Palestra",cat:"ser",sz:1,m:150,jobs:2,pw:2,svc:"sal",r:16,ml:8,mx:{reg:30},d:"Tiene in forma i coloni vicini: conta come servizio sanitario."},
+ giardino:{n:"Giardino",cat:"ser",sz:1,m:90,jobs:1,pw:1,svc:"svg",r:16,ml:8,mx:{reg:20},d:"Svago per i coloni vicini, con raggio più ampio del parco."},
+ cinema:{n:"Cinema",cat:"ser",sz:1,m:230,jobs:2,pw:3,svc:"svg",r:20,ml:9,mx:{reg:60},d:"Svago per un'area molto grande."},
+ grande_santuario:{n:"Grande santuario",cat:"ser",sz:2,m:420,jobs:3,pw:4,svc:"spi",r:26,ml:10,mx:{reg:120,vet:30},d:"Spiritualità per un'area molto grande. Occupa 2x2 caselle."},
+ arena:{n:"Arena",cat:"ser",sz:2,m:540,jobs:4,pw:5,svc:"svg",r:30,ml:11,mx:{reg:150,vet:40},d:"Il massimo dello svago: raggio enorme. Occupa 2x2 caselle."},
+ cupola:{n:"Cupola protettiva",cat:"ser",sz:1,m:480,jobs:1,pw:3,ml:12,mx:{reg:150,vet:60},d:"Ripara 100 coloni dalle radiazioni (come 2 rifugi e mezzo) e protegge dalle epidemie di polvere."},
+ arcologia:{n:"Arcologia",cat:"ser",sz:2,m:1600,jobs:6,pw:12,ml:14,mx:{reg:400,vet:200},d:"Il simbolo della colonia: +8 di morale a tutti i coloni (ne basta una). Occupa 2x2 caselle."},
  comando:{n:"Centro operativo",cat:"alt",sz:1,m:0,jobs:2,pw:0,store:300,fixed:1,d:"Il cuore della base."}
 };
-var ORDER=["strada","cavo_e","cavo_g","demol","modulo","ghiaccio","idrico","serra","magazzino","solare","batterie","infermeria","parco","santuario","laboratorio","accademia","estrattore_reg","fonderia","spazioporto","reattore","campo_solare","scudo_magnetico","ospedale","rifugio","osservatorio","officina","palestra","giardino","cinema","grande_santuario","arena","cupola","arcologia"];
+var ORDER=["strada","cavo_e","cavo_g","demol","modulo","ghiaccio","idrico","serra","magazzino","solare","batterie","infermeria","parco","santuario","laboratorio","accademia","estrattore_reg","fonderia","spazioporto","reattore","campo_solare","scudo_magnetico","ospedale","rifugio","osservatorio","officina","palestra","giardino","cinema","grande_santuario","arena","cupola","arcologia","estrattore_he","vetreria"];
 var LVIMG={comando:["comando","comando_2","centro_comando"],modulo:["modulo","modulo_2","modulo_3"],solare:["solare_2","solare","solare_3"],batterie:["batterie","batterie_2","batterie_3"],ghiaccio:["ghiaccio","ghiaccio_2","miniera_ghiaccio"],idrico:["idrico","idrico_2","riciclo"],serra:["serra","serra_2","fattoria"],magazzino:["magazzino","magazzino_2","magazzino_aut"],infermeria:["infermeria","infermeria_2","ospedale"],parco:["parco","parco_2","giardino"],santuario:["santuario","santuario_2","santuario_3"]};
 var LVM=[1,1.6,2.2],LVC=[1,3,7],CAPL=[1,1.5,2.25],BLV=1;
 var COMUP={2:{m:400,pop:24,mor:55},3:{m:1200,pop:80,mor:70}};
-var SKM={accademia:"scuola",estrattore_reg:"miniera_metalli",fonderia:"fabbrica",spazioporto:"ascensore"};
+var SKM={accademia:"scuola",estrattore_reg:"miniera_metalli",fonderia:"fabbrica",spazioporto:"ascensore",estrattore_he:"riciclo",vetreria:"magazzino_aut"};
 function skey(id,l){if(SKM[id])return SKM[id];var a=LVIMG[id];return a?a[Math.min(3,l||1)-1]:id}
 function lcost(id,l){var m=B[id].m||0;if(m&&id!="strada"&&id.indexOf("cavo")!=0)m=Math.round(m*TF("cost"));return LVIMG[id]?Math.round(m*LVC[(l||1)-1]):m}
+function xcost(id,l){var m=B[id].mx,o={};if(!m)return o;for(var k in m)o[k]=Math.round(m[k]*(LVIMG[id]?LVC[(l||1)-1]:1));return o}
+var RN={reg:"regolite",vet:"vetro",he:"Elio-3",lin:"lingotti"};
+function xTxt(id,l,n){var x=xcost(id,l),t="";for(var k in x)t+=" + "+x[k]*(n||1)+" "+RN[k];return t}
+function xOK(id,l,n){var x=xcost(id,l);for(var k in x)if((S.res[k]||0)<x[k]*(n||1))return RN[k];return ""}
 function upcost(id,l){return Math.round(.85*(lcost(id,l+1)-lcost(id,l)))}
 function CL(){var c=S&&S.bl.filter(function(b){return b.id=="comando"})[0];return c?(c.lv||1):1}
 function blv(id){return LVIMG[id]?Math.min(BLV,CL()):1}
@@ -260,13 +266,13 @@ function MK(o){var ob=[{t:"Raggiungi "+o.pops+" coloni",c:function(){return S.po
 MIS[7]=MK({n:"Valle dei Silenzi",seed:91,met:4600,pops:170,mor:75,md:10,lv3:10,bl:["ospedale","officina"],bt:"Costruisci un Ospedale e un'Officina",et:"Supera epidemie",ek:"epid",en:3,fix:12,tech:9,sold:5000,res:500,days:480,
  intro:"Direttore, nella Valle dei Silenzi è scoppiata un'epidemia: per qualche giorno il morale crolla e i coloni se ne vanno, se mancano i servizi sanitari. Gli Ospedali proteggono molto di più delle infermerie. Nuova struttura: l'Officina, che dimezza i tempi di riparazione dei guasti."});
 MIS[8]=MK({n:"Ponte Orbitale",seed:105,met:4800,pops:185,mor:75,md:10,lv3:10,bl:["palestra","giardino","spazioporto"],bt:"Costruisci Palestra, Giardino e Spazioporto",et:"Resisti agli embargo della Terra",ek:"emb",en:2,fix:14,tech:10,sold:6000,res:600,days:520,
- intro:"Direttore, la Terra a volte sospende le navette per 12 giorni: niente metalli in arrivo e niente vendite. Servono scorte e una produzione di metalli e lingotti tutta tua. Nuove strutture: Palestra e Giardino per tenere alto il morale."});
+ intro:"Direttore, la Terra a volte sospende le navette per 12 giorni: niente metalli in arrivo e niente vendite. Servono scorte e una produzione di metalli e lingotti tutta tua. Nuove strutture: Palestra e Giardino per tenere alto il morale, e l'Estrattore di Elio-3: un materiale raro, tutto da scoprire."});
 MIS[9]=MK({n:"Faglia Serena",seed:123,met:5000,pops:200,mor:78,md:10,lv3:12,bl:["cinema","osservatorio","scudo_magnetico"],bt:"Costruisci Cinema, Osservatorio e Scudo magnetico",et:"Supera terremoti lunari",ek:"qk",en:3,fix:16,tech:11,sold:7000,res:600,days:560,
  intro:"Direttore, sulla Faglia Serena la Luna trema: i terremoti danneggiano più edifici alla volta, con tempeste di radiazioni e polvere. L'Osservatorio ti avvisa in anticipo. Nuova struttura: il Cinema, con grande raggio di svago."});
 MIS[10]=MK({n:"Prova del Direttore",seed:141,met:5200,pops:220,mor:78,md:12,lv3:14,bl:["reattore","rifugio","ospedale","grande_santuario"],bt:"Costruisci Reattore, Rifugio, Ospedale e Grande santuario",et:"Supera tempeste di radiazioni",ek:"rad",en:4,fix:20,tech:11,sold:8000,res:700,days:600,
  intro:"Direttore, questa è la prova finale della prima parte: arrivano tutti gli eventi, uno dopo l'altro e più spesso. Nuova struttura: il Grande santuario, che porta spiritualità a un'area enorme."});
 MIS[11]=MK({n:"Mare delle Polveri",seed:157,met:5400,pops:240,mor:78,md:12,lv3:16,bl:["arena","campo_solare","scudo_magnetico"],bt:"Costruisci Arena, Campo solare e Scudo magnetico",et:"Supera tempeste di polvere",ek:"dst",en:4,fix:22,tech:11,sold:9000,res:700,days:640,
- intro:"Direttore, nel Mare delle Polveri le tempeste di polvere oscurano i pannelli e i meteoriti colpiscono 3 edifici alla volta. Nuova struttura: l'Arena, il massimo dello svago."});
+ intro:"Direttore, nel Mare delle Polveri le tempeste di polvere oscurano i pannelli e i meteoriti colpiscono 3 edifici alla volta. Nuove strutture: l'Arena, il massimo dello svago, e la Vetreria lunare: un nuovo materiale da scoprire."});
 MIS[12]=MK({n:"Colonia Isolata",seed:173,met:5600,pops:260,mor:80,md:12,lv3:18,bl:["cupola","ospedale","reattore"],bt:"Costruisci Cupola, Ospedale e Reattore",et:"Resisti agli embargo della Terra",ek:"emb",en:3,fix:24,tech:11,sold:10000,res:800,days:680,
  intro:"Direttore, epidemie, embargo e radiazioni si alternano: la Terra è lontana e devi cavartela da solo. Nuova struttura: la Cupola protettiva, che ripara molti coloni dalle radiazioni."});
 MIS[13]=MK({n:"Tempesta Perfetta",seed:191,met:5800,pops:280,mor:80,md:14,lv3:20,bl:["cupola","officina","osservatorio","arena"],bt:"Costruisci Cupola, Officina, Osservatorio e Arena",et:"Supera terremoti lunari",ek:"qk",en:5,fix:28,tech:11,sold:12000,res:800,days:720,
@@ -312,7 +318,7 @@ function PROG(){try{return JSON.parse(localStorage.getItem("basezero_prog"))||{u
 var S=null;
 function newState(mi){
  mi=mi||1;var MC=MIS[mi];if(MC.free&&!MC.seed)MC={free:1,drop:MC.drop,met:MC.met,seed:1+Math.floor(Math.random()*1000000)};
- var s={mi:mi,fix:0,ev:null,evn:null,t:2,sp:1,spc:{agr:0,min:0,ing:0,med:0,sci:0},res:{reg:0,lin:0,cred:600,met:MC.met,ghiaccio:0,acqua:80,cibo:80,aria:80,bat:0},bl:[],rd:{},unl:mi>1?Object.keys(B).filter(function(k){return k!="comando"&&(!B[k].ml||mi>=B[k].ml)}):UNL0.slice(),step:0,msgShown:-1,pops:0,mor:50,done:0,drop:2,px:{reg:.5,lin:6,w:1,c:1,n:12},evt:0,seed:MC.seed||11,uid:0,cDone:null,air:100,cb:{},tech:{},tk:"",rp:0,st:{pk:0,ev:0,lost:0,built:0}};
+ var s={mi:mi,fix:0,ev:null,evn:null,t:2,sp:1,spc:{agr:0,min:0,ing:0,med:0,sci:0},res:{reg:mi>=6&&mi<99?Math.min(900,150*(mi-5)):0,lin:0,cred:600,met:MC.met,ghiaccio:0,acqua:80,cibo:80,aria:80,bat:0,he:0,vet:0},bl:[],rd:{},unl:mi>1?Object.keys(B).filter(function(k){return k!="comando"&&(!B[k].ml||mi>=B[k].ml)}):UNL0.slice(),step:0,msgShown:-1,pops:0,mor:50,done:0,drop:2,px:{reg:.5,lin:6,w:1,c:1,n:12},evt:0,seed:MC.seed||11,uid:0,cDone:null,air:100,cb:{},tech:{},tk:"",rp:0,st:{pk:0,ev:0,lost:0,built:0}};
  var mk=terrain(s.seed);s.ter=mk;
  var cx=12,cy=12;
  s.bl.push({id:"comando",x:cx,y:cy,svc:{},w:2,u:++s.uid});
@@ -373,11 +379,11 @@ function update(dd){
   if(!b.u)b.u=++s.uid;if(b.w==null)b.w=0;
   if(d.store&&!b.brk)cap+=d.store;if(d.bat&&!b.brk)bcap+=d.bat;if(d.pw&&!b.brk)dem+=d.pw;
   if(d.sun&&connected(b)&&!b.brk)pw+=d.sun*SIM.sun*EVS()*(1+(b.sb||0));
-  if(d.gen){b.gf=0;if(connected(b)&&!b.brk){var gfq=Math.min(1,(b.w||0)/d.jobs);if(gfq>0&&s.res.lin>.02){pw+=d.gen*gfq;b.gf=gfq}}}
+  if(d.gen){b.gf=0;if(connected(b)&&!b.brk){var gfq=Math.min(1,(b.w||0)/d.jobs);var hh=(s.res.he||0)>.02;if(gfq>0&&(hh||s.res.lin>.02)){pw+=d.gen*gfq*(hh?1.3:1);b.gf=gfq;b.gh=hh}}}
   if(d.cap){b.occ=b.occ||0;b.emp=b.emp||0;b.asg=b.asg||{};if(connected(b))homes.push(b)}
   if(d.jobs&&connected(b)){jobsT+=d.jobs;wT+=Math.min(b.w,d.jobs)}
  });
- s.bl.forEach(function(b){if(b.gf)s.res.lin=Math.max(0,s.res.lin-.8*dd*b.gf)});
+ s.bl.forEach(function(b){if(b.gf){if(b.gh)s.res.he=Math.max(0,s.res.he-.3*dd*b.gf);else s.res.lin=Math.max(0,s.res.lin-.8*dd*b.gf)}});
  dem*=EVD()*TF("dem");var net=pw-dem;
  if(net>=0){s.res.bat=Math.min(bcap,s.res.bat+net*dd);SIM.eSat=1}
  else{var need=-net*dd;if(s.res.bat>=need){s.res.bat-=need;SIM.eSat=1}else{s.res.bat=0;SIM.eSat=Math.max(.05,pw/Math.max(.01,dem))}}
@@ -405,7 +411,7 @@ function update(dd){
  homes.forEach(function(h){workT+=Math.floor(h.occ*.75)});
  SIM.work=workT;SIM.free=capH-pops;
  /* produzione */
- ["ghiaccio","idrico","serra","estrattore_reg","fonderia"].forEach(function(k){
+ ["ghiaccio","idrico","serra","estrattore_reg","fonderia","estrattore_he","vetreria"].forEach(function(k){
   s.bl.forEach(function(b){if(b.id!=k)return;var d=BD(b);if(!connected(b)){b.st="road";return}
    var lab=Math.min(1,b.w/d.jobs),m=SIM.eSat*lab*(1+(b.sb||0));
    b.st=b.w<=0?"job":(SIM.eSat<.6?"pow":(lab<1?"part":"ok"));
@@ -415,7 +421,7 @@ function update(dd){
    for(var o in d.prod)R[o]=Math.min(cap,R[o]+d.prod[o]*dd*m);
   });
  });
- s.bl.forEach(function(b){var d=BD(b);if(b.id=="ghiaccio"||b.id=="idrico"||b.id=="serra"||b.id=="estrattore_reg"||b.id=="fonderia")return;
+ s.bl.forEach(function(b){var d=BD(b);if(b.id=="ghiaccio"||b.id=="idrico"||b.id=="serra"||b.id=="estrattore_reg"||b.id=="fonderia"||b.id=="estrattore_he"||b.id=="vetreria")return;
   if(d.cap||d.fixed){b.st=connected(b)?"ok":"road";return}
   if(d.gen&&connected(b)&&b.w>0&&!b.gf){b.st="in";return}
   if(d.sun||d.bat){b.st=connected(b)?"ok":"road";return}
@@ -776,25 +782,27 @@ function drawScene(tm){
 var SEL=null,CAT="str";
 function fmt(n){return Math.floor(n+.0001)}
 var TIPS={};
-var IC={aria:'<path d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h8"/>',acqua:'<path d="M12 3c3 4 6 7 6 10a6 6 0 0 1-12 0c0-3 3-6 6-10z"/>',cibo:'<path d="M12 7c-2-2-6-1-6 3 0 4 3 9 6 9s6-5 6-9c0-4-4-5-6-3zM12 7c0-2 1-3 3-4"/>',ghi:'<path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/>',met:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/>',reg:'<path d="M3 19l6-11 4 6 3-4 5 9z"/>',lin:'<path d="M12 3l8 4v10l-8 4-8-4V7zM4 7l8 4 8-4M12 11v10"/>',ene:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',col:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5c3 0 5 2 5 5"/>',mor:'<circle cx="12" cy="12" r="9"/><path d="M8 14c2 2 6 2 8 0M9 10h.01M15 10h.01"/>',cre:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',gio:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>'};
-var ICC={aria:"#7fd1ff",acqua:"#4aa3ff",cibo:"#7bd88f",ghi:"#b5e3ff",met:"#c9ced9",reg:"#d9a066",lin:"#ffd166",ene:"#ffd166",col:"#e8ecf6",mor:"#5fd38d",cre:"#e8a95c",gio:"#ffb347"};
+var IC={aria:'<path d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h8"/>',acqua:'<path d="M12 3c3 4 6 7 6 10a6 6 0 0 1-12 0c0-3 3-6 6-10z"/>',cibo:'<path d="M12 7c-2-2-6-1-6 3 0 4 3 9 6 9s6-5 6-9c0-4-4-5-6-3zM12 7c0-2 1-3 3-4"/>',ghi:'<path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/>',met:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/>',reg:'<path d="M3 19l6-11 4 6 3-4 5 9z"/>',he:'<circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',vet:'<path d="M12 3l7 6-7 12-7-12z"/><path d="M5 9h14"/>',lin:'<path d="M12 3l8 4v10l-8 4-8-4V7zM4 7l8 4 8-4M12 11v10"/>',ene:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',col:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5c3 0 5 2 5 5"/>',mor:'<circle cx="12" cy="12" r="9"/><path d="M8 14c2 2 6 2 8 0M9 10h.01M15 10h.01"/>',cre:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',gio:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>'};
+var ICC={aria:"#7fd1ff",acqua:"#4aa3ff",cibo:"#7bd88f",ghi:"#b5e3ff",met:"#c9ced9",reg:"#d9a066",lin:"#ffd166",he:"#c58bff",vet:"#7fe3d6",ene:"#ffd166",col:"#e8ecf6",mor:"#5fd38d",cre:"#e8a95c",gio:"#ffb347"};
 function kf(n){return n>=10000?Math.round(n/1000)+"k":(n/1000).toFixed(1).replace(".0","")+"k"}
 function hud(){
- var R=S.res,mor=Math.round(S.mor),net=SIM.pw-SIM.dem,r1="",r2="";
+ var R=S.res,mor=Math.round(S.mor),net=SIM.pw-SIM.dem,r1="",r2="",r3="";
  function chip(k,l,v,cls,tip,fl,extra){v=String(v).replace(/\d{4,}/g,function(m){return kf(+m)});TIPS[k]=tip;var c='<div class="chip" data-tip="'+k+'"'+(fl?' style="flex:'+fl+'"':'')+'><svg viewBox="0 0 24 24" style="color:'+ICC[k]+'">'+IC[k]+'</svg><b class="'+(cls||"")+'">'+v+'</b>'+(extra||"")+'</div>';return c}
  r1+=chip("aria","Aria",Math.round(S.air==null?100:S.air)+"%",S.air<60?"bad":"","Aria: depurazione "+Math.round(S.air==null?100:S.air)+"%. Sotto il "+AIRMIN+"% i coloni se ne vanno. Ogni estrattore di ghiaccio con lavoratori depura per circa 16 coloni (il Centro operativo per 6).",1.4);
  r1+=chip("acqua","Acqua",fmt(R.acqua),R.acqua<15?"bad":"","Acqua: "+fmt(R.acqua)+". Serve circa 1 al giorno per colono.");
  r1+=chip("cibo","Cibo",fmt(R.cibo),R.cibo<15?"bad":"","Cibo: "+fmt(R.cibo)+". Serve circa 1 al giorno per colono.");
  r1+=chip("ghi","Ghiaccio",fmt(R.ghiaccio),"","Ghiaccio: "+fmt(R.ghiaccio)+". Viene trasformato in acqua dagli impianti idrici.");
  r1+=chip("met","Metalli",fmt(R.met),"","Metalli: servono per costruire. La navetta dalla Terra porta 200 metalli ogni 10 giorni (con tempeste o freddo può ritardare, ogni tanto il carico si danneggia): prossimo arrivo tra "+Math.max(1,Math.ceil(S.drop))+" giorni.",1.3);
- if(S.unl.indexOf("spazioporto")>=0){r1+=chip("reg","Regolite",fmt(R.reg),"","Regolite: la scavano gli estrattori. Vale circa "+(S.px.reg*S.px.c).toFixed(2)+" metalli l'una alla Terra.");r1+=chip("lin","Lingotti",fmt(R.lin),"","Lingotti: li produce la fonderia. Valgono circa "+(S.px.lin*S.px.w).toFixed(1)+" metalli l'uno alla Terra.")}
+ if(S.unl.indexOf("spazioporto")>=0){r3+=chip("reg","Regolite",fmt(R.reg),"","Regolite: la scavano gli estrattori. Vale circa "+(S.px.reg*S.px.c).toFixed(2)+" metalli l'una alla Terra.");r3+=chip("lin","Lingotti",fmt(R.lin),"","Lingotti: li produce la fonderia. Valgono circa "+(S.px.lin*S.px.w).toFixed(1)+" metalli l'uno alla Terra.");
+  if(S.mi>=8||(R.he||0)>0)r3+=chip("he","Elio-3",fmt(R.he||0),"","Elio-3: materiale raro. Lo produce l'estrattore di Elio-3. Vale circa "+mkPrice("he").toFixed(1)+" metalli l'uno alla Terra.");
+  if(S.mi>=11||(R.vet||0)>0)r3+=chip("vet","Vetro",fmt(R.vet||0),"","Vetro lunare: lo produce la vetreria. Vale circa "+mkPrice("vet").toFixed(1)+" metalli l'uno alla Terra.")}
  r2+=chip("ene","Energia",fmt(R.bat)+"/"+SIM.bcap,SIM.eSat<.9?"bad":"","Energia nelle batterie "+fmt(R.bat)+" su "+SIM.bcap+". Produzione "+SIM.pw.toFixed(0)+"/g, consumo "+SIM.dem.toFixed(0)+"/g ("+(isNight()?"notte":"giorno")+"). Saldo "+(net>=0?"+":"")+net.toFixed(0)+" al giorno.",2.6,'<s class="'+(net<0?"bad":"")+'">'+(net>=0?"+":"")+net.toFixed(0)+'/g</s>');
  r2+=chip("col","Coloni",S.pops+"/"+(SIM.capH||0),"","Coloni "+S.pops+" su "+(SIM.capH||0)+" posti. Lavoratori assunti "+SIM.emp+" su "+SIM.jobs+" posti di lavoro.",1.5);
  r2+=chip("mor","Morale",mor+"%",mor<40?"bad":mor>=GOAL.mor?"good":"","Morale "+mor+"%. Aumenta con medico, svago e spiritualità vicino alle case, e con acqua, cibo e aria sufficienti.",1.3);
  var unj=Math.max(0,SIM.work-SIM.emp),vac=Math.max(0,SIM.jobs-SIM.emp),ex=unj>0?'+'+unj:(vac>0?'−'+vac:'0');
  r2+=chip("cre","Lavoro",SIM.emp,"","Lavoratori: "+SIM.emp+" assunti su "+SIM.work+" in età da lavoro. Posti di lavoro totali "+SIM.jobs+". Disoccupati "+unj+" (puoi costruire altre strutture), posti vuoti "+vac+" (servono più coloni o case).",1.3,'<s class="'+(unj>0||vac==0?"":"bad")+'">'+ex+'</s>');
  r2+=chip("gio","Giorno",1+Math.floor(S.t),"",(isNight()?"È notte lunare: i pannelli solari non producono.":"È giorno lunare.")+" Ciclo di 28 giorni: 17 di giorno e 11 di notte.",.9);
- $("#top").innerHTML='<div class="hr">'+r1+'</div><div class="hr">'+r2+'</div>';
+ $("#top").innerHTML='<div class="hr">'+r1+'</div><div class="hr">'+r2+'</div>'+(r3?'<div class="hr">'+r3+'</div>':'');
  $("#goal").innerHTML=goalText();
  var fh="",br=S.bl.filter(function(b){return b.brk}).length;
  if(S.ev)fh+='<div class="ev">⚠ '+EVN[S.ev.k]+' · ancora '+Math.max(1,Math.ceil(S.ev.end-S.t))+' g</div>';
@@ -806,7 +814,7 @@ function buildTabs(){
  var h="";CATS.forEach(function(c){h+='<button class="btn'+(CAT==c[0]?" on":"")+'" data-cat="'+c[0]+'">'+c[1]+'</button>'});
  $("#tabs").innerHTML=h;
 }
-function costTxt(id){var d=B[id];if(id=="demol")return "rimborso 50%";return lcost(id,blv(id))+" metalli"}
+function costTxt(id){var d=B[id];if(id=="demol")return "rimborso 50%";return lcost(id,blv(id))+" metalli"+xTxt(id,blv(id))}
 function buildItems(){
  var h="";
  if(CL()>=2&&ORDER.some(function(id){return B[id].cat==CAT&&LVIMG[id]})){h+='<div class="lvs"><small>Livello</small>';for(var q=1;q<=CL();q++)h+='<button data-lv="'+q+'" class="'+(blv("modulo")==q?"on":"")+'">'+q+'</button>';h+='</div>'}
@@ -924,14 +932,14 @@ document.addEventListener("click",function(e){
  if(t.dataset&&t.dataset.sp){S.sp=+t.dataset.sp;spBtns();return}
  var ch=t.closest&&t.closest(".chip");if(ch){toast(TIPS[ch.dataset.tip]||"");return}
  if(t.closest&&t.closest("[data-flt]")){var fb=S.bl.filter(function(b){return b.brk})[0];if(fb){var fp=iso(fb.x+B[fb.id].sz/2,fb.y+B[fb.id].sz/2);cam.x=fp[0];cam.y=fp[1];FR++;infoOpen(fb)}return}
- if(t.dataset&&t.dataset.undo&&LAST){if(LAST.t=="b"){var ub=S.bl.filter(function(b){return b.u==LAST.u})[0];if(ub){S.bl.forEach(function(h){if(h.asg&&h.asg[ub.u]){h.emp-=h.asg[ub.u];delete h.asg[ub.u]}});S.res.met+=LAST.m;S.bl=S.bl.filter(function(x){return x!==ub});rebuildOcc();FR++}}else{var n3=0;(LAST.rr||[]).forEach(function(k){if(S.rd[k]){delete S.rd[k];n3+=B.strada.m}});(LAST.cc||[]).forEach(function(k){if(S.cb[k]){delete S.cb[k];n3+=1}});S.res.met+=n3;FR++}LAST=null;spBtns();toast("Annullato");save();return}
+ if(t.dataset&&t.dataset.undo&&LAST){if(LAST.t=="b"){var ub=S.bl.filter(function(b){return b.u==LAST.u})[0];if(ub){S.bl.forEach(function(h){if(h.asg&&h.asg[ub.u]){h.emp-=h.asg[ub.u];delete h.asg[ub.u]}});S.res.met+=LAST.m;for(var uxk in (LAST.x||{}))S.res[uxk]+=LAST.x[uxk];S.bl=S.bl.filter(function(x){return x!==ub});rebuildOcc();FR++}}else{var n3=0;(LAST.rr||[]).forEach(function(k){if(S.rd[k]){delete S.rd[k];n3+=B.strada.m}});(LAST.cc||[]).forEach(function(k){if(S.cb[k]){delete S.cb[k];n3+=1}});S.res.met+=n3;FR++}LAST=null;spBtns();toast("Annullato");save();return}
  if(t.dataset&&t.dataset.eco){if((S.mi||1)>1){showEco(misList());return}var st=STEPS[S.step];if(st)showEco(st.t);return}
  if(t.dataset&&t.dataset.mn){if(INGAME)save();menu();return}
 });
 function portOK(){return S&&!(S.ev&&S.ev.k=="emb")&&S.bl.some(function(b){return b.id=="spazioporto"&&connected(b)&&b.w>0&&!b.brk})}
-function mkPrice(k){return k=="reg"?S.px.reg*S.px.c:k=="lin"?S.px.lin*S.px.w:0}
+function mkPrice(k){return k=="reg"?S.px.reg*S.px.c:k=="lin"?S.px.lin*S.px.w:k=="he"?9*S.px.w:k=="vet"?4*S.px.c:0}
 function mktOpen(msg){var R=S.res,ok=portOK(),dis=ok?'':' disabled style="opacity:.4"',h='<h2>🌍 Mercato con la Terra</h2><p style="font-size:12px">'+(ok?'Spazioporto operativo.':'<span style="color:#ff8a7a">Spazioporto fermo: servono strada, energia, personale e nessun guasto.</span>')+' Prezzi aggiornati ogni 10 giorni.</p>'+(msg?'<p style="color:#5fd38d"><b>'+msg+'</b></p>':'');
- [["reg","Regolite"],["lin","Lingotti"]].forEach(function(q){var k=q[0],n=Math.floor(R[k]||0),p=mkPrice(k);
+ [["reg","Regolite"],["lin","Lingotti"]].concat(S.mi>=8?[["he","Elio-3"]]:[],S.mi>=11?[["vet","Vetro lunare"]]:[]).forEach(function(q){var k=q[0],n=Math.floor(R[k]||0),p=mkPrice(k);
   h+='<div style="background:#0b0f1a;border-radius:11px;padding:9px;margin:7px 0;text-align:left"><b>'+q[1]+'</b> · '+n+' in magazzino<br><small style="color:#8d97b5">Prezzo: '+p.toFixed(2)+' metalli l\'uno</small><div style="display:flex;gap:6px;margin-top:6px"><button class="btn" data-sell="'+k+':10"'+(ok&&n>=10?'':' disabled style="opacity:.4"')+'>Vendi 10</button><button class="btn" data-sell="'+k+':all"'+(ok&&n>=1?'':' disabled style="opacity:.4"')+'>Vendi tutto ('+Math.round(n*p)+')</button></div></div>'});
  h+='<p style="margin-top:10px"><b>Compra d\'emergenza</b></p><div style="display:flex;gap:6px;justify-content:center"><button class="btn" data-buy="acqua"'+dis+'>+50 acqua · 80 met.</button><button class="btn" data-buy="cibo"'+dis+'>+50 cibo · 80 met.</button></div>'+
  '<p style="font-size:12px;color:#8d97b5">Metalli: '+Math.floor(R.met)+'</p><button class="btn" id="mkx" style="background:#e8ecf6;color:#0b0f1a;width:100%">Chiudi</button>';
@@ -964,9 +972,10 @@ function confirmBuild(){
  var d=B[id],lv=blv(id),cost=lcost(id,lv),ok=GL.filter(function(g){return canPlace(id,g.x,g.y)});
  if(!ok.length){toast("Qui non si può costruire");return}
  if(S.res.met<cost*ok.length){toast("Servono "+cost*ok.length+" metalli");return}
+ var xm=xOK(id,lv,ok.length);if(xm){toast("Serve più "+xm+": "+xTxt(id,lv,ok.length).slice(3));return}
  var last=null;
  ok.forEach(function(g){var nb={id:id,x:g.x,y:g.y,svc:{},occ:0,w:0,emp:0,asg:{},arr:3,u:++S.uid,lv:lv};S.bl.push(nb);rebuildOcc();last=nb});
- S.res.met-=cost*ok.length;if(S.st)S.st.built+=ok.length;LAST={t:"b",u:last.u,m:cost};FR++;
+ S.res.met-=cost*ok.length;var xc=xcost(id,lv);for(var xk in xc)S.res[xk]-=xc[xk]*ok.length;if(S.st)S.st.built+=ok.length;LAST={t:"b",u:last.u,m:cost,x:xc};FR++;
  GL=[];actHide();toast(ok.length>1?ok.length+" strutture costruite":d.n+" costruito");spBtns();save();
 }
 function demolish(b){
@@ -1078,7 +1087,7 @@ document.addEventListener("click",function(e){
 });
 function initGame(){
  TER=S.ter;rebuildOcc();WK=[];FR++;
- S.mi=S.mi||1;S.fix=S.fix||0;S.res.reg=S.res.reg||0;S.res.lin=S.res.lin||0;S.px=S.px||{reg:.5,lin:6,w:1,c:1,n:12};S.tech=S.tech||{};S.tk=Object.keys(S.tech).sort().join();S.rp=S.rp||0;if(S.sp&&typeof S.sp==='object'){S.spc=S.spc||S.sp;S.sp=1}S.sp=(S.sp>0)?S.sp:1;S.spc=S.spc||{agr:0,min:0,ing:0,med:0,sci:0};S.st=S.st||{pk:0,ev:0,lost:0,built:0};S.st.sold=S.st.sold||0;if(S.mi>1)Object.keys(B).forEach(function(k){if(k!="comando"&&(!B[k].ml||S.mi>=B[k].ml)&&S.unl.indexOf(k)<0)S.unl.push(k)});S.bl.forEach(function(b){b._bl=null;b.sb=0});S.cb=S.cb||{};if(S.unl.indexOf("solare")>=0&&S.unl.indexOf("cavo_e")<0)S.unl.push("cavo_e");if(S.unl.indexOf("ghiaccio")>=0&&S.unl.indexOf("cavo_g")<0)S.unl.push("cavo_g");S.uid=S.uid||0;S.bl.forEach(function(b){b.svc=b.svc||{};b.occ=b.occ||0;b.w=b.w||0;b.emp=b.emp||0;b.asg=b.asg||{};if(!b.u)b.u=++S.uid});POP=[];
+ S.mi=S.mi||1;S.fix=S.fix||0;S.res.reg=S.res.reg||0;S.res.lin=S.res.lin||0;S.res.he=S.res.he||0;S.res.vet=S.res.vet||0;S.px=S.px||{reg:.5,lin:6,w:1,c:1,n:12};S.tech=S.tech||{};S.tk=Object.keys(S.tech).sort().join();S.rp=S.rp||0;if(S.sp&&typeof S.sp==='object'){S.spc=S.spc||S.sp;S.sp=1}S.sp=(S.sp>0)?S.sp:1;S.spc=S.spc||{agr:0,min:0,ing:0,med:0,sci:0};S.st=S.st||{pk:0,ev:0,lost:0,built:0};S.st.sold=S.st.sold||0;if(S.mi>1)Object.keys(B).forEach(function(k){if(k!="comando"&&(!B[k].ml||S.mi>=B[k].ml)&&S.unl.indexOf(k)<0)S.unl.push(k)});S.bl.forEach(function(b){b._bl=null;b.sb=0});S.cb=S.cb||{};if(S.unl.indexOf("solare")>=0&&S.unl.indexOf("cavo_e")<0)S.unl.push("cavo_e");if(S.unl.indexOf("ghiaccio")>=0&&S.unl.indexOf("cavo_g")<0)S.unl.push("cavo_g");S.uid=S.uid||0;S.bl.forEach(function(b){b.svc=b.svc||{};b.occ=b.occ||0;b.w=b.w||0;b.emp=b.emp||0;b.asg=b.asg||{};if(!b.u)b.u=++S.uid});POP=[];
  var c=iso(12.5,12.5);cam.x=c[0];cam.y=c[1];cam.z=Math.min(1,W/500);
  CAT="str";buildTabs();buildItems();spBtns();S.msgShown=-1;
  $("#eco").style.display="none";infoClose();TOOL=null;
