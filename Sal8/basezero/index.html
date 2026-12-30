@@ -80,7 +80,7 @@ html,body{margin:0;height:100%;background:#0b0f1a;color:#e8ecf6;font-family:-app
 var $=function(s){return document.querySelector(s)};
 var HW=56,HH=28,MAP=26,DAY=8,LUNA=28;
 var IMG={},META={};
-var BASEV="30/12 · bz36";
+var BASEV="30/12 · bz37";
 /* ===== DATI ===== */
 var CATS=[["str","Strade"],["abi","Abitare"],["ris","Acqua e cibo"],["ene","Energia"],["ser","Servizi"],["eco","Economia"],["alt","Altro"]];
 var B={
@@ -125,7 +125,7 @@ var ORDER=["strada","cavo_e","cavo_g","demol","modulo","ghiaccio","idrico","serr
 var LVIMG={comando:["comando","comando_2","centro_comando"],modulo:["modulo","modulo_2","modulo_3"],solare:["solare_2","solare","solare_3"],batterie:["batterie","batterie_2","batterie_3"],ghiaccio:["ghiaccio","ghiaccio_2","miniera_ghiaccio"],idrico:["idrico","idrico_2","riciclo"],serra:["serra","serra_2","fattoria"],magazzino:["magazzino","magazzino_2","magazzino_aut"],infermeria:["infermeria","infermeria_2","ospedale"],parco:["parco","parco_2","giardino"],santuario:["santuario","santuario_2","santuario_3"]};
 var LVM=[1,1.6,2.2],LVC=[1,3,7],CAPL=[1,1.5,2.25],BLV=1;
 var COMUP={2:{m:400,pop:24,mor:55},3:{m:1200,pop:80,mor:70}};
-var SKM={accademia:"scuola",estrattore_reg:"miniera_metalli",fonderia:"fabbrica",spazioporto:"ascensore",estrattore_he:"riciclo",vetreria:"magazzino_aut"};
+var SKM={accademia:"scuola",estrattore_reg:"miniera_metalli",fonderia:"fabbrica",spazioporto:"ascensore",estrattore_he:"estrattore_he",vetreria:"vetreria"};
 function skey(id,l){if(SKM[id])return SKM[id];var a=LVIMG[id];return a?a[Math.min(3,l||1)-1]:id}
 function lcost(id,l){var m=B[id].m||0;if(m&&id!="strada"&&id.indexOf("cavo")!=0)m=Math.round(m*TF("cost"));return LVIMG[id]?Math.round(m*LVC[(l||1)-1]):m}
 function xcost(id,l){var m=B[id].mx,o={};if(!m)return o;for(var k in m)o[k]=Math.round(m[k]*(LVIMG[id]?LVC[(l||1)-1]:1));return o}
