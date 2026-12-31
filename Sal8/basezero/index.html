@@ -8,7 +8,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none}
 html,body{margin:0;height:100%;background:#0b0f1a;color:#e8ecf6;font-family:-apple-system,system-ui,"Segoe UI",sans-serif;overflow:hidden;overscroll-behavior:none;touch-action:none}
 #cv{position:fixed;left:0;width:100%;display:block;touch-action:none}
-#hud{position:fixed;left:0;right:0;top:0;background:#0b0f1a;padding:calc(env(safe-area-inset-top) + 4px) 8px 6px;z-index:5}
+#hud{position:fixed;left:0;right:0;top:0;background:#0b0f1a;padding:calc(env(safe-area-inset-top) + 4px) 8px 6px;z-index:15}
 #top{display:flex;flex-direction:column;gap:3px}
 .hr{display:flex;gap:3px}
 .hr .chip{flex:1;display:flex;align-items:center;justify-content:center;gap:2px;padding:3px 2px;white-space:nowrap;overflow:hidden}
@@ -26,7 +26,7 @@ html,body{margin:0;height:100%;background:#0b0f1a;color:#e8ecf6;font-family:-app
 #bar2{display:flex;gap:4px;align-items:center;margin-top:5px}
 #goal{flex:1;background:#151b2e;border-radius:8px;padding:6px 8px;font-size:11px;line-height:1.2;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #sp{position:relative}
-#spp{position:fixed;right:8px;z-index:7;background:#0b0f1a;border:1px solid #2a3558;border-radius:12px;padding:6px;display:flex;flex-direction:column;gap:5px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+#spp{position:fixed;right:8px;z-index:15;background:#0b0f1a;border:1px solid #2a3558;border-radius:12px;padding:6px;display:flex;flex-direction:column;gap:5px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
 #spp .btn{min-width:104px;text-align:left}
 .gear{font-size:20px;padding:5px 11px}
 .btn{background:#2a3558;color:#e8ecf6;border:0;border-radius:9px;padding:8px 11px;font-size:13px;font-weight:500;pointer-events:auto}
@@ -68,7 +68,7 @@ html,body{margin:0;height:100%;background:#0b0f1a;color:#e8ecf6;font-family:-app
 .tc.got{border:1.5px solid #5fd38d}.tc.lk{opacity:.5}
 .tc .btn{padding:7px 11px;white-space:nowrap}
 .tc .tb{background:#5fd38d;color:#0b0f1a}
-#toast{position:fixed;left:8px;right:8px;top:90px;z-index:9;background:#e8ecf8;color:#0b0f1a;background:#e8ecf6;color:#0b0f1a;border-radius:12px;padding:6px 10px;font-size:12px;display:none;white-space:normal;text-align:center;line-height:1.25}
+#toast{pointer-events:none;position:fixed;left:8px;right:8px;top:90px;z-index:9;background:#e8ecf8;color:#0b0f1a;background:#e8ecf6;color:#0b0f1a;border-radius:12px;padding:6px 10px;font-size:12px;display:none;white-space:normal;text-align:center;line-height:1.25}
 </style></head><body>
 <canvas id="cv"></canvas>
 <div id="hud"><div id="top"></div><div id="bar2"><div id="goal"></div><div id="sp"></div></div></div>
@@ -80,7 +80,7 @@ html,body{margin:0;height:100%;background:#0b0f1a;color:#e8ecf6;font-family:-app
 var $=function(s){return document.querySelector(s)};
 var HW=56,HH=28,MAP=26,DAY=8,LUNA=28;
 var IMG={},META={};
-var BASEV="30/12 · bz37";
+var BASEV="31/12 · bz38";
 /* ===== DATI ===== */
 var CATS=[["str","Strade"],["abi","Abitare"],["ris","Acqua e cibo"],["ene","Energia"],["ser","Servizi"],["eco","Economia"],["alt","Altro"]];
 var B={
