@@ -1039,6 +1039,16 @@ button.pl{cursor:pointer;color:var(--tx);font:inherit;font-weight:600}
 .btr{display:flex;gap:6px;justify-content:center;align-items:flex-start;height:calc(var(--tw)*1.45 + 22px);width:100%}
 .bt{width:var(--tw);text-align:center;font-size:11px;color:var(--mu)}.bt small{display:block;margin-top:3px;height:14px;line-height:14px;overflow:hidden;white-space:nowrap}
 .bmsg{min-height:16px;margin:0}
+.cutab{flex:1;min-height:0;overflow-y:auto;display:flex}
+.cugrid{margin:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%;--cw:64px}
+.cugrid.many{--cw:44px;gap:4px}
+.cus{width:calc(var(--cw) + 24px);display:flex;flex-direction:column;align-items:center;padding:5px 2px;border:2px solid transparent;border-radius:10px;font-size:11px;color:var(--mu)}
+.cus.turn{border-color:var(--ac);background:var(--sf)}.cus.lost{border-color:#f87171;background:var(--sf)}.cus.dead{opacity:.45}
+.cuc{width:var(--cw);height:calc(var(--cw)*1.45);display:flex;align-items:center;justify-content:center}.cuc .kc,.cuc .kb{width:var(--cw)}
+.cus b{color:var(--tx);max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin-top:3px}.cus span{white-space:nowrap}.cus small{height:13px;line-height:13px;color:var(--ac)}
+.cuinfo{margin:0;color:var(--ac);font-weight:700;text-align:center;font-size:15px}.cumsg{min-height:32px}
+.cumine{flex:none;text-align:center;height:calc(clamp(76px,24vw,104px)*1.5 + 18px)}.cumine .kc{display:block;margin:0 auto;width:clamp(76px,24vw,104px)}.cumine small{display:block;color:var(--mu);font-weight:700;font-size:12px}
+.cuctl{flex:none;min-height:50px}
 .bhand{display:flex;justify-content:center;gap:8px;padding-top:18px}
 .bh{background:none;border:0;padding:0;width:clamp(80px,27vw,112px);transition:transform .1s}
 .bh.sel{transform:translateY(-16px);outline:2px solid var(--ac);border-radius:6px}
@@ -1158,7 +1168,7 @@ p.t{margin:0 0 10px;line-height:1.5;font-size:14px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var APPV="01/01 · 15:40";
+var APPV="01/01 · 21:16";
 /* aggiornamento automatico: controlla sul server se c'è una versione nuova (ignora la cache) */
 (function(){
   var busy=0;
@@ -1204,7 +1214,7 @@ function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionSt
 var LOGO8='<svg class="logo8" viewBox="0 0 170 170" role="img" aria-label="Sal8"><rect width="170" height="170" rx="36" fill="#1f2a44"/><text x="28" y="62" font-size="44" fill="#fdf6e6" font-weight="700" style="font-family:Quicksand,sans-serif">Sal</text><g transform="rotate(-8 124 46)"><rect x="102" y="24" width="44" height="44" rx="10" fill="#fdf6e6"/><text x="124" y="62" text-anchor="middle" font-size="44" fill="#1f2a44" font-weight="700" style="font-family:Quicksand,sans-serif">8</text></g><rect x="30" y="86" width="110" height="62" rx="16" fill="#d98e2c"/><rect x="38" y="91" width="45" height="32" rx="11" fill="#f4b860"/><rect x="87" y="91" width="45" height="32" rx="11" fill="#f4b860"/><rect x="30" y="118" width="53" height="22" rx="8" fill="#f9c97a"/><rect x="87" y="118" width="53" height="22" rx="8" fill="#f9c97a"/><rect x="24" y="136" width="122" height="12" rx="6" fill="#c07a22"/><rect x="14" y="98" width="28" height="48" rx="13" fill="#e8a23c"/><rect x="128" y="98" width="28" height="48" rx="13" fill="#e8a23c"/><rect x="18" y="101" width="20" height="9" rx="4.5" fill="#f4b860"/><rect x="132" y="101" width="20" height="9" rx="4.5" fill="#f4b860"/><rect x="30" y="148" width="9" height="11" rx="2.5" fill="#c07a22"/><rect x="131" y="148" width="9" height="11" rx="2.5" fill="#c07a22"/></svg>';
 var OWN_SALT="sal8-v1",OWN_HASH="c943224bc5b42fc6c26d2790aed1fa05168b8bb6ece678f48321748b7d25cd4d";
 var OWN=false;try{OWN=localStorage.getItem("gdp_own")===OWN_HASH}catch(e){}
-var GC2={"trg-":"M0","cnq-":"Q0","tnt-":"R0","dvc-":"T0","vnb-":"U0","mtn-":"V0","tbl-":"W0","txh-":"X0","mnk-":"Y0"};
+var GC2={"trg-":"M0","cnq-":"Q0","tnt-":"R0","dvc-":"T0","vnb-":"U0","mtn-":"V0","tbl-":"W0","txh-":"X0","mnk-":"Y0","cuc-":"Z0"};
 var GCL={"bur-":"4","mac-":"5","imp-":"A","ncc-":"B","tab-":"C","s40-":"D","bri-":"E","wor-":"F","sca-":"G","dam-":"H","for-":"J","tri-":"K","nav-":"L","gob-":"M","sap-":"N","skb-":"P","idv-":"Q","ldd-":"R","sco-":"S","tre-":"T","set-":"U","mem-":"V","hgm-":"W","lup-":"X","pro-":"Y","mop-":"Z","cup-":"2","say-":"3","yog-":"6","mis-":"7","agt-":"8","wav-":"9","tvb-":"I","rnk-":"O","cer-":"1","vis-":"0"};
 var ME={id:ss("gdp_id")||rid(),name:(ls("gdp_name")||"").slice(0,12)};
 ss("gdp_id",ME.id);
@@ -1600,10 +1610,10 @@ setTimeout(function(){preDeck("n")},600);
 function render(){
   if(typeof wri!=="undefined"&&document.activeElement===wri&&(U.screen!=="wor-game"||!WR||WR.phase!=="play")){wri.blur()}
   if(U.screen.indexOf("wor")===0)wrLoad(WR&&WR.cfg?WR.cfg.len:WRC.len);
-  if(U.screen==="car"){preDeck("n");preDeck("f")}else if(U.screen.indexOf("bri")===0)preDeck("n");else if(U.screen.indexOf("s40")===0||/^(bu|mv)[hnjrg]$/.test(U.screen)||/^pk[hgr]$/.test(U.screen))preDeck("f");
+  if(U.screen==="car"){preDeck("n");preDeck("f")}else if(U.screen.indexOf("bri")===0||/^cu[hnjrg]$/.test(U.screen))preDeck("n");else if(U.screen.indexOf("s40")===0||/^(bu|mv)[hnjrg]$/.test(U.screen)||/^pk[hgr]$/.test(U.screen))preDeck("f");
   if(!OWN&&!GATE_OK.test(U.screen))U.screen=U.err?"gsj":"gst";
   var app=$("#app");app.className=U.screen==="hub"?"":(U.screen.indexOf("ncc")===0?"ncc":(U.screen.indexOf("tab")===0?"tab":((U.screen.indexOf("car")===0||U.screen.indexOf("s40")===0||U.screen.indexOf("bri")===0||U.screen.indexOf("cg")===0)?"car":(U.screen.indexOf("wor")===0?"wor":(U.screen==="tav"||/^tv/.test(U.screen)?"tav":"imp")))));
-  if(U.screen.indexOf("sd")===0)app.className="sd";else if(/^sk[hnjrg]$/.test(U.screen))app.className="sk";if(/^id[hnjrg]$/.test(U.screen))app.className="idv";if(/^ld[hnjrg]$/.test(U.screen))app.className="ld";if(/^mm[hnjrg]$/.test(U.screen))app.className="mm";if(/^hg[hnjrg]$/.test(U.screen))app.className="hg";if(/^dk[hs]$/.test(U.screen))app.className="dk"+(U.screen==="dks"&&DKS[DKU.i]?" dk"+DKS[DKU.i][6]:"");if(/^pb[hnjrg]$/.test(U.screen))app.className="pb";if(/^mp[hnjrg]$/.test(U.screen))app.className="mp";if(/^sy[hnjrg]$/.test(U.screen))app.className="sy";if(/^(bu|mv)[hnjrg]$/.test(U.screen))app.className="car";if(/^yg[hnjrg]$/.test(U.screen))app.className="yg";if(/^cp[hnjrg]$/.test(U.screen))app.className="cp";if(/^lp[hnjrg]$/.test(U.screen))app.className="lp";if(/^sc[hgra]$/.test(U.screen))app.className="sc";if(/^pk[hgr]$/.test(U.screen))app.className="pk";if(/^cn[hnjrg]$/.test(U.screen))app.className="cn";if(/^wv[hnjrg]$/.test(U.screen))app.className="wv";if(/^tl[hnjrg]$/.test(U.screen))app.className="tl";if(/^rk[hnjrg]$/.test(U.screen))app.className="rk";if(/^qz[hnjrg]$/.test(U.screen))app.className="qz";if(/^vs[hnjrg]$/.test(U.screen))app.className="vs";if(/^mk[hnjrg]$/.test(U.screen))app.className="mk";if(/^cq[hnjrg]$/.test(U.screen))app.className="cq";if(/^tn[hnjrg]$/.test(U.screen))app.className="tn";if(/^lm[hg]$/.test(U.screen))app.className="lm";if(/^dv[hnjrg]$/.test(U.screen))app.className="dv";if(/^vn[hnjrg]$/.test(U.screen))app.className="vn";if(/^mt[hnjrg]$/.test(U.screen))app.className="mt";if(/^rc[hg]$/.test(U.screen))app.className="rc";if(/^mi[hnjrg]$/.test(U.screen))app.className="mi";
+  if(U.screen.indexOf("sd")===0)app.className="sd";else if(/^sk[hnjrg]$/.test(U.screen))app.className="sk";if(/^id[hnjrg]$/.test(U.screen))app.className="idv";if(/^ld[hnjrg]$/.test(U.screen))app.className="ld";if(/^mm[hnjrg]$/.test(U.screen))app.className="mm";if(/^hg[hnjrg]$/.test(U.screen))app.className="hg";if(/^dk[hs]$/.test(U.screen))app.className="dk"+(U.screen==="dks"&&DKS[DKU.i]?" dk"+DKS[DKU.i][6]:"");if(/^pb[hnjrg]$/.test(U.screen))app.className="pb";if(/^mp[hnjrg]$/.test(U.screen))app.className="mp";if(/^sy[hnjrg]$/.test(U.screen))app.className="sy";if(/^(bu|mv|cu)[hnjrg]$/.test(U.screen))app.className="car";if(/^yg[hnjrg]$/.test(U.screen))app.className="yg";if(/^cp[hnjrg]$/.test(U.screen))app.className="cp";if(/^lp[hnjrg]$/.test(U.screen))app.className="lp";if(/^sc[hgra]$/.test(U.screen))app.className="sc";if(/^pk[hgr]$/.test(U.screen))app.className="pk";if(/^cn[hnjrg]$/.test(U.screen))app.className="cn";if(/^wv[hnjrg]$/.test(U.screen))app.className="wv";if(/^tl[hnjrg]$/.test(U.screen))app.className="tl";if(/^rk[hnjrg]$/.test(U.screen))app.className="rk";if(/^qz[hnjrg]$/.test(U.screen))app.className="qz";if(/^vs[hnjrg]$/.test(U.screen))app.className="vs";if(/^mk[hnjrg]$/.test(U.screen))app.className="mk";if(/^cq[hnjrg]$/.test(U.screen))app.className="cq";if(/^tn[hnjrg]$/.test(U.screen))app.className="tn";if(/^lm[hg]$/.test(U.screen))app.className="lm";if(/^dv[hnjrg]$/.test(U.screen))app.className="dv";if(/^vn[hnjrg]$/.test(U.screen))app.className="vn";if(/^mt[hnjrg]$/.test(U.screen))app.className="mt";if(/^rc[hg]$/.test(U.screen))app.className="rc";if(/^mi[hnjrg]$/.test(U.screen))app.className="mi";
   if(/^su[hg]$/.test(U.screen))app.className="su"+(SUC.theme==="chiaro"?" sul":"");if(U.screen==="gst"||U.screen==="gsj")app.className="";if(/^sk/.test(U.screen))skLoad();
   var h="";
   switch(U.screen){
@@ -1635,6 +1645,7 @@ function render(){
     case "sdh":h=vSDHome();break;case "sdn":h=vSDNew();break;case "sdj":h=vSDJoin();break;case "sdr":h=vSDRules();break;case "sdg":h=vSDGame();break;
     case "cgh":h=vCGHome();break;case "cgn":h=vCGNew();break;case "cgj":h=vCGJoin();break;case "cgr":h=vCGRules();break;case "cgg":h=vCGGame();break;
     case "wor":h=vWHome();break;case "wor-new":h=vWNew();break;case "wor-join":h=vWJoin();break;case "wor-rules":h=vWRules();break;case "wor-game":h=vWGame();break;
+    case "cuh":h=vCUHome();break;case "cun":h=vCUNew();break;case "cuj":h=vCUJoin();break;case "cur":h=vCURules();break;case "cug":h=vCUGame();break;
     case "bri":h=vBHome();break;case "bri-new":h=vBNew();break;case "bri-join":h=vBJoin();break;case "bri-rules":h=vBRules();break;case "bri-game":h=vBGame();break;
   }
   var ae=document.activeElement,fk=(ae&&ae.classList&&ae.classList.contains("crin"))?ae.dataset.ri:null,fp=fk!==null?ae.selectionStart:0;
@@ -1648,7 +1659,7 @@ function render(){
   if(fk!==null){var ne=document.querySelector('.crin[data-ri="'+fk+'"]');if(ne){ne.focus();try{ne.setSelectionRange(fp,fp)}catch(er){}}}
 }
 function tick(){
-  tickN();tickT();tickK();tickB();tickW();tickG();tickC();tickS();tickSK();tickI();tickL();tickMM();tickHG();tickLP();tickPB();tickMP();tickSY();tickYG();tickMV();tickBU();tickCP();tickSU();tickMI();tickCN();tickWV();tickTL();tickRK();tickQZ();tickVS();tickMK();tickCQ();tickTN();tickDV();tickVN();tickMT();tickTB();tickTX();
+  tickN();tickT();tickK();tickB();tickW();tickG();tickC();tickS();tickSK();tickI();tickL();tickMM();tickHG();tickLP();tickPB();tickMP();tickSY();tickYG();tickMV();tickBU();tickCP();tickSU();tickMI();tickCN();tickWV();tickTL();tickRK();tickQZ();tickVS();tickMK();tickCQ();tickTN();tickDV();tickVN();tickMT();tickTB();tickTX();tickCU();
   if(!G||G.phase!=="discuss")return;
   var left=Math.max(0,Math.round((G.endsAt+skew-Date.now())/1000));
   var e=$("#tm");if(e)e.textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");
@@ -2979,7 +2990,8 @@ function carItems(){
   var a=[["car:s40",'<button class="gm gold" data-a="go" data-v="s40"><i class="ti ti-stairs-up"></i><div><b>Scala 40</b><span>2–4 giocatori, doppio mazzo</span></div></button>'],
   ["car:buh",'<button class="gm gold" data-a="go" data-v="buh"><i class="ti ti-diamond"></i><div><b>Burraco</b><span>2 giocatori o 4 a squadre, con pozzetto</span></div></button>'],
   ["car:mvh",'<button class="gm gold" data-a="go" data-v="mvh"><i class="ti ti-puzzle"></i><div><b>Machiavelli</b><span>2–6 giocatori, riorganizza il tavolo</span></div></button>'],
-  ["car:bri",'<button class="gm gold" data-a="go" data-v="bri"><i class="ti ti-crown"></i><div><b>Briscola</b><span>2–4 giocatori, carte napoletane</span></div></button>']];
+  ["car:bri",'<button class="gm gold" data-a="go" data-v="bri"><i class="ti ti-crown"></i><div><b>Briscola</b><span>2–4 giocatori, carte napoletane</span></div></button>'],
+  ["car:cuc",'<button class="gm gold" data-a="go" data-v="cuh"><i class="ti ti-feather"></i><div><b>Cucù</b><span>Amici o computer, tieni o cambia la carta</span></div></button>']];
   ["sco","scp","tre","set"].forEach(function(k){var x=CGK[k];a.push(["car:"+k,'<button class="gm gold" data-a="cg_open" data-v="'+k+'"><i class="ti '+x.icon+'"></i><div><b>'+x.name+'</b><span>'+x.sub+'</span></div></button>'])});
   return a;
 }
@@ -3299,6 +3311,264 @@ document.addEventListener("click",function(e){
       U.bsel=null;bsend("play",{c:v});render();break;
     case "br_skip":bsend("skip");break;
     case "br_rematch":bsend("rematch");break;
+  }
+});
+
+/* ===== CUCU ===== */
+var CUC={max:6,bots:3};
+try{var cusv=JSON.parse(ls("gdp_cucfg")||"null");if(cusv){if(cusv.max)CUC.max=cusv.max;if(cusv.bots)CUC.bots=cusv.bots}}catch(e){}
+var CU=null,CUH=null,cuhb=null,CUBOT=["Nina","Totò","Rosa","Ciro","Lia","Peppe","Ada","Gino","Mimì"];
+function cusave(){ls("gdp_cucfg",JSON.stringify(CUC))}
+function cuHost(){return !!CU&&CU.hostId===ME.id}
+function cuCard(){return cuHost()?((CUH&&CUH.cards[ME.id])||null):((U.cuc&&CU&&U.cur===CU.round)?U.cuc:null)}
+function cuBroadcast(){if(!net||!CU||CU.solo)return;CU.t=Date.now();net.emit("state",CU);if(CUH&&CU.phase!=="lobby")net.emit("hands",{v:CU.v,r:CU.round,h:CUH.cards})}
+function cuBump(){CU.v++;cuBroadcast();render()}
+function cuP(id){return CU&&CU.players.filter(function(p){return p.id===id})[0]}
+function cuName(id){var p=cuP(id);return p?p.name:"?"}
+function cuAlive(){return CU.players.filter(function(p){return CU.lives[p.id]>0})}
+function cuNextAlive(id){var n=CU.players.length,i=CU.players.indexOf(cuP(id));for(var k=1;k<=n;k++){var p=CU.players[(i+k)%n];if(CU.lives[p.id]>0)return p.id}return id}
+function cuBind(){
+  net.on("state",function(d){
+    if(cuHost()||!d||d.game!=="cu"||(U.code&&d.code!==U.code))return;
+    if(!CU||CU.code!==d.code||CU.v<d.v){CU=d;if(cuP(ME.id))clearInterval(helloTimer);render()}
+  });
+  net.on("hands",function(d){
+    if(cuHost()||!d||!d.h)return;
+    var c=d.h[ME.id]||null;if(c!==U.cuc||d.r!==U.cur){U.cuc=c;U.cur=d.r;render()}
+  });
+  net.on("hello",function(d){if(cuHost()&&d)cuReduce({type:"hello",id:d.id,name:d.name})});
+  net.on("act",function(d){if(cuHost()&&d)cuReduce(d)});
+}
+function cuReset(){U.screen="cug";U.cuc=null;U.cur=null;U.cuk=null}
+function cuNew(code,solo){
+  return {game:"cu",v:1,t:Date.now(),code:code,solo:solo?1:0,cfg:{max:solo?CUC.bots+1:CUC.max},hostId:ME.id,players:[{id:ME.id,name:ME.name||"Tu"}],phase:"lobby",round:0,dealer:"",turn:"",lives:{},shown:{},msg:null,kn:0,res:null,winner:""};
+}
+function cuSolo(){
+  if(!OWN)return;
+  if(net){try{net.close()}catch(e){}net=null}
+  U.err="";cuReset();CUH={cards:{},deck:[],botAt:0};CU=cuNew("",true);
+  for(var i=0;i<CUC.bots;i++)CU.players.push({id:"b"+rid(),name:CUBOT[i],bot:1});
+  clearInterval(cuhb);cuStart();
+}
+async function cuCreate(){if(!OWN)return;
+  if(!ME.name){U.err="Scrivi il tuo nome";render();return}
+  var code=newCode("cuc-");U.code=code;U.err="";CU=null;cuReset();render();
+  net=await openNet(code,"cuc-");cuBind();
+  CUH={cards:{},deck:[],botAt:0};CU=cuNew(code,false);
+  clearInterval(cuhb);cuhb=setInterval(function(){if(cuHost())cuBroadcast()},2000);render();
+}
+async function cuJoin(){
+  var code=(U.code||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+  if(!ME.name){U.err="Scrivi il tuo nome";render();return}
+  if(code.length!==4){U.err="Il codice ha 4 caratteri";render();return}
+  U.code=code;U.err="";CU=null;cuReset();render();
+  net=await openNet(code,"cuc-");cuBind();
+  var tries=0,hi=function(){net.emit("hello",{id:ME.id,name:ME.name})};
+  hi();
+  helloTimer=setInterval(function(){tries++;if(tries>8){clearInterval(helloTimer);if(!CU)cuLeave("Stanza non trovata. Controlla il codice.");return}hi()},1500);
+}
+function cuLeave(msg){
+  clearInterval(helloTimer);clearInterval(cuhb);
+  if(net){try{net.close()}catch(e){}}
+  net=null;CU=null;CUH=null;U.screen=msg?"cuj":"cuh";U.err=msg||"";render();
+}
+function cuStart(){
+  CU.lives={};CU.players.forEach(function(p){CU.lives[p.id]=3});
+  CU.round=0;CU.winner="";CU.dealer=CU.players[Math.floor(Math.random()*CU.players.length)].id;
+  cuDeal();
+}
+function cuDeal(){
+  var deck=shuffle(bDeck());
+  if(CU.round)CU.dealer=cuNextAlive(CU.dealer);
+  CU.round++;CUH.cards={};
+  cuAlive().forEach(function(p){CUH.cards[p.id]=deck.pop()});
+  CUH.deck=deck;CU.shown={};CU.res=null;CU.phase="play";
+  CU.turn=cuNextAlive(CU.dealer);
+  CU.msg={k:"deal",a:CU.dealer};
+  CUH.botAt=Date.now()+1300;cuBump();
+}
+/* un giocatore tiene la carta o la cambia; il mazziere cambia col mazzo */
+function cuAct(id,swap){
+  if(CU.phase!=="play"||CU.turn!==id)return;
+  var h=CUH.cards,last=id===CU.dealer,next=cuNextAlive(id);
+  if(swap&&bRank(h[id])===10)return;
+  CUH.from=CUH.from||{};
+  if(!swap)CU.msg={k:"keep",a:id};
+  else if(last){
+    var c=CUH.deck.pop();
+    if(bRank(c)===10){CU.shown.deck=c;CU.kn++;CU.msg={k:"deckking",a:id}}
+    else{h[id]=c;CU.msg={k:"deck",a:id}}
+  }else if(bRank(h[next])===10){
+    CU.shown[next]=h[next];CU.kn++;CU.msg={k:"king",a:id,b:next};
+  }else{
+    var t=h[id];h[id]=h[next];h[next]=t;CUH.got={to:next,prev:h[id]};
+    CU.msg={k:"swap",a:id,b:next};
+  }
+  if(last){CU.phase="show";CUH.botAt=Date.now()+1100;}
+  else{CU.turn=next;CUH.botAt=Date.now()+1100}
+  cuBump();
+}
+function cuReveal(){
+  var al=cuAlive(),cards={},low=11;
+  al.forEach(function(p){cards[p.id]=CUH.cards[p.id];low=Math.min(low,bRank(cards[p.id]))});
+  var lose=al.filter(function(p){return bRank(cards[p.id])===low}).map(function(p){return p.id});
+  var saved=al.every(function(p){return lose.indexOf(p.id)>=0&&CU.lives[p.id]===1});
+  if(!saved)lose.forEach(function(id){CU.lives[id]--});
+  CU.res={cards:cards,lose:lose,saved:saved};CU.phase="reveal";CUH.got=null;
+  CU.msg=saved?{k:"saved"}:{k:"lose",l:lose};
+  var left=cuAlive();if(left.length===1)CU.winner=left[0].id;
+  cuBump();
+}
+function cuBotSwap(id){
+  var r=bRank(CUH.cards[id]),got=CUH.got;
+  if(r===10)return false;
+  if(got&&got.to===id){var pr=bRank(got.prev);if(r>pr)return false;if(r<pr)return true}
+  var n=cuAlive().length,th=n>6?4:5;
+  if(r===th+1&&Math.random()<.35)return true;
+  return r<=th;
+}
+function tickCU(){
+  if(!CU||!cuHost()||!CUH)return;
+  var now=Date.now();
+  if(CU.phase==="show"){if(now>=CUH.botAt)cuReveal();return}
+  if(CU.phase!=="play"||now<CUH.botAt)return;
+  var p=cuP(CU.turn);if(p&&p.bot)cuAct(p.id,cuBotSwap(p.id));
+}
+function cuReduce(a){
+  if(!CU||!cuHost())return;
+  var host=a.id===ME.id;
+  switch(a.type){
+    case "hello":
+      var ex=cuP(a.id),nm=String(a.name||"Giocatore").slice(0,12);
+      if(ex)ex.name=nm;else if(CU.phase==="lobby"&&CU.players.length<CU.cfg.max)CU.players.push({id:a.id,name:nm});
+      cuBump();break;
+    case "leave":if(CU.phase==="lobby"){CU.players=CU.players.filter(function(p){return p.id!==a.id});cuBump()}break;
+    case "addbot":if(host&&CU.phase==="lobby"&&CU.players.length<CU.cfg.max){var used=CU.players.map(function(p){return p.name});CU.players.push({id:"b"+rid(),name:CUBOT.filter(function(x){return used.indexOf(x)<0})[0]||"Bot",bot:1});cuBump()}break;
+    case "rmbot":if(host&&CU.phase==="lobby"){CU.players=CU.players.filter(function(p){return p.id!==a.bid});cuBump()}break;
+    case "start":if(host&&CU.phase==="lobby"&&CU.players.length>=2)cuStart();break;
+    case "act":if(a.r===CU.round)cuAct(a.id,!!a.s);break;
+    case "skip":if(host&&CU.phase==="play")cuAct(CU.turn,false);break;
+    case "next":if(host&&CU.phase==="reveal"&&!CU.winner)cuDeal();break;
+    case "rematch":if(host&&CU.phase==="reveal"&&CU.winner)cuStart();break;
+  }
+}
+/* le frasi sono scritte per chi legge: "cambi con Nina", "Mimì cambia con te" */
+function cuText(m){
+  if(!m)return "";
+  var me=m.a===ME.id,A=me?"":cuName(m.a),B=m.b===ME.id?"te":cuName(m.b);
+  switch(m.k){
+    case "deal":return "Carte date. "+(me?"Fai tu il mazziere":"Mazziere: "+A);
+    case "keep":return me?"Tieni la carta":A+" tiene la carta";
+    case "deck":return me?"Cambi col mazzo":A+" cambia col mazzo";
+    case "deckking":return "Cucù! Dal mazzo esce un Re: "+(me?"tieni la tua":A+" tiene la sua");
+    case "swap":return me?"Cambi con "+B:A+" cambia con "+B;
+    case "king":return "Cucù! "+(m.b===ME.id?"Hai tu il Re":B+" ha il Re")+": niente cambio"+(me?"":" per "+A);
+    case "saved":return "Tutti pari all’ultima vita: la mano non conta";
+    case "lose":
+      var mine=m.l.indexOf(ME.id)>=0,o=m.l.filter(function(i){return i!==ME.id}).map(cuName),names=o.length>1?o.slice(0,-1).join(", ")+" e "+o[o.length-1]:o[0];
+      if(mine)return o.length?"Perdete una vita: tu, "+names:"Perdi una vita";
+      return names+(o.length>1?" perdono":" perde")+" una vita";
+  }
+  return "";
+}
+function cuSend(type,extra){
+  var a=Object.assign({type:type,id:ME.id},extra||{});
+  if(cuHost())cuReduce(a);else if(net)net.emit("act",a);
+}
+function vCUHome(){
+  return topbar(back("go","car"),"")+'<div class="mid" style="margin-top:6px"><i class="ti ti-feather" style="font-size:44px;color:var(--ac)"></i></div><h1>Cucù</h1><p class="sub">Carte napoletane, 2–10 giocatori, 3 vite</p>'+
+  '<p class="hint" style="margin-top:8px">Il tuo nome</p><input class="inp" id="nm" maxlength="12" placeholder="Come ti chiami?" value="'+esc(ME.name)+'">'+
+  '<div class="err">'+esc(U.err)+'</div>'+
+  '<button class="btn" data-a="cu_new">+ Nuova stanza con amici</button>'+
+  '<button class="btn" data-a="cu_solonew">Gioca contro il computer</button>'+
+  '<button class="btn o" data-a="go" data-v="cuj">Entra con un codice</button>'+
+  '<button class="btn o" data-a="go" data-v="cur">Regole</button><p class="hint mid" style="margin-top:12px">Versione Cucù 1</p>';
+}
+function cuStepper(label,hint,k,val){
+  return '<div class="row"><p class="lbl">'+label+'</p><p class="hint">'+hint+'</p><div class="st"><button data-a="cu_stp" data-k="'+k+'" data-v="-1" aria-label="Meno">&#8722;</button><span class="big">'+val+'</span><button data-a="cu_stp" data-k="'+k+'" data-v="1" aria-label="Più">+</button></div></div>';
+}
+function vCUNew(){
+  var solo=U.cusolo;
+  return topbar(back("go","cuh"),"")+'<h2>'+(solo?'Contro il computer':'Nuova partita')+'</h2>'+
+  (solo?cuStepper("Avversari","Quanti giocatori comandati dal computer","bots",CUC.bots):cuStepper("Posti al tavolo","I posti liberi puoi riempirli col computer","max",CUC.max))+
+  '<button class="btn" data-a="cu_go">'+(solo?'Inizia':'Crea stanza')+'</button>';
+}
+function vCUJoin(){
+  return topbar(back("go","cuh"),"")+'<h2>Entra con un codice</h2><p class="sub">Chiedi il codice a chi ha creato la stanza</p>'+
+  '<input class="inp cd" id="cd" maxlength="4" placeholder="K7QM" value="'+esc(U.code)+'" autocomplete="off">'+
+  '<div class="err">'+esc(U.err)+'</div><button class="btn" data-a="cu_join">Entra</button>';
+}
+function vCURules(){
+  return topbar(back("go","cuh"),"")+'<h2>Regole</h2><div class="card">'+
+  '<p class="t">Mazzo napoletano da 40 carte. Ognuno riceve una carta coperta e ha 3 vite. La carta più bassa è l’Asso, la più alta il Re (Asso, 2, 3, 4, 5, 6, 7, Fante, Cavallo, Re).</p>'+
+  '<p class="t">Si parte da chi siede dopo il mazziere. Al tuo turno puoi tenere la carta oppure scambiarla con il giocatore successivo, che non può rifiutare.</p>'+
+  '<p class="t">Se però il successivo ha un Re, fa «Cucù!»: mostra il Re e lo scambio non avviene. Chi ha il Re non cambia.</p>'+
+  '<p class="t">Il mazziere gioca per ultimo e può cambiare la sua carta con una presa dal mazzo. Se esce un Re, tiene quella che aveva.</p>'+
+  '<p class="t">Poi si scoprono le carte: chi ha la più bassa perde una vita (se sono in più, la perdono tutti).</p>'+
+  '<p class="t" style="margin:0">Vince l’ultimo che ha ancora vite. Se nell’ultima mano cadrebbero tutti insieme, la mano non conta.</p></div>';
+}
+function cuHearts(n){var s="";for(var i=0;i<3;i++)s+='<i style="font-style:normal;color:'+(i<n?'#f87171':'#4a3f28')+'">♥&#xFE0E;</i>';return s}
+function vCUGame(){
+  var bk='<button class="ic" data-a="cu_leave" aria-label="Esci"><span style="font-size:22px">&#8592;</span></button>';
+  if(!CU)return topbar(bk,"")+'<div class="mid" style="margin-top:80px"><h2>Connessione alla stanza…</h2><p class="sub">Codice '+esc(U.code)+'</p></div>';
+  if(CU.phase==="closed")return '<div class="mid" style="margin-top:80px"><h2>Stanza chiusa</h2><p class="sub">L’host ha chiuso la partita.</p><button class="btn" data-a="cu_leave">Torna indietro</button></div>';
+  var me=cuP(ME.id),host=cuHost(),n=CU.players.length;
+  if(!me)return topbar(bk,"")+'<div class="mid" style="margin-top:80px"><h2>'+(CU.phase==="lobby"&&n<CU.cfg.max?'Connessione alla stanza…':'Non puoi entrare')+'</h2><p class="sub">'+(CU.phase==="lobby"&&n<CU.cfg.max?'Codice '+esc(CU.code):'La stanza è piena o la partita è già iniziata.')+'</p></div>';
+  if(CU.phase==="lobby"){
+    var pls=CU.players.map(function(p){return '<div class="pl'+(p.id===ME.id?' on':'')+'"><span>'+esc(p.name)+(p.id===ME.id?' (tu)':'')+'</span><span>'+(p.id===CU.hostId?'<small>host</small>':'')+(p.bot?'<small>computer</small>'+(host?'<button data-a="cu_rmbot" data-v="'+p.id+'" class="ic" style="font-size:16px;padding:0 0 0 8px" aria-label="Rimuovi">&#10005;</button>':''):'')+'</span></div>'}).join("");
+    return topbar(bk,"Lobby")+'<p class="sub" style="margin-bottom:0">Codice stanza</p><p class="code">'+esc(CU.code)+'</p>'+
+    '<div class="mid" style="margin:8px 0 12px"><button class="btn o sm" style="width:auto;padding:0 16px;margin:0" data-a="cu_copy">Copia codice</button></div>'+
+    '<div style="margin-bottom:10px"><span class="chip ac">'+n+'/'+CU.cfg.max+' giocatori</span></div>'+pls+
+    (net&&net.kind==="local"?'<p class="hint mid" style="margin-top:6px">Modalità locale: la stanza funziona solo tra schede di questo browser.</p>':'')+
+    (host?(n<CU.cfg.max?'<button class="btn o sm" data-a="cu_addbot">+ Giocatore del computer</button>':'')+'<div class="grow"></div><button class="btn" data-a="cu_start"'+(n<2?' disabled':'')+'>'+(n<2?'Servono almeno 2 giocatori':'Avvia partita')+'</button>':'<div class="grow"></div><p class="sub">In attesa che l’host avvii la partita…</p>');
+  }
+  if(CU.kn&&U.cuk!==CU.kn){U.cuk=CU.kn;toast("Cucù!",1400)}
+  var res=CU.phase==="reveal"?CU.res:null,alive=CU.lives[ME.id]>0;
+  var seats=CU.players.map(function(p){
+    var lv=CU.lives[p.id],turn=CU.phase==="play"&&CU.turn===p.id,lost=res&&res.lose.indexOf(p.id)>=0&&!res.saved;
+    var face=res?res.cards[p.id]:CU.shown[p.id];
+    var card=face?bcard(face):(lv>0?kback():'<div class="cuout">fuori</div>');
+    return '<div class="cus'+(turn?' turn':'')+(lost?' lost':'')+(lv<=0&&!face?' dead':'')+'"><div class="cuc">'+card+'</div><b>'+esc(p.id===ME.id?"Tu":p.name)+'</b><span>'+cuHearts(lv)+'</span><small>'+(CU.dealer===p.id?'mazziere':'')+'</small></div>';
+  }).join("");
+  var mine=res?res.cards[ME.id]:cuCard(),my=CU.phase==="play"&&CU.turn===ME.id;
+  var info=CU.phase==="play"?(my?'Tocca a te':'Tocca a '+esc(cuName(CU.turn))):(CU.phase==="show"?'Si scoprono le carte…':(CU.winner?(CU.winner===ME.id?'Hai vinto!':'Vince '+esc(cuName(CU.winner))):'Carte scoperte'));
+  var ctl="";
+  if(CU.phase==="play"&&my){
+    var king=mine&&bRank(mine)===10;
+    ctl='<button class="btn o" data-a="cu_keep">Tengo</button><button class="btn" data-a="cu_swap"'+(king?' disabled':'')+'>'+(king?'Hai il Re':(CU.dealer===ME.id?'Cambio dal mazzo':'Cambio'))+'</button>';
+  }else if(res){
+    if(host)ctl=CU.winner?'<button class="btn" data-a="cu_rematch">Rivincita</button>':'<button class="btn" data-a="cu_next">Prossima mano</button>';
+    else ctl='<p class="sub" style="margin:auto">In attesa dell’host…</p>';
+  }else if(CU.phase==="play"&&host&&!cuP(CU.turn).bot)ctl='<button class="btn o sm" data-a="cu_skip">Salta il turno di '+esc(cuName(CU.turn))+'</button>';
+  return '<div class="kgm">'+topbar(bk,"Mano "+CU.round)+
+    '<div class="cutab"><div class="cugrid'+(n>6?' many':'')+'">'+seats+'</div></div>'+
+    '<p class="cuinfo">'+info+'</p><p class="hint mid bmsg cumsg">'+esc(cuText(CU.msg))+'</p>'+
+    '<div class="cumine">'+(mine&&(alive||res)?bcard(mine)+'<small>'+esc(bCardName(mine))+'</small>':'<small>Sei fuori: guarda come finisce</small>')+'</div>'+
+    '<div class="kctl cuctl">'+ctl+'</div></div>';
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-a]");if(!b||b.disabled)return;
+  var a=b.dataset.a,v=b.dataset.v;
+  if(a.indexOf("cu_")!==0)return;
+  switch(a){
+    case "cu_new":if(!ME.name){U.err="Scrivi il tuo nome";render();break}U.err="";U.cusolo=false;U.screen="cun";render();break;
+    case "cu_solonew":U.err="";U.cusolo=true;U.screen="cun";render();break;
+    case "cu_stp":var k=b.dataset.k;CUC[k]=k==="bots"?Math.min(9,Math.max(1,CUC[k]+(+v))):Math.min(10,Math.max(2,CUC[k]+(+v)));cusave();render();break;
+    case "cu_go":if(U.cusolo)cuSolo();else cuCreate();break;
+    case "cu_join":cuJoin();break;
+    case "cu_leave":
+      if(CU&&cuHost()){if(!CU.solo){CU.phase="closed";CU.v++;cuBroadcast()}}
+      else if(net&&CU)net.emit("act",{type:"leave",id:ME.id});
+      cuLeave();break;
+    case "cu_copy":try{navigator.clipboard.writeText(CU.code).then(function(){toast("Codice copiato")},function(){toast(CU.code)})}catch(er){toast(CU.code)}break;
+    case "cu_addbot":cuSend("addbot");break;
+    case "cu_rmbot":cuSend("rmbot",{bid:v});break;
+    case "cu_start":cuSend("start");break;
+    case "cu_keep":if(CU)cuSend("act",{s:0,r:CU.round});break;
+    case "cu_swap":if(CU)cuSend("act",{s:1,r:CU.round});break;
+    case "cu_skip":cuSend("skip");break;
+    case "cu_next":cuSend("next");break;
+    case "cu_rematch":cuSend("rematch");break;
   }
 });
 
@@ -15325,7 +15595,7 @@ function ownHash(pw){
 }
 function monOpen(){if(!OWN)return;monClose();var d=document.createElement("div");d.id="monov";d.style.cssText="position:fixed;inset:0;z-index:99999;background:#070912;display:flex;flex-direction:column";d.innerHTML='<div style="flex:none;padding:max(8px,env(safe-area-inset-top,0px)) 12px 6px;display:flex;align-items:center;background:#070912;border-bottom:1px solid #26356f"><button data-a="mon_close" style="background:none;border:1px solid #26356f;color:#e2e8ff;border-radius:10px;padding:6px 12px;font:600 14px system-ui">← Sal8</button></div><iframe src="monarca/index.html" style="flex:1;width:100%;border:0;background:#070912"></iframe>';document.body.appendChild(d)}
 function monClose(){var d=document.getElementById("monov");if(d)d.remove()}
-var GATE_OK=/^(gst|gsj|game|ncc-game|tab-game|s40-game|bri-game|wor-game|tvg|cgg|sdg|skg|idg|ldg|mmg|hgg|lpg|pbg|mpg|cpg|syg|bug|mvg|ygg|mig|cng|wvg|tlg|rkg|qzg|vsg|mkg|cqg|tng|dvg|vng|mtg|tbg|txg)$/;
+var GATE_OK=/^(gst|gsj|game|ncc-game|tab-game|s40-game|bri-game|cug|wor-game|tvg|cgg|sdg|skg|idg|ldg|mmg|hgg|lpg|pbg|mpg|cpg|syg|bug|mvg|ygg|mig|cng|wvg|tlg|rkg|qzg|vsg|mkg|cqg|tng|dvg|vng|mtg|tbg|txg)$/;
 function vGate(){
   return '<div style="height:12px"></div><h1 style="margin:0;text-align:center">'+LOGO8+'</h1><p class="sub" style="text-align:center">Giochi da fare con gli amici, ognuno dal proprio telefono</p>'+
   '<p class="hint" style="margin-top:14px">Sei il creatore?</p><input class="inp" id="ac" type="password" placeholder="Codice di accesso" value="'+esc(U.ac||"")+'" autocomplete="off" autocapitalize="off">'+
@@ -15347,7 +15617,7 @@ function gJoin(){
   U.code=code;U.err="";
   Object.keys(GBK).forEach(function(k){if(GBK[k].pfx===pfx)U.tg=k});
   Object.keys(CGK).forEach(function(k){if(CGK[k].pfx===pfx)U.cg=k});
-  var J={"mnk-":function(){location.href="munchinsticker/?code="+code},"mtn-":function(){MT.join()},"tbl-":function(){TB.join()},"txh-":function(){TX.join()},"vnb-":function(){VN.join()},"dvc-":function(){DV.join()},"tnt-":function(){TN.join()},"cnq-":function(){CQ.join()},"imp-":joinGame,"ncc-":joinN,"tab-":joinT,"s40-":joinK,"bri-":joinB,"wor-":joinW,"sap-":joinS,"skb-":joinSK,"idv-":joinI,"ldd-":joinL,"mem-":function(){MM.join()},"hgm-":function(){HG.join()},"lup-":function(){LP.join()},"pro-":function(){PB.join()},"mop-":function(){MP.join()},"cup-":function(){CP.join()},"say-":function(){SY.join()},"bur-":function(){BU.join()},"mac-":function(){MV.join()},"yog-":function(){YG.join()},"mis-":function(){MI.join()},"agt-":function(){CN.join()},"wav-":function(){WV.join()},"tvb-":function(){TL.join()},"rnk-":function(){RK.join()},"cer-":function(){QZ.join()},"vis-":function(){VS.join()},"trg-":function(){MK.join()}};
+  var J={"mnk-":function(){location.href="munchinsticker/?code="+code},"mtn-":function(){MT.join()},"tbl-":function(){TB.join()},"txh-":function(){TX.join()},"vnb-":function(){VN.join()},"dvc-":function(){DV.join()},"tnt-":function(){TN.join()},"cnq-":function(){CQ.join()},"imp-":joinGame,"ncc-":joinN,"tab-":joinT,"s40-":joinK,"bri-":joinB,"cuc-":cuJoin,"wor-":joinW,"sap-":joinS,"skb-":joinSK,"idv-":joinI,"ldd-":joinL,"mem-":function(){MM.join()},"hgm-":function(){HG.join()},"lup-":function(){LP.join()},"pro-":function(){PB.join()},"mop-":function(){MP.join()},"cup-":function(){CP.join()},"say-":function(){SY.join()},"bur-":function(){BU.join()},"mac-":function(){MV.join()},"yog-":function(){YG.join()},"mis-":function(){MI.join()},"agt-":function(){CN.join()},"wav-":function(){WV.join()},"tvb-":function(){TL.join()},"rnk-":function(){RK.join()},"cer-":function(){QZ.join()},"vis-":function(){VS.join()},"trg-":function(){MK.join()}};
   var f=J[pfx]||(GBK&&Object.keys(GBK).some(function(k){return GBK[k].pfx===pfx})?joinG:joinC);
   f();
 }
