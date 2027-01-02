@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0e1214">
+<title>Munchkin Celibato</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e1214;--sf:#171c20;--bd:#262d33;--tx:#eef1f3;--mu:#8a949c;--ac:#ffc451;--on:#241600}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:600 15px/1.35 'Quicksand',ui-rounded,system-ui,sans-serif}
+#app{max-width:460px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 12px calc(24px + env(safe-area-inset-bottom));min-height:100dvh}
+h1{font-size:28px;margin:14px 0 4px;line-height:1.1}
+p{color:var(--mu);margin:0 0 14px}
+button,input{font:700 15px 'Quicksand',ui-rounded,system-ui,sans-serif}
+button{border:1px solid var(--bd);background:var(--sf);color:var(--tx);border-radius:12px;padding:10px 12px;cursor:pointer;touch-action:manipulation}
+button.pri{background:var(--ac);border-color:var(--ac);color:var(--on)}
+button.big{display:block;width:100%;padding:15px;margin-bottom:10px;font-size:17px}
+button:disabled{opacity:.35}
+input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--bd);background:var(--sf);color:var(--tx);margin-bottom:10px;font-size:17px}
+.top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.top b{flex:1;font-size:16px}
+.top button{padding:7px 11px}
+.err{color:#ff8b7a;margin-bottom:10px}
+.code{font-size:52px;letter-spacing:.18em;text-align:center;color:var(--ac);font-weight:700}
+.seat{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.pls{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:8px}
+.pl{flex:0 0 auto;min-width:96px;text-align:left;padding:7px 10px}
+.pl.turn{border-color:var(--ac);border-width:2px}
+.pl small{display:block;color:var(--mu);font-size:11px}
+.box{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:10px;margin-bottom:10px}
+.box h3{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mu);display:flex;justify-content:space-between}
+.cards{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;min-height:40px}
+.cd{flex:0 0 92px;padding:0;border:0;background:none;border-radius:8px;position:relative}
+.cd img{width:92px;aspect-ratio:500/750;display:block;border-radius:8px;background:#222}
+.cd.sel img{outline:3px solid var(--ac);outline-offset:-3px}
+.cd small{position:absolute;left:4px;bottom:4px;background:#000c;border-radius:6px;padding:0 5px;font-size:10px}
+.empty{color:var(--mu);font-size:13px;padding:8px 2px}
+.decks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.dk{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:8px;display:flex;gap:8px;align-items:center}
+.dk img{width:46px;border-radius:5px}
+.dk div{flex:1;display:flex;flex-direction:column;gap:5px}
+.dk button{padding:7px 4px;font-size:12px}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:6px;margin-top:10px}
+.vs b{font-size:34px;display:block;line-height:1}
+.vs small{color:var(--mu);font-size:11px;display:block}
+.vs .win b{color:#5fd68a}.vs .lose b{color:#ff8b7a}
+.st{display:flex;gap:6px;justify-content:center;margin-top:5px}
+.st button{padding:4px 12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.row>button{flex:1}
+.me{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center;margin-bottom:8px}
+.me>div{background:#11161a;border-radius:12px;padding:6px}
+.me b{font-size:26px;display:block;line-height:1.1}
+.me small{color:var(--mu);font-size:11px}
+.ov{position:fixed;inset:0;background:#000e;z-index:10;overflow-y:auto;padding:calc(14px + env(safe-area-inset-top)) 14px calc(20px + env(safe-area-inset-bottom))}
+.ov>div{max-width:430px;margin:0 auto}
+.ov .full{display:block;width:100%;max-height:64dvh;object-fit:contain;margin-bottom:10px}
+.grid{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.log{font-size:13px;color:var(--mu)}
+.log div{padding:5px 0;border-bottom:1px solid var(--bd)}
+.toast{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));max-width:436px;margin:0 auto;background:#2a323a;border-radius:12px;padding:10px 12px;z-index:20;text-align:center;font-size:14px;pointer-events:none}
+.winb{background:var(--ac);color:var(--on);border-radius:16px;padding:14px;text-align:center;font-size:20px;margin-bottom:10px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="carte.js"></script>
+<script src="gioco.js"></script>
+</body>
+</html>
